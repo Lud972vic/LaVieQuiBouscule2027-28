@@ -1,6 +1,6 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.15
+**Version :** 0.16
 **Date :** 30 novembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
@@ -46,6 +46,7 @@
 | D-27b | IA progressive : transcription, recherche et résumé au lancement ; rédaction et vision ensuite | Validée |
 | D-28 | Assurance cyber + RC pro + plan de continuité, avec direction et hommes-clés si budget | Validée |
 | D-29 | Landing page développée en premier ; discours de confiance encadré (confidentialité, export sans lecture admin, livraison famille/autorité) | Validée |
+| D-30 | Première landing page en pré-lancement : liste d'attente, engagements opérationnels au futur, bandeau de transparence | Validée |
 
 ---
 
@@ -706,6 +707,27 @@ Chaque phase est conditionnée à un test de qualité, à un plafond de coût et
 **Alternatives étudiées :** landing page centrée sur les fonctionnalités ; page unique minimaliste ; report de la landing page après l'application.
 
 **Statut :** validée sur l'ordre et les principes. Le copy exact, le design et les preuves à publier restent à produire et à valider.
+
+---
+
+## D-30 — Phase de pré-lancement de la landing page
+
+**Contexte :** la landing page est le premier livrable, mais l'application, le fonds de dotation, le kit de continuité et l'hébergement applicatif ne sont pas encore opérationnels. Publier des affirmations au présent donnerait l'impression que ces engagements sont déjà réalisés.
+
+**Décision :**
+
+1. La première landing page est en **pré-lancement** : liste d'attente, pas de compte, pas d'abonnement.
+2. Tous les CTA de conversion renvoient à la liste d'attente. « Se connecter », « Créer un compte » et « Choisir Premium » sont réservés au lancement.
+3. Les engagements opérationnels non encore réalisés sont formulés au futur : fonds de dotation, kit de continuité, hébergement, audits.
+4. Un bandeau de transparence indique que les engagements seront mis en œuvre à l'ouverture et que les preuves seront publiées au fur et à mesure.
+5. L'export des messages différés est présenté sur la landing page avec la formule simple « validation juridique renforcée ». Le quorum 4-de-4 et la validation juridique externe restent détaillés dans le centre de confiance.
+6. Le présent factuel est réservé aux éléments réellement opérationnels. Les affirmations de sécurité restent soumises au registre des preuves.
+
+**Justification :** éviter les affirmations non prouvées, tout en conservant une promesse crédible et vérifiable.
+
+**Alternatives étudiées :** page de lancement avec comptes ouverts ; bêta privée ; page manifeste sans liste d'attente.
+
+**Statut :** validée. Le copy exact et le design restent à valider.
 
 ---
 

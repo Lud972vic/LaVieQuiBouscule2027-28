@@ -1,5 +1,23 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.17 — 30 novembre 2026
+
+**Documents :** `DECISIONS.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`
+**Modification :** phase de pré-lancement retenue et cascade éditoriale.
+**Contenu :**
+- D-30 : première landing page en pré-lancement, liste d'attente, engagements opérationnels au futur.
+- Tous les CTA de conversion renvoient à la liste d'attente ; les CTA de compte et d'abonnement sont réservés au lancement.
+- Bandeau de transparence sur les engagements non encore opérationnels.
+- Continuité reformulée au futur : fonds de dotation, comité à trois, kit détenu par l'avocat.
+- Export des messages différés présenté avec la formule simple « validation juridique renforcée » ; le quorum 4-de-4 reste dans le centre de confiance.
+- Registre des affirmations mis à jour avec les statuts « non contractualisé », « fonds non créé » et « non opérationnel ».
+- Hero et confidentialité validés : H1 « L'espace privé des souvenirs de famille », signature en sur-titre, version équilibrée de la confidentialité.
+- Aucun code produit.
+**Statut :** brief en version 0.2, à valider.
+**Prochaine étape :** valider les sections restantes, puis les maquettes et le développement de la landing page quand le code sera autorisé.
+
+---
+
 ## Version 0.16 — 30 novembre 2026
 
 **Document :** `LANDING_PAGE_BRIEF_ET_TEXTES.md`

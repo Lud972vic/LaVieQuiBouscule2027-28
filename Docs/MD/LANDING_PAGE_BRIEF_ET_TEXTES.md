@@ -2,11 +2,11 @@
 
 **Projet :** La vie qui bouscule
 **Document :** brief de conception, de contenu et de discours public
-**Version :** 0.1
+**Version :** 0.2
 **Date :** 30 novembre 2026
-**Statut :** proposition à valider — aucun code produit
+**Statut :** proposition à valider — phase de pré-lancement retenue, aucun code produit
 **Périmètre :** page publique, site vitrine, centre de confiance, pages légales associées
-**Source de vérité :** `DECISIONS.md` version 0.15, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
+**Source de vérité :** `DECISIONS.md` version 0.16, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
 
 ---
 
@@ -16,7 +16,7 @@ La landing page doit faire trois choses, dans cet ordre :
 
 1. **Faire comprendre** ce qu’est La vie qui bouscule : un espace familial privé pour conserver les souvenirs, raconter l’histoire d’une famille et transmettre des messages différés.
 2. **Rassurer** sur la confidentialité, la sécurité et la transmission, sans promettre l’impossible.
-3. **Convertir** vers un compte gratuit, une liste d’attente ou un abonnement Premium selon la phase.
+3. **Convertir** vers la liste d’attente, phase retenue pour la première landing page.
 
 La promesse centrale :
 
@@ -25,6 +25,8 @@ La promesse centrale :
 La signature de marque reste :
 
 > **Les liens d’aujourd’hui. Les mots pour demain.**
+
+**Phase retenue : pré-lancement.** La page ne promet pas de compte immédiat. Elle invite à la liste d’attente et présente les engagements de conception qui seront mis en œuvre à l’ouverture.
 
 Le différenciateur n’est pas le stockage. C’est la **confiance sur plusieurs décennies** : des cercles fermés, aucun administrateur qui parcourt les contenus, un export exceptionnel encadré, des messages différés protégés, un fonds de conservation et un kit de continuité.
 
@@ -39,8 +41,8 @@ La page doit vendre cette confiance avec des mots simples, des preuves vérifiab
 | Objectif | Indicateur | Cible initiale à calibrer |
 |---|---|---|
 | Faire connaître le projet | Trafic qualifié, inscrits liste d’attente | À définir |
-| Recruter des premiers utilisateurs | Comptes gratuits créés | À définir |
-| Mesurer l’intérêt Premium | Clics « Choisir Premium », demandes d’information | À définir |
+| Mesurer l’intérêt pour l’ouverture | Taux de confirmation après double opt-in | À définir |
+| Mesurer l’intérêt Premium | Clics « Être prévenu à l’ouverture », demandes d’information | À définir |
 | Crédibiliser la sécurité | Consultation du centre de confiance, compréhension du modèle | 70 % des testeurs savent expliquer « qui peut voir quoi » |
 | Référencement | Positions sur les requêtes cœur | À définir après recherche de mots-clés |
 | Accessibilité | Conformité WCAG 2.2 AA | Audit avant lancement |
@@ -64,9 +66,11 @@ Trois phases possibles, à décider avant le design :
 
 | Phase | Objectif principal | CTA principal |
 |---|---|---|
-| Pré-lancement | Constituer une liste d’attente | « Rejoindre la liste d’attente » |
+| **Pré-lancement — retenu** | Constituer une liste d’attente | « Rejoindre la liste d’attente » |
 | Bêta privée | Recruter des testeurs | « Demander un accès » |
 | Lancement | Créer un compte gratuit, puis Premium | « Créer mon espace familial » |
+
+**Phase retenue : pré-lancement.** La première landing page ne promet pas encore de compte immédiat. Tous les CTA de conversion renvoient à la liste d’attente. Les CTA « Se connecter », « Créer un compte » et « Choisir Premium » sont réservés au lancement.
 
 La page doit pouvoir fonctionner dans les trois phases avec un seul jeu de sections et des CTA configurables.
 
@@ -156,22 +160,24 @@ Ce n’est pas :
 
 | # | Section | Objectif | CTA |
 |---|---|---|---|
-| 1 | Header | Navigation, réassurance, connexion | Créer un compte / Se connecter |
-| 2 | Hero | Comprendre la promesse en 5 secondes | Découvrir / Créer |
+| 1 | Header | Navigation, réassurance, inscription | Liste d’attente / Nous écrire |
+| 2 | Hero | Comprendre la promesse en 5 secondes | Découvrir / Liste d’attente |
 | 3 | Bandeau de confiance | Poser les preuves immédiates | — |
 | 4 | Le constat | Créer l’identification émotionnelle | — |
 | 5 | La réponse | Présenter les quatre piliers | Découvrir |
-| 6 | Comment ça marche | Rendre le parcours concret | Créer |
+| 6 | Comment ça marche | Rendre le parcours concret | Liste d’attente |
 | 7 | Confidentialité | Répondre à l’objection principale | Lire le centre de confiance |
 | 8 | Transmission | Expliquer la livraison et l’export | Comprendre |
 | 9 | Continuité | Prouver la promesse longue durée | Voir le fonds |
-| 10 | Pour qui | Permettre à chacun de se reconnaître | Créer |
+| 10 | Pour qui | Permettre à chacun de se reconnaître | Liste d’attente |
 | 11 | Ce que nous ne ferons jamais | Créer la confiance par les limites | — |
-| 12 | Tarifs | Clarifier gratuit/Premium | Choisir |
-| 13 | Exemple de parcours | Rendre la promesse tangible | Créer |
+| 12 | Tarifs | Clarifier gratuit/Premium | Être prévenu |
+| 13 | Exemple de parcours | Rendre la promesse tangible | Liste d’attente |
 | 14 | FAQ | Lever les dernières objections | — |
-| 15 | CTA final | Convertir | Créer |
+| 15 | CTA final | Convertir | Liste d’attente |
 | 16 | Footer | Informations, légal, contact | — |
+
+**Lecture pré-lancement :** aucun compte n’est ouvert. Les CTA de conversion invitent à la liste d’attente ; les CTA d’information restent inchangés.
 
 ### 4.2 Navigation
 
@@ -183,8 +189,8 @@ Ce n’est pas :
 - FAQ
 
 **Navigation secondaire :**
-- Se connecter
-- Créer un compte / Rejoindre la liste d’attente
+- Nous écrire
+- Rejoindre la liste d’attente
 
 **Footer :**
 - Manifeste
@@ -209,17 +215,21 @@ Ce n’est pas :
 
 ### 5.1 Header
 
+**Bandeau de pré-lancement (au-dessus du header) :**
+> **Le projet prépare son ouverture.**
+> Les engagements de sécurité, de conservation et de continuité décrits ici seront mis en œuvre à l’ouverture. Les preuves seront publiées au fur et à mesure : statuts du fonds, protocole de continuité, hébergement, résultats des audits réalisés.
+
 **Logo :** La vie qui bouscule
 
 **Navigation :**
 Pourquoi ? · Comment ça marche · Confidentialité · Tarifs · FAQ
 
 **Boutons :**
-- Secondaire : « Se connecter »
-- Principal : « Créer un compte » ou « Rejoindre la liste d’attente »
+- Secondaire : « Nous écrire »
+- Principal : « Rejoindre la liste d’attente »
 
 **Microtexte sous le bouton :**
-> Gratuit pour consulter. Sans publicité.
+> Ouverture prochaine. Inscription sans engagement. Sans publicité.
 
 ---
 
@@ -235,13 +245,15 @@ Pourquoi ? · Comment ça marche · Confidentialité · Tarifs · FAQ
 > Réunissez les photos, les voix, les histoires et les messages de votre famille dans un espace privé, pensé pour durer et pour être transmis.
 
 **Bouton principal :**
-> Créer mon espace familial
+> Rejoindre la liste d’attente
 
 **Bouton secondaire :**
 > Découvrir comment ça marche
 
 **Microtexte :**
-> Gratuit pour consulter. Premium pour participer. Hébergé en Europe.
+> Ouverture prochaine. Gratuit pour consulter, Premium pour participer. Hébergement européen prévu.
+
+**Pré-lancement :** le bouton principal inscrit à la liste d’attente ; il n’ouvre pas de compte.
 
 **Visuel :**
 Une scène chaleureuse, lumineuse, sans esthétique funéraire : un album ouvert, une main qui tient un téléphone, une waveform audio discrète, plusieurs générations autour d’une table. Éviter les clichés de deuil, les bougies, les cimetières, les tons noirs.
@@ -259,12 +271,14 @@ Une scène chaleureuse, lumineuse, sans esthétique funéraire : un album ouvert
 
 ### 5.3 Bandeau de confiance
 
+**Libellé :** « Nos engagements de conception. »
+
 Quatre promesses courtes, avec icônes discrètes :
 
 > **Sans publicité.**
 > **Sans revente de données.**
 > **Sans entraînement IA sur vos contenus.**
-> **Hébergé en Europe.**
+> **Hébergement européen prévu.**
 
 Deuxième ligne :
 
@@ -348,7 +362,7 @@ Deuxième ligne :
 > Vos proches sont accompagnés, jamais laissés seuls.
 
 **CTA :**
-> Créer mon espace
+> Rejoindre la liste d’attente
 
 ---
 
@@ -419,15 +433,15 @@ Deuxième ligne :
 > Nous avons prévu la suite, même si nous ne sommes plus là.
 
 #### Carte 1 — Le fonds de conservation
-> 3 % des revenus nets sont versés à un fonds de dotation français dédié.
-> Un comité à trois — la plateforme, les familles, un expert indépendant — décide à deux voix sur trois.
-> Il finance la conservation, le chiffrement, les sauvegardes et les procédures de libération.
-> Un audit annuel indépendant est publié.
+> Nous nous engageons à verser 3 % de nos revenus nets à un fonds de dotation français dédié.
+> Le fonds sera gouverné par un comité à trois — la plateforme, un représentant des familles, un expert indépendant — avec des décisions à deux voix sur trois.
+> Il financera la conservation, le chiffrement, les sauvegardes et les procédures de libération.
+> Un audit annuel indépendant sera publié.
 
 #### Carte 2 — Le kit de continuité
-> Le kit est détenu par l’avocat de la société, avec une copie en coffre bancaire.
-> La clé est partagée entre les deux contacts de confiance, qui doivent agir ensemble.
-> Après 90 jours d’indisponibilité et sur présentation d’un document officiel, l’avocat remet le kit aux deux contacts.
+> Le kit sera détenu par l’avocat de la société, avec une copie en coffre bancaire.
+> Sa clé sera partagée entre les deux contacts de confiance, qui devront agir ensemble.
+> Après 90 jours d’indisponibilité et sur demande des deux contacts, appuyée par un document officiel, l’avocat remettra le kit.
 
 **Phrase de clôture :**
 > Ce n’est pas une garantie éternelle. C’est une architecture conçue pour durer.
@@ -462,6 +476,9 @@ Deuxième ligne :
 > Des cercles distincts, des permissions claires.
 > Chacun voit ce qui le concerne.
 
+**CTA :**
+> Rejoindre la liste d’attente
+
 ---
 
 ### 5.11 Ce que nous ne ferons jamais
@@ -491,6 +508,9 @@ Deuxième ligne :
 **Sous-titre :**
 > Le gratuit permet de consulter. Le Premium permet de participer et de préparer la transmission.
 
+**Note de phase :**
+> Les comptes et les abonnements ouvriront après la bêta. Les tarifs ci-dessous sont ceux prévus au lancement. La liste d’attente est gratuite et sans engagement.
+
 #### Carte Gratuit
 
 **Prix :** 0 €
@@ -503,7 +523,7 @@ Deuxième ligne :
 - Recevoir les messages qui vous sont destinés.
 
 **CTA :**
-> Créer un compte gratuit
+> Rejoindre la liste d’attente
 
 **Mention :**
 > Aucune publication, aucun envoi, aucun stockage personnel.
@@ -525,10 +545,10 @@ Deuxième ligne :
 - Contribuer au fonds de conservation.
 
 **CTA :**
-> Choisir Premium
+> Être prévenu à l’ouverture
 
 **Mention :**
-> Paiement sécurisé par Stripe. Résiliation depuis votre compte. Les proches invités consultent gratuitement.
+> Paiement sécurisé par Stripe à l’ouverture. Résiliation depuis votre compte. Les proches invités consulteront gratuitement.
 
 #### Encadré « Pourquoi 10 € ? »
 > 10 € par mois, ce n’est pas seulement un accès à une application.
@@ -557,7 +577,7 @@ Deuxième ligne :
 > Exemple de parcours. Famille fictive.
 
 **CTA :**
-> Préparer mes mots
+> Rejoindre la liste d’attente
 
 ---
 
@@ -578,7 +598,7 @@ Deuxième ligne :
 #### 4. Un administrateur peut-il lire mes messages ?
 > Non, pas dans l’interface. Les administrateurs n’ont pas d’écran pour parcourir vos contenus.
 > Pour une demande légale ou administrative, un export peut être préparé vers un destinataire vérifié, sans qu’un administrateur le lise à l’écran. L’opération passe par un coffre de conformité, avec trois approbations sur quatre, une alerte et un journal.
-> Pour les messages différés, cet export n’est possible que sur obligation légale, avec quatre approbations sur quatre et une validation juridique externe.
+> Pour les messages différés, cet export n’est possible que sur obligation légale, avec une validation juridique renforcée. Le détail de la procédure est dans le centre de confiance.
 
 #### 5. Que se passe-t-il si je décède ?
 > Vos contacts de confiance peuvent ouvrir un dossier. Un acte officiel est demandé, l’identité est vérifiée, puis une période de grâce de 14 jours permet d’annuler ou de contester. Ensuite, les messages sont libérés aux destinataires que vous avez choisis.
@@ -597,7 +617,7 @@ Deuxième ligne :
 > Oui. Vous pouvez toujours exporter vos propres contenus. L’export d’un cercle dépend des permissions et des contributions. Les destinataires d’un message différé n’exportent que ce qu’ils ont reçu.
 
 #### 10. Où sont hébergées mes données ?
-> Chez un prestataire cloud situé dans l’Union européenne. Les sauvegardes sont chiffrées et conservées chez un prestataire indépendant.
+> Les données seront hébergées chez un prestataire cloud situé dans l’Union européenne. Les sauvegardes seront chiffrées et conservées chez un prestataire indépendant.
 
 #### 11. Utilisez-vous l’IA ?
 > Oui, mais de manière optionnelle et auto-hébergée. L’IA peut aider à transcrire, rechercher ou résumer. Elle n’a pas accès aux messages différés avant leur libération. Elle n’entraîne pas de modèle sur vos contenus. Aucune publication automatique.
@@ -606,10 +626,10 @@ Deuxième ligne :
 > L’accès est possible dès 15 ans. En dessous de 15 ans, un consentement parental est obligatoire. La création de messages différés est réservée aux 18 ans et plus. La réception d’un message différé attend 18 ans.
 
 #### 13. Comment êtes-vous financés ?
-> Par l’abonnement Premium à 10 € par mois. Pas de publicité, pas de revente de données. 3 % des revenus nets alimentent un fonds de dotation dédié à la conservation.
+> À l’ouverture, le financement reposera sur l’abonnement Premium à 10 € par mois. Pas de publicité, pas de revente de données. 3 % des revenus nets seront versés à un fonds de dotation dédié à la conservation.
 
 #### 14. Que se passe-t-il si l’entreprise disparaît ?
-> Un fonds de dotation et un kit de continuité sont prévus. Le kit est détenu par l’avocat de la société, avec une copie en coffre bancaire. Après 90 jours d’indisponibilité, les deux contacts de confiance peuvent engager la procédure.
+> Un fonds de dotation et un kit de continuité sont prévus. Le kit sera détenu par l’avocat de la société, avec une copie en coffre bancaire. Après 90 jours d’indisponibilité, les deux contacts de confiance pourront engager la procédure.
 
 #### 15. Est-ce un testament ?
 > Non. La plateforme ne crée aucun droit successoral et ne remplace pas un notaire. Pour organiser votre succession, consultez un professionnel du droit.
@@ -631,17 +651,17 @@ Deuxième ligne :
 > Commencez par un souvenir.
 
 **Texte :**
-> Créez votre espace familial. Invitez un proche. Déposez une photo, une voix, une histoire.
+> À l’ouverture, créez votre espace familial. Invitez un proche. Déposez une photo, une voix, une histoire.
 > Vous verrez ensuite ce que la mémoire familiale peut devenir.
 
 **Bouton principal :**
-> Créer mon espace familial
+> Rejoindre la liste d’attente
 
 **Bouton secondaire :**
 > Parler à un humain
 
 **Microtexte :**
-> Gratuit pour consulter. Premium pour participer. Sans publicité.
+> Ouverture prochaine. Inscription sans engagement. Sans publicité.
 
 ---
 
@@ -687,11 +707,13 @@ Deuxième ligne :
 | Contexte | Texte |
 |---|---|
 | CTA principal pré-lancement | Rejoindre la liste d’attente |
+| CTA secondaire pré-lancement | Découvrir comment ça marche |
+| Contact pré-lancement | Nous écrire |
+| Tarifs pré-lancement | Être prévenu à l’ouverture |
 | CTA principal lancement | Créer mon espace familial |
-| CTA secondaire | Découvrir comment ça marche |
-| Connexion | Se connecter |
-| Tarifs | Choisir Premium |
-| Gratuit | Créer un compte gratuit |
+| Connexion (lancement) | Se connecter |
+| Tarifs (lancement) | Choisir Premium |
+| Gratuit (lancement) | Créer un compte gratuit |
 | Contact | Parler à un humain |
 | Centre de confiance | Lire le centre de confiance |
 | Transmission | Comprendre le coffre de libération |
@@ -763,7 +785,7 @@ Deuxième ligne :
 
 | Page | Title | Meta description |
 |---|---|---|
-| Accueil | La vie qui bouscule — L’espace privé des souvenirs de famille | Réunissez photos, vidéos, histoires et messages différés dans un espace familial privé. Hébergé en Europe, sans publicité, avec une transmission contrôlée. |
+| Accueil | La vie qui bouscule — L’espace privé des souvenirs de famille | Réunissez photos, vidéos, histoires et messages différés dans un espace familial privé. Hébergement européen prévu, sans publicité, avec une transmission contrôlée. |
 | Confidentialité | Confidentialité et sécurité — La vie qui bouscule | Découvrez comment vos contenus sont protégés : cercles fermés, chiffrement, export encadré, journal et alertes. |
 | Messages différés | Messages différés — Transmettre des mots après sa mort | Préparez des messages pour vos proches, avec des destinataires, une date ou un décès documenté, et 14 jours de grâce. |
 | Tarifs | Tarifs — La vie qui bouscule | Compte gratuit pour consulter, Premium à 10 €/mois pour participer, 250 Go inclus et un fonds de conservation dédié. |
@@ -1026,10 +1048,10 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 | « Messages différés libérés après décès documenté et 14 jours de grâce » | Décision validée, non implémentée | Procédure, tests, revue juridique |
 | « L’inactivité ne déclenche jamais un décès » | Décision validée | Tests, procédure de vérification de bien-être |
 | « Chiffrement au repos et en transit » | Architecture validée | Audit cryptographique, configuration |
-| « Hébergé en Europe » | Décision validée | Contrat Supabase, région, sous-traitants |
-| « 3 % des revenus nets au fonds de dotation » | Décision validée | Statuts du fonds, comptabilité |
+| « Hébergement européen prévu » (pré-lancement) / « Hébergé en Europe » (lancement) | Décision validée, non contractualisée | Contrat Supabase, région, sous-traitants |
+| « Nous nous engageons à verser 3 % des revenus nets au fonds de dotation » | Décision validée, fonds non créé | Statuts du fonds, comptabilité |
 | « Conservation jusqu’à libération, plancher 30 ans » | Décision validée | Contrat, fonds, revue juridique |
-| « Kit de continuité avocat + coffre bancaire » | Décision validée | Protocole, test annuel |
+| « Le kit sera détenu par l’avocat, avec copie en coffre bancaire » | Décision validée, non opérationnelle | Protocole, désignation de l’avocat et de la banque, test annuel |
 | « Aucune publicité, aucune revente de données » | Décision validée | Politique, contrats, audit |
 | « IA auto-hébergée, pas d’entraînement sur vos contenus » | Décision validée | Architecture, journaux, audit |
 | « WCAG 2.2 AA » | Objectif | Audit d’accessibilité |
@@ -1100,8 +1122,8 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 |---|---|---|
 | Taux de clic CTA hero | Comprendre la promesse | À calibrer |
 | Taux d’inscription liste d’attente | Intérêt | À calibrer |
-| Taux de création de compte | Conversion | À calibrer |
-| Clics « Choisir Premium » | Intérêt Premium | À calibrer |
+| Taux de confirmation après double opt-in | Qualité de l’intérêt | À calibrer |
+| Clics « Être prévenu à l’ouverture » | Intérêt Premium | À calibrer |
 | Consultation du centre de confiance | Confiance | À calibrer |
 | Compréhension du modèle de sécurité | Clarté | 70 % en test utilisateur |
 | Taux de rebond mobile | Qualité de page | À calibrer |
@@ -1117,8 +1139,8 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 
 ### 12.3 A/B tests prioritaires
 
-1. Hero : signature vs promesse fonctionnelle.
-2. CTA : « Créer mon espace » vs « Rejoindre la liste d’attente ».
+1. Hero : H1 fonctionnel vs signature en H1.
+2. CTA : « Rejoindre la liste d’attente » vs « Être prévenu à l’ouverture ».
 3. Bandeau de confiance : 3 vs 4 preuves.
 4. Tarifs : « 10 € / mois » vs « 10 € / mois, engagement 12 mois ».
 5. Section confidentialité : « Aucun administrateur » vs « Vos contenus restent privés ».
@@ -1140,7 +1162,7 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 
 ## 14. Questions ouvertes à trancher
 
-1. **Phase de lancement** : liste d’attente, bêta privée ou ouverture directe ?
+1. **Phase de lancement** : tranchée — pré-lancement avec liste d’attente.
 2. **Prix et engagement** : confirmation du 10 €/mois et du 12 mois après revue juridique.
 3. **Inclusion IA** : l’assistance IA est-elle incluse dans Premium, option payante, ou limitée ?
 4. **Témoignages** : utilise-t-on uniquement des exemples fictifs au lancement ?
