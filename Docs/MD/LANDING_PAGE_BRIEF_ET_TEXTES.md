@@ -2,11 +2,11 @@
 
 **Projet :** La vie qui bouscule
 **Document :** brief de conception, de contenu et de discours public
-**Version :** 0.3
+**Version :** 0.4
 **Date :** 30 novembre 2026
 **Statut :** proposition à valider — phase de pré-lancement retenue, IA incluse avec quotas, aucun code produit
 **Périmètre :** page publique, site vitrine, centre de confiance, pages légales associées
-**Source de vérité :** `DECISIONS.md` version 0.17, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
+**Source de vérité :** `DECISIONS.md` version 0.18, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
 
 ---
 
@@ -298,7 +298,7 @@ Deuxième ligne :
 **Texte :**
 > Combien de photos de famille dorment dans un téléphone ?
 > Combien d’histoires n’ont jamais été racontées ?
-> Combien de voix se sont éteintes sans laisser de trace ?
+> Combien de voix n’ont jamais été enregistrées ?
 >
 > Nos souvenirs sont dispersés entre les applications, les clouds et les appareils. Un jour, un compte ferme, un téléphone casse, une mémoire s’efface.
 >

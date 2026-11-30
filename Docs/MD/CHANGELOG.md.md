@@ -1,5 +1,18 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.19 — 30 novembre 2026
+
+**Documents :** `DECISIONS.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`
+**Modification :** alignement du quatrième pilier et du constat.
+**Contenu :**
+- D-29 : quatrième pilier « Raconter » (au lieu de « Se souvenir »).
+- Constat : « Combien de voix n'ont jamais été enregistrées ? » (au lieu de « se sont éteintes »).
+- Aucun code produit.
+**Statut :** brief en version 0.4, à valider.
+**Prochaine étape :** valider la FAQ, le footer et les mentions légales.
+
+---
+
 ## Version 0.18 — 30 novembre 2026
 
 **Documents :** `DECISIONS.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`

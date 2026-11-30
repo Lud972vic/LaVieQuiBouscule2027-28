@@ -1,6 +1,6 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.17
+**Version :** 0.18
 **Date :** 30 novembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
@@ -695,7 +695,7 @@ Chaque phase est conditionnée à un test de qualité, à un plafond de coût et
 
 **5. Structure de page :**
 - hero et promesse ;
-- quatre piliers : communiquer, conserver, transmettre, se souvenir ;
+- quatre piliers : communiquer, conserver, raconter, transmettre ;
 - « comment ça marche » ;
 - page sécurité et centre de confiance ;
 - distinction entre **livraison normale** aux destinataires choisis et **export exceptionnel** vers une famille ou une autorité ;
