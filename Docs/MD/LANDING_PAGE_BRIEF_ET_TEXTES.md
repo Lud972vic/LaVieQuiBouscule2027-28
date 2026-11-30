@@ -2,11 +2,11 @@
 
 **Projet :** La vie qui bouscule
 **Document :** brief de conception, de contenu et de discours public
-**Version :** 0.2
+**Version :** 0.3
 **Date :** 30 novembre 2026
-**Statut :** proposition à valider — phase de pré-lancement retenue, aucun code produit
+**Statut :** proposition à valider — phase de pré-lancement retenue, IA incluse avec quotas, aucun code produit
 **Périmètre :** page publique, site vitrine, centre de confiance, pages légales associées
-**Source de vérité :** `DECISIONS.md` version 0.16, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
+**Source de vérité :** `DECISIONS.md` version 0.17, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
 
 ---
 
@@ -494,8 +494,9 @@ Deuxième ligne :
 - **Entraîner une IA sur vos contenus sans votre accord.**
 - **Laisser un administrateur parcourir vos souvenirs.**
 - **Libérer un message parce que vous ne vous êtes pas connecté.**
-- **Remplacer un notaire ou un testament.**
 - **Promettre une sécurité absolue.**
+
+**Précision :** la distinction entre message différé et testament est expliquée dans la FAQ et les mentions légales.
 
 **Phrase de clôture :**
 > La confiance ne se décrète pas. Elle se prouve, et elle se limite.
@@ -543,7 +544,8 @@ Deuxième ligne :
 - Créer des albums, des souvenirs et des histoires.
 - Préparer des messages différés.
 - 250 Go inclus, dans le cadre d’un usage familial raisonnable.
-- Assistance IA optionnelle, selon disponibilité.
+- Assistance IA incluse avec un quota d’usage raisonnable : transcription, recherche et résumé.
+- Nouvelles fonctions IA ajoutées progressivement.
 - Contribuer au fonds de conservation.
 
 **CTA :**
@@ -554,7 +556,7 @@ Deuxième ligne :
 
 #### Encadré « Pourquoi 10 € ? »
 > 10 € par mois, ce n’est pas seulement un accès à une application.
-> C’est du stockage, des sauvegardes, de la sécurité, de la maintenance, des audits et un fonds dédié à la conservation des messages différés.
+> C’est du stockage, des sauvegardes, de la sécurité, de la maintenance, des audits, l’IA auto-hébergée et un fonds dédié à la conservation des messages différés.
 > Nous ne vendons pas vos données. Nous ne diffusons pas de publicité. Votre abonnement finance la durée.
 
 **Note de transparence :**
@@ -622,7 +624,7 @@ Deuxième ligne :
 > Les données seront hébergées chez un prestataire cloud situé dans l’Union européenne. Les sauvegardes seront chiffrées et conservées chez un prestataire indépendant.
 
 #### 11. Utilisez-vous l’IA ?
-> Oui, mais de manière optionnelle et auto-hébergée. L’IA peut aider à transcrire, rechercher ou résumer. Elle n’a pas accès aux messages différés avant leur libération. Elle n’entraîne pas de modèle sur vos contenus. Aucune publication automatique.
+> Oui. L’IA est auto-hébergée et incluse dans Premium avec un quota d’usage raisonnable. Elle peut aider à transcrire, rechercher ou résumer. Elle n’a pas accès aux messages différés avant leur libération. Elle n’entraîne pas de modèle sur vos contenus. Aucune publication automatique.
 
 #### 12. Mes enfants peuvent-ils utiliser la plateforme ?
 > L’accès est possible dès 15 ans. En dessous de 15 ans, un consentement parental est obligatoire. La création de messages différés est réservée aux 18 ans et plus. La réception d’un message différé attend 18 ans.
@@ -1056,6 +1058,7 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 | « Le kit sera détenu par l’avocat, avec copie en coffre bancaire » | Décision validée, non opérationnelle | Protocole, désignation de l’avocat et de la banque, test annuel |
 | « Aucune publicité, aucune revente de données » | Décision validée | Politique, contrats, audit |
 | « IA auto-hébergée, pas d’entraînement sur vos contenus » | Décision validée | Architecture, journaux, audit |
+| « IA incluse dans Premium avec un quota d’usage raisonnable » | Décision validée, non implémentée | Quotas, mesure des coûts, tests de charge |
 | « WCAG 2.2 AA » | Objectif | Audit d’accessibilité |
 | « Certifié RGPD / ISO 27001 / SOC 2 » | **Interdit tant que non obtenu** | Certificat, date, périmètre |
 

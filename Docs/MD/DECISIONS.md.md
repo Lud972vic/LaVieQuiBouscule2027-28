@@ -1,6 +1,6 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.16
+**Version :** 0.17
 **Date :** 30 novembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
@@ -47,6 +47,7 @@
 | D-28 | Assurance cyber + RC pro + plan de continuité, avec direction et hommes-clés si budget | Validée |
 | D-29 | Landing page développée en premier ; discours de confiance encadré (confidentialité, export sans lecture admin, livraison famille/autorité) | Validée |
 | D-30 | Première landing page en pré-lancement : liste d'attente, engagements opérationnels au futur, bandeau de transparence | Validée |
+| D-31 | IA incluse dans Premium avec un quota d'usage raisonnable ; pas de facturation à l'usage au lancement | Validée |
 
 ---
 
@@ -728,6 +729,27 @@ Chaque phase est conditionnée à un test de qualité, à un plafond de coût et
 **Alternatives étudiées :** page de lancement avec comptes ouverts ; bêta privée ; page manifeste sans liste d'attente.
 
 **Statut :** validée. Le copy exact et le design restent à valider.
+
+---
+
+## D-31 — IA incluse dans Premium avec quotas
+
+**Contexte :** D-27b prévoit la transcription, la recherche et le résumé au lancement, puis la rédaction et la vision. Le modèle économique de l'IA n'était pas fixé : option payante, facturation à l'usage ou inclusion dans l'abonnement.
+
+**Décision :**
+
+1. L'IA est **incluse dans Premium**, sans surcoût au lancement.
+2. Un **quota d'usage raisonnable** s'applique par compte Premium. Il est mesuré et documenté.
+3. Au-delà du quota, la plateforme limite ou met en file d'attente ; elle ne facture pas à l'usage au lancement.
+4. Les fonctions disponibles au lancement sont la **transcription, la recherche et le résumé**. La rédaction et la vision arrivent ensuite, selon la capacité GPU.
+5. L'IA reste **auto-hébergée**, sans envoi de contenu à un fournisseur externe, sans entraînement sur les contenus et sans accès aux messages différés avant leur libération.
+6. Les coûts GPU sont surveillés ; le modèle pourra être révisé après mesures, avec une nouvelle décision.
+
+**Justification :** simplicité pour l'utilisateur, différenciation du Premium et maîtrise des coûts par les quotas et l'auto-hébergement.
+
+**Alternatives étudiées :** option payante dès le départ ; inclusion puis facturation au-delà du quota ; report de l'IA après le lancement.
+
+**Statut :** validée. Les quotas exacts et les coûts seront fixés après les tests de charge.
 
 ---
 

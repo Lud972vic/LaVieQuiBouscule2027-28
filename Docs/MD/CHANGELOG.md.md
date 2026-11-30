@@ -1,5 +1,21 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.18 — 30 novembre 2026
+
+**Documents :** `DECISIONS.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`
+**Modification :** IA incluse dans Premium avec quotas ; liste des engagements simplifiée.
+**Contenu :**
+- D-31 : IA incluse dans Premium, quota d'usage raisonnable, pas de facturation à l'usage au lancement.
+- Carte Premium : transcription, recherche et résumé inclus ; nouvelles fonctions ajoutées progressivement.
+- FAQ IA mise à jour.
+- Liste « Ce que nous ne ferons jamais » : retrait de la ligne notaire, renvoyée vers la FAQ et les mentions légales.
+- Registre des affirmations complété.
+- Aucun code produit.
+**Statut :** brief en version 0.3, à valider.
+**Prochaine étape :** valider la FAQ, le footer et les mentions légales, puis le design et le développement.
+
+---
+
 ## Version 0.17 — 30 novembre 2026
 
 **Documents :** `DECISIONS.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`
