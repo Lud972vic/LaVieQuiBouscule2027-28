@@ -72,6 +72,8 @@ Trois phases possibles, à décider avant le design :
 
 **Phase retenue : pré-lancement.** La première landing page ne promet pas encore de compte immédiat. Tous les CTA de conversion renvoient à la liste d’attente. Les CTA « Se connecter », « Créer un compte » et « Choisir Premium » sont réservés au lancement.
 
+**Écart assumé par rapport au CDC §12.7 :** la page de pré-lancement ne comporte ni bouton de création de compte ni bouton de connexion. Ils seront ajoutés à l’ouverture, avec les CTA de lancement.
+
 La page doit pouvoir fonctionner dans les trois phases avec un seul jeu de sections et des CTA configurables.
 
 ---
