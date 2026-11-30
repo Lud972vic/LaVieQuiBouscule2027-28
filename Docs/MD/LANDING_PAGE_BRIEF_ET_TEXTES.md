@@ -2,11 +2,11 @@
 
 **Projet :** La vie qui bouscule
 **Document :** brief de conception, de contenu et de discours public
-**Version :** 0.4
+**Version :** 0.5
 **Date :** 30 novembre 2026
-**Statut :** proposition à valider — phase de pré-lancement retenue, IA incluse avec quotas, aucun code produit
+**Statut :** proposition à valider — phase de pré-lancement retenue, IA incluse avec quotas, direction artistique validée, aucun code produit
 **Périmètre :** page publique, site vitrine, centre de confiance, pages légales associées
-**Source de vérité :** `DECISIONS.md` version 0.18, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
+**Source de vérité :** `DECISIONS.md` version 0.19, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
 
 ---
 
@@ -903,13 +903,18 @@ Deuxième ligne :
 
 ### 8.2 Typographie
 
-- **Titres :** serif chaleureuse et lisible, par exemple Fraunces, Lora ou Source Serif 4.
-- **Texte :** sans-serif humaniste, par exemple Inter, Source Sans 3 ou Public Sans.
-- **Chiffres et petites capitales :** cohérents avec la sans-serif.
+**Paire retenue : Fraunces + Inter.**
+
+- **Titres :** Fraunces, avec repli sur Georgia, serif.
+- **Texte :** Inter, avec repli sur `system-ui`, sans-serif.
+- **Chiffres et petites capitales :** Inter.
 - **Tailles :** base 18 px sur mobile, 20 px sur desktop ; interlignage généreux.
 - **Accessibilité :** éviter les titres en capitales longues, les italiques fins, les contrastes faibles.
+- **Pourquoi ce duo :** Fraunces apporte la chaleur éditoriale et la personnalité ; Inter garantit la lisibilité, la neutralité et la cohérence avec l’interface.
 
 ### 8.3 Imagerie
+
+**Approche retenue :** photos de familles sous licence, avec autorisations écrites, et illustrations originales. L’exemple de parcours Henri/Emma reste fictif et clairement identifié. Aucun témoignage inventé au lancement.
 
 **À montrer :**
 - Des familles réelles, multi-générationnelles, diverses.
@@ -1099,7 +1104,7 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 
 - Logo principal, version monochrome, favicon.
 - Image Open Graph par page.
-- 6 à 10 photos de famille, avec autorisations.
+- 6 à 10 photos de famille, sous licence, avec autorisations écrites.
 - 3 à 5 illustrations ou schémas :
   - cercles familiaux ;
   - coffre de libération 2-de-3 ;
@@ -1108,7 +1113,7 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
   - parcours d’un message différé.
 - Captures d’écran réelles de l’application, ou maquettes identifiées comme telles.
 - Vidéo de 60 à 90 secondes, sous-titrée, sans autoplay sonore.
-- Témoignages réels uniquement. Sinon, utiliser des exemples fictifs clairement identifiés.
+- Au pré-lancement : aucun témoignage inventé. Utiliser uniquement l’exemple fictif Henri/Emma, clairement identifié.
 
 ### 11.2 Règles
 
@@ -1255,7 +1260,7 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 | IA | Validé | Incluse dans Premium avec quotas (D-31). |
 | Engagements | Validé | Six lignes ; notaire et testament renvoyés à la FAQ. |
 | FAQ | Validé | 18 questions alignées sur les décisions. |
-| Direction artistique | À valider | Typographie, imagerie, mouvement. |
+| Direction artistique | Validé | Palette du design system, Fraunces + Inter, photos sous licence + exemple fictif. |
 | Technique | À valider | CMS, analytics, domaine, hébergement. |
 | Légal | À valider | Entité, CGU, CGV, confidentialité, preuves. |
 

@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.20 — 30 novembre 2026
+
+**Documents :** `DECISIONS.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`
+**Modification :** direction artistique de la landing page validée.
+**Contenu :**
+- D-29 : ajout de la direction artistique (palette, Fraunces + Inter, photos sous licence, exemple fictif).
+- Typographie retenue : Fraunces pour les titres, Inter pour le texte.
+- Imagerie : photos de familles sous licence avec autorisations, illustrations originales, aucun faux témoignage.
+- Journal de validation mis à jour.
+- Aucun code produit.
+**Statut :** brief en version 0.5, à valider.
+**Prochaine étape :** choix techniques (CMS, analytics, domaine, hébergement), puis mentions légales et maquettes.
+
+---
+
 ## Version 0.19 — 30 novembre 2026
 
 **Documents :** `DECISIONS.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`

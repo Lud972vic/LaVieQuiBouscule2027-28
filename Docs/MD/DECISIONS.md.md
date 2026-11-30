@@ -1,6 +1,6 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.18
+**Version :** 0.19
 **Date :** 30 novembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
@@ -702,6 +702,8 @@ Chaque phase est conditionnée à un test de qualité, à un plafond de coût et
 - tarifs, FAQ, mentions légales, CTA.
 
 **6. Preuves.** Schémas, captures, journal d'audit anonymisé, résultats d'audit à venir. Aucun badge, logo ou certification inventé. Les affirmations de sécurité doivent être vérifiables.
+
+**7. Direction artistique.** Palette du design system. Typographie **Fraunces + Inter**. Photos de familles sous licence avec autorisations écrites, illustrations originales, exemple de parcours fictif clairement identifié. Aucun faux témoignage au lancement.
 
 **Justification :** la crédibilité est l'actif principal du projet. Une promesse exagérée détruirait la confiance plus vite qu'un manque de fonctionnalité.
 
