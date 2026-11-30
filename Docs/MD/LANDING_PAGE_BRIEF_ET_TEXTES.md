@@ -605,7 +605,7 @@ Deuxième ligne :
 > Pour les messages différés, cet export n’est possible que sur obligation légale, avec une validation juridique renforcée. Le détail de la procédure est dans le centre de confiance.
 
 #### 5. Que se passe-t-il si je décède ?
-> Vos contacts de confiance peuvent ouvrir un dossier. Un acte officiel est demandé, l’identité est vérifiée, puis une période de grâce de 14 jours permet d’annuler ou de contester. Ensuite, les messages sont libérés aux destinataires que vous avez choisis.
+> Vos contacts de confiance peuvent ouvrir un dossier. Un acte officiel est demandé, l’identité est vérifiée, et un contact de confiance confirme le décès. Une période de grâce de 14 jours permet d’annuler ou de contester. Ensuite, les messages sont libérés aux destinataires que vous avez choisis.
 
 #### 6. Que se passe-t-il si je ne me connecte pas pendant longtemps ?
 > À 30 jours, nous vous envoyons un rappel neutre. À 60 jours, une deuxième relance. À 90 jours, nous contactons vos contacts de confiance pour prendre de vos nouvelles.
@@ -699,8 +699,10 @@ Deuxième ligne :
 
 **Bas de page :**
 > © 2026 La vie qui bouscule. Tous droits réservés.
-> Site hébergé en Europe. Données chiffrées.
+> Site hébergé en Europe. Connexion chiffrée.
 > [Nom de la société, adresse, contact à compléter]
+
+**Pré-lancement :** ne lier que les pages réellement publiées. Les CGU, CGV et la gestion des cookies sont ajoutées avant l’ouverture des comptes.
 
 ---
 
