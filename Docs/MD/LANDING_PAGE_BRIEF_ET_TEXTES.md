@@ -1240,4 +1240,27 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 
 ---
 
+## Annexe — Journal de validation
+
+**Dernière mise à jour :** 30 novembre 2026.
+
+| Élément | Statut | Décision |
+|---|---|---|
+| Hero | Validé | H1 « L’espace privé des souvenirs de famille », signature en sur-titre. |
+| Confidentialité | Validé | Version équilibrée ; « Un administrateur peut faire fournir un contenu. Il ne peut pas le regarder. » |
+| Phase de lancement | Validé | Pré-lancement, liste d’attente (D-30). |
+| Transmission | Validé | Formule simple pour l’export des messages différés ; détail dans le centre de confiance. |
+| Continuité | Validé | Engagements au futur ; fonds et kit non opérationnels. |
+| Tarifs | Validé | 10 €/mois, engagement 12 mois, 250 Go fair use (CDC, D-10). |
+| IA | Validé | Incluse dans Premium avec quotas (D-31). |
+| Engagements | Validé | Six lignes ; notaire et testament renvoyés à la FAQ. |
+| FAQ | Validé | 18 questions alignées sur les décisions. |
+| Direction artistique | À valider | Typographie, imagerie, mouvement. |
+| Technique | À valider | CMS, analytics, domaine, hébergement. |
+| Légal | À valider | Entité, CGU, CGV, confidentialité, preuves. |
+
+**Prochaine étape :** valider la direction artistique et les choix techniques, puis produire les maquettes.
+
+---
+
 **Fin du document.**
