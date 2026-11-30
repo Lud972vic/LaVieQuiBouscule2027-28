@@ -1,0 +1,724 @@
+# REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
+
+**Version :** 0.15
+**Date :** 30 novembre 2026
+**Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
+**Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
+
+---
+
+## Synthèse
+
+| ID | Décision | Statut |
+|---|---|---|
+| D-01 | Coffre 2-de-3 avec part plateforme obligatoire, deux contacts de confiance, secours famille, sans notaire | Validée |
+| D-02 | Vérification d'activité à 30 / 60 / 90 jours, sans conclusion automatique de décès | Validée |
+| D-03 | Seule une action authentifiée dans l'app compte comme signe de vie | Validée |
+| D-04 | Les deux contacts peuvent ouvrir un dossier ; un proche peut le faire avec confirmation d'un contact | Validée |
+| D-05 | Acte officiel + vérification d'identité + confirmation d'un contact ; seconde source si risque | Validée |
+| D-06 | Délai de grâce de 14 jours avant libération | Validée |
+| D-07 | Un message à date fixe est livré à la date prévue, même si l'auteur décède avant | Validée |
+| D-08 | Politique protectrice pour mineurs, destinataires décédés, injoignables ou refusant | Validée |
+| D-09 | Fonds de conservation dédié ; conservation jusqu'à libération, plancher 30 ans | Validée |
+| D-10 | 250 Go en usage raisonnable + archivage froid + extensions payantes | Validée |
+| D-11 | Accès dès 15 ans, consentement parental sous 15 ans, messages différés réservés aux 18+ | Validée |
+| D-12 | Paiement par Stripe + Stripe Tax | Validée |
+| D-13 | IA en assistance opt-in, hébergement souverain auto-hébergé, pas d'accès aux messages différés, coûts plafonnés | Validée — précisée par D-27 |
+| D-14 | Timeline manuelle au lancement, IA de regroupement ensuite | Validée |
+| D-15 | Landing page statique séparée + Supabase Cloud UE ; o2switch pour domaine/e-mails/page publique | Validée |
+| D-16 | Fermeture de compte : 12 mois de récupération + conservation jusqu'à 3 ans | Validée |
+| D-17 | Kit de continuité scellé, dépositaire et procédure précisés par D-22 | Validée |
+| D-18 | Accès administrateur complet journalisé, révisé par D-18c : capacité d'export sans accès visuel | Validée par le propriétaire — déconseillée par l'architecte, révisée |
+| D-18b | Alerte automatique à l'auteur, au payeur et aux deux contacts en cas d'accès admin à un contenu privé | Validée — précisée par D-18c |
+| D-18c | Coffre de conformité 3-de-4 : export aveugle vers un destinataire vérifié, sans accès visuel administrateur | Validée |
+| D-18d | Export des messages différés uniquement sur obligation légale, avec 4-de-4 et validation juridique externe | Validée |
+| D-19 | L'admin de cercle gère les membres, pas les contenus des autres | Validée |
+| D-20 | Téléchargement gratuit interdit par défaut, autorisation au cas par cas | Validée |
+| D-21 | Fonds de conservation : 3 % des revenus nets, fonds de dotation dédié, gouvernance à trois, audit annuel | Validée |
+| D-21b | Fonds de dotation français, comité à trois (plateforme, familles, expert indépendant), décisions à 2 sur 3, mission à l'unanimité | Validée |
+| D-22 | Kit de continuité détenu par l'avocat + copie en coffre bancaire, clé 2-de-2 entre les contacts | Validée |
+| D-23 | Notifications à trois niveaux, alertes critiques non désactivables, aucun contenu sensible | Validée |
+| D-24 | Export protecteur : ses propres contenus toujours, cercle selon permissions, retrait image sous 30 jours | Validée |
+| D-25 | Sauvegardes : RPO 1 h base / 24 h médias, RTO 24 h critique / 72 h complet, 3-2-1 et tests trimestriels | Validée |
+| D-26 | Budget juridique, DPIA et audits : reporté | Décision du propriétaire — déconseillée par l'architecte ; seuil avant lancement à fixer |
+| D-26b | Seuil de contrôle avant lancement : décision reportée | Reportée par le propriétaire — déconseillée par l'architecte |
+| D-27 | IA auto-hébergée sur GPU, modèles open source, aucune donnée envoyée à un fournisseur externe | Validée — périmètre à préciser |
+| D-27b | IA progressive : transcription, recherche et résumé au lancement ; rédaction et vision ensuite | Validée |
+| D-28 | Assurance cyber + RC pro + plan de continuité, avec direction et hommes-clés si budget | Validée |
+| D-29 | Landing page développée en premier ; discours de confiance encadré (confidentialité, export sans lecture admin, livraison famille/autorité) | Validée |
+
+---
+
+## D-01 — Contacts de confiance et coffre de libération
+
+**Contexte :** les messages différés doivent rester confidentiels jusqu'à la libération, tout en garantissant qu'ils ne seront pas perdus.
+
+**Décision :** coffre à trois parts : deux contacts de confiance et la plateforme. L'ouverture exige la part de la plateforme **et** celle d'un contact. Les deux contacts ne peuvent pas ouvrir seuls ; la plateforme non plus. Un secours famille est prévu si la plateforme disparaît. Pas de notaire.
+
+**Justification :** simplicité familiale, pas de tiers institutionnel, confidentialité tant que la plateforme et un contact ne coopèrent pas.
+
+**Alternatives étudiées :** notaire custodian ; E2EE strict ; deux contacts seuls ; un seul contact.
+
+**Statut :** validée.
+
+---
+
+## D-02 — Seuils d'activité
+
+**Contexte :** l'inactivité ne doit jamais être une preuve de décès.
+
+**Décision :** à 30 jours, rappel neutre à l'auteur ; à 60 jours, deuxième relance ; à 90 jours, la plateforme contacte les deux contacts pour prendre des nouvelles. Aucun décès n'est déduit. L'auteur peut modifier les seuils.
+
+**Justification :** équilibre entre réactivité et respect de la vie privée.
+
+**Alternatives étudiées :** 60/90/180 ; contact dès 30 jours ; personnalisation totale.
+
+**Statut :** validée.
+
+---
+
+## D-03 — Signe de vie
+
+**Contexte :** une synchronisation en arrière-plan peut donner un faux signe de vie.
+
+**Décision :** seule une action authentifiée dans l'application compte (ouvrir, lire, envoyer, modifier un réglage). La synchronisation en arrière-plan est exclue. Un bouton mensuel « Je suis là » est proposé, jamais obligatoire.
+
+**Justification :** éviter les faux positifs et les fausses alertes.
+
+**Alternatives étudiées :** bouton mensuel obligatoire ; toute activité ; biométrie quotidienne.
+
+**Statut :** validée.
+
+---
+
+## D-04 — Signalement d'un décès
+
+**Contexte :** un seul proche ne doit pas pouvoir déclencher la procédure, mais la famille ne doit pas être bloquée.
+
+**Décision :** les deux contacts peuvent ouvrir un dossier. Un autre membre du cercle peut le faire s'il est confirmé par au moins un contact. La plateforme vérifie ensuite le document officiel.
+
+**Justification :** éviter les faux signalements et les blocages familiaux.
+
+**Alternatives étudiées :** tous les membres ; contacts seuls ; plateforme seule.
+
+**Statut :** validée.
+
+---
+
+## D-05 — Preuve de décès
+
+**Contexte :** la plateforme ne constate pas juridiquement un décès ; elle valide un dossier.
+
+**Décision :** acte de décès officiel ou document consulaire équivalent, correspondance stricte de l'identité et de la date de naissance, vérification par la plateforme, confirmation d'un contact. Une seconde source est demandée en cas de risque particulier.
+
+**Justification :** preuve suffisante sans notaire, adaptable à l'international.
+
+**Alternatives étudiées :** deux sources systématiques ; déclaration des contacts ; registre automatique.
+
+**Statut :** validée.
+
+---
+
+## D-06 — Délai de grâce
+
+**Contexte :** la libération est irréversible.
+
+**Décision :** 14 jours entre la validation du décès et la libération. L'auteur est alerté par tous les canaux ; une contestation gèle la libération.
+
+**Justification :** dernier rempart contre l'erreur, délai raisonnable pour les destinataires.
+
+**Alternatives étudiées :** 30 jours ; 7 jours ; aucun délai.
+
+**Statut :** validée.
+
+---
+
+## D-07 — Messages à date fixe
+
+**Contexte :** un message peut être programmé pour une date précise, indépendamment du décès.
+
+**Décision :** livraison à la date prévue, même si l'auteur décède avant. Une contestation ou un blocage juridique peut suspendre la livraison.
+
+**Justification :** respect de la volonté explicite de l'auteur.
+
+**Alternatives étudiées :** suspension jusqu'à la fin du dossier ; annulation automatique ; choix par message.
+
+**Statut :** validée.
+
+---
+
+## D-08 — Destinataires particuliers
+
+**Contexte :** un message peut viser un mineur, un défunt, un proche injoignable ou une personne qui refuse.
+
+**Décision :** politique protectrice. Mineur : conservation jusqu'à 18 ans, représentant légal informé sans accès au contenu. Destinataire décédé : pas de transfert automatique, sauf personne de remplacement désignée. Injoignable : relances 30 jours, puis archivage et réémission sur demande. Refus : respecté.
+
+**Justification :** protection des personnes et fidélité à la volonté de l'auteur.
+
+**Alternatives étudiées :** politique familiale souple ; au cas par cas ; transmission automatique.
+
+**Statut :** validée.
+
+---
+
+## D-09 — Conservation après résiliation
+
+**Contexte :** un message scellé peut être libéré des décennies après la fin de l'abonnement.
+
+**Décision :** fonds de conservation dédié, juridiquement séparé. Conservation jusqu'à la libération, avec un plancher garanti de 30 ans après le scellement, même après résiliation. Export garanti.
+
+**Justification :** préserver la promesse centrale du projet.
+
+**Alternatives étudiées :** purge à 3 ans ; coffre de messages différés payant séparé ; conservation à vie prépayée.
+
+**Statut :** validée. Restent à définir : taux d'alimentation du fonds, gouvernance, véhicule juridique.
+
+---
+
+## D-10 — Stockage
+
+**Contexte :** 250 Go inclus à 10 €/mois n'est pas viable si tous les comptes remplissent leur quota.
+
+**Décision :** 250 Go en usage raisonnable, archivage froid des contenus anciens, extensions payantes, surveillance de la consommation par utilisateur.
+
+**Justification :** préserver l'offre commerciale tout en maîtrisant l'egress et le stockage.
+
+**Alternatives étudiées :** 100 Go inclus ; 250 Go strict ; stockage illimité.
+
+**Statut :** validée.
+
+---
+
+## D-11 — Mineurs
+
+**Contexte :** le projet est intergénérationnel, mais les mineurs sont protégés par le RGPD et les stores.
+
+**Décision :** accès dès 15 ans ; consentement parental obligatoire en dessous de 15 ans ; création de messages différés réservée aux 18 ans et plus ; réception d'un message différé à 18 ans.
+
+**Justification :** conformité française et protection des mineurs.
+
+**Alternatives étudiées :** 18 ans pour tout ; 13 ans avec consentement ; aucun mineur.
+
+**Statut :** validée.
+
+---
+
+## D-12 — Paiements
+
+**Contexte :** l'abonnement doit être encaissé, facturé et déclaré correctement.
+
+**Décision :** Stripe + Stripe Tax, avec comptabilité et déclaration de TVA à organiser.
+
+**Justification :** contrôle, coûts raisonnables, standard français.
+
+**Alternatives étudiées :** Merchant of Record ; Stripe + comptable externalisé ; paiement manuel.
+
+**Statut :** validée.
+
+---
+
+## D-13 — Périmètre IA
+
+**Contexte :** l'IA peut aider, mais elle ne doit ni inventer ni exposer les messages différés.
+
+**Décision :** assistance opt-in (rédaction, correction, dictée, transcription, lecture, recherche, résumé), **auto-hébergée sur GPU** (voir D-27), consentement, coûts plafonnés, aucun accès aux messages différés avant libération, aucune publication automatique. Aucun fournisseur IA externe.
+
+**Justification :** utile, maîtrisable et compatible avec la confidentialité.
+
+**Alternatives étudiées :** IA partout ; pas d'IA ; IA uniquement sur l'appareil.
+
+**Statut :** validée.
+
+---
+
+## D-14 — Timeline
+
+**Contexte :** l'automatisation IA de la timeline peut attendre.
+
+**Décision :** MVP manuel avec médias, dates précises ou approximatives, validation par l'utilisateur, timeline personnelle privée, partage à un cercle. L'IA de regroupement viendra ensuite.
+
+**Justification :** valider le modèle et les consentements avant l'automatisation.
+
+**Alternatives étudiées :** timeline automatique ; timeline familiale collaborative ; pas de timeline.
+
+**Statut :** validée.
+
+---
+
+## D-15 — Hébergement
+
+**Contexte :** la landing page doit être bien indexée ; Flutter Web est faible en SEO.
+
+**Décision :** landing page statique (Astro ou Next) sur Cloudflare Pages ou o2switch ; application Flutter séparée ; backend Supabase Cloud en région UE. o2switch peut rester pour le domaine, les e-mails et la page publique.
+
+**Justification :** SEO, performance, sécurité, coûts maîtrisés.
+
+**Alternatives étudiées :** tout Flutter Web ; WordPress + Supabase ; tout Cloudflare.
+
+**Statut :** validée.
+
+---
+
+## D-16 — Fermeture de compte
+
+**Contexte :** il faut équilibrer récupération des souvenirs et limitation de conservation.
+
+**Décision :** 12 mois de récupération active avec export et rappels, puis conservation jusqu'à 3 ans après la fin effective, avant purge. Les sauvegardes suivent un calendrier documenté.
+
+**Justification :** protecteur pour les familles, conforme au cahier des charges.
+
+**Alternatives étudiées :** 12 mois puis purge ; 6 mois + 2 ans ; suppression immédiate.
+
+**Statut :** validée.
+
+---
+
+## D-17 — Continuité de la plateforme
+
+**Contexte :** sans notaire, la disparition de la plateforme peut rendre les messages inaccessibles.
+
+**Décision :** kit de continuité scellé. Le dépositaire, la clé 2-de-2 et la procédure de libération sont précisés en D-22 : avocat de la société, copie en coffre bancaire, libération après 90 jours d'indisponibilité, demande des deux contacts et document officiel. Un outil de déchiffrement open source et un test annuel garantissent la procédure.
+
+**Justification :** préserver l'accès familial même si la plateforme disparaît.
+
+**Alternatives étudiées :** part chez un proche ; archive annuelle ; aucune garantie.
+
+**Statut :** validée. Les détails opérationnels sont fixés en D-22.
+
+---
+
+## D-18 — Accès administrateur
+
+**Contexte :** le cahier des charges interdit l'accès libre aux contenus privés ; le propriétaire a demandé un accès complet journalisé pour tous les administrateurs.
+
+**Décision :** accès complet journalisé pour tous les administrateurs, révisé par D-18c : capacité d'export sans accès visuel. Mesures compensatoires : administrateurs nommés, MFA, double validation pour les messages différés, enregistrement de session, DLP, interdiction d'export en masse, revue trimestrielle, information du DPO.
+
+**Justification du propriétaire :** capacité d'exploitation, de support et de sécurité.
+
+**Avis de l'architecte :** **déconseillée.** Cette décision contredit le cahier des charges et le document Base de données et sécurité, rend le coffre 2-de-3 purement procédural et expose à un risque majeur de fuite interne. La promesse publique devra être reformulée ; elle ne pourra plus affirmer que la plateforme ne peut pas lire les contenus.
+
+**Alternatives étudiées :** break-glass à double validation ; accès complet pour une équipe restreinte ; accès avec consentement utilisateur.
+
+**Statut :** validée par le propriétaire — déconseillée par l'architecte. À réévaluer après l'audit juridique et la DPIA.
+
+**Révision du 30 novembre 2026 — D-18c :** le propriétaire a précisé que les administrateurs ne doivent pas voir le contenu. L'« accès complet » est donc mis en œuvre sous la forme d'une **capacité d'export encadrée, sans accès visuel**. La formulation publique ne doit pas dire que les administrateurs peuvent naviguer dans les contenus ; elle doit dire qu'ils peuvent déclencher un export vers un destinataire vérifié, selon une procédure à quorum, tracée et notifiée.
+
+---
+
+## D-18b — Alerte en cas d'accès administrateur
+
+**Contexte :** le propriétaire a demandé qu'un accès administrateur à un contenu privé déclenche automatiquement une alerte aux proches.
+
+**Décision :** tout accès d'un administrateur à un contenu privé déclenche une alerte automatique à l'auteur, au payeur et aux deux contacts de confiance. L'alerte est générée par le journal d'audit, pas par l'administrateur ; elle ne peut être ni désactivée ni modifiée par lui. Elle ne contient jamais le contenu lu : seulement la date, l'heure, la catégorie de motif et un lien sécurisé vers le journal.
+
+**Garde-fous :**
+- L'auteur est alerté en premier s'il est vivant ; le payeur n'est alerté que s'il est autorisé par l'auteur.
+- Les contacts peuvent refuser les alertes non critiques, mais pas les alertes de sécurité liées aux messages différés.
+- En cas d'incident de sécurité, l'alerte peut être différée jusqu'à 72 heures avec accord du DPO, pour ne pas compromettre l'enquête ; le report est journalisé.
+- Une obligation légale peut interdire l'alerte ; la décision est prise par le juriste et tracée.
+- Si l'e-mail échoue, l'alerte est réémise et escaladée au DPO ; une notification in-app est toujours créée.
+- Les accès aux messages différés restent soumis au coffre 2-de-3 ; un accès exceptionnel déclenche l'alerte et une double validation.
+
+**Justification :** transparence, dissuasion contre les abus et confiance des familles.
+
+**Alternatives étudiées :** alerte uniquement à l'auteur ; alerte après coup sans délai ; pas d'alerte.
+
+**Statut :** validée sur le principe ; modalités de délai, de destinataires et d'exceptions à préciser.
+
+---
+
+## D-18c — Coffre de conformité et export sans accès visuel
+
+**Contexte :** le propriétaire veut que la plateforme puisse fournir un média à la famille ou à une autorité pour une raison légale ou administrative, sans que les administrateurs puissent lire le contenu.
+
+**Décision :** les administrateurs peuvent **demander et exécuter un export** vers un destinataire vérifié (famille ou autorité), sans jamais disposer d'un accès visuel au contenu. L'export est réalisé par un **worker scellé** qui reçoit une clé éphémère du HSM, déchiffre le média, le rechiffre pour le destinataire et produit une archive ou un lien à usage unique. L'administrateur ne voit ni la clé, ni le contenu en clair, ni l'archive finale.
+
+**Conditions obligatoires :**
+- **Quorum 3-de-4** : direction, sécurité, DPO/juriste et suppléant. Le demandeur ne peut pas approuver seul.
+- **Motif écrit** et **périmètre limité** : un média, un compte, une période.
+- **Destinataire vérifié** : identité, lien de parenté, réquisition ou décision de justice.
+- **Interdiction d'auto-export** : un administrateur ne peut pas être destinataire.
+- **Séparation des rôles** : demandeur, approbateurs, opérateur d'export et vérificateur du destinataire sont distincts.
+- **Alerte automatique** à l'auteur, au payeur et aux deux contacts, sauf interdiction légale documentée par le juriste.
+- **Journal immuable** : demandeur, approbateurs, motif, périmètre, destinataire, date, résultat.
+- **Revue du DPO** après chaque export.
+- **Aucun export en masse** ; pas de copie conservée par l'administrateur.
+
+**Chiffrement :** les médias restent chiffrés au repos. L'export produit une copie lisible uniquement pour le destinataire vérifié, dans un environnement scellé. La plateforme ne stocke pas de copie en clair.
+
+**Périmètre :** médias et contenus courants. Le cas des messages différés est traité séparément en D-18d.
+
+**Justification :** répondre aux demandes légitimes de familles et d'autorités sans donner aux administrateurs un droit de lecture quotidien.
+
+**Alternatives étudiées :** accès visuel complet ; break-glass sans export ; refus de tout export.
+
+**Statut :** validée. Le périmètre des messages différés est précisé en D-18d.
+
+---
+
+## D-18d — Messages différés et obligation légale
+
+**Contexte :** les messages différés sont normalement protégés par le coffre 2-de-3 (plateforme + un contact). Une réquisition judiciaire ou une obligation légale peut néanmoins imposer leur production.
+
+**Décision :** un message différé ne peut être exporté par le coffre de conformité que sur **réquisition judiciaire ou obligation légale**. La libération normale reste soumise au coffre 2-de-3. L'export légal exige :
+- **4 approbations sur 4** : direction, sécurité, DPO/juriste et suppléant.
+- **Validation par un conseil juridique externe** de la réalité et du périmètre de l'obligation.
+- **Destinataire autorisé par la décision** : autorité judiciaire, administrative ou personne expressément désignée.
+- **Périmètre strictement limité** à ce que la décision impose.
+- **Alerte à l'auteur s'il est vivant, puis à la famille** (payeur et deux contacts), sauf interdiction légale documentée par le conseil juridique.
+- **Journal immuable** et **revue du DPO**.
+- **Aucun accès visuel** pour l'administrateur : même procédure d'export aveugle que D-18c.
+- **Aucune conservation d'une copie en clair** par la plateforme au-delà de la remise.
+
+**Justification :** respecter la loi sans transformer le coffre de conformité en droit de lecture permanent des messages différés.
+
+**Alternatives étudiées :** export comme les autres contenus ; refus de tout export légal ; export seulement après décès validé.
+
+**Statut :** validée.
+
+---
+
+## D-19 — Administrateur de cercle
+
+**Contexte :** l'admin de cercle est un rôle familial, pas un modérateur de contenus.
+
+**Décision :** il gère les invitations, les membres, les rôles et les paramètres. Il ne peut ni modifier ni supprimer les contenus des autres. Il peut signaler ou masquer un contenu avec motif et trace. Le contributeur garde le contrôle de ses publications.
+
+**Justification :** protection des contributeurs et prévention des conflits.
+
+**Alternatives étudiées :** modération des contenus ; contrôle total ; aucun admin.
+
+**Statut :** validée.
+
+---
+
+## D-20 — Téléchargement gratuit
+
+**Contexte :** le gratuit est en lecture seule ; le téléchargement est un droit distinct.
+
+**Décision :** téléchargement interdit par défaut. Le contributeur ou le propriétaire de l'album peut autoriser le téléchargement pour un contenu, un album ou un cercle.
+
+**Justification :** protection des droits d'image et de la diffusion.
+
+**Alternatives étudiées :** téléchargement de tout contenu visible ; accord de l'admin de cercle ; aucun téléchargement.
+
+**Statut :** validée.
+
+---
+
+## D-21 — Fonds de conservation
+
+**Contexte :** la promesse de conserver les messages différés jusqu'à leur libération, avec un plancher de 30 ans, exige un financement séparé et durable.
+
+**Décision :** **3 % des revenus encaissés hors TVA, après frais de paiement**, sont versés chaque mois à un fonds juridiquement séparé. Le fonds est placé prudemment et sert exclusivement à couvrir :
+- le stockage et l'archivage froid des messages différés scellés ;
+- le chiffrement, les clés et les coffres de libération ;
+- les procédures de vérification, de grâce et de libération ;
+- la continuité et les tests de restauration ;
+- les frais juridiques et d'audit directement liés à ces engagements.
+
+Le fonds ne finance ni le marketing, ni les salaires courants, ni les dépenses générales de la société. Un audit annuel vérifie le niveau de couverture. Le taux est révisé après étude actuarielle et peut être augmenté si l'audit révèle un manque. En cas d'insuffisance, la société doit réalimenter le fonds : l'obligation de conservation est contractuelle.
+
+**Justification :** garantir la conservation sur plusieurs décennies sans dépendre de la trésorerie courante.
+
+**Alternatives étudiées :** 5 % ; 1 % + complément annuel ; montant fixe par abonnement.
+
+**Statut :** validée sur le taux de 3 %.
+
+---
+
+## D-21b — Véhicule et gouvernance du fonds
+
+**Décision :** le fonds est un **fonds de dotation français**, à but non lucratif, dédié à la conservation et à la transmission de la mémoire numérique. Les versements sont irrévocables et sortent du patrimoine de la société.
+
+**Gouvernance :**
+- un représentant de la plateforme ;
+- un représentant des familles, élu par les abonnés Premium ;
+- un expert indépendant (finance ou actuariat), nommé pour trois ans, renouvelable une fois.
+
+Les décisions courantes sont prises à **2 sur 3**. Tout changement de mission exige l'**unanimité**. Un audit annuel indépendant est publié. Le fonds peut contractualiser avec la plateforme pour financer la conservation, mais ne peut jamais financer le marketing, les salaires courants ou les dépenses générales. Si la plateforme disparaît, le fonds finance la continuité et le kit prévu en D-22.
+
+**Justification :** séparer juridiquement l'argent de la promesse, donner une voix aux familles et empêcher la société d'utiliser le fonds pour elle-même.
+
+**Alternatives étudiées :** fiducie avec trustee indépendant ; compte séquestre bancaire ; assurance ou garantie financière.
+
+**Statut :** validée.
+
+---
+
+## D-22 — Kit de continuité
+
+**Contexte :** si la plateforme disparaît, la famille doit pouvoir récupérer la part de la plateforme sans notaire et sans dépendre d'un service qui n'existe plus.
+
+**Décision :** le kit de continuité est détenu par l'**avocat de la société**, avec une **copie en coffre bancaire**. La clé de déchiffrement du kit est partagée entre les **deux contacts de confiance** (2 sur 2) : l'avocat détient une boîte scellée qu'il ne peut pas ouvrir seul.
+
+**Contenu du kit :**
+- la part de la plateforme, chiffrée ;
+- la procédure de libération et le protocole signé ;
+- l'outil de déchiffrement open source et ses checksums ;
+- la liste des contacts et les instructions ;
+- un test annuel avec des données fictives.
+
+**Libération :** après **90 jours d'indisponibilité** de la plateforme, sur demande des **deux contacts** et présentation d'un **document officiel** (jugement de liquidation, dissolution, ou attestation équivalente), l'avocat remet le kit. Les deux contacts combinent leurs parts et la clé 2 sur 2. Si l'avocat est indisponible, la copie en coffre bancaire suit la même procédure.
+
+**Justification :** garantir l'accès familial sans notaire, tout en empêchant l'avocat de lire le kit seul.
+
+**Alternatives étudiées :** deux dépositaires indépendants ; mandataire judiciaire ou liquidateur ; prestataire d'escrow.
+
+**Statut :** validée. Restent à définir : identité de l'avocat, banque dépositaire, protocole exact de libération et calendrier du test annuel.
+
+---
+
+## D-23 — Politique de notifications
+
+**Contexte :** les alertes critiques doivent être vues, mais aucune notification ne doit exposer un contenu privé.
+
+**Décision :** trois niveaux de notification.
+
+**1. Critique — non désactivable :**
+- décès signalé, dossier en grâce, libération d'un message différé ;
+- accès administrateur à un contenu privé ;
+- faille de sécurité ou incident majeur ;
+- obligation légale nécessitant une action.
+Canaux : in-app + push + e-mail + SMS si l'utilisateur l'a activé. Si l'e-mail échoue, escalade au contact secondaire et au DPO.
+
+**2. Important :**
+- nouveau message, invitation, validation de timeline, quota de stockage à 80 %.
+Canaux : in-app + push ; e-mail en synthèse quotidienne ou hebdomadaire.
+
+**3. Courant :**
+- activité du cercle, rappels, suggestions.
+Canaux : in-app ; push optionnel ; heures calmes de 22 h à 8 h pour tout ce qui n'est pas critique.
+
+**Règle absolue :** aucune notification ne contient le texte d'un message, une photo, une vidéo, un fichier ou le contenu d'un souvenir. Elle contient seulement une formulation générique et un lien sécurisé vers l'application. Les informations identifiantes sont révélées après authentification.
+
+**Justification :** garantir la réactivité sans transformer les notifications en fuite de contenu.
+
+**Alternatives étudiées :** e-mail dominant ; push + in-app uniquement ; tout désactivable.
+
+**Statut :** validée. Restent à définir : formulation exacte des messages, seuils d'escalade et gestion des numéros SMS.
+
+---
+
+## D-24 — Export et droit à l'image
+
+**Contexte :** l'export est un droit, mais il ne doit pas permettre de contourner les permissions ni diffuser l'image d'autrui sans accord.
+
+**Décision :**
+
+**1. Export de ses propres contenus — toujours possible.**
+Chaque utilisateur peut exporter son profil, ses contributions, ses messages envoyés, ses métadonnées et ses consentements, dans une archive avec manifeste et checksums. Cela inclut les utilisateurs gratuits.
+
+**2. Export d'un cercle — selon les permissions.**
+L'export d'un cercle ou d'un album collectif est soumis aux rôles et aux autorisations des contributeurs. L'administrateur de cercle ne peut pas exporter l'ensemble des contenus privés des autres. Les contenus partagés peuvent être exportés si le contributeur l'a autorisé, ou selon les règles de l'album.
+
+**3. Téléchargement — régi par D-20.**
+Le gratuit ne télécharge pas par défaut. Le contributeur ou le propriétaire de l'album peut autoriser le téléchargement au cas par cas.
+
+**4. Droit à l'image et retrait.**
+Toute personne identifiable, membre ou non, peut demander le retrait d'une photo ou d'une vidéo. Le contenu est **masqué immédiatement** à titre conservatoire, puis examiné sous **30 jours**. La décision est motivée : suppression, rétablissement ou restriction. En cas d'urgence ou de conflit, le contenu reste masqué jusqu'à la décision juridique. Les représentants légaux des mineurs et les ayants droit d'une personne décédée peuvent agir selon le droit applicable.
+
+**5. Destinataires de messages différés.**
+Ils n'exportent que les contenus qu'ils ont reçus. Ils n'ont aucun accès au coffre, aux autres messages ou aux médias non destinés.
+
+**Justification :** concilier droit à la portabilité, contrôle des contributeurs et protection de l'image.
+
+**Alternatives étudiées :** export familial large ; accord unanime des contributeurs ; export libre des contenus visibles.
+
+**Statut :** validée. Restent à définir : formulaire de demande, preuve d'identité, procédure de recours et délais d'urgence.
+
+---
+
+## D-25 — Sauvegardes et restauration
+
+**Contexte :** une sauvegarde non testée ne garantit rien. Les objectifs doivent être chiffrés et vérifiés.
+
+**Décision :**
+
+| Élément | Objectif |
+|---|---|
+| RPO base de données | 1 heure (PITR) |
+| RPO médias | 24 heures |
+| RTO service critique | 24 heures |
+| RTO restauration complète | 72 heures |
+
+**Méthode :** règle 3-2-1 — trois copies, deux supports ou fournisseurs, une copie hors site chez un prestataire indépendant. Les sauvegardes sont chiffrées, immuables (object lock) et séparées du compte de production. Les clés et enveloppes sont sauvegardées sous quorum, jamais en clair.
+
+**Tests :** restauration partielle trimestrielle, exercice annuel complet avec vérification des checksums, des RLS, des clés et de la procédure de libération. Chaque test produit un rapport et des actions correctives.
+
+**Justification :** garantir la continuité sans promettre une disponibilité impossible à tenir.
+
+**Alternatives étudiées :** renforcé ; économique ; best effort.
+
+**Statut :** validée. Restent à définir : fournisseur de sauvegarde, calendrier de rétention, budget et procédure exacte de bascule.
+
+---
+
+## D-26 — Budget juridique, DPIA et audits
+
+**Contexte :** le projet manipule des données familiales, des messages posthumes et des mineurs. Les CGU, la DPIA, l'audit cryptographique et le test d'intrusion ne sont pas des options de confort.
+
+**Décision du propriétaire :** le budget est **reporté**. Aucune enveloppe dédiée n'est engagée à ce stade.
+
+**Avis de l'architecte :** **déconseillé.** Un report est acceptable pendant la conception et le prototype, mais pas au moment de l'ouverture publique. Sans DPIA, sans revue juridique des CGU et des contrats, sans audit cryptographique du coffre et sans test d'intrusion, la plateforme ne peut pas démontrer qu'elle tient sa promesse. Le risque n'est pas seulement juridique : il porte sur la libération prématurée de messages, la perte de clés et la fuite de souvenirs.
+
+**Points minimum avant toute ouverture publique :**
+- DPIA complétée, avec avis du DPO ;
+- CGU, politique de confidentialité, contrats de coffre et procédure de décès revus par un avocat ;
+- audit cryptographique indépendant du coffre et de la gestion des clés ;
+- test d'intrusion de l'application, des API et des fonctions d'export ;
+- procédure de notification de violation et exercice d'incident.
+
+**Budget minimal recommandé avant lancement :** 30 000 € à 60 000 €, à confirmer par devis. Ce montant peut être financé après le prototype, mais il doit être sécurisé avant l'ouverture au public.
+
+**Justification :** ne pas transformer une promesse de confiance en déclaration non vérifiée.
+
+**Statut :** reporté par le propriétaire — déconseillé par l'architecte. Le seuil minimal et la date de sécurisation restent à décider (D-26b).
+
+---
+
+## D-26b — Seuil de contrôle avant lancement
+
+**Contexte :** le budget des contrôles est reporté. Il faut néanmoins définir ce qui conditionne une ouverture publique.
+
+**Décision du propriétaire :** la règle est **reportée**. Aucun gate n'est fixé à ce stade.
+
+**Avis de l'architecte :** **déconseillé.** Le report d'un gate laisse le projet sans critère de mise en production. Les quatre contrôles restent recommandés avant toute exposition de familles : DPIA, revue juridique, audit cryptographique indépendant et test d'intrusion. Ils peuvent être planifiés après le prototype, mais doivent être décidés avant le lancement.
+
+**Statut :** reporté par le propriétaire — déconseillé par l'architecte. À reprendre avant la phase de mise en production.
+
+---
+
+## D-27 — Approvisionnement IA
+
+**Contexte :** l'IA peut aider à transcrire, résumer, rechercher et rédiger, mais elle ne doit pas envoyer les contenus familiaux à un fournisseur externe.
+
+**Décision :** l'IA est **auto-hébergée sur GPU dédiés**, avec des modèles open source. Les contenus, les requêtes et les embeddings restent sur l'infrastructure de la plateforme. Aucun fournisseur IA externe ne reçoit les textes, les audios, les images ou les vidéos.
+
+**Exigences :**
+- isolation des données et journalisation des inférences ;
+- mises à jour de sécurité des modèles et des serveurs ;
+- évaluation régulière des hallucinations et de la qualité ;
+- plafond de coût et planification de capacité ;
+- dégradation gracieuse si le GPU est indisponible : les fonctions IA se mettent en pause, aucun contenu n'est envoyé à un tiers sans consentement explicite ;
+- aucun accès aux messages différés avant libération ;
+- aucune publication automatique : validation humaine obligatoire.
+
+**Avis de l'architecte :** l'auto-hébergement est cohérent avec la souveraineté, mais lourd pour une équipe de deux développeurs. Il exige des compétences en exploitation GPU, en MLOps et en sécurité des modèles. Je recommande un déploiement progressif, en commençant par la transcription et la recherche.
+
+**Justification :** contrôle maximal des données et indépendance vis-à-vis des fournisseurs.
+
+**Alternatives étudiées :** fournisseur UE principal + secours ; multi-fournisseurs UE ; fournisseur hors UE.
+
+**Statut :** validée sur le principe. Le périmètre exact des fonctions auto-hébergées au lancement reste à préciser (D-27b).
+
+---
+
+## D-27b — Périmètre IA au lancement
+
+**Décision :** déploiement progressif, entièrement auto-hébergé.
+
+**Phase 1 — au lancement :**
+- dictée et transcription audio ;
+- recherche sémantique dans les contenus autorisés ;
+- résumé extractif ;
+- aucune donnée envoyée à un tiers.
+
+**Phase 2 — après validation :**
+- rédaction assistée ;
+- analyse d'images ;
+- suggestions de timeline.
+
+Chaque phase est conditionnée à un test de qualité, à un plafond de coût et à une validation de capacité GPU. Les messages différés restent inaccessibles à l'IA avant leur libération. Aucune publication automatique : l'utilisateur valide toujours.
+
+**Justification :** obtenir un service utile dès le lancement sans porter immédiatement toute la complexité de l'IA générative.
+
+**Alternatives étudiées :** tout au lancement ; hybride local + cloud UE ; reporter l'IA.
+
+**Statut :** validée.
+
+---
+
+## D-28 — Assurance et continuité
+
+**Contexte :** un incident grave, une mise en cause ou la disparition du dirigeant ne doit pas interrompre la promesse de conservation.
+
+**Décision :** souscrire une **assurance cyber** et une **responsabilité civile professionnelle**, avec une garantie pour les dirigeants et les hommes-clés si le budget le permet.
+
+**Couverture recherchée :**
+- violation de données, rançongiciel, interruption d'activité ;
+- frais de notification, de restauration et de communication de crise ;
+- défense juridique et recours ;
+- erreur de service, retard ou perte de contenu.
+
+**Plan de continuité :**
+- succession du dirigeant et des personnes clés ;
+- procédures documentées et accessibles hors ligne ;
+- communication de crise et information des familles ;
+- articulation avec le fonds de dotation (D-21) et le kit de continuité (D-22) ;
+- test annuel complet et revue des couvertures.
+
+**Points de vigilance :** vérifier les exclusions (guerre, attaque étatique, données non chiffrées, sanctions, amendes), les plafonds, les franchises et les délais d'indemnisation. Les amendes réglementaires ne sont généralement pas assurables.
+
+**Justification :** protéger la continuité financière et opérationnelle sans remplacer les mesures de sécurité.
+
+**Alternatives étudiées :** RC pro + plan de continuité ; cyber + plan de continuité ; plan de continuité seul.
+
+**Statut :** validée. Restent à définir : assureur, plafonds, franchises, exclusions et date de souscription.
+
+---
+
+## D-29 — Landing page et discours de confiance
+
+**Contexte :** la landing page doit vendre autre chose qu'une messagerie : elle doit rendre crédible la promesse de confidentialité, de sécurité et de transmission. Elle doit aussi expliquer, sans la caricaturer, la possibilité de fournir un contenu à une famille ou à une autorité sans qu'un administrateur le lise à l'écran.
+
+**Décision :**
+
+**1. Ordre de développement.** La landing page est le **premier livrable codé**, avant l'application. Elle reste statique, séparée et optimisée pour le référencement.
+
+**2. Promesse centrale.** « Un espace privé pour les souvenirs et les mots de votre famille. »
+
+**3. Messages autorisés :**
+- « Aucun administrateur ne parcourt vos contenus dans l'interface. »
+- « Les exports vers la famille ou une autorité passent par un coffre de conformité : trois approbations sur quatre, destinataire vérifié, alerte et journal. »
+- « Les messages différés sont scellés et libérés après un décès documenté, une vérification et quatorze jours de grâce. »
+- « Si la plateforme disparaît, un kit de continuité permet à vos proches de récupérer la part nécessaire. »
+- « Chiffrement au repos, TLS, RLS, MFA, sauvegardes testées, hébergement UE. »
+
+**4. Formulations interdites :**
+- « zéro connaissance », « même nous ne pouvons pas lire », « chiffrement de bout en bout » tant que l'audit ne le confirme pas ;
+- « 100 % sécurisé », « infaillible », « impossible à pirater » ;
+- « certifié RGPD », « ISO 27001 », « SOC 2 » sans certification obtenue ;
+- « l'admin ne peut jamais accéder » : il peut déclencher un export sous quorum, sans lire le contenu à l'écran.
+
+**5. Structure de page :**
+- hero et promesse ;
+- quatre piliers : communiquer, conserver, transmettre, se souvenir ;
+- « comment ça marche » ;
+- page sécurité et centre de confiance ;
+- distinction entre **livraison normale** aux destinataires choisis et **export exceptionnel** vers une famille ou une autorité ;
+- tarifs, FAQ, mentions légales, CTA.
+
+**6. Preuves.** Schémas, captures, journal d'audit anonymisé, résultats d'audit à venir. Aucun badge, logo ou certification inventé. Les affirmations de sécurité doivent être vérifiables.
+
+**Justification :** la crédibilité est l'actif principal du projet. Une promesse exagérée détruirait la confiance plus vite qu'un manque de fonctionnalité.
+
+**Alternatives étudiées :** landing page centrée sur les fonctionnalités ; page unique minimaliste ; report de la landing page après l'application.
+
+**Statut :** validée sur l'ordre et les principes. Le copy exact, le design et les preuves à publier restent à produire et à valider.
+
+---
+
+## Points ouverts
+
+1. Seuil de contrôle avant lancement (D-26b) — reporté.
+2. Budget juridique, DPIA et audits (D-26) — reporté.
+3. Assurance : assureur, plafonds, franchises et exclusions.
+4. Fonds de dotation : statuts, premier comité, audit annuel.
+5. Kit de continuité : avocat, banque, protocole et test annuel.
+6. IA : capacité GPU, choix des modèles, évaluation et plan de montée en charge.
+7. Sauvegardes : fournisseur, rétention, calendrier et budget.
+8. Notifications : formulation, seuils d'escalade et gestion des SMS.
+9. Export et droit à l'image : formulaire, preuve d'identité et recours.
+10. Conception détaillée : modèle de données, RLS, parcours, tests.
+11. Landing page : brief et textes produits dans `LANDING_PAGE_BRIEF_ET_TEXTES.md` ; validation éditoriale, juridique et des preuves de sécurité à faire.

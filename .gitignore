@@ -1,0 +1,39 @@
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+signing_keys.json
+supabase/.env
+supabase/.env.*
+supabase/.temp/
+supabase/.branches/
+
+# Dépendances et artefacts de build
+node_modules/
+.next/
+.astro/
+dist/
+build/
+out/
+coverage/
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Journaux
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Fichiers locaux
+*.local

@@ -1,0 +1,205 @@
+# CHANGELOG — LA VIE QUI BOUSCULE
+
+## Version 0.16 — 30 novembre 2026
+
+**Document :** `LANDING_PAGE_BRIEF_ET_TEXTES.md`
+**Modification :** création du brief complet et des textes de la landing page.
+**Contenu :**
+- Positionnement, audiences, personas, objections et architecture narrative.
+- Textes complets en français : hero, constat, quatre piliers, parcours, confidentialité, transmission, continuité, tarifs, exemple, FAQ, CTA et footer.
+- Microcopy, SEO, direction artistique, brief technique, cadre juridique, registre des affirmations, assets, mesure, gouvernance et checklist de publication.
+- Aucun code produit.
+**Statut :** proposition à valider.
+**Prochaine étape :** validation du brief, des textes et des affirmations ; puis maquettes et développement de la landing page, en premier, quand le code sera autorisé.
+
+---
+
+## Version 0.15 — 30 novembre 2026
+
+**Document :** `DECISIONS.md`
+**Modification :** ajout de D-29 (landing page et discours de confiance).
+**Contenu :**
+- D-29 : la landing page est le premier livrable codé ; discours centré sur la confidentialité, la sécurité, la livraison aux proches et l'export exceptionnel vers une famille ou une autorité, sans lecture administrateur.
+- Messages autorisés et formulations interdites ; structure de page ; preuves vérifiables ; aucune certification inventée.
+**Statut :** validée sur l'ordre et les principes ; copy et design à produire.
+**Prochaine étape :** conception détaillée, puis landing page en premier lors du développement.
+
+---
+
+## Version 0.14 — 30 novembre 2026
+
+**Document :** `DECISIONS.md`
+**Modification :** ajout de D-28 (assurance et continuité) et clôture du socle de décisions.
+**Contenu :**
+- D-28 : assurance cyber + responsabilité civile professionnelle, garantie dirigeants et hommes-clés si budget, plan de continuité avec succession, procédures, communication de crise, articulation avec le fonds et le kit, test annuel.
+- Mise en cohérence : D-13 renvoie à l'IA auto-hébergée (D-27) et D-17 renvoie au kit détenu par l'avocat (D-22).
+- Passage de « Points restant à décider » à « Points ouverts » : les décisions structurantes sont prises ; les sujets restants relèvent de la mise en œuvre.
+**Statut :** validée par le propriétaire.
+**Prochaine étape :** conception détaillée (modèle de données, RLS, parcours, tests), sans code applicatif tant que le propriétaire ne l'a pas autorisé.
+
+---
+
+## Version 0.13 — 30 novembre 2026
+
+**Document :** `DECISIONS.md`
+**Modification :** ajout de D-27b (périmètre IA au lancement).
+**Contenu :**
+- D-27b : phase 1 au lancement avec dictée, transcription, recherche sémantique et résumé extractif ; phase 2 avec rédaction assistée, analyse d'images et suggestions de timeline. Tout reste auto-hébergé, avec validation humaine et sans accès aux messages différés.
+**Statut :** validée par le propriétaire.
+**Prochaine étape :** D-28 (assurance et continuité).
+
+---
+
+## Version 0.12 — 30 novembre 2026
+
+**Document :** `DECISIONS.md`
+**Modification :** ajout de D-27 (approvisionnement IA).
+**Contenu :**
+- D-27 : IA auto-hébergée sur GPU dédiés, modèles open source, aucune donnée envoyée à un fournisseur externe. Isolation, sécurité, évaluation des hallucinations, plafond de coût, dégradation gracieuse, pas d'accès aux messages différés, validation humaine.
+**Statut :** validée sur le principe ; périmètre au lancement à préciser.
+**Prochaine étape :** D-27b (périmètre IA), D-28 (assurance et continuité).
+
+---
+
+## Version 0.11 — 30 novembre 2026
+
+**Document :** `DECISIONS.md`
+**Modification :** ajout de D-26b (seuil de contrôle avant lancement).
+**Contenu :**
+- D-26b : décision reportée par le propriétaire, déconseillée par l'architecte. Les quatre contrôles recommandés restent : DPIA, revue juridique, audit cryptographique indépendant et test d'intrusion.
+**Statut :** reporté par le propriétaire.
+**Prochaine étape :** D-27 (IA), D-28 (assurance et continuité).
+
+---
+
+## Version 0.10 — 30 novembre 2026
+
+**Document :** `DECISIONS.md`
+**Modification :** ajout de D-26 (budget juridique, DPIA et audits).
+**Contenu :**
+- D-26 : budget reporté par le propriétaire, déconseillé par l'architecte. Points minimum avant ouverture publique : DPIA, revue juridique, audit cryptographique, test d'intrusion, procédure de violation. Budget minimal recommandé avant lancement : 30 000 € à 60 000 €, à confirmer.
+**Statut :** reporté par le propriétaire ; seuil et date à décider.
+**Prochaine étape :** D-26b (seuil avant lancement), D-27 (IA), D-28 (assurance et continuité).
+
+---
+
+## Version 0.9 — 30 novembre 2026
+
+**Document :** `DECISIONS.md`
+**Modification :** ajout de D-25 (sauvegardes et restauration).
+**Contenu :**
+- D-25 : RPO 1 heure pour la base, 24 heures pour les médias ; RTO 24 heures pour le critique, 72 heures pour une restauration complète ; règle 3-2-1, fournisseur indépendant, chiffrement, object lock, tests trimestriels et exercice annuel.
+**Statut :** validée par le propriétaire.
+**Prochaine étape :** D-26 (budget juridique et audit), prestataire IA, assurance et continuité.
+
+---
+
+## Version 0.8 — 30 novembre 2026
+
+**Document :** `DECISIONS.md`
+**Modification :** ajout de D-24 (export et droit à l'image).
+**Contenu :**
+- D-24 : export de ses propres contenus toujours possible ; export de cercle selon permissions ; téléchargement régi par D-20 ; retrait pour droit à l'image avec masquage immédiat et examen sous 30 jours ; destinataires de messages différés limités à ce qu'ils ont reçu.
+**Statut :** validée par le propriétaire.
+**Prochaine étape :** D-25 (sauvegardes), D-26 (budget juridique).
+
+---
+
+## Version 0.7 — 30 novembre 2026
+
+**Document :** `DECISIONS.md`
+**Modification :** ajout de D-23 (notifications).
+**Contenu :**
+- D-23 : trois niveaux de notification ; alertes critiques non désactivables ; aucun contenu sensible dans les notifications ; heures calmes pour le courant ; escalade en cas d'échec.
+**Statut :** validée par le propriétaire.
+**Prochaine étape :** D-24 (export et droit à l'image), D-25 (sauvegardes), D-26 (budget juridique).
+
+---
+
+## Version 0.6 — 30 novembre 2026
+
+**Document :** `DECISIONS.md`
+**Modification :** ajout de D-22 (kit de continuité).
+**Contenu :**
+- D-22 : kit détenu par l'avocat de la société, copie en coffre bancaire, clé 2-de-2 entre les deux contacts, libération après 90 jours d'indisponibilité et document officiel, test annuel.
+**Statut :** validée par le propriétaire.
+**Prochaine étape :** D-23 (notifications), D-24 (export et droit à l'image), D-25 (sauvegardes), D-26 (budget juridique).
+
+---
+
+## Version 0.5 — 30 novembre 2026
+
+**Document :** `DECISIONS.md`
+**Modification :** ajout de D-21b (véhicule et gouvernance du fonds).
+**Contenu :**
+- D-21b : fonds de dotation français, comité à trois (plateforme, familles, expert indépendant), décisions à 2 sur 3, changement de mission à l'unanimité, audit annuel public.
+**Statut :** validée par le propriétaire.
+**Prochaine étape :** D-22 (kit de continuité), D-23 (notifications), D-24 (export et droit à l'image), D-25 (sauvegardes), D-26 (budget juridique).
+
+---
+
+## Version 0.4 — 30 novembre 2026
+
+**Document :** `DECISIONS.md`
+**Modification :** ajout de D-21 (taux du fonds de conservation).
+**Contenu :**
+- D-21 : 3 % des revenus encaissés hors TVA, après frais de paiement, versés chaque mois à un fonds juridiquement séparé, avec audit annuel et révision après étude actuarielle.
+**Statut :** validée sur le taux ; véhicule et gouvernance à préciser.
+**Prochaine étape :** D-21b (véhicule et gouvernance du fonds), D-22 (kit de continuité), D-23 (notifications), D-24 (export et droit à l'image), D-25 (sauvegardes), D-26 (budget juridique).
+
+---
+
+## Version 0.3 — 30 novembre 2026
+
+**Document :** `DECISIONS.md`
+**Modification :** ajout de D-18d.
+**Contenu :**
+- D-18d : les messages différés ne peuvent être exportés que sur réquisition judiciaire ou obligation légale, avec 4 approbations sur 4, validation juridique externe, alerte famille sauf interdiction légale, journal et revue du DPO. La libération normale reste soumise au coffre 2-de-3.
+**Statut :** validée par le propriétaire.
+**Prochaine étape :** D-21 (fonds de conservation), D-22 (kit de continuité), D-23 (notifications), D-24 (export et droit à l'image), D-25 (sauvegardes), D-26 (budget juridique).
+
+---
+
+## Version 0.2 — 30 novembre 2026
+
+**Document :** `DECISIONS.md`
+**Modification :** ajout de D-18b et D-18c ; révision de D-18.
+**Contenu :**
+- D-18b : alerte automatique à l'auteur, au payeur et aux deux contacts lors d'un accès administrateur à un contenu privé.
+- D-18c : coffre de conformité 3-de-4, export aveugle vers un destinataire vérifié, sans accès visuel administrateur.
+- D-18 : « accès complet » remplacé par « capacité d'export encadrée » ; la formulation publique est corrigée.
+**Statut :** validée par le propriétaire.
+**Prochaine étape :** D-18d (messages différés), D-21 (fonds de conservation), D-22 (kit de continuité), D-23 (notifications), D-24 (export et droit à l'image), D-25 (sauvegardes), D-26 (budget juridique).
+
+---
+
+## Version 0.1 — 30 novembre 2026
+
+**Document :** `DECISIONS.md`
+**Modification :** ajout des décisions D-01 à D-20 validées avec le propriétaire du projet.
+**Contenu :**
+- Modèle de coffre 2-de-3 sans notaire, avec deux contacts de confiance et secours famille.
+- Seuils d'activité 30/60/90 jours, sans conclusion automatique de décès.
+- Preuve de décès par acte officiel, vérification et confirmation d'un contact.
+- Grâce de 14 jours.
+- Politique protectrice pour les destinataires particuliers.
+- Fonds de conservation des legs, plancher 30 ans.
+- Stockage 250 Go en usage raisonnable, archivage froid et extensions.
+- Mineurs dès 15 ans, legs réservés aux 18 ans et plus.
+- Paiement Stripe + Stripe Tax.
+- IA opt-in, fournisseurs UE, coûts plafonnés.
+- Timeline manuelle au lancement.
+- Landing page statique séparée, backend Supabase Cloud UE.
+- Fermeture de compte : 12 mois + 3 ans.
+- Kit de continuité scellé.
+- Accès administrateur complet journalisé, décision du propriétaire déconseillée par l'architecte.
+- Admin de cercle limité à la gestion des membres.
+- Téléchargement gratuit interdit par défaut.
+
+**Justification :** figer le socle de décisions avant la phase de conception détaillée et de développement.
+
+**Statut :** validée par le propriétaire, sauf D-18 (validée par le propriétaire, déconseillée par l'architecte).
+
+**Fichiers concernés :** `DECISIONS.md`, `AUDIT_ARCHITECTURAL_V0.1.md`.
+
+**Prochaine étape :** compléter les points restants (fonds de conservation, kit de continuité, conséquences de D-18, politique de notifications, sauvegardes, budget juridique et audit cryptographique).
