@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="La vie qui bouscule">
+  <rect width="64" height="64" rx="16" fill="#263F39"/>
+  <path d="M17 38c0-9.4 7.6-17 17-17 5.2 0 9.9 2.3 13.1 6" fill="none" stroke="#F7F4EE" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M47 27c0 9.4-7.6 17-17 17-5.2 0-9.9-2.3-13.1-6" fill="none" stroke="#C47D62" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="3.2" fill="#DCE5D9"/>
+</svg>

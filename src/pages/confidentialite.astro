@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CONTACT_EMAIL } from "../config";
+
+const base = import.meta.env.BASE_URL;
+const email = CONTACT_EMAIL;
+---
+
+<BaseLayout
+  title="Politique de confidentialité — La vie qui bouscule"
+  description="La vitrine La vie qui bouscule ne collecte aucune donnée personnelle : aucun formulaire, aucun compte, aucun cookie, aucun analytics."
+>
+  <main id="contenu" class="legal-page">
+    <div class="container legal-content">
+      <p class="eyebrow">Vie privée</p>
+      <h1>Politique de confidentialité</h1>
+      <p><strong>Dernière mise à jour :</strong> 1er décembre 2026.</p>
+
+      <h2>Principe</h2>
+      <p>
+        Cette vitrine est volontairement minimale. Elle ne collecte aucune donnée personnelle :
+        pas de formulaire, pas de compte, pas de liste d’attente, pas de cookie de mesure et pas
+        d’outil d’analyse d’audience.
+      </p>
+
+      <h2 id="cookies">Cookies</h2>
+      <p>
+        Le site ne dépose aucun cookie publicitaire ou de mesure. Aucun bandeau de consentement
+        n’est donc nécessaire. Seuls des mécanismes techniques indispensables au fonctionnement de
+        l’hébergement peuvent exister, sans exploitation marketing de notre part.
+      </p>
+
+      <h2>Photographies</h2>
+      <p>
+        Les photographies d’illustration sont auto-hébergées après optimisation. Aucune requête
+        n’est envoyée à Unsplash lorsque vous consultez le site. Les crédits et les licences sont
+        détaillés sur la page <a href={`${base}credits-photo/`}>Crédits photo</a>.
+      </p>
+
+      <h2>Journaux d’hébergement</h2>
+      <p>
+        Comme tout site hébergé, GitHub Pages peut conserver des journaux techniques (adresse IP,
+        date, URL demandée) pour assurer la sécurité et le fonctionnement du service, selon sa
+        propre politique. Nous ne les utilisons pas pour profiler les visiteurs.
+      </p>
+
+      <h2>Si vous nous écrivez</h2>
+      <p>
+        Le site propose un lien e-mail. Si vous nous contactez, votre adresse e-mail et le contenu
+        de votre message sont traités uniquement pour vous répondre. La base légale est votre
+        démarche volontaire. Les messages sont conservés douze mois après le dernier échange, sauf
+        obligation légale contraire, puis supprimés.
+      </p>
+      <p>
+        Ils ne sont ni vendus, ni utilisés pour de la publicité, ni transmis à des tiers à des fins
+        commerciales. Vous pouvez demander leur suppression à tout moment.
+      </p>
+
+      <h2>Vos droits</h2>
+      <p>
+        Vous disposez d’un droit d’accès, de rectification, d’effacement, d’opposition et de
+        limitation du traitement. Pour l’exercer, écrivez à
+        <a href={`mailto:${email}`}>{email}</a>. Vous pouvez également introduire une réclamation
+        auprès de la CNIL.
+      </p>
+
+      <h2>À l’ouverture</h2>
+      <p>
+        Une politique de confidentialité complète sera publiée avant l’ouverture des comptes et
+        avant toute collecte de données. Elle précisera le responsable de traitement, les finalités,
+        les durées de conservation, les sous-traitants et les transferts éventuels.
+      </p>
+
+      <p class="legal-back"><a class="text-link" href={base}>Retour à l’accueil</a></p>
+    </div>
+  </main>
+</BaseLayout>
