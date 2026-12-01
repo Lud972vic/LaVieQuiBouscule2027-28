@@ -1,7 +1,7 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.19
-**Date :** 30 novembre 2026
+**Version :** 0.20
+**Date :** 1er décembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
 
@@ -25,7 +25,7 @@
 | D-12 | Paiement par Stripe + Stripe Tax | Validée |
 | D-13 | IA en assistance opt-in, hébergement souverain auto-hébergé, pas d'accès aux messages différés, coûts plafonnés | Validée — précisée par D-27 |
 | D-14 | Timeline manuelle au lancement, IA de regroupement ensuite | Validée |
-| D-15 | Landing page statique séparée + Supabase Cloud UE ; o2switch pour domaine/e-mails/page publique | Validée |
+| D-15 | Landing page statique séparée + Supabase Cloud UE ; hébergement de la landing précisé par D-32 | Validée — précisée par D-32 |
 | D-16 | Fermeture de compte : 12 mois de récupération + conservation jusqu'à 3 ans | Validée |
 | D-17 | Kit de continuité scellé, dépositaire et procédure précisés par D-22 | Validée |
 | D-18 | Accès administrateur complet journalisé, révisé par D-18c : capacité d'export sans accès visuel | Validée par le propriétaire — déconseillée par l'architecte, révisée |
@@ -48,6 +48,7 @@
 | D-29 | Landing page développée en premier ; discours de confiance encadré (confidentialité, export sans lecture admin, livraison famille/autorité) | Validée |
 | D-30 | Première landing page en pré-lancement : liste d'attente, engagements opérationnels au futur, bandeau de transparence | Validée |
 | D-31 | IA incluse dans Premium avec un quota d'usage raisonnable ; pas de facturation à l'usage au lancement | Validée |
+| D-32 | Landing page : Astro + Decap CMS, aucun analytics, GitHub Pages au pré-lancement puis migration européenne | Validée |
 
 ---
 
@@ -251,13 +252,13 @@
 
 **Contexte :** la landing page doit être bien indexée ; Flutter Web est faible en SEO.
 
-**Décision :** landing page statique (Astro ou Next) sur Cloudflare Pages ou o2switch ; application Flutter séparée ; backend Supabase Cloud en région UE. o2switch peut rester pour le domaine, les e-mails et la page publique.
+**Décision initiale (précisée par D-32) :** landing page statique distincte de l'application Flutter ; backend Supabase Cloud en région UE. Pour la landing page, D-32 retient Astro + Decap CMS, GitHub Pages au pré-lancement, puis migration vers un hébergeur européen avant l'ouverture. o2switch peut rester pour le domaine et les e-mails.
 
 **Justification :** SEO, performance, sécurité, coûts maîtrisés.
 
 **Alternatives étudiées :** tout Flutter Web ; WordPress + Supabase ; tout Cloudflare.
 
-**Statut :** validée.
+**Statut :** validée, précisée par D-32.
 
 ---
 
@@ -755,6 +756,27 @@ Chaque phase est conditionnée à un test de qualité, à un plafond de coût et
 
 ---
 
+## D-32 — Stack technique de la landing page
+
+**Contexte :** la landing page doit être statique, rapide, éditable sans intervention technique lourde et cohérente avec la promesse de confidentialité. La phase retenue est le pré-lancement (D-30).
+
+**Décision :**
+
+1. **Astro** en génération statique, séparé de l'application Flutter.
+2. **Decap CMS** Git-based : contenus en Markdown versionnés, rôles éditeur et administrateur via GitHub, prévisualisation et historique des versions.
+3. **GitHub Pages** pour le pré-lancement, puis migration vers un hébergeur européen (Infomaniak ou o2switch) avant l'ouverture publique. Le choix final de l'hébergeur européen reste à faire.
+4. **Aucun analytics pour le pré-lancement** : pas de script de mesure, pas de cookie de mesure, pas de bannière publicitaire. Seuls les cookies strictement nécessaires sont utilisés.
+5. Les formulaires sont traités par une fonction Edge Supabase ou un service européen ; les données de la liste d'attente sont stockées dans l'Union européenne.
+6. Les limites de GitHub Pages sont assumées et documentées : hébergement américain, absence d'en-têtes de sécurité personnalisés (HSTS, CSP complète) et proxy OAuth nécessaire pour Decap.
+
+**Justification :** simplicité, coût nul au pré-lancement, contenu versionné et souverain, aucune mesure d'audience contraire au discours de confidentialité.
+
+**Alternatives étudiées :** Astro + Sanity ; Astro + MDX seul ; Next.js + CMS headless ; Plausible ou Matomo ; Cloudflare Pages ; Infomaniak ou o2switch dès le départ.
+
+**Statut :** validée pour le pré-lancement. La migration européenne et le choix final de l'hébergeur sont requis avant l'ouverture des comptes.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.
@@ -767,4 +789,5 @@ Chaque phase est conditionnée à un test de qualité, à un plafond de coût et
 8. Notifications : formulation, seuils d'escalade et gestion des SMS.
 9. Export et droit à l'image : formulaire, preuve d'identité et recours.
 10. Conception détaillée : modèle de données, RLS, parcours, tests.
-11. Landing page : brief et textes produits dans `LANDING_PAGE_BRIEF_ET_TEXTES.md` ; validation éditoriale, juridique et des preuves de sécurité à faire.
+11. Landing page : brief et textes produits dans `LANDING_PAGE_BRIEF_ET_TEXTES.md` ; domaine, mentions légales et preuves de sécurité à valider.
+12. Hébergement européen de la landing page : Infomaniak ou o2switch, avant l'ouverture des comptes.

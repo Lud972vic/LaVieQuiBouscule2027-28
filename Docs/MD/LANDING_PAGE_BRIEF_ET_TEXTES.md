@@ -2,11 +2,11 @@
 
 **Projet :** La vie qui bouscule
 **Document :** brief de conception, de contenu et de discours public
-**Version :** 0.5
-**Date :** 30 novembre 2026
-**Statut :** proposition à valider — phase de pré-lancement retenue, IA incluse avec quotas, direction artistique validée, aucun code produit
+**Version :** 0.6
+**Date :** 1er décembre 2026
+**Statut :** proposition à valider — phase de pré-lancement retenue, IA incluse avec quotas, direction artistique et choix techniques validés, aucun code produit
 **Périmètre :** page publique, site vitrine, centre de confiance, pages légales associées
-**Source de vérité :** `DECISIONS.md` version 0.19, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
+**Source de vérité :** `DECISIONS.md` version 0.20, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
 
 ---
 
@@ -142,7 +142,7 @@ Ce n’est pas :
 - Messages différés scellés, libérés après un décès documenté et 14 jours de grâce.
 - L’inactivité ne déclenche jamais un décès.
 - Fonds de conservation dédié et kit de continuité.
-- Hébergement en Europe, chiffrement au repos et en transit.
+- Hébergement européen prévu pour vos données, chiffrement au repos et en transit.
 - Export de ses propres contenus, sans lock-in.
 - Aucune publicité, aucune revente de données, aucun entraînement IA sans consentement.
 
@@ -253,7 +253,7 @@ Pourquoi ? · Comment ça marche · Confidentialité · Tarifs · FAQ
 > Découvrir comment ça marche
 
 **Microtexte :**
-> Ouverture prochaine. Gratuit pour consulter, Premium pour participer. Hébergement européen prévu.
+> Ouverture prochaine. Gratuit pour consulter, Premium pour participer. Hébergement européen prévu pour vos données.
 
 **Pré-lancement :** le bouton principal inscrit à la liste d’attente ; il n’ouvre pas de compte.
 
@@ -280,13 +280,15 @@ Quatre promesses courtes, avec icônes discrètes :
 > **Sans publicité.**
 > **Sans revente de données.**
 > **Sans entraînement IA sur vos contenus.**
-> **Hébergement européen prévu.**
+> **Hébergement européen prévu pour vos données.**
 
 Deuxième ligne :
 
 > **Chiffré au repos et en transit.**
 > **Aucun administrateur ne parcourt vos contenus.**
 > **Export garanti de vos propres données.**
+
+**Précision pré-lancement :** le site vitrine est hébergé par GitHub Pages, aux États-Unis. Les données de la liste d’attente sont stockées dans l’Union européenne. La migration vers un hébergeur européen est prévue avant l’ouverture des comptes.
 
 ---
 
@@ -621,7 +623,8 @@ Deuxième ligne :
 > Oui. Vous pouvez toujours exporter vos propres contenus. L’export d’un cercle dépend des permissions et des contributions. Les destinataires d’un message différé n’exportent que ce qu’ils ont reçu.
 
 #### 10. Où sont hébergées mes données ?
-> Les données seront hébergées chez un prestataire cloud situé dans l’Union européenne. Les sauvegardes seront chiffrées et conservées chez un prestataire indépendant.
+> Les données de la liste d’attente sont stockées dans l’Union européenne. À l’ouverture, les données de l’application seront hébergées chez un prestataire cloud situé dans l’Union européenne. Les sauvegardes seront chiffrées et conservées chez un prestataire indépendant.
+> Le site de pré-lancement, lui, est hébergé par GitHub Pages ; il ne contient aucune donnée de compte.
 
 #### 11. Utilisez-vous l’IA ?
 > Oui. L’IA est auto-hébergée et incluse dans Premium avec un quota d’usage raisonnable. Elle peut aider à transcrire, rechercher ou résumer. Elle n’a pas accès aux messages différés avant leur libération. Elle n’entraîne pas de modèle sur vos contenus. Aucune publication automatique.
@@ -699,7 +702,7 @@ Deuxième ligne :
 
 **Bas de page :**
 > © 2026 La vie qui bouscule. Tous droits réservés.
-> Site hébergé en Europe. Connexion chiffrée.
+> Site de pré-lancement hébergé par GitHub Pages. Connexion chiffrée. Migration européenne prévue avant l’ouverture.
 > [Nom de la société, adresse, contact à compléter]
 
 **Pré-lancement :** ne lier que les pages réellement publiées. Les CGU, CGV et la gestion des cookies sont ajoutées avant l’ouverture des comptes.
@@ -791,7 +794,7 @@ Deuxième ligne :
 
 | Page | Title | Meta description |
 |---|---|---|
-| Accueil | La vie qui bouscule — L’espace privé des souvenirs de famille | Réunissez photos, vidéos, histoires et messages différés dans un espace familial privé. Hébergement européen prévu, sans publicité, avec une transmission contrôlée. |
+| Accueil | La vie qui bouscule — L’espace privé des souvenirs de famille | Réunissez photos, vidéos, histoires et messages différés dans un espace familial privé. Hébergement européen prévu pour vos données, sans publicité, avec une transmission contrôlée. |
 | Confidentialité | Confidentialité et sécurité — La vie qui bouscule | Découvrez comment vos contenus sont protégés : cercles fermés, chiffrement, export encadré, journal et alertes. |
 | Messages différés | Messages différés — Transmettre des mots après sa mort | Préparez des messages pour vos proches, avec des destinataires, une date ou un décès documenté, et 14 jours de grâce. |
 | Tarifs | Tarifs — La vie qui bouscule | Compte gratuit pour consulter, Premium à 10 €/mois pour participer, 250 Go inclus et un fonds de conservation dédié. |
@@ -974,41 +977,49 @@ Page dédiée, structurée comme une documentation transparente :
 
 ### 9.1 Stack
 
+**Choix validés :**
+
 - Site statique séparé de l’application Flutter.
-- Astro ou Next.js en génération statique.
-- Hébergement Cloudflare Pages ou o2switch.
+- **Astro** en génération statique.
+- **Decap CMS** pour l’édition des contenus en Markdown.
+- **GitHub Pages** pour le pré-lancement, puis migration vers un hébergeur européen (Infomaniak ou o2switch) avant l’ouverture publique.
 - Backend applicatif Supabase Cloud UE, uniquement pour les formulaires et les comptes.
 - Aucune dépendance à Flutter Web pour la page publique.
 
+**Limites assumées au pré-lancement :** GitHub Pages est hébergé aux États-Unis, ne permet pas d’en-têtes de sécurité personnalisés et demande un proxy OAuth pour Decap CMS. Ces limites sont documentées dans le centre de confiance et disparaissent avec la migration.
+
 ### 9.2 Contenu éditable
 
-Le cahier des charges demande de pouvoir modifier les textes, illustrations, tarifs et informations sans intervention technique.
+**Choix retenu : Decap CMS, Git-based.**
 
-Options :
+- Contenus en Markdown versionnés dans le dépôt.
+- Rôles éditeur et administrateur via GitHub.
+- Prévisualisation et historique des versions.
+- Aucune base CMS tierce.
+- Les pages légales restent versionnées et validées.
+- Un proxy OAuth léger est nécessaire pour connecter Decap à GitHub Pages.
 
-1. **CMS headless léger** (Sanity, Contentful, Strapi) avec prévisualisation.
-2. **CMS Git-based** (Decap, TinaCMS) avec contenu en Markdown.
-3. **Fichiers MDX versionnés** avec interface d’administration minimale.
-
-Recommandation : CMS headless ou Git-based, avec rôles éditeur/administrateur, prévisualisation et historique des versions. Les pages légales restent versionnées et validées.
+Alternatives écartées : CMS headless (Sanity, Contentful, Strapi), plus riche mais dépendant d’un service tiers ; MDX seul, plus simple mais sans interface d’édition.
 
 ### 9.3 Formulaires
 
 - Liste d’attente : e-mail, prénom optionnel, consentement, double opt-in.
 - Contact : nom, e-mail, sujet, message, consentement.
 - Anti-spam : honeypot, limitation de débit, captcha invisible si nécessaire.
+- Traitement : fonction Edge Supabase ou service européen ; aucun stockage dans le dépôt.
 - Stockage : Supabase UE ou CRM UE.
 - Aucune donnée sensible dans le formulaire.
 - Politique de conservation des prospects documentée.
 
 ### 9.4 Analytics
 
-- Analytics respectueux de la vie privée : Plausible ou Matomo.
-- Pas de cookies publicitaires.
-- Pas de Google Analytics par défaut.
-- Consentement si mesure non essentielle.
-- Événements : `cta_click`, `waitlist_submit`, `pricing_view`, `faq_open`, `security_view`, `scroll_depth`.
-- Aucune donnée personnelle dans les événements.
+**Choix retenu : aucun analytics pour le pré-lancement.**
+
+- Aucun script de mesure, aucun cookie de mesure.
+- Seuls les cookies strictement nécessaires sont utilisés.
+- Aucune bannière de consentement publicitaire.
+- Si une mesure est ajoutée plus tard, elle devra être respectueuse de la vie privée, sans donnée personnelle, et accompagnée d’une information claire.
+- Les événements `cta_click`, `waitlist_submit`, `pricing_view`, `faq_open`, `security_view` et `scroll_depth` sont reportés avec l’outil futur.
 
 ### 9.5 Performance
 
@@ -1022,9 +1033,9 @@ Recommandation : CMS headless ou Git-based, avec rôles éditeur/administrateur,
 
 ### 9.6 Sécurité
 
-- HTTPS obligatoire, HSTS.
-- CSP stricte.
-- En-têtes de sécurité.
+- HTTPS obligatoire ; GitHub Pages le fournit.
+- **Limite GitHub Pages :** pas de HSTS ni d’en-têtes personnalisés ; une CSP partielle peut être ajoutée via une balise `meta`.
+- En-têtes de sécurité complets après migration vers un hébergeur configurable.
 - Formulaires protégés.
 - Aucun secret dans le front.
 - Dépendances auditées.
@@ -1059,7 +1070,7 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 | « Messages différés libérés après décès documenté et 14 jours de grâce » | Décision validée, non implémentée | Procédure, tests, revue juridique |
 | « L’inactivité ne déclenche jamais un décès » | Décision validée | Tests, procédure de vérification de bien-être |
 | « Chiffrement au repos et en transit » | Architecture validée | Audit cryptographique, configuration |
-| « Hébergement européen prévu » (pré-lancement) / « Hébergé en Europe » (lancement) | Décision validée, non contractualisée | Contrat Supabase, région, sous-traitants |
+| « Hébergement européen prévu pour vos données » (pré-lancement) / « Données hébergées en Europe » (lancement) | Décision validée, non contractualisée | Contrat Supabase, région, sous-traitants ; site de pré-lancement sur GitHub Pages documenté à part |
 | « Nous nous engageons à verser 3 % des revenus nets au fonds de dotation » | Décision validée, fonds non créé | Statuts du fonds, comptabilité |
 | « Conservation jusqu’à libération, plancher 30 ans » | Décision validée | Contrat, fonds, revue juridique |
 | « Le kit sera détenu par l’avocat, avec copie en coffre bancaire » | Décision validée, non opérationnelle | Protocole, désignation de l’avocat et de la banque, test annuel |
@@ -1141,6 +1152,8 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 | Taux de rebond mobile | Qualité de page | À calibrer |
 | Position sur les requêtes cœur | SEO | À calibrer |
 
+**Mesure au pré-lancement :** sans analytics client, seuls les indicateurs issus des formulaires (inscriptions, confirmations) et des journaux serveur agrégés sont disponibles. Les taux de clic, de rebond, le suivi de position et les A/B tests quantitatifs sont reportés à l’ajout d’une mesure respectueuse de la vie privée, ou évalués en tests qualitatifs.
+
 ### 12.2 Tests utilisateurs
 
 - Test de compréhension en 5 secondes : que retient-on du hero ?
@@ -1156,6 +1169,8 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 3. Bandeau de confiance : 3 vs 4 preuves.
 4. Tarifs : « 10 € / mois » vs « 10 € / mois, engagement 12 mois ».
 5. Section confidentialité : « Aucun administrateur » vs « Vos contenus restent privés ».
+
+**Pré-lancement :** ces variantes sont évaluées en tests utilisateurs qualitatifs, pas en A/B quantitatif, tant qu’aucun analytics n’est installé.
 
 ---
 
@@ -1175,17 +1190,18 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 ## 14. Questions ouvertes à trancher
 
 1. **Phase de lancement** : tranchée — pré-lancement avec liste d’attente.
-2. **Prix et engagement** : confirmation du 10 €/mois et du 12 mois après revue juridique.
-3. **Inclusion IA** : l’assistance IA est-elle incluse dans Premium, option payante, ou limitée ?
-4. **Témoignages** : utilise-t-on uniquement des exemples fictifs au lancement ?
-5. **CMS** : headless, Git-based ou MDX ?
-6. **Analytics** : Plausible, Matomo ou aucun analytics au lancement ?
-7. **Photos** : achat de droits, shooting réel ou illustrations ?
-8. **Nom de domaine** : lequel utiliser pour la landing page ?
-9. **Entité juridique** : nom, adresse, contact à publier.
-10. **Version anglaise** : au lancement ou plus tard ?
-11. **Preuves de sécurité** : quels audits seront disponibles avant publication ?
-12. **Certifications** : ne rien afficher tant qu’elles ne sont pas obtenues.
+2. **Prix et engagement** : validés (10 €/mois, 12 mois), confirmation après revue juridique.
+3. **Inclusion IA** : tranchée — incluse dans Premium avec quotas (D-31).
+4. **Témoignages** : tranché — aucun faux témoignage, exemple fictif clairement identifié.
+5. **CMS** : tranché — Astro + Decap CMS (D-32).
+6. **Analytics** : tranché — aucun analytics pour le pré-lancement (D-32).
+7. **Photos** : tranché — photos sous licence avec autorisations, exemple fictif identifié.
+8. **Hébergement** : tranché — GitHub Pages au pré-lancement, migration européenne avant l’ouverture (D-32).
+9. **Nom de domaine** : ouvert.
+10. **Entité juridique** : nom, adresse, contact à publier.
+11. **Version anglaise** : au lancement ou plus tard ?
+12. **Preuves de sécurité** : quels audits seront disponibles avant publication ?
+13. **Certifications** : ne rien afficher tant qu’elles ne sont pas obtenues.
 
 ---
 
@@ -1195,15 +1211,16 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 
 1. Valider ce brief : positionnement, ton, sections, textes.
 2. Valider les affirmations et les mentions légales avec un avocat.
-3. Choisir le CMS et l’hébergement.
+3. Configurer Astro, Decap CMS et GitHub Pages.
 4. Produire les assets : logo, photos, schémas, captures.
 5. Créer les maquettes desktop et mobile.
 6. Développer la landing page en statique.
-7. Intégrer les formulaires, le SEO, les analytics.
+7. Intégrer les formulaires et le SEO.
 8. Tester l’accessibilité, la performance et la compréhension.
 9. Relire les pages légales.
 10. Mettre en ligne la page de pré-lancement.
-11. Ouvrir les comptes quand l’application est prête.
+11. Préparer la migration vers un hébergeur européen.
+12. Ouvrir les comptes quand l’application est prête.
 
 ---
 
@@ -1221,7 +1238,9 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 - [ ] Accessibilité testée.
 - [ ] Performance testée.
 - [ ] SEO technique en place.
-- [ ] Analytics conforme.
+- [ ] Aucun analytics au pré-lancement ; information claire si une mesure est ajoutée.
+- [ ] Mention de l’hébergeur du site dans le footer et le centre de confiance.
+- [ ] Migration européenne planifiée avant l’ouverture des comptes.
 - [ ] Formulaires testés.
 - [ ] Contact fonctionnel.
 - [ ] Photos autorisées.
@@ -1240,7 +1259,7 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 - Il ne remplace pas un avis d’avocat.
 - Il ne certifie pas la sécurité.
 - Il ne fixe pas encore le design final.
-- Il ne choisit pas le CMS ni l’hébergeur.
+- Il ne configure pas encore le CMS, les formulaires ni l’hébergement.
 - Il ne remplace pas les tests utilisateurs.
 
 ---
@@ -1261,10 +1280,11 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 | Engagements | Validé | Six lignes ; notaire et testament renvoyés à la FAQ. |
 | FAQ | Validé | 18 questions alignées sur les décisions. |
 | Direction artistique | Validé | Palette du design system, Fraunces + Inter, photos sous licence + exemple fictif. |
-| Technique | À valider | CMS, analytics, domaine, hébergement. |
+| Technique | Validé | Astro + Decap CMS, aucun analytics, GitHub Pages au pré-lancement puis migration européenne (D-32). |
+| Domaine | À valider | `laviequibouscule.fr`, `.com` ou `.eu`. |
 | Légal | À valider | Entité, CGU, CGV, confidentialité, preuves. |
 
-**Prochaine étape :** valider la direction artistique et les choix techniques, puis produire les maquettes.
+**Prochaine étape :** choisir le domaine, valider les mentions légales, puis produire les maquettes desktop et mobile.
 
 ---
 

@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.21 — 1er décembre 2026
+
+**Documents :** `DECISIONS.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`
+**Modification :** choix techniques de la landing page validés.
+**Contenu :**
+- D-32 : Astro + Decap CMS, aucun analytics au lancement, GitHub Pages pour le pré-lancement puis migration européenne avant l'ouverture.
+- Brief technique mis à jour : stack, CMS, formulaires, analytics, sécurité et limites de GitHub Pages.
+- Transparence ajoutée sur l'hébergement du site de pré-lancement (GitHub Pages, États-Unis) et sur le stockage européen des données de liste d'attente.
+- Footer, FAQ, méta-description, checklist et journal de validation alignés.
+- Aucun code produit.
+**Statut :** brief en version 0.6, à valider.
+**Prochaine étape :** choisir le domaine, valider les mentions légales, puis produire les maquettes desktop et mobile.
+
+---
+
 ## Version 0.20 — 30 novembre 2026
 
 **Documents :** `DECISIONS.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`
