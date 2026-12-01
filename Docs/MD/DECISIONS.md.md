@@ -1,6 +1,6 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.23
+**Version :** 0.24
 **Date :** 1er décembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
@@ -14,12 +14,12 @@
 | D-01 | Coffre 2-de-3 avec part plateforme obligatoire, deux contacts de confiance, secours famille, sans notaire | Validée |
 | D-02 | Vérification d'activité à 30 / 60 / 90 jours, sans conclusion automatique de décès | Validée |
 | D-03 | Seule une action authentifiée dans l'app compte comme signe de vie | Validée |
-| D-04 | Les deux contacts peuvent ouvrir un dossier ; un proche peut le faire avec confirmation d'un contact | Validée |
-| D-05 | Acte officiel + vérification d'identité + confirmation d'un contact ; seconde source si risque | Validée |
-| D-06 | Délai de grâce de 14 jours avant libération | Validée |
-| D-07 | Un message à date fixe est livré à la date prévue, même si l'auteur décède avant | Validée |
+| D-04 | Les deux contacts peuvent ouvrir un dossier ; un proche peut le faire avec confirmation d'un contact | Validée — précisée par D-36 |
+| D-05 | Acte officiel + vérification d'identité + confirmation d'un contact ; seconde source si risque | Validée — précisée par D-36 |
+| D-06 | Délai de grâce de 14 jours avant libération | Validée — précisée par D-36 |
+| D-07 | Un message à date fixe est livré à la date prévue, même si l'auteur décède avant | Validée — précisée par D-36 |
 | D-08 | Politique protectrice pour mineurs, destinataires décédés, injoignables ou refusant | Validée |
-| D-09 | Fonds de conservation dédié ; conservation jusqu'à libération, plancher 30 ans | Validée |
+| D-09 | Conservation jusqu'à libération, plancher 5 ans, financée par les revenus | Révisée par D-37 |
 | D-10 | 250 Go en usage raisonnable + archivage froid + extensions payantes | Validée |
 | D-11 | Accès dès 15 ans, consentement parental sous 15 ans, messages différés réservés aux 18+ | Validée |
 | D-12 | Paiement par Stripe + Stripe Tax | Validée |
@@ -34,9 +34,9 @@
 | D-18d | Export des messages différés uniquement sur obligation légale, avec 4-de-4 et validation juridique externe | Validée |
 | D-19 | L'admin de cercle gère les membres, pas les contenus des autres | Validée |
 | D-20 | Téléchargement gratuit interdit par défaut, autorisation au cas par cas | Validée |
-| D-21 | Fonds de conservation : 3 % des revenus nets, fonds de dotation dédié, gouvernance à trois, audit annuel | Validée |
-| D-21b | Fonds de dotation français, comité à trois (plateforme, familles, expert indépendant), décisions à 2 sur 3, mission à l'unanimité | Validée |
-| D-22 | Kit de continuité détenu par l'avocat + copie en coffre bancaire, clé 2-de-2 entre les contacts | Validée |
+| D-21 | Fonds de conservation 3 % des revenus nets, fonds de dotation, gouvernance à trois | Remplacée par D-39 |
+| D-21b | Fonds de dotation français, comité à trois, décisions à 2 sur 3 | Remplacée par D-39 |
+| D-22 | Kit de continuité détenu par l'avocat + copie en coffre bancaire, clé 2-de-2 entre les contacts | Révisée par D-38 |
 | D-23 | Notifications à trois niveaux, alertes critiques non désactivables, aucun contenu sensible | Validée |
 | D-24 | Export protecteur : ses propres contenus toujours, cercle selon permissions, retrait image sous 30 jours | Validée |
 | D-25 | Sauvegardes : RPO 1 h base / 24 h médias, RTO 24 h critique / 72 h complet, 3-2-1 et tests trimestriels | Validée |
@@ -52,6 +52,10 @@
 | D-33 | Domaine principal : `laviequibouscule.fr` ; `.com` et `.eu` non réservés à ce stade | Validée — réservation à faire |
 | D-34 | Publication de la landing page suspendue jusqu'à la structure juridique et aux mentions légales | Révisée par D-35 pour la vitrine sans collecte ; collecte toujours suspendue |
 | D-35 | Vitrine statique sans collecte autorisée ; aucun formulaire, compte, liste d'attente, analytics ou cookie de mesure | Validée — déploiement, boîte e-mail et diffusion à finaliser |
+| D-36 | Transmission simplifiée : date de remise obligatoire, 4 relances, option « au décès » (acte + grâce 14 j), bouton « En vie » | Validée |
+| D-37 | Conservation des legs : jusqu'à libération, plancher 5 ans, financée par les revenus | Validée |
+| D-38 | Kit de continuité : parts chez les deux contacts de confiance, libération automatique après fermeture (90 j + document) | Validée |
+| D-39 | Fonds de dotation supprimé ; conservation financée par les revenus d'exploitation | Validée |
 
 ---
 
@@ -107,7 +111,7 @@
 
 **Alternatives étudiées :** tous les membres ; contacts seuls ; plateforme seule.
 
-**Statut :** validée.
+**Statut :** validée — précisée par D-36 (signalement simplifié dans le cadre date + option « au décès »).
 
 ---
 
@@ -121,7 +125,7 @@
 
 **Alternatives étudiées :** deux sources systématiques ; déclaration des contacts ; registre automatique.
 
-**Statut :** validée.
+**Statut :** validée — précisée par D-36 (acte de décès exigé pour la livraison anticipée « au décès »).
 
 ---
 
@@ -135,7 +139,7 @@
 
 **Alternatives étudiées :** 30 jours ; 7 jours ; aucun délai.
 
-**Statut :** validée.
+**Statut :** validée — précisée par D-36 (grâce de 14 jours maintenue pour le déclenchement « au décès »).
 
 ---
 
@@ -149,7 +153,7 @@
 
 **Alternatives étudiées :** suspension jusqu'à la fin du dossier ; annulation automatique ; choix par message.
 
-**Statut :** validée.
+**Statut :** validée — précisée par D-36 (date de remise obligatoire pour tout message).
 
 ---
 
@@ -171,13 +175,15 @@
 
 **Contexte :** un message scellé peut être libéré des décennies après la fin de l'abonnement.
 
-**Décision :** fonds de conservation dédié, juridiquement séparé. Conservation jusqu'à la libération, avec un plancher garanti de 30 ans après le scellement, même après résiliation. Export garanti.
+**Décision :** conservation jusqu'à la libération, avec un plancher garanti de 30 ans après le scellement, même après résiliation. Export garanti.
+
+**Révision du 1er décembre 2026 — D-37 :** le plancher est ramené à **5 ans** et le fonds de conservation dédié est supprimé (D-39). La conservation est financée par les revenus d'exploitation ; en cas de disparition de la plateforme, le kit de continuité (D-38) permet la libération.
 
 **Justification :** préserver la promesse centrale du projet.
 
 **Alternatives étudiées :** purge à 3 ans ; coffre de messages différés payant séparé ; conservation à vie prépayée.
 
-**Statut :** validée. Restent à définir : taux d'alimentation du fonds, gouvernance, véhicule juridique.
+**Statut :** révisée par D-37.
 
 ---
 
@@ -284,6 +290,8 @@
 **Contexte :** sans notaire, la disparition de la plateforme peut rendre les messages inaccessibles.
 
 **Décision :** kit de continuité scellé. Le dépositaire, la clé 2-de-2 et la procédure de libération sont précisés en D-22 : avocat de la société, copie en coffre bancaire, libération après 90 jours d'indisponibilité, demande des deux contacts et document officiel. Un outil de déchiffrement open source et un test annuel garantissent la procédure.
+
+**Révision du 1er décembre 2026 — D-38 :** le dépositaire n'est plus un avocat ni une banque. Le kit est détenu à parts égales par les deux contacts de confiance et la libération est automatique après fermeture de la plateforme.
 
 **Justification :** préserver l'accès familial même si la plateforme disparaît.
 
@@ -429,7 +437,7 @@ Le fonds ne finance ni le marketing, ni les salaires courants, ni les dépenses 
 
 **Alternatives étudiées :** 5 % ; 1 % + complément annuel ; montant fixe par abonnement.
 
-**Statut :** validée sur le taux de 3 %.
+**Statut :** remplacée par D-39 (fonds de dotation supprimé).
 
 ---
 
@@ -448,7 +456,7 @@ Les décisions courantes sont prises à **2 sur 3**. Tout changement de mission 
 
 **Alternatives étudiées :** fiducie avec trustee indépendant ; compte séquestre bancaire ; assurance ou garantie financière.
 
-**Statut :** validée.
+**Statut :** remplacée par D-39 (fonds de dotation supprimé).
 
 ---
 
@@ -469,9 +477,11 @@ Les décisions courantes sont prises à **2 sur 3**. Tout changement de mission 
 
 **Justification :** garantir l'accès familial sans notaire, tout en empêchant l'avocat de lire le kit seul.
 
+**Révision du 1er décembre 2026 — D-38 :** plus d'avocat ni de coffre bancaire. Les deux contacts de confiance détiennent chacun une part du kit et peuvent libérer automatiquement en cas de fermeture de la plateforme.
+
 **Alternatives étudiées :** deux dépositaires indépendants ; mandataire judiciaire ou liquidateur ; prestataire d'escrow.
 
-**Statut :** validée. Restent à définir : identité de l'avocat, banque dépositaire, protocole exact de libération et calendrier du test annuel.
+**Statut :** révisée par D-38.
 
 ---
 
@@ -736,6 +746,8 @@ Chaque phase est conditionnée à un test de qualité, à un plafond de coût et
 
 **Statut :** validée. Le copy exact et le design restent à valider.
 
+**Révision du 1er décembre 2026 :** le fonds de dotation est supprimé (D-39) et le kit de continuité est révisé (D-38). Les textes de la landing page correspondants sont mis à jour.
+
 ---
 
 ## D-31 — IA incluse dans Premium avec quotas
@@ -843,13 +855,95 @@ Chaque phase est conditionnée à un test de qualité, à un plafond de coût et
 
 ---
 
+## D-36 — Transmission simplifiée des messages différés
+
+**Contexte :** le propriétaire souhaite une transmission simple et compréhensible : une date de remise par défaut, sans machinerie complexe, tout en évitant qu'un message « pour après la mort » soit délivré des années trop tard si l'auteur décède avant la date.
+
+**Décision :**
+
+1. **Date de remise obligatoire** pour tout message différé. Elle sert de garde-fou : pour le mode « au décès », elle fixe la date butoir (« au décès, et au plus tard le… »).
+2. **Quatre relances avant la date** (proposition : J-30, J-14, J-7, J-1). À chaque relance, l'auteur peut confirmer, ajuster ou annuler.
+3. **Sans réponse aux relances, le message est livré à la date prévue.** Le silence ne déclenche rien d'autre : il ne prouve jamais un décès.
+4. **Option « au décès » par message.** La livraison anticipée n'a lieu que sur :
+   - signalement par un contact de confiance habilité (D-04) ;
+   - acte de décès ou document équivalent téléversé (D-05) ;
+   - **grâce de 14 jours** (D-06) : l'auteur vivant annule en un clic ; un proche peut suspendre via le bouton « En vie ».
+5. **Bouton « En vie »** : il **suspend, il ne déclenche jamais**. Il est proposé aux destinataires et aux contacts pendant les relances et la grâce : « Pas de nouvelles de X depuis 14 jours — s'il/elle est en vie, cliquez ici, la remise sera suspendue. »
+6. **Jamais de livraison sur le seul silence.** La vérification d'inactivité (D-02) reste un « prendre des nouvelles », pas un déclencheur.
+
+**Justification :** simplicité pour l'utilisateur, rapidité réelle en cas de décès (2 à 4 semaines avec l'acte), et protection contre la transmission prématurée — la faute la plus grave du projet.
+
+**Alternatives étudiées :** livraison sur 14 jours de silence (rejetée : un auteur vivant peut être injoignable) ; suppression du mode « au décès » (rejetée : besoin émotionnel central) ; procédure complète avec officier et relecteur (trop lourde pour le lancement).
+
+**Statut :** validée.
+
+---
+
+## D-37 — Conservation des messages différés
+
+**Contexte :** D-09 promettait un plancher de conservation de 30 ans financé par un fonds de dotation dédié (D-21/D-21b).
+
+**Décision :**
+
+1. Les messages scellés sont **conservés jusqu'à leur libération**, avec un **plancher de 5 ans après le scellement**, y compris après résiliation de l'abonnement.
+2. La conservation est **financée par les revenus d'exploitation** de la plateforme ; il n'y a pas de fonds dédié.
+3. En cas de disparition de la plateforme, le **kit de continuité (D-38)** permet aux proches de récupérer les éléments nécessaires à la libération.
+
+**Justification :** un message scellé coûte quelques centimes par mois ; le coût réel est dans les procédures, couvertes par l'exploitation. Le kit garantit la continuité sans structure de fonds.
+
+**Alternatives étudiées :** conserver le plancher 30 ans avec fonds (rejeté : complexité) ; réduire à « selon les moyens de la plateforme » (rejeté : moins protecteur).
+
+**Statut :** validée.
+
+---
+
+## D-38 — Kit de continuité automatique
+
+**Contexte :** D-22 prévoyait un avocat dépositaire et une copie en coffre bancaire. Le propriétaire souhaite plus simple, sans tiers payant.
+
+**Décision :**
+
+1. Plus d'avocat ni de coffre bancaire.
+2. Les **deux contacts de confiance** détiennent chacun **une part chiffrée du kit** : la part de libération de la plateforme, la procédure et l'outil de déchiffrement open source avec ses checksums.
+3. **Libération automatique en cas de fermeture** : après **90 jours d'indisponibilité** de la plateforme et présentation d'un **document officiel** (jugement de liquidation, dissolution, attestation équivalente), les deux contacts combinent leurs parts et peuvent **libérer les messages eux-mêmes** en suivant la procédure écrite dans le kit :
+   - messages dont la date de remise est échue → livraison aux destinataires ;
+   - messages « au décès » → acte de décès exigé + 14 jours de grâce, comme en fonctionnement normal.
+4. L'auteur peut changer ses contacts et régénérer leurs parts à tout moment.
+5. Un test annuel avec des données fictives vérifie la procédure.
+
+**Justification :** zéro coût, zéro tiers, cohérence avec le coffre de libération existant ; la promesse de continuité survit à la plateforme elle-même.
+
+**Limite assumée :** si les deux contacts sont en conflit familial ou décédés, la continuité peut coincer ; la clause de remplacement des contacts et le document officiel restent les garde-fous.
+
+**Alternatives étudiées :** dépositaire professionnel (avocat, association) ; séquestre bancaire ; un seul contact détenteur (rejeté : pas de quorum).
+
+**Statut :** validée.
+
+---
+
+## D-39 — Suppression du fonds de dotation
+
+**Contexte :** D-21 et D-21b créaient un fonds de dotation français alimenté à 3 % des revenus nets.
+
+**Décision :** le fonds de dotation est **supprimé**. Aucun versement, aucun comité, aucune gouvernance dédiée.
+
+Les dépenses de conservation des messages différés (stockage, procédures de libération, tests) sont couvertes par les **revenus d'exploitation**. En cas de disparition de la plateforme, le kit de continuité (D-38) prend le relais.
+
+**Justification :** simplicité ; les messages scellés coûtent peu ; le kit couvre le risque de disparition.
+
+**Alternatives étudiées :** compte séquestre simple ; assurance ; conservation prépayée à vie.
+
+**Statut :** validée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.
 2. Budget juridique, DPIA et audits (D-26) — reporté.
 3. Assurance : assureur, plafonds, franchises et exclusions.
-4. Fonds de dotation : statuts, premier comité, audit annuel.
-5. Kit de continuité : avocat, banque, protocole et test annuel.
+4. Fonds de dotation : **supprimé (D-39)** — plus de statut ni de comité à créer.
+5. Kit de continuité : mécanisme D-38 validé ; restent à définir le format exact du kit, le document officiel accepté et le calendrier du test annuel.
 6. IA : capacité GPU, choix des modèles, évaluation et plan de montée en charge.
 7. Sauvegardes : fournisseur, rétention, calendrier et budget.
 8. Notifications : formulation, seuils d'escalade et gestion des SMS.

@@ -1,5 +1,22 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.25 — 1er décembre 2026
+
+**Documents :** `DECISIONS.md`, `CHANGELOG.md`, `Fichier 06 — 05_MESSAGES_ET_TRANSMISSION.md.md`, `Fichier 11 — 10_ENVIRONNEMENT_TEST_ET_DONNEES_FICTIVES.md.md`, `Fichier 02 — 01_CAHIER_DES_CHARGES.md.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`, `landing/`, `Docs/AVANT_MISE_EN_PRODUCTION.md`
+**Modification :** simplification du modèle de transmission, du kit de continuité et suppression du fonds de dotation.
+**Contenu :**
+- D-36 : transmission simplifiée — date de remise obligatoire, 4 relances avant la date, option « au décès » par message (signalement d'un contact + acte de décès + grâce de 14 jours), bouton « En vie » qui suspend sans jamais déclencher. Jamais de livraison sur le seul silence.
+- D-37 : conservation des messages différés jusqu'à libération, plancher ramené de 30 à 5 ans, financée par les revenus d'exploitation.
+- D-38 : kit de continuité sans avocat ni coffre bancaire — les deux contacts de confiance détiennent chacun une part ; libération automatique après 90 jours d'indisponibilité et document officiel.
+- D-39 : fonds de dotation supprimé (remplace D-21 et D-21b) ; D-09, D-22, D-04 à D-07 révisées ou précisées en conséquence.
+- Fichier 06 aligné sur D-36 ; scénarios de test de transmission mis à jour ; CDC §7 aligné ; brief et landing page corrigés (retrait du fonds et de l'avocat, plancher 5 ans, photo bougie retirée).
+- `Docs/AVANT_MISE_EN_PRODUCTION.md` créé : checklist bloquants avant lancement (juridique, sécurité, transmission, continuité, paiements, RGPD, IA, tests, exploitation, stores).
+- Landing page : section « Témoignages » ajoutée après « Une lettre pour plus tard » — témoignages réels de Ludovic (petit-fils de Julie E., grand-mère ; neveu d’une tante partie à 67 ans), recueillis avec accord ; chaque témoignage illustré d’une photo (mains — Danie Franco ; chambre d’hôpital — Irshad Pathan, Unsplash) ; crédits photo mis à jour (7 photographies).
+**Statut :** décisions validées par le propriétaire.
+**Prochaine étape :** achèvement de l'alignement documentaire (CDC), puis démarrage du développement par phases.
+
+---
+
 ## Version 0.24 — 1er décembre 2026
 
 **Documents :** `DECISIONS.md`, `CHANGELOG.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`, `landing/`

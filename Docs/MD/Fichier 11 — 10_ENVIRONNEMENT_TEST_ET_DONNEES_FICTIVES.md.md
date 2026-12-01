@@ -71,25 +71,35 @@ Tester :
 
 Tester notamment :
 
-- Message programmé.
+- Message programmé avec date de remise obligatoire.
 - Message destiné à une personne.
 - Message destiné à plusieurs personnes.
 - Message destiné à un cercle.
 - Modification des destinataires.
 - Annulation d'un message.
+- Les quatre relances avant la date de remise.
+- Livraison à la date prévue sans réponse aux relances.
+- Option « au décès » avec date butoir.
+- Signalement d'un décès par un contact de confiance.
 - Inactivité de 30 jours.
-- Période de grâce.
+- Période de grâce de 14 jours.
 - Utilisateur qui confirme sa présence.
+- Clic sur le bouton « En vie » par un destinataire ou un contact.
 - Décès non confirmé.
 - Déclaration erronée.
-- Décès confirmé.
+- Décès confirmé avec acte de décès.
 - Transmission autorisée.
 - Transmission bloquée.
+- Tentative de livraison sur le seul silence : doit être refusée.
 - Destinataire indisponible.
 - Clé de déchiffrement indisponible.
 - Tentative de double transmission.
+- Conservation d'un message scellé après résiliation
+  dans la limite du plancher de 5 ans.
+- Libération par les contacts de confiance après
+  fermeture simulée de la plateforme (kit de continuité).
 
-L'inactivité ne doit jamais déclencher
+L'inactivité et le silence ne doivent jamais déclencher
 automatiquement une transmission.
 
 ## 6. Scénarios de sécurité

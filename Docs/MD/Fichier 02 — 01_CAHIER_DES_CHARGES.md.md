@@ -142,9 +142,16 @@ Créer une fonctionnalité permettant à un utilisateur de préparer des message
 
 ### Modes de déclenchement
 
-- Date programmée.
-- Décès confirmé.
-- Procédure d'inactivité suivie de vérifications.
+- Date de remise : obligatoire pour tout message.
+- Décès confirmé : en option par message, avec date butoir.
+- Quatre relances avant la date de remise ;
+  sans réponse, livraison à la date prévue.
+
+La procédure d'inactivité ouvre une vérification
+de présence et ne déclenche jamais de transmission.
+
+Un bouton « En vie » permet aux proches de suspendre
+une remise lorsqu'ils savent que l'auteur est vivant.
 
 La transmission en cas de décès doit faire l'objet d'une procédure sécurisée et documentée permettant d'éviter les déclenchements accidentels.
 
@@ -154,14 +161,14 @@ Prévoir :
 
 - La possibilité pour l'utilisateur de désigner un ou plusieurs contacts de confiance.
 - L'identification des personnes habilitées à signaler un décès.
-- La collecte d'un justificatif approprié.
-- La vérification des informations par une personne habilitée ou un service compétent.
-- Une procédure de contrôle avant toute transmission.
-- Une période de vérification destinée à éviter les erreurs.
+- La collecte d'un acte de décès ou d'un document officiel équivalent.
+- La vérification des informations par la plateforme.
+- Une période de grâce de 14 jours avant toute libération.
+- Le bouton « En vie » permettant de suspendre une remise.
 - La traçabilité de chaque étape.
 - Une procédure de contestation en cas de signalement erroné.
 
-Aucun message ne doit être transmis sur la seule base d'une déclaration non vérifiée d'un membre de la famille.
+Aucun message ne doit être transmis sur la seule base d'une déclaration non vérifiée d'un membre de la famille, ni sur la seule absence de signe de vie.
 
 La transmission doit uniquement être déclenchée lorsque les conditions prévues par l'utilisateur sont remplies et que le décès a été suffisamment vérifié.
 

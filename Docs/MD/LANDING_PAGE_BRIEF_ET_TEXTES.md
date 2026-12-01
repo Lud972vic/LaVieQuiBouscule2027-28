@@ -2,13 +2,15 @@
 
 **Projet :** La vie qui bouscule
 **Document :** brief de conception, de contenu et de discours public
-**Version :** 0.9
+**Version :** 0.10
 **Date :** 1er décembre 2026
-**Statut :** proposition à valider — phase de pré-lancement retenue, choix éditoriaux, techniques et domaine validés, vitrine statique sans collecte réalisée (D-35), collecte et liste d'attente suspendues (D-34)
+**Statut :** proposition à valider — phase de pré-lancement retenue, choix éditoriaux, techniques et domaine validés, vitrine statique sans collecte réalisée (D-35), collecte et liste d'attente suspendues (D-34) ; fonds de dotation supprimé et kit de continuité révisé (D-38, D-39)
 **Périmètre :** page publique, site vitrine, centre de confiance, pages légales associées
 **Source de vérité :** `DECISIONS.md` version 0.23, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
 
 > **Révision 0.9 — 1er décembre 2026 (D-35).** La vitrine effectivement réalisée est une version statique **sans collecte** : aucun formulaire, aucune liste d'attente, aucun compte, aucun analytics. Les sections de ce brief qui décrivent la liste d'attente, les formulaires et le CMS sont conservées pour la phase suivante ; elles ne s'appliquent pas à la publication actuelle. Voir `DECISIONS.md` D-35 et `landing/README.md`.
+
+> **Révision 0.10 — 1er décembre 2026 (D-36 à D-39).** Le fonds de dotation est supprimé (D-39) ; le kit de continuité est détenu par les deux contacts de confiance avec libération automatique après fermeture (D-38) ; le plancher de conservation des messages différés passe de 30 à 5 ans (D-37) ; la transmission est simplifiée : date de remise obligatoire, 4 relances, option « au décès » avec acte et grâce de 14 jours, bouton « En vie » (D-36). Tous les textes mentionnant le fonds, l'avocat ou les 30 ans ont été corrigés.
 
 ---
 
@@ -30,7 +32,7 @@ La signature de marque reste :
 
 **Phase retenue : pré-lancement sans collecte.** La page ne promet pas de compte immédiat et ne collecte aucune donnée. Elle présente le projet et invite à écrire par e-mail. La liste d’attente sera rouverte après décision juridique.
 
-Le différenciateur n’est pas le stockage. C’est la **confiance sur plusieurs décennies** : des cercles fermés, aucun administrateur qui parcourt les contenus, un export exceptionnel encadré, des messages différés protégés, un fonds de conservation et un kit de continuité.
+Le différenciateur n’est pas le stockage. C’est la **confiance sur plusieurs décennies** : des cercles fermés, aucun administrateur qui parcourt les contenus, un export exceptionnel encadré, des messages différés protégés et un kit de continuité détenu par les contacts de confiance.
 
 La page doit vendre cette confiance avec des mots simples, des preuves vérifiables et une honnêteté sur les limites. Elle ne doit jamais utiliser les formulations « zéro connaissance », « chiffrement de bout en bout » ou « même nous ne pouvons pas lire » tant que les audits ne les ont pas confirmées.
 
@@ -143,7 +145,7 @@ Ce n’est pas :
 - Export exceptionnel vers un destinataire vérifié, sans lecture administrateur, avec quorum, alerte et journal.
 - Messages différés scellés, libérés après un décès documenté et 14 jours de grâce.
 - L’inactivité ne déclenche jamais un décès.
-- Fonds de conservation dédié et kit de continuité.
+- Kit de continuité détenu par les contacts de confiance.
 - Hébergement européen prévu pour vos données, chiffrement au repos et en transit.
 - Export de ses propres contenus, sans lock-in.
 - Aucune publicité, aucune revente de données, aucun entraînement IA sans consentement.
@@ -154,7 +156,7 @@ Ce n’est pas :
 > La vie qui bouscule est un espace familial privé pour réunir les photos, les voix, les histoires et les messages que l’on veut transmettre. Les proches consultent gratuitement. Les membres Premium participent, organisent et préparent des messages différés. La plateforme est conçue pour que ces souvenirs restent privés, exportables et transmissibles, même après nous.
 
 **Pitch 100 mots :**
-> Nos souvenirs sont dispersés entre les téléphones, les clouds et les applications. La vie qui bouscule les réunit dans un espace familial privé : photos, vidéos, audios, récits, albums et timeline. Chaque cercle a ses règles. Les messages différés restent scellés jusqu’à la date choisie ou après un décès documenté, avec une période de grâce de 14 jours. Aucun administrateur ne parcourt les contenus. Un export exceptionnel vers une famille ou une autorité reste possible, sans lecture à l’écran, avec quorum, alerte et journal. Un fonds de conservation et un kit de continuité protègent la promesse sur le long terme.
+> Nos souvenirs sont dispersés entre les téléphones, les clouds et les applications. La vie qui bouscule les réunit dans un espace familial privé : photos, vidéos, audios, récits, albums et timeline. Chaque cercle a ses règles. Les messages différés restent scellés jusqu’à la date choisie ou après un décès documenté, avec une période de grâce de 14 jours. Aucun administrateur ne parcourt les contenus. Un export exceptionnel vers une famille ou une autorité reste possible, sans lecture à l’écran, avec quorum, alerte et journal. Un kit de continuité, détenu par les contacts de confiance, protège la promesse sur le long terme.
 
 ---
 
@@ -438,16 +440,14 @@ Deuxième ligne :
 **Sous-titre :**
 > Nous avons prévu la suite, même si nous ne sommes plus là.
 
-#### Carte 1 — Le fonds de conservation
-> Nous nous engageons à verser 3 % de nos revenus nets à un fonds de dotation français dédié.
-> Le fonds sera gouverné par un comité à trois — la plateforme, un représentant des familles, un expert indépendant — avec des décisions à deux voix sur trois.
-> Il financera la conservation, le chiffrement, les sauvegardes et les procédures de libération.
-> Un audit annuel indépendant sera publié.
+#### Carte 1 — La conservation
+> Vos messages différés restent scellés jusqu’à leur libération, avec un plancher de 5 ans.
+> Ils sont financés par les revenus de la plateforme, sans frais caché.
 
 #### Carte 2 — Le kit de continuité
-> Le kit sera détenu par l’avocat de la société, avec une copie en coffre bancaire.
-> Sa clé sera partagée entre les deux contacts de confiance, qui devront agir ensemble.
-> Après 90 jours d’indisponibilité et sur demande des deux contacts, appuyée par un document officiel, l’avocat remettra le kit.
+> Les deux contacts de confiance que vous désignez détiennent chacun une part du kit de continuité.
+> Si la plateforme venait à fermer, après 90 jours d’indisponibilité et sur présentation d’un document officiel, les deux contacts peuvent agir ensemble pour libérer vos messages.
+> Pas d’avocat, pas de frais : la continuité repose sur vos proches.
 
 **Phrase de clôture :**
 > Ce n’est pas une garantie éternelle. C’est une architecture conçue pour durer.
@@ -550,7 +550,7 @@ Deuxième ligne :
 - 250 Go inclus, dans le cadre d’un usage familial raisonnable.
 - Assistance IA incluse avec un quota d’usage raisonnable : transcription, recherche et résumé.
 - Nouvelles fonctions IA ajoutées progressivement.
-- Contribuer au fonds de conservation.
+- Des messages différés conservés jusqu’à leur libération.
 
 **CTA :**
 > Être prévenu à l’ouverture
@@ -619,7 +619,7 @@ Deuxième ligne :
 > Oui. Vous choisissez les destinataires, la date ou les conditions, et une personne de remplacement si le destinataire est décédé ou injoignable. Les mineurs reçoivent leur message à 18 ans.
 
 #### 8. Que deviennent mes messages si j’arrête l’abonnement ?
-> Les messages différés déjà scellés sont conservés jusqu’à leur libération, avec un plancher de 30 ans. Les autres contenus suivent la procédure de fermeture : 12 mois pour récupérer, puis conservation jusqu’à 3 ans avant purge, sous réserve des obligations légales.
+> Les messages différés déjà scellés sont conservés jusqu’à leur libération, avec un plancher de 5 ans. Les autres contenus suivent la procédure de fermeture : 12 mois pour récupérer, puis conservation jusqu’à 3 ans avant purge, sous réserve des obligations légales.
 
 #### 9. Puis-je exporter mes données ?
 > Oui. Vous pouvez toujours exporter vos propres contenus. L’export d’un cercle dépend des permissions et des contributions. Les destinataires d’un message différé n’exportent que ce qu’ils ont reçu.
@@ -635,10 +635,10 @@ Deuxième ligne :
 > L’accès est possible dès 15 ans. En dessous de 15 ans, un consentement parental est obligatoire. La création de messages différés est réservée aux 18 ans et plus. La réception d’un message différé attend 18 ans.
 
 #### 13. Comment êtes-vous financés ?
-> À l’ouverture, le financement reposera sur l’abonnement Premium à 10 € par mois. Pas de publicité, pas de revente de données. 3 % des revenus nets seront versés à un fonds de dotation dédié à la conservation.
+> À l’ouverture, le financement reposera sur l’abonnement Premium à 10 € par mois. Pas de publicité, pas de revente de données. Les abonnements financent directement le stockage, la sécurité et la conservation des souvenirs.
 
 #### 14. Que se passe-t-il si l’entreprise disparaît ?
-> Un fonds de dotation et un kit de continuité sont prévus. Le kit sera détenu par l’avocat de la société, avec une copie en coffre bancaire. Après 90 jours d’indisponibilité, les deux contacts de confiance pourront engager la procédure.
+> Un kit de continuité est prévu : les deux contacts de confiance détiennent chacun une part. Après 90 jours d’indisponibilité de la plateforme et sur présentation d’un document officiel, ils peuvent agir ensemble pour libérer les messages.
 
 #### 15. Est-ce un testament ?
 > Non. La plateforme ne crée aucun droit successoral et ne remplace pas un notaire. Pour organiser votre succession, consultez un professionnel du droit.
@@ -799,7 +799,7 @@ Deuxième ligne :
 | Accueil | La vie qui bouscule — L’espace privé des souvenirs de famille | Réunissez photos, vidéos, histoires et messages différés dans un espace familial privé. Hébergement européen prévu pour vos données, sans publicité, avec une transmission contrôlée. |
 | Confidentialité | Confidentialité et sécurité — La vie qui bouscule | Découvrez comment vos contenus sont protégés : cercles fermés, chiffrement, export encadré, journal et alertes. |
 | Messages différés | Messages différés — Transmettre des mots après sa mort | Préparez des messages pour vos proches, avec des destinataires, une date ou un décès documenté, et 14 jours de grâce. |
-| Tarifs | Tarifs — La vie qui bouscule | Compte gratuit pour consulter, Premium à 10 €/mois pour participer, 250 Go inclus et un fonds de conservation dédié. |
+| Tarifs | Tarifs — La vie qui bouscule | Compte gratuit pour consulter, Premium à 10 €/mois pour participer, 250 Go inclus et des messages conservés jusqu’à leur libération. |
 | FAQ | Questions fréquentes — La vie qui bouscule | Confidentialité, transmission, abonnement, export, mineurs, IA : les réponses claires aux questions des familles. |
 | Centre de confiance | Centre de confiance — La vie qui bouscule | Le modèle de sécurité, les accès, les sauvegardes, les audits et les limites de la plateforme. |
 
@@ -1078,9 +1078,8 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 | « L’inactivité ne déclenche jamais un décès » | Décision validée | Tests, procédure de vérification de bien-être |
 | « Chiffrement au repos et en transit » | Architecture validée | Audit cryptographique, configuration |
 | « Hébergement européen prévu pour vos données » (pré-lancement) / « Données hébergées en Europe » (lancement) | Décision validée, non contractualisée | Contrat Supabase, région, sous-traitants ; site de pré-lancement sur GitHub Pages documenté à part |
-| « Nous nous engageons à verser 3 % des revenus nets au fonds de dotation » | Décision validée, fonds non créé | Statuts du fonds, comptabilité |
-| « Conservation jusqu’à libération, plancher 30 ans » | Décision validée | Contrat, fonds, revue juridique |
-| « Le kit sera détenu par l’avocat, avec copie en coffre bancaire » | Décision validée, non opérationnelle | Protocole, désignation de l’avocat et de la banque, test annuel |
+| « Les messages différés sont conservés jusqu’à leur libération, plancher 5 ans » | Décision validée (D-37) | Contrat, revue juridique |
+| « Le kit de continuité est détenu par les deux contacts de confiance » | Décision validée (D-38), non opérationnelle | Protocole, test annuel de la procédure |
 | « Aucune publicité, aucune revente de données » | Décision validée | Politique, contrats, audit |
 | « IA auto-hébergée, pas d’entraînement sur vos contenus » | Décision validée | Architecture, journaux, audit |
 | « IA incluse dans Premium avec un quota d’usage raisonnable » | Décision validée, non implémentée | Quotas, mesure des coûts, tests de charge |
@@ -1103,7 +1102,7 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 
 ### 10.4 Points à faire relire par un avocat
 
-- Promesse de conservation 30 ans et fonds de dotation.
+- Promesse de conservation et kit de continuité.
 - Qualification des messages différés : pas de testament, pas de legs.
 - Engagement de 12 mois, résiliation, rétractation.
 - Responsabilité en cas de libération erronée.
@@ -1166,7 +1165,7 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 - Test de compréhension en 5 secondes : que retient-on du hero ?
 - Test d’explication : « Qui peut voir vos contenus ? »
 - Test de confiance : « Que pensez-vous de cette phrase : aucun administrateur ne parcourt vos contenus ? »
-- Test de crédibilité : « Que pensez-vous de la promesse de 30 ans ? »
+- Test de crédibilité : « Que pensez-vous de la promesse de conservation ? »
 - Test mobile : lisibilité, pouce, formulaires.
 
 ### 12.3 A/B tests prioritaires
