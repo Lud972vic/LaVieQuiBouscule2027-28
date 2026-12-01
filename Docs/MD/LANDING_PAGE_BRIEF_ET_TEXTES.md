@@ -2,11 +2,13 @@
 
 **Projet :** La vie qui bouscule
 **Document :** brief de conception, de contenu et de discours public
-**Version :** 0.8
+**Version :** 0.9
 **Date :** 1er décembre 2026
-**Statut :** proposition à valider — phase de pré-lancement retenue, choix éditoriaux, techniques et domaine validés, publication suspendue jusqu’au cadre juridique (D-34), aucun code produit
+**Statut :** proposition à valider — phase de pré-lancement retenue, choix éditoriaux, techniques et domaine validés, vitrine statique sans collecte réalisée (D-35), collecte et liste d'attente suspendues (D-34)
 **Périmètre :** page publique, site vitrine, centre de confiance, pages légales associées
-**Source de vérité :** `DECISIONS.md` version 0.22, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
+**Source de vérité :** `DECISIONS.md` version 0.23, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
+
+> **Révision 0.9 — 1er décembre 2026 (D-35).** La vitrine effectivement réalisée est une version statique **sans collecte** : aucun formulaire, aucune liste d'attente, aucun compte, aucun analytics. Les sections de ce brief qui décrivent la liste d'attente, les formulaires et le CMS sont conservées pour la phase suivante ; elles ne s'appliquent pas à la publication actuelle. Voir `DECISIONS.md` D-35 et `landing/README.md`.
 
 ---
 
@@ -16,7 +18,7 @@ La landing page doit faire trois choses, dans cet ordre :
 
 1. **Faire comprendre** ce qu’est La vie qui bouscule : un espace familial privé pour conserver les souvenirs, raconter l’histoire d’une famille et transmettre des messages différés.
 2. **Rassurer** sur la confidentialité, la sécurité et la transmission, sans promettre l’impossible.
-3. **Convertir** vers la liste d’attente, phase retenue pour la première landing page.
+3. **Informer** : permettre de comprendre l’avancement et d’écrire à l’équipe. La liste d’attente reste prévue pour une phase ultérieure (D-30, D-34).
 
 La promesse centrale :
 
@@ -26,7 +28,7 @@ La signature de marque reste :
 
 > **Les liens d’aujourd’hui. Les mots pour demain.**
 
-**Phase retenue : pré-lancement.** La page ne promet pas de compte immédiat. Elle invite à la liste d’attente et présente les engagements de conception qui seront mis en œuvre à l’ouverture.
+**Phase retenue : pré-lancement sans collecte.** La page ne promet pas de compte immédiat et ne collecte aucune donnée. Elle présente le projet et invite à écrire par e-mail. La liste d’attente sera rouverte après décision juridique.
 
 Le différenciateur n’est pas le stockage. C’est la **confiance sur plusieurs décennies** : des cercles fermés, aucun administrateur qui parcourt les contenus, un export exceptionnel encadré, des messages différés protégés, un fonds de conservation et un kit de continuité.
 
@@ -1064,7 +1066,7 @@ Alternatives écartées : CMS headless (Sanity, Contentful, Strapi), plus riche 
 
 La landing page ne doit publier une affirmation de sécurité, de conservation ou de certification que si elle est **vraie, vérifiable et documentée** au moment de la publication.
 
-**Porte de publication (D-34) :** aucune mise en ligne, aucun formulaire et aucune collecte d’e-mails avant que la structure juridique soit choisie et les mentions légales complétées. Les maquettes et le code peuvent être préparés en local.
+**Porte de publication (D-34, révisée par D-35) :** la vitrine statique sans collecte peut être publiée. Aucun formulaire, aucune liste d'attente et aucune collecte d'e-mails avant que la structure juridique soit choisie et les mentions légales complétées. Les maquettes et le code peuvent être préparés en local ; la vitrine sans collecte est préparée pour GitHub Pages.
 
 ### 10.2 Registre des affirmations
 
@@ -1194,25 +1196,27 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 
 ## 14. Questions ouvertes à trancher
 
-1. **Phase de lancement** : tranchée — pré-lancement avec liste d’attente.
+1. **Phase de lancement** : tranchée — vitrine statique sans collecte (D-35) ; liste d’attente conservée pour la phase suivante (D-30, D-34).
 2. **Prix et engagement** : validés (10 €/mois, 12 mois), confirmation après revue juridique.
 3. **Inclusion IA** : tranchée — incluse dans Premium avec quotas (D-31).
 4. **Témoignages** : tranché — aucun faux témoignage, exemple fictif clairement identifié.
-5. **CMS** : tranché — Astro + Decap CMS (D-32).
+5. **CMS** : tranché — Astro + Decap CMS (D-32), branchement après la validation de la vitrine.
 6. **Analytics** : tranché — aucun analytics pour le pré-lancement (D-32).
 7. **Photos** : tranché — photos sous licence avec autorisations, exemple fictif identifié.
-8. **Hébergement** : tranché — GitHub Pages au pré-lancement, migration européenne avant l’ouverture (D-32).
+8. **Hébergement** : tranché — GitHub Pages au pré-lancement, migration européenne avant l’ouverture (D-32) ; vitrine préparée pour GitHub Pages (D-35).
 9. **Nom de domaine** : tranché — `laviequibouscule.fr` (D-33), réservation à faire.
-10. **Entité juridique** : nom, adresse, contact à publier.
+10. **Entité juridique** : nom, adresse, contact à publier ; mentions légales provisoires en attendant la structure.
 11. **Version anglaise** : au lancement ou plus tard ?
 12. **Preuves de sécurité** : quels audits seront disponibles avant publication ?
 13. **Certifications** : ne rien afficher tant qu’elles ne sont pas obtenues.
+14. **Boîte e-mail** : créer `contact@laviequibouscule.fr` avant toute diffusion publique de l’URL.
+15. **GitHub Pages** : activer la source GitHub Actions et vérifier l’URL publiée.
 
 ---
 
 ## 15. Ordre de développement recommandé
 
-> Rappel : aucun code n’est lancé avant validation explicite.
+> Rappel : la vitrine statique sans collecte est réalisée (D-35) ; toute collecte ou tout formulaire reste bloqué jusqu'à validation juridique.
 
 1. Valider ce brief : positionnement, ton, sections, textes.
 2. Choisir la structure juridique, puis valider les affirmations et les mentions légales avec un avocat.
@@ -1230,6 +1234,8 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 ---
 
 ## 16. Checklist avant publication
+
+> **Vitrine sans collecte (D-35) :** les points vérifiés au 1er décembre 2026 sont la structure Astro, l'absence de formulaire et d'analytics, les pages légales provisoires, le contact e-mail, l'accessibilité automatisée et la mention de l'hébergeur. Les cases ci-dessous restent requises avant l'ouverture commerciale et toute collecte.
 
 - [ ] Positionnement validé.
 - [ ] Textes relus et approuvés.
@@ -1278,7 +1284,7 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 |---|---|---|
 | Hero | Validé | H1 « L’espace privé des souvenirs de famille », signature en sur-titre. |
 | Confidentialité | Validé | Version équilibrée ; « Un administrateur peut faire fournir un contenu. Il ne peut pas le regarder. » |
-| Phase de lancement | Validé | Pré-lancement, liste d’attente (D-30). |
+| Phase de lancement | Validé | Vitrine statique sans collecte (D-35) ; liste d'attente conservée pour la phase suivante (D-30, D-34). |
 | Transmission | Validé | Formule simple pour l’export des messages différés ; détail dans le centre de confiance. |
 | Continuité | Validé | Engagements au futur ; fonds et kit non opérationnels. |
 | Tarifs | Validé | 10 €/mois, engagement 12 mois, 250 Go fair use (CDC, D-10). |
@@ -1288,9 +1294,9 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 | Direction artistique | Validé | Palette du design system, Fraunces + Inter, photos sous licence + exemple fictif. |
 | Technique | Validé | Astro + Decap CMS, aucun analytics, GitHub Pages au pré-lancement puis migration européenne (D-32). |
 | Domaine | Validé | `laviequibouscule.fr` (D-33), réservation à faire. |
-| Légal | Reporté | Publication suspendue jusqu’à la structure juridique et aux mentions légales (D-34). |
+| Légal | Partiel | Vitrine sans collecte prête à déployer avec mentions légales provisoires (D-35) ; collecte et liste d'attente suspendues (D-34). |
 
-**Prochaine étape :** produire les maquettes desktop et mobile et préparer le code en local ; reprendre la publication après décision sur la structure juridique.
+**Prochaine étape :** activer GitHub Pages et vérifier l’URL publiée, créer le domaine et la boîte e-mail, compléter les mentions légales, puis reprendre la liste d'attente après décision juridique.
 
 ---
 

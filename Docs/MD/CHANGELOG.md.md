@@ -1,5 +1,24 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.24 — 1er décembre 2026
+
+**Documents :** `DECISIONS.md`, `CHANGELOG.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`, `landing/`
+**Modification :** vitrine statique sans collecte créée et préparée pour GitHub Pages.
+**Contenu :**
+- D-35 : publication d'une vitrine statique sans formulaire, compte, liste d'attente, analytics ni cookie de mesure ; D-34 reste en vigueur pour toute collecte.
+- Vitrine Astro en français : accueil, mentions légales, politique de confidentialité et accessibilité.
+- Identité visuelle ivoire, vert, terracotta, sauge et sable ; Fraunces + Inter auto-hébergées ; illustration SVG originale.
+- Aucun formulaire, aucun analytics, aucun cookie de mesure ; contact par e-mail uniquement.
+- Accessibilité : lien d'évitement, navigation clavier, menu mobile avec `aria-expanded`, FAQ native, contrastes renforcés, `prefers-reduced-motion` et ancres avec décalage d'en-tête.
+- Audit Lighthouse mobile du 1er décembre 2026 : 100/100 en accessibilité, 100/100 en bonnes pratiques et 100/100 en SEO. Contrôle automatisé, ne remplace pas un audit manuel.
+- Workflow GitHub Actions, `landing/README.md` et `.nojekyll` ajoutés.
+- Adresse `contact@laviequibouscule.fr` centralisée dans `landing/src/config.ts` ; boîte à créer avant diffusion.
+- Brief passé en version 0.9 : note de révision D-35, porte de publication et checklist alignées.
+**Statut :** vitrine prête à déployer ; mentions légales provisoires ; collecte et liste d'attente suspendues.
+**Prochaine étape :** activer GitHub Pages, créer le domaine et la boîte e-mail, compléter les mentions légales, puis reprendre la liste d'attente après décision juridique.
+
+---
+
 ## Version 0.23 — 1er décembre 2026
 
 **Documents :** `DECISIONS.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`

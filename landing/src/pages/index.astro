@@ -1,0 +1,824 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import HeroVisual from "../components/HeroVisual.astro";
+import { CONTACT_EMAIL, CONTACT_MAILTO, CONTACT_MAILTO_2027 } from "../config";
+
+const base = import.meta.env.BASE_URL;
+const email = CONTACT_EMAIL;
+const mailto = CONTACT_MAILTO;
+const mailtoOpening = CONTACT_MAILTO_2027;
+
+const pillars = [
+  {
+    icon: "users",
+    title: "Communiquer",
+    text: "Des échanges simples, dans un cercle fermé. Pas de fil public. Pas d’algorithme. Pas d’inconnus.",
+  },
+  {
+    icon: "archive",
+    title: "Conserver",
+    text: "Photos, vidéos, audios et documents. Vos souvenirs restent organisés, exportables et sous votre contrôle.",
+  },
+  {
+    icon: "pen",
+    title: "Raconter",
+    text: "Albums, histoires et timeline. La mémoire familiale se construit au fil des années, à plusieurs.",
+  },
+  {
+    icon: "send",
+    title: "Transmettre",
+    text: "Des messages scellés, remis un jour à ceux que vous aimez. Vous choisissez les destinataires, la date et les conditions.",
+  },
+] as const;
+
+const steps = [
+  {
+    title: "Créez votre cercle",
+    text: "Invitez vos proches. Choisissez les rôles et les permissions. Chaque famille garde ses règles.",
+  },
+  {
+    title: "Rassemblez vos souvenirs",
+    text: "Déposez vos photos, vidéos, audios et récits. Chaque contributeur garde le contrôle de ce qu’il partage.",
+  },
+  {
+    title: "Préparez vos mots",
+    text: "Écrivez, enregistrez, choisissez les destinataires. Vous décidez ce qui doit être transmis, et quand.",
+  },
+  {
+    title: "Transmettez",
+    text: "À la date choisie, ou après un décès documenté et 14 jours de grâce. Vos proches sont accompagnés, jamais laissés seuls.",
+  },
+];
+
+const audiences = [
+  {
+    title: "Les grands-parents",
+    text: "Une voix, une histoire, un message. Parler suffit. L’application fait le reste.",
+  },
+  {
+    title: "Les parents",
+    text: "Organiser, transmettre, sans tout porter. Un espace commun pour les souvenirs et les mots.",
+  },
+  {
+    title: "Les jeunes adultes",
+    text: "Retrouver les souvenirs et recevoir les mots. Au bon moment, pas dans une notification oubliable.",
+  },
+  {
+    title: "Les familles éloignées",
+    text: "Un espace commun, où que l’on soit. Les liens ne dépendent plus de la distance.",
+  },
+];
+
+const engagements = [
+  "Vendre vos données.",
+  "Afficher de la publicité.",
+  "Entraîner une IA sur vos contenus sans votre accord.",
+  "Laisser un administrateur parcourir vos souvenirs.",
+  "Libérer un message parce que vous ne vous êtes pas connecté.",
+  "Promettre une sécurité absolue.",
+];
+
+const faqs = [
+  {
+    q: "Qu’est-ce que La vie qui bouscule ?",
+    a: [
+      "Un espace familial privé pour conserver les photos, vidéos, audios et histoires d’une famille, et pour préparer des messages différés destinés à ses proches.",
+    ],
+  },
+  {
+    q: "Est-ce un réseau social ?",
+    a: [
+      "Non. Il n’y a pas de fil public, pas de recommandation, pas d’inconnus. Les contenus sont partagés dans des cercles fermés, avec des permissions choisies.",
+    ],
+  },
+  {
+    q: "Qui peut voir mes contenus ?",
+    a: [
+      "Vous décidez, cercle par cercle, album par album. Les permissions sont indépendantes de l’abonnement. Un administrateur de cercle gère les membres, pas les contenus des autres.",
+    ],
+  },
+  {
+    q: "Un administrateur peut-il lire mes messages ?",
+    a: [
+      "Non, pas dans l’interface. Les administrateurs n’ont pas d’écran pour parcourir vos contenus.",
+      "Pour une demande légale ou administrative, un export peut être préparé vers un destinataire vérifié, sans qu’un administrateur le lise à l’écran. L’opération passe par un coffre de conformité, avec trois approbations sur quatre, une alerte et un journal.",
+      "Pour les messages différés, cet export n’est possible que sur obligation légale, avec une validation juridique renforcée. Le détail de la procédure sera publié avant l’ouverture.",
+    ],
+  },
+  {
+    q: "Que se passe-t-il si je décède ?",
+    a: [
+      "Vos contacts de confiance peuvent ouvrir un dossier. Un acte officiel est demandé, l’identité est vérifiée, et un contact de confiance confirme le décès. Une période de grâce de 14 jours permet d’annuler ou de contester. Ensuite, les messages sont libérés aux destinataires que vous avez choisis.",
+    ],
+  },
+  {
+    q: "Que se passe-t-il si je ne me connecte pas pendant longtemps ?",
+    a: [
+      "À 30 jours, nous vous envoyons un rappel neutre. À 60 jours, une deuxième relance. À 90 jours, nous contactons vos contacts de confiance pour prendre de vos nouvelles.",
+      "Nous ne concluons jamais à un décès à partir d’une inactivité.",
+    ],
+  },
+  {
+    q: "Puis-je choisir qui reçoit quoi ?",
+    a: [
+      "Oui. Vous choisissez les destinataires, la date ou les conditions, et une personne de remplacement si le destinataire est décédé ou injoignable. Les mineurs reçoivent leur message à 18 ans.",
+    ],
+  },
+  {
+    q: "Que deviennent mes messages si j’arrête l’abonnement ?",
+    a: [
+      "Les messages différés déjà scellés sont conservés jusqu’à leur libération, avec un plancher de 30 ans. Les autres contenus suivent la procédure de fermeture : 12 mois pour récupérer, puis conservation jusqu’à 3 ans avant purge, sous réserve des obligations légales.",
+    ],
+  },
+  {
+    q: "Puis-je exporter mes données ?",
+    a: [
+      "Oui. Vous pouvez toujours exporter vos propres contenus. L’export d’un cercle dépend des permissions et des contributions. Les destinataires d’un message différé n’exportent que ce qu’ils ont reçu.",
+    ],
+  },
+  {
+    q: "Où sont hébergées mes données ?",
+    a: [
+      "La vitrine ne collecte aucune donnée personnelle. À l’ouverture, les données de l’application seront hébergées chez un prestataire cloud situé dans l’Union européenne. Les sauvegardes seront chiffrées et conservées chez un prestataire indépendant.",
+      "Le site vitrine est hébergé par GitHub Pages ; il ne contient aucun compte et aucun formulaire.",
+    ],
+  },
+  {
+    q: "Utilisez-vous l’IA ?",
+    a: [
+      "Oui. L’IA sera auto-hébergée et incluse dans Premium avec un quota d’usage raisonnable. Elle pourra aider à transcrire, rechercher ou résumer. Elle n’aura pas accès aux messages différés avant leur libération. Elle n’entraînera pas de modèle sur vos contenus. Aucune publication automatique.",
+    ],
+  },
+  {
+    q: "Mes enfants peuvent-ils utiliser la plateforme ?",
+    a: [
+      "L’accès sera possible dès 15 ans. En dessous de 15 ans, un consentement parental sera obligatoire. La création de messages différés sera réservée aux 18 ans et plus. La réception d’un message différé attendra 18 ans.",
+    ],
+  },
+  {
+    q: "Comment serez-vous financés ?",
+    a: [
+      "À l’ouverture, le financement reposera sur l’abonnement Premium à 10 € par mois. Pas de publicité, pas de revente de données. 3 % des revenus nets seront versés à un fonds de dotation dédié à la conservation.",
+    ],
+  },
+  {
+    q: "Que se passe-t-il si l’entreprise disparaît ?",
+    a: [
+      "Un fonds de dotation et un kit de continuité sont prévus. Le kit sera détenu par l’avocat de la société, avec une copie en coffre bancaire. Après 90 jours d’indisponibilité, les deux contacts de confiance pourront engager la procédure.",
+    ],
+  },
+  {
+    q: "Est-ce un testament ?",
+    a: [
+      "Non. La plateforme ne crée aucun droit successoral et ne remplace pas un notaire. Pour organiser votre succession, consultez un professionnel du droit.",
+    ],
+  },
+  {
+    q: "Pourquoi un engagement de 12 mois ?",
+    a: [
+      "Parce que la conservation, les sauvegardes et la sécurité ont un coût permanent. L’engagement permet de financer la durée. Les modalités exactes, le droit de rétractation et la résiliation seront précisés dans les CGV.",
+    ],
+  },
+  {
+    q: "Le site est-il accessible ?",
+    a: [
+      "L’objectif est WCAG 2.2 AA : contrastes, navigation clavier, lecteurs d’écran, réduction des animations et interfaces simplifiées. La vitrine est conçue pour respecter ces principes. Un audit d’accessibilité complet est prévu avant l’ouverture.",
+    ],
+  },
+  {
+    q: "Comment signaler un contenu ?",
+    a: [
+      "Toute personne identifiable pourra demander le retrait d’une photo ou d’une vidéo. Le contenu sera masqué immédiatement, puis examiné sous 30 jours. Une procédure de recours est prévue.",
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="La vie qui bouscule — L’espace privé des souvenirs de famille"
+  description="Un espace familial privé pour réunir photos, voix, histoires et messages différés. Projet en cours, ouverture prévue en 2027. Sans publicité, sans revente de données."
+>
+  <div class="announcement">
+    <strong>Projet en cours.</strong> Ouverture prévue en 2027. Aucune inscription n’est ouverte aujourd’hui.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#263F39"></rect>
+          <path d="M17 38c0-9.4 7.6-17 17-17 5.2 0 9.9 2.3 13.1 6" fill="none" stroke="#F7F4EE" stroke-width="4.5" stroke-linecap="round"></path>
+          <path d="M47 27c0 9.4-7.6 17-17 17-5.2 0-9.9-2.3-13.1-6" fill="none" stroke="#C47D62" stroke-width="4.5" stroke-linecap="round"></path>
+          <circle cx="32" cy="32" r="3.2" fill="#DCE5D9"></circle>
+        </svg>
+        <span>
+          La vie qui bouscule
+          <small>Mémoire familiale privée</small>
+          <span class="visually-hidden"> — retour à l’accueil</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="navigation" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#projet">Le projet</a></li>
+          <li><a href="#confidentialite">Confidentialité</a></li>
+          <li><a href="#transmission">Transmission</a></li>
+          <li><a href="#tarifs">Tarifs</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <a class="button button--primary nav-cta" href={mailto}>Nous écrire</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="button button--primary" href={mailto}>Nous écrire</a>
+        <button
+          class="menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="navigation"
+          aria-label="Ouvrir le menu"
+        >
+          <Icon name="menu" class="menu-icon-open" />
+          <Icon name="x" class="menu-icon-close" />
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Les liens d’aujourd’hui. Les mots pour demain.</p>
+          <h1>L’espace privé des souvenirs de famille.</h1>
+          <p class="hero-subtitle">
+            Réunissez les photos, les voix, les histoires et les messages de votre famille dans un
+            espace privé, pensé pour durer et pour être transmis.
+          </p>
+          <div class="button-row hero-actions">
+            <a class="button button--primary" href="#projet">Découvrir le projet</a>
+            <a class="text-link" href={mailto}>Nous écrire</a>
+          </div>
+          <p class="hero-note">
+            Ouverture prévue en 2027. Gratuit pour consulter, Premium pour participer. Sans
+            publicité.
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <HeroVisual />
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-band" aria-label="Nos engagements de conception">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <Icon name="heart" />
+          <span>Sans publicité.</span>
+        </div>
+        <div class="trust-item">
+          <Icon name="shield" />
+          <span>Sans revente de données.</span>
+        </div>
+        <div class="trust-item">
+          <Icon name="spark" />
+          <span>Sans entraînement IA sur vos contenus.</span>
+        </div>
+        <div class="trust-item">
+          <Icon name="leaf" />
+          <span>Hébergement européen prévu pour l’application.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projet">
+      <div class="container constat-grid">
+        <div>
+          <p class="eyebrow">Le constat</p>
+          <h2 class="section-title">Nos souvenirs sont partout. Et parfois nulle part.</h2>
+        </div>
+        <div class="constat-copy">
+          <ul class="questions">
+            <li>Combien de photos de famille dorment dans un téléphone ?</li>
+            <li>Combien d’histoires n’ont jamais été racontées ?</li>
+            <li>Combien de voix n’ont jamais été enregistrées ?</li>
+          </ul>
+          <p>
+            Nos souvenirs sont dispersés entre les applications, les clouds et les appareils. Un
+            jour, un compte ferme, un téléphone casse, une mémoire s’efface.
+          </p>
+          <p>
+            La vie qui bouscule est née d’une idée simple : ce qui compte le plus mérite un endroit
+            à part, privé et durable.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sage" id="reponse">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">La réponse</p>
+            <h2 class="section-title">Un espace à part, pour ce qui compte le plus.</h2>
+          </div>
+          <p class="section-lede">
+            Ni réseau social, ni simple cloud. Un espace familial privé qui réunit vos liens, vos
+            souvenirs et vos mots.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          {pillars.map((pillar, index) => (
+            <article class="pillar">
+              <span class="pillar-number">{String(index + 1).padStart(2, "0")}</span>
+              <Icon name={pillar.icon} class="pillar-icon" />
+              <h3>{pillar.title}</h3>
+              <p>{pillar.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--green" id="fonctionnement">
+      <div class="container">
+        <p class="eyebrow">Comment ça marche</p>
+        <h2 class="section-title section-title--wide">
+          Quatre étapes, sans technique et sans engagement caché.
+        </h2>
+
+        <div class="steps-grid" style="margin-top: 3rem;">
+          {steps.map((step, index) => (
+            <article class="step">
+              <span class="step-number">{String(index + 1).padStart(2, "0")}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="how-cta">
+          <p>
+            Une plateforme conçue pour les familles, pas pour les algorithmes. Vous gardez la main
+            sur ce qui est partagé, et avec qui.
+          </p>
+          <a class="button button--light" href="#transmission">Comprendre la transmission</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="confidentialite">
+      <div class="container privacy-grid">
+        <div>
+          <p class="eyebrow">Confidentialité</p>
+          <h2 class="section-title">Vos souvenirs restent privés.</h2>
+          <p class="section-lede">
+            Pas de fil public. Pas d’accès administrateur pour parcourir vos contenus. Des règles
+            claires, vérifiables, et des limites assumées.
+          </p>
+          <blockquote class="privacy-quote">
+            Un administrateur peut faire fournir un contenu. Il ne peut pas le regarder.
+          </blockquote>
+        </div>
+
+        <div class="privacy-cards">
+          <article class="privacy-card">
+            <h3>Aucun accès quotidien</h3>
+            <p>
+              Les administrateurs ne disposent pas d’un écran pour parcourir vos photos, vidéos ou
+              messages. Ils voient les métadonnées nécessaires au support, jamais le contenu.
+            </p>
+          </article>
+          <article class="privacy-card">
+            <h3>Un export encadré, pas un droit de lecture</h3>
+            <p>
+              Si la loi ou une demande légitime l’exige, un contenu peut être exporté vers un
+              destinataire vérifié : une famille ou une autorité. Trois approbations sur quatre, un
+              traitement automatisé scellé, aucune lecture à l’écran, une alerte et un journal.
+            </p>
+          </article>
+          <article class="privacy-card">
+            <h3>Des traces vérifiables</h3>
+            <p>
+              Chaque accès exceptionnel est journalisé, notifié lorsque la loi le permet, et revu
+              par le DPO.
+            </p>
+          </article>
+          <div class="privacy-note">
+            <strong>Ce que nous ne promettons pas : une sécurité magique.</strong> La plateforme
+            détiendra une part du coffre de libération. La garantie est technique et procédurale :
+            quorum, séparation des rôles, journal, alerte et audit. Les détails et les limites
+            seront publiés avant l’ouverture.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sand" id="transmission">
+      <div class="container transmission-grid">
+        <div>
+          <p class="eyebrow">Transmission</p>
+          <h2 class="section-title">Des mots pour plus tard, pas des messages perdus.</h2>
+          <p class="section-lede">
+            Vous choisissez qui reçoit quoi, quand et dans quelles conditions. Les messages différés
+            restent scellés jusqu’à leur libération.
+          </p>
+
+          <ul class="timeline" aria-label="Les étapes d’un message différé">
+            <li>
+              <span class="timeline-number">01</span>
+              <span><strong>Écrire</strong><span>Un texte, une voix, une vidéo. Vous choisissez le format.</span></span>
+            </li>
+            <li>
+              <span class="timeline-number">02</span>
+              <span><strong>Sceller</strong><span>Le message est protégé et ne peut plus être modifié par erreur.</span></span>
+            </li>
+            <li>
+              <span class="timeline-number">03</span>
+              <span><strong>Vérifier</strong><span>Un décès est documenté, vérifié, puis confirmé par un contact de confiance.</span></span>
+            </li>
+            <li>
+              <span class="timeline-number">04</span>
+              <span><strong>Libérer</strong><span>Après 14 jours de grâce, le message arrive aux destinataires choisis.</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="transmission-cards">
+          <article class="transmission-card">
+            <h3>La livraison que vous choisissez</h3>
+            <p>
+              À une date précise, ou après votre décès. Le message reste scellé jusque-là. Vous
+              pouvez le modifier tant qu’il n’est pas libéré.
+            </p>
+          </article>
+          <article class="transmission-card">
+            <h3>Un cadre clair</h3>
+            <p>
+              Un décès est documenté, vérifié, puis confirmé. Une période de grâce de 14 jours
+              permet d’annuler ou de contester. Aucun message n’est libéré sur une simple
+              inactivité.
+            </p>
+          </article>
+          <article class="transmission-card transmission-card--accent">
+            <h3>Et si une famille ou une autorité a besoin d’un contenu ?</h3>
+            <p>
+              Un export exceptionnel est possible, sans qu’un administrateur le lise. Il est
+              encadré, tracé et notifié. Pour les messages différés, cet export n’est possible que
+              sur obligation légale, avec une validation juridique renforcée.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sage" id="continuite">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Continuité</p>
+            <h2 class="section-title">Une promesse qui ne dépend pas d’une seule entreprise.</h2>
+          </div>
+          <p class="section-lede">Nous avons prévu la suite, même si nous ne sommes plus là.</p>
+        </div>
+
+        <div class="continuity-grid">
+          <article class="continuity-card">
+            <h3>Le fonds de conservation</h3>
+            <p>
+              Nous nous engageons à verser 3 % de nos revenus nets à un fonds de dotation français
+              dédié. Le fonds sera gouverné par un comité à trois — la plateforme, un représentant
+              des familles, un expert indépendant — avec des décisions à deux voix sur trois.
+            </p>
+            <p>
+              Il financera la conservation, le chiffrement, les sauvegardes et les procédures de
+              libération. Un audit annuel indépendant sera publié.
+            </p>
+          </article>
+          <article class="continuity-card">
+            <h3>Le kit de continuité</h3>
+            <p>
+              Le kit sera détenu par l’avocat de la société, avec une copie en coffre bancaire. Sa
+              clé sera partagée entre les deux contacts de confiance, qui devront agir ensemble.
+            </p>
+            <p>
+              Après 90 jours d’indisponibilité et sur demande des deux contacts, appuyée par un
+              document officiel, l’avocat remettra le kit.
+            </p>
+          </article>
+        </div>
+
+        <div class="continuity-quote">
+          <p>Ce n’est pas une garantie éternelle. C’est une architecture conçue pour durer.</p>
+          <span class="phase-note">Engagements en cours de mise en œuvre</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pour-qui">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Pour qui</p>
+            <h2 class="section-title">Pour les familles qui veulent garder le lien.</h2>
+          </div>
+          <p class="section-lede">De la voix des grands-parents aux souvenirs des plus jeunes.</p>
+        </div>
+
+        <div class="audiences-grid">
+          {audiences.map((audience) => (
+            <article class="audience">
+              <h3>{audience.title}</h3>
+              <p>{audience.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sand" id="engagements">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Nos limites</p>
+            <h2 class="section-title">Ce que nous ne ferons jamais.</h2>
+          </div>
+          <p class="section-lede">
+            Six refus simples. Ils font partie du produit autant que les fonctionnalités.
+          </p>
+        </div>
+
+        <div class="engagements-grid">
+          {engagements.map((engagement) => (
+            <div class="engagement">
+              <Icon name="x" />
+              <span>{engagement}</span>
+            </div>
+          ))}
+        </div>
+
+        <p class="engagements-foot">
+          La distinction entre message différé et testament est expliquée dans la FAQ. La plateforme
+          ne crée aucun droit successoral et ne remplace pas un notaire.
+        </p>
+        <p class="engagements-quote">La confiance ne se décrète pas. Elle se prouve, et elle se limite.</p>
+      </div>
+    </section>
+
+    <section class="section" id="tarifs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Tarifs</p>
+            <h2 class="section-title">Un abonnement simple, pour une promesse durable.</h2>
+          </div>
+          <p class="section-lede">
+            Le gratuit permet de consulter. Le Premium permet de participer et de préparer la
+            transmission.
+          </p>
+        </div>
+
+        <p class="phase-note" style="margin-bottom: 1.5rem;">
+          Ouverture prévue en 2027 — aucune inscription n’est ouverte aujourd’hui.
+        </p>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <span class="price-label">Gratuit</span>
+            <h3>Consulter et recevoir</h3>
+            <p class="price">0 €</p>
+            <p class="price-for">Pour consulter et recevoir.</p>
+            <ul class="price-list">
+              <li>Voir les photos, vidéos et audios partagés.</li>
+              <li>Lire les messages et les histoires.</li>
+              <li>Consulter les albums et les timelines accessibles.</li>
+              <li>Recevoir les messages qui vous sont destinés.</li>
+            </ul>
+            <div class="price-cta">
+              <a class="button button--secondary" href={mailto}>Nous écrire</a>
+              <p class="price-note">Aucune publication, aucun envoi, aucun stockage personnel.</p>
+            </div>
+          </article>
+
+          <article class="price-card price-card--premium">
+            <span class="price-label">Premium</span>
+            <h3>Participer et transmettre</h3>
+            <p class="price">10 € <small>/ mois</small></p>
+            <p class="price-for">Engagement initial de 12 mois.</p>
+            <ul class="price-list">
+              <li>Tout ce que permet le compte gratuit.</li>
+              <li>Publier, commenter et réagir.</li>
+              <li>Créer des albums, des souvenirs et des histoires.</li>
+              <li>Préparer des messages différés.</li>
+              <li>250 Go inclus, dans le cadre d’un usage familial raisonnable.</li>
+              <li>Assistance IA incluse avec un quota d’usage raisonnable : transcription, recherche et résumé.</li>
+              <li>Contribuer au fonds de conservation.</li>
+            </ul>
+            <div class="price-cta">
+              <a class="button button--light" href={mailtoOpening}>Poser une question</a>
+              <p class="price-note">
+                Paiement sécurisé par Stripe à l’ouverture. Résiliation depuis votre compte. Les
+                proches invités consulteront gratuitement.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <p class="pricing-note">
+          <strong>Pourquoi 10 € ?</strong> Ce n’est pas seulement un accès à une application. C’est du
+          stockage, des sauvegardes, de la sécurité, de la maintenance, des audits, l’IA
+          auto-hébergée et un fonds dédié à la conservation des messages différés. Nous ne vendons
+          pas vos données. Nous ne diffusons pas de publicité. Votre abonnement finance la durée.
+        </p>
+        <p class="pricing-note">
+          Le tarif et l’engagement de 12 mois seront confirmés dans les CGV après revue juridique.
+          Aucun frais caché.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--sage" id="parcours">
+      <div class="container story">
+        <div>
+          <p class="eyebrow">Un exemple</p>
+          <h2 class="section-title">Une lettre pour plus tard.</h2>
+          <p class="section-lede">
+            Henri a 78 ans. Il enregistre une lettre audio pour Emma, sa petite-fille. Il ne veut pas
+            qu’elle l’écoute maintenant. Il choisit une date. Ou peut-être après sa mort, quand le
+            moment sera venu.
+          </p>
+          <p class="section-lede">
+            Le message reste scellé. Emma est prévenue. Les contacts de confiance veillent. Le jour
+            venu, elle reçoit un lien personnel et découvre la voix de son grand-père.
+          </p>
+          <p class="section-lede"><strong>Ce n’est pas un testament. C’est un mot pour la vie.</strong></p>
+          <p class="story-caption">Exemple de parcours. Famille fictive.</p>
+        </div>
+
+        <div class="story-card">
+          <p>
+            « Le jour où j’ai entendu sa voix, j’ai compris que ce n’était pas un fichier. C’était
+            lui. »
+          </p>
+          <p>
+            Emma, 24 ans — exemple fictif.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head" style="display: block;">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section-title">Questions fréquentes.</h2>
+          <p class="section-lede">
+            Les réponses aux questions les plus fréquentes sur le projet.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          {faqs.map((faq) => (
+            <details class="faq-item">
+              <summary>{faq.q}</summary>
+              {faq.a.map((paragraph) => <p>{paragraph}</p>)}
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section final-cta" id="contact">
+      <div class="container final-cta-inner">
+        <p class="eyebrow">Ouverture 2027</p>
+        <h2>Ouverture prévue en 2027.</h2>
+        <p>
+          En attendant, vous pouvez nous écrire. Dites-nous ce que vous aimeriez transmettre, ou
+          simplement ce que vous pensez de cette idée.
+        </p>
+        <div class="button-row">
+          <a class="button button--light" href={mailto}>Nous écrire</a>
+          <a class="button button--outline-light" href="#projet">Découvrir le projet</a>
+        </div>
+        <p class="note">
+          Aucune inscription, aucun formulaire, aucun cookie de mesure. Ce site ne collecte aucune
+          donnée personnelle.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#accueil">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#263F39"></rect>
+              <path d="M17 38c0-9.4 7.6-17 17-17 5.2 0 9.9 2.3 13.1 6" fill="none" stroke="#F7F4EE" stroke-width="4.5" stroke-linecap="round"></path>
+              <path d="M47 27c0 9.4-7.6 17-17 17-5.2 0-9.9-2.3-13.1-6" fill="none" stroke="#C47D62" stroke-width="4.5" stroke-linecap="round"></path>
+              <circle cx="32" cy="32" r="3.2" fill="#DCE5D9"></circle>
+            </svg>
+            <span>La vie qui bouscule<small>Mémoire familiale privée</small><span class="visually-hidden"> — retour à l’accueil</span></span>
+          </a>
+          <p>Les liens d’aujourd’hui. Les mots pour demain.</p>
+          <p>Un espace privé pour les souvenirs et les mots de votre famille.</p>
+        </div>
+
+        <div>
+          <h2 class="footer-title">Découvrir</h2>
+          <div class="footer-links">
+            <a href="#projet">Le projet</a>
+            <a href="#fonctionnement">Comment ça marche</a>
+            <a href="#confidentialite">Confidentialité</a>
+            <a href="#tarifs">Tarifs</a>
+            <a href="#faq">FAQ</a>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="footer-title">Confiance</h2>
+          <div class="footer-links">
+            <a href="#confidentialite">Nos engagements</a>
+            <a href="#transmission">Transmission</a>
+            <a href={`${base}accessibilite/`}>Accessibilité</a>
+            <a href="#faq">Export et droits</a>
+            <a href={mailto}>Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="footer-title">Légal</h2>
+          <div class="footer-links">
+            <a href={`${base}mentions-legales/`}>Mentions légales</a>
+            <a href={`${base}confidentialite/`}>Politique de confidentialité</a>
+            <a href={`${base}accessibilite/`}>Déclaration d’accessibilité</a>
+            <a href={`${base}confidentialite/#cookies`}>Cookies</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          © 2026 La vie qui bouscule. Projet en cours — ouverture prévue en 2027. Site vitrine
+          hébergé par GitHub Pages. Aucun cookie, aucun analytics.
+        </p>
+        <div class="footer-legal">
+          <a href={`${base}mentions-legales/`}>Mentions légales</a>
+          <a href={`${base}confidentialite/`}>Confidentialité</a>
+          <a href={`${base}accessibilite/`}>Accessibilité</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector<HTMLButtonElement>(".menu-button");
+    const navigation = document.querySelector<HTMLElement>("#navigation");
+
+    if (menuButton && navigation) {
+      const closeMenu = (returnFocus = false) => {
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Ouvrir le menu");
+        navigation.classList.remove("is-open");
+        document.body.classList.remove("menu-open");
+        if (returnFocus) menuButton.focus();
+      };
+
+      const openMenu = () => {
+        menuButton.setAttribute("aria-expanded", "true");
+        menuButton.setAttribute("aria-label", "Fermer le menu");
+        navigation.classList.add("is-open");
+        document.body.classList.add("menu-open");
+      };
+
+      menuButton.addEventListener("click", () => {
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        if (isOpen) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      });
+
+      navigation.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => closeMenu());
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+          closeMenu(true);
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 860 && menuButton.getAttribute("aria-expanded") === "true") {
+          closeMenu();
+        }
+      });
+    }
+  </script>
+</BaseLayout>
