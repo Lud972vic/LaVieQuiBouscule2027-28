@@ -30,6 +30,31 @@ const photos = [
       "https://unsplash.com/fr/photos/une-personne-assise-a-une-table-ecrivant-dans-un-cahier-a-cote-dune-bougie-allumee-SgsYqDtAzPI",
     usage: "Section « Transmission ».",
   },
+  {
+    title: "Lettrage ancien",
+    author: "Alessio Fiorentino",
+    authorUrl: "https://unsplash.com/fr/@fioreale",
+    sourceUrl:
+      "https://unsplash.com/fr/photos/a-close-up-of-a-handwriting-on-a-piece-of-paper-MiNq1Mjikfw",
+    usage: "Section « Un exemple ».",
+  },
+  {
+    title: "Photographies anciennes",
+    author: "Jonathan Borba",
+    authorUrl: "https://www.pexels.com/@jonathanborba/",
+    sourceUrl:
+      "https://www.pexels.com/photo/hand-holding-vintage-black-and-white-photographs-28941717/",
+    usage: "Collage de l’en-tête.",
+  },
+  {
+    title: "Tour Eiffel miniature",
+    author: "Ulrich Derboven",
+    authorUrl:
+      "https://unsplash.com/photos/photo-en-niveaux-de-gris-dune-personne-tenant-la-tour-eiffel-aQIAM4SEyJc",
+    sourceUrl:
+      "https://unsplash.com/photos/photo-en-niveaux-de-gris-dune-personne-tenant-la-tour-eiffel-aQIAM4SEyJc",
+    usage: "Collage de l’en-tête.",
+  },
 ] as const;
 ---
 
@@ -45,26 +70,31 @@ const photos = [
 
       <h2>Photographies d’illustration</h2>
       <p>
-        La vitrine utilise trois photographies provenant d’Unsplash. Elles sont auto-hébergées après
-        optimisation : aucune image n’est chargée depuis Unsplash lors de votre visite.
+        La vitrine utilise six photographies : cinq d’Unsplash et une de Pexels. Elles sont
+        auto-hébergées après optimisation : aucune image n’est chargée depuis ces sites lors de
+        votre visite.
       </p>
 
       {photos.map((photo) => (
         <article>
           <h3>{photo.title}</h3>
           <p>
-            Photographie de <a href={photo.authorUrl}>{photo.author}</a>, publiée sur
-            <a href={photo.sourceUrl}>Unsplash</a>. {photo.usage}
+            Photographie de <a href={photo.authorUrl}>{photo.author}</a>, publiée sur{" "}
+            <a href={photo.sourceUrl}>
+              {photo.sourceUrl.includes("pexels") ? "Pexels" : "Unsplash"}
+            </a>
+            . {photo.usage}
           </p>
         </article>
       ))}
 
-      <h2>Licence</h2>
+      <h2>Licences</h2>
       <p>
-        Les photographies sont utilisées sous la <a href="https://unsplash.com/fr/licence">licence
-        Unsplash</a>. Cette licence autorise une utilisation gratuite, y compris commerciale, sans
-        attribution obligatoire. Les auteurs sont néanmoins crédités ici et dans les légendes des
-        images.
+        Les photographies Unsplash sont utilisées sous la <a href="https://unsplash.com/fr/licence">licence
+        Unsplash</a>. Les photographies Pexels sont utilisées sous la
+        <a href="https://www.pexels.com/fr-fr/license/">licence Pexels</a>. Ces licences autorisent
+        une utilisation gratuite, y compris commerciale, sans attribution obligatoire. Les auteurs
+        sont néanmoins crédités ici et dans les infobulles des images.
       </p>
       <p>
         Les images retenues privilégient les mains, les objets et les archives, sans visage

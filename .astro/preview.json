@@ -1,14 +1,14 @@
 {
-	"pid": 6184,
+	"pid": 19512,
 	"port": 4321,
 	"url": "http://localhost:4321",
 	"urls": {
 		"local": [
-			"http://localhost:4321/"
+			"http://localhost:4321/LaVieQuiBouscule2027-28/"
 		],
 		"network": [],
 		"networkInterfaceNames": []
 	},
 	"background": false,
-	"startedAt": "2026-12-01T08:20:47.552Z"
+	"startedAt": "2026-12-01T09:07:55.207Z"
 }

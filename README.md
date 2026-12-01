@@ -1,5 +1,7 @@
 # Vitrine — La vie qui bouscule
 
+Lien de la vitrine : https://lud972vic.github.io/LaVieQuiBouscule2027-28
+
 Vitrine statique de pré-lancement, en français. Le projet est en cours et l’ouverture est prévue en 2027.
 
 ## Principes
@@ -7,7 +9,7 @@ Vitrine statique de pré-lancement, en français. Le projet est en cours et l’
 - Aucun compte, aucun formulaire, aucune liste d’attente.
 - Aucun analytics, aucun cookie de mesure, aucun traceur.
 - Aucune collecte de données personnelle.
-- Un seul lien de contact : `contact@laviequibouscule.fr`.
+- Un seul lien de contact à venir : `contact@laviequibouscule.fr`.
 - Les engagements non opérationnels sont formulés au futur.
 - L’exemple Henri / Emma est fictif et identifié comme tel.
 - Photographies d’illustration Unsplash, auto-hébergées, créditées et sans visage contemporain identifiable.
