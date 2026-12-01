@@ -1798,7 +1798,9 @@ body::after {
 .transmission-photo:hover .photo-credit,
 .transmission-photo:focus-within .photo-credit,
 .story-photo:hover .photo-credit,
-.story-photo:focus-within .photo-credit {
+.story-photo:focus-within .photo-credit,
+.collage-polaroid:hover .photo-credit,
+.collage-polaroid:focus-within .photo-credit {
   opacity: 1;
   transform: none;
   pointer-events: auto;
