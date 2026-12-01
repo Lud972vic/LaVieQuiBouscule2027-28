@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.26 — 1er décembre 2026
+
+**Documents :** `CHANGELOG.md`, `supabase/migrations/20261201000000_init_schema.sql`, `app/`
+**Modification :** démarrage de la Phase 1 — fondations (base de données + application Flutter).
+**Contenu :**
+- Schéma PostgreSQL initial (11 tables) : profiles, circles, circle_members, invitations, trusted_contacts (parts de kit 2-de-2), legacy_messages / legacy_recipients / legacy_cases / legacy_delivery_logs (modèle D-36 : date de remise obligatoire, mode « au décès », grâce 14 j, bouton « En vie »), notifications, audit_logs append-only. Row Level Security activé sur toutes les tables ; fonctions de permission `security definer` (circle_role, is_circle_member, shares_circle_with, is_legacy_message_author, is_released_message_recipient).
+- Trigger `handle_new_user` : création automatique du profil à l'inscription.
+- Application Flutter créée dans `app/` : Riverpod 3 + GoRouter + supabase_flutter ; design system reprenant les tokens de la vitrine (ivoire, vert #263F39, terracotta #C47D62, Fraunces/Inter) ; écrans de connexion et d'inscription branchés sur Supabase Auth ; routeur avec garde d'authentification.
+- Vérifications : `flutter analyze` propre, build web OK, test smoke OK, inscription + création de profil + lecture RLS testés sur la stack locale.
+**Statut :** en cours — Phase 1.
+**Prochaine étape :** finitions Phase 1 (tests RLS plus poussés, edge functions du kit de continuité), puis Phase 2 (familles : cercles, invitations, permissions).
+
+---
+
 ## Version 0.25 — 1er décembre 2026
 
 **Documents :** `DECISIONS.md`, `CHANGELOG.md`, `Fichier 06 — 05_MESSAGES_ET_TRANSMISSION.md.md`, `Fichier 11 — 10_ENVIRONNEMENT_TEST_ET_DONNEES_FICTIVES.md.md`, `Fichier 02 — 01_CAHIER_DES_CHARGES.md.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`, `landing/`, `Docs/AVANT_MISE_EN_PRODUCTION.md`
