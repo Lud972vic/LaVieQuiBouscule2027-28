@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -77,6 +78,13 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Center(
+          child: SvgPicture.asset(
+            'assets/illustrations/sign-up_qamz.svg',
+            height: 130,
+          ),
+        ),
+        const SizedBox(height: 16),
         Text('Rejoindre la famille',
             style: Theme.of(context).textTheme.headlineLarge),
         const SizedBox(height: 8),

@@ -9,8 +9,17 @@
 - Trigger `handle_new_user` : création automatique du profil à l'inscription.
 - Application Flutter créée dans `app/` : Riverpod 3 + GoRouter + supabase_flutter ; design system reprenant les tokens de la vitrine (ivoire, vert #263F39, terracotta #C47D62, Fraunces/Inter) ; écrans de connexion et d'inscription branchés sur Supabase Auth ; routeur avec garde d'authentification.
 - Vérifications : `flutter analyze` propre, build web OK, test smoke OK, inscription + création de profil + lecture RLS testés sur la stack locale.
-**Statut :** en cours — Phase 1.
-**Prochaine étape :** finitions Phase 1 (tests RLS plus poussés, edge functions du kit de continuité), puis Phase 2 (familles : cercles, invitations, permissions).
+- Phase 2 (familles) : migrations 002-004 — RPC `accept_invitation` / `decline_invitation` (security definer, validation e-mail + expiration), RPC `create_circle` atomique (contournement de la policy SELECT sur RETURNING), RPC `my_pending_invitations` (la RLS masque le cercle à l'invité). Écrans Flutter : profil (nom affiché), mes cercles (liste + création), détail cercle (membres + invitation owner/admin), invitations reçues (accepter/refuser). Flux complet testé en local : création → invitation → acceptation → membership.
+- Session de test UI en direct (soir du 1er décembre) :
+  - Correctif : section « Inviter un proche » invisible — le rôle n'est plus lu via un provider intermédiaire (`circleInfoProvider`) qui pouvait échouer silencieusement, mais directement dans la liste des membres (`isSelf`).
+  - Correctif : crash « BoxConstraints forces an infinite width » — `minimumSize: Size.fromHeight(52)` du thème imposait une largeur infinie aux boutons dans un `Row` ; bouton « Inviter » enveloppé dans `Flexible`.
+  - Rafraîchissement dynamique : providers famille passés en `autoDispose` (rechargement à chaque visite) + `RefreshIndicator` (tirer pour actualiser) sur « Mes cercles » et « Invitations ».
+  - Refonte de l'écran d'accueil : en-tête éditorial, titre serif, tuiles de menu arrondies aux couleurs de la vitrine, badge d'invitations.
+  - Illustrations vectorielles unDraw (licence libre, pas d'attribution) ajoutées dans `app/assets/illustrations/` et recolorées sur la palette du projet (vert/terracotta) ; `flutter_svg` ajouté ; visuels sur l'accueil, les états vides (cercles, invitations) et l'inscription.
+  - Test en conditions réelles : invitation envoyée par Ludovic à `aurore@local.fr` dans le cercle « FamilleFrMadinina ».
+  - Point d'attention : les illustrations ne se sont pas affichées chez le propriétaire lors du test — assets vérifiés dans le bundle et test widget OK ; cause probable : cache navigateur (à confirmer en navigation privée).
+**Statut :** en cours — Phase 2.
+**Prochaine étape :** purger les données de test locales (comptes ludovic@/aurore@/test-ui@local.fr, cercles, invitations) ; finitions Phase 1/2 (tests RLS avancés, Edge Functions du kit de continuité), puis Phase 3 (communication : messagerie, photos, audios, vidéos, notifications).
 
 ---
 
