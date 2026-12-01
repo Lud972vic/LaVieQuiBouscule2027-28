@@ -1181,7 +1181,14 @@ const faqs = [
           if (doneMessage) doneMessage.hidden = false;
         } catch {
           if (status) {
-            status.innerHTML = `L’envoi automatique a échoué. <a href="${contactForm.dataset.mailtoFallback}">Écrire directement par e-mail</a>.`;
+            status.textContent = "L’envoi automatique a échoué. ";
+            const fallbackLink = document.createElement("a");
+            const fallbackUrl = new URL(contactForm.dataset.mailtoFallback || "");
+            fallbackUrl.searchParams.set("body", `Message envoyé depuis la vitrine.\n\nAdresse de l'expéditeur : ${email}\n\n${message}`);
+            fallbackLink.href = fallbackUrl.toString();
+            fallbackLink.textContent = "Écrire directement par e-mail";
+            status.appendChild(fallbackLink);
+            status.append(".");
           }
           if (submitButton) submitButton.disabled = false;
         }
