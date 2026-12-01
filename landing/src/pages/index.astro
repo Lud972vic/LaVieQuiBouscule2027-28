@@ -1,7 +1,10 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
-import HeroVisual from "../components/HeroVisual.astro";
+import albumDeFamille from "../assets/images/album-de-famille.jpg";
+import mainsGenerations from "../assets/images/mains-generations.jpg";
+import lettreALaBougie from "../assets/images/lettre-a-la-bougie.jpg";
 import { CONTACT_EMAIL, CONTACT_MAILTO, CONTACT_MAILTO_2027 } from "../config";
 
 const base = import.meta.env.BASE_URL;
@@ -267,7 +270,23 @@ const faqs = [
         </div>
 
         <div class="hero-visual">
-          <HeroVisual />
+          <figure class="hero-photo">
+            <Image
+              src={albumDeFamille}
+              alt="Deux mains tiennent ouvert un album de photos de famille anciennes en noir et blanc."
+              widths={[480, 720, 960, 1200]}
+              sizes="(max-width: 860px) 92vw, 35rem"
+              format="webp"
+              quality={82}
+              loading="eager"
+              fetchpriority="high"
+            />
+            <span class="hero-badge" aria-hidden="true">2027</span>
+            <figcaption>
+              Photo d’illustration —
+              <a href={`${base}credits-photo/`}>Laura Fuhrman / Unsplash</a>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -312,6 +331,35 @@ const faqs = [
           <p>
             La vie qui bouscule est née d’une idée simple : ce qui compte le plus mérite un endroit
             à part, privé et durable.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sand" id="transmission-photo" aria-labelledby="transmission-photo-title">
+      <div class="container photo-feature">
+        <figure class="photo-feature-figure">
+          <Image
+            src={mainsGenerations}
+            alt="Une petite main repose sur la main ridée d’une personne âgée, en noir et blanc."
+            widths={[640, 960, 1280, 1600]}
+            sizes="(max-width: 860px) 92vw, 40rem"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            Photo d’illustration —
+            <a href={`${base}credits-photo/`}>Rod Long / Unsplash</a>
+          </figcaption>
+        </figure>
+        <div class="photo-feature-copy">
+          <p class="eyebrow">La transmission</p>
+          <h2 class="section-title" id="transmission-photo-title">Une mémoire se transmet aussi par les mains.</h2>
+          <p class="section-lede">
+            Avant d’être des fichiers, les souvenirs sont des gestes, des voix et des histoires. Un
+            endroit privé pour les garder, et les transmettre.
           </p>
         </div>
       </div>
@@ -448,6 +496,23 @@ const faqs = [
         </div>
 
         <div class="transmission-cards">
+          <figure class="transmission-photo">
+            <Image
+              src={lettreALaBougie}
+              alt="Une personne écrit à la main dans un carnet, éclairée par la flamme d’une bougie."
+              widths={[400, 600, 800, 1000]}
+              sizes="(max-width: 860px) 92vw, 34rem"
+              format="webp"
+              quality={82}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              Photo d’illustration —
+              <a href={`${base}credits-photo/`}>Daria Glakteeva / Unsplash</a>
+            </figcaption>
+          </figure>
+
           <article class="transmission-card">
             <h3>La livraison que vous choisissez</h3>
             <p>
@@ -756,6 +821,7 @@ const faqs = [
             <a href={`${base}mentions-legales/`}>Mentions légales</a>
             <a href={`${base}confidentialite/`}>Politique de confidentialité</a>
             <a href={`${base}accessibilite/`}>Déclaration d’accessibilité</a>
+            <a href={`${base}credits-photo/`}>Crédits photo</a>
             <a href={`${base}confidentialite/#cookies`}>Cookies</a>
           </div>
         </div>
@@ -770,6 +836,7 @@ const faqs = [
           <a href={`${base}mentions-legales/`}>Mentions légales</a>
           <a href={`${base}confidentialite/`}>Confidentialité</a>
           <a href={`${base}accessibilite/`}>Accessibilité</a>
+          <a href={`${base}credits-photo/`}>Crédits photo</a>
         </div>
       </div>
     </div>

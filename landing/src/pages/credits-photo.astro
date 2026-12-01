@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CONTACT_EMAIL } from "../config";
+
+const base = import.meta.env.BASE_URL;
+const email = CONTACT_EMAIL;
+
+const photos = [
+  {
+    title: "Album de famille ouvert",
+    author: "Laura Fuhrman",
+    authorUrl: "https://unsplash.com/fr/@lauracathleen",
+    sourceUrl:
+      "https://unsplash.com/fr/photos/personne-ouvrant-un-album-photo-affichant-des-photos-en-niveaux-de-gris-73OJLcahQHg",
+    usage: "En-tête de la page d’accueil.",
+  },
+  {
+    title: "Mains de générations",
+    author: "Rod Long",
+    authorUrl: "https://unsplash.com/fr/@rodlong",
+    sourceUrl:
+      "https://unsplash.com/fr/photos/une-femme-agee-tenant-la-main-dun-bebe-y0OAmd_COUM",
+    usage: "Section « La transmission ».",
+  },
+  {
+    title: "Lettre à la bougie",
+    author: "Daria Glakteeva",
+    authorUrl: "https://unsplash.com/fr/@olenichek",
+    sourceUrl:
+      "https://unsplash.com/fr/photos/une-personne-assise-a-une-table-ecrivant-dans-un-cahier-a-cote-dune-bougie-allumee-SgsYqDtAzPI",
+    usage: "Section « Transmission ».",
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Crédits photo — La vie qui bouscule"
+  description="Crédits et licences des photographies d’illustration utilisées sur la vitrine La vie qui bouscule."
+>
+  <main id="contenu" class="legal-page">
+    <div class="container legal-content">
+      <p class="eyebrow">Crédits</p>
+      <h1>Crédits photo</h1>
+      <p><strong>Dernière mise à jour :</strong> 1er décembre 2026.</p>
+
+      <h2>Photographies d’illustration</h2>
+      <p>
+        La vitrine utilise trois photographies provenant d’Unsplash. Elles sont auto-hébergées après
+        optimisation : aucune image n’est chargée depuis Unsplash lors de votre visite.
+      </p>
+
+      {photos.map((photo) => (
+        <article>
+          <h3>{photo.title}</h3>
+          <p>
+            Photographie de <a href={photo.authorUrl}>{photo.author}</a>, publiée sur
+            <a href={photo.sourceUrl}>Unsplash</a>. {photo.usage}
+          </p>
+        </article>
+      ))}
+
+      <h2>Licence</h2>
+      <p>
+        Les photographies sont utilisées sous la <a href="https://unsplash.com/fr/licence">licence
+        Unsplash</a>. Cette licence autorise une utilisation gratuite, y compris commerciale, sans
+        attribution obligatoire. Les auteurs sont néanmoins crédités ici et dans les légendes des
+        images.
+      </p>
+      <p>
+        Les images retenues privilégient les mains, les objets et les archives, sans visage
+        contemporain identifiable. Elles ne représentent ni des clients, ni des utilisateurs, ni des
+        témoignages. L’exemple Henri / Emma reste entièrement fictif.
+      </p>
+      <p>
+        Si vous êtes l’auteur d’une photographie ou une personne représentée et souhaitez une
+        modification ou un retrait, écrivez à <a href={`mailto:${email}`}>{email}</a>.
+      </p>
+
+      <p class="legal-back"><a class="text-link" href={base}>Retour à l’accueil</a></p>
+    </div>
+  </main>
+</BaseLayout>
