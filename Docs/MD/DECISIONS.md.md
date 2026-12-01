@@ -1,6 +1,6 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.21
+**Version :** 0.22
 **Date :** 1er décembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
@@ -50,6 +50,7 @@
 | D-31 | IA incluse dans Premium avec un quota d'usage raisonnable ; pas de facturation à l'usage au lancement | Validée |
 | D-32 | Landing page : Astro + Decap CMS, aucun analytics, GitHub Pages au pré-lancement puis migration européenne | Validée |
 | D-33 | Domaine principal : `laviequibouscule.fr` ; `.com` et `.eu` non réservés à ce stade | Validée — réservation à faire |
+| D-34 | Publication de la landing page suspendue jusqu'à la structure juridique et aux mentions légales | Validée |
 
 ---
 
@@ -797,6 +798,26 @@ Chaque phase est conditionnée à un test de qualité, à un plafond de coût et
 
 ---
 
+## D-34 — Publication suspendue jusqu'au cadre juridique
+
+**Contexte :** les choix éditoriaux, techniques et le domaine sont fixés, mais aucune structure juridique n'est encore définie. Les mentions légales, la politique de confidentialité et la collecte d'e-mails ne peuvent pas être publiées sans responsable de traitement identifié.
+
+**Décision :**
+
+1. La **publication de la landing page est repoussée** jusqu'à ce que la structure juridique soit choisie et les mentions légales complétées.
+2. **Aucune collecte d'e-mails, aucun formulaire et aucun déploiement public** avant cette étape.
+3. Les maquettes, le design et le code peuvent être préparés **en local**, sans mise en ligne.
+4. La page de pré-lancement ne sera publiée qu'après validation des mentions légales, de la politique de confidentialité et du sort des données de la liste d'attente.
+5. Le choix de la structure (société, particulier, autre) reste ouvert.
+
+**Justification :** ne pas collecter de données personnelles sans responsable de traitement clairement identifié et sans informations légales vérifiables.
+
+**Alternatives étudiées :** publier en tant que particulier avec une adresse de domiciliation ; créer la structure avant publication ; repousser la publication.
+
+**Statut :** validée. La date de publication dépend de la structure juridique.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.
@@ -812,3 +833,4 @@ Chaque phase est conditionnée à un test de qualité, à un plafond de coût et
 11. Landing page : brief et textes produits dans `LANDING_PAGE_BRIEF_ET_TEXTES.md` ; mentions légales et preuves de sécurité à valider.
 12. Hébergement européen de la landing page : Infomaniak ou o2switch, avant l'ouverture des comptes.
 13. Domaine : réserver `laviequibouscule.fr` et choisir le registrar.
+14. Structure juridique et responsable de traitement : décision nécessaire avant toute publication ou collecte d'e-mails (D-34).

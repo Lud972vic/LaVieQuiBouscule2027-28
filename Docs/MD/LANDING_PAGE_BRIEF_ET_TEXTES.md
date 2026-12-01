@@ -2,11 +2,11 @@
 
 **Projet :** La vie qui bouscule
 **Document :** brief de conception, de contenu et de discours public
-**Version :** 0.7
+**Version :** 0.8
 **Date :** 1er décembre 2026
-**Statut :** proposition à valider — phase de pré-lancement retenue, IA incluse avec quotas, direction artistique, choix techniques et domaine validés, aucun code produit
+**Statut :** proposition à valider — phase de pré-lancement retenue, choix éditoriaux, techniques et domaine validés, publication suspendue jusqu’au cadre juridique (D-34), aucun code produit
 **Périmètre :** page publique, site vitrine, centre de confiance, pages légales associées
-**Source de vérité :** `DECISIONS.md` version 0.21, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
+**Source de vérité :** `DECISIONS.md` version 0.22, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
 
 ---
 
@@ -1064,6 +1064,8 @@ Alternatives écartées : CMS headless (Sanity, Contentful, Strapi), plus riche 
 
 La landing page ne doit publier une affirmation de sécurité, de conservation ou de certification que si elle est **vraie, vérifiable et documentée** au moment de la publication.
 
+**Porte de publication (D-34) :** aucune mise en ligne, aucun formulaire et aucune collecte d’e-mails avant que la structure juridique soit choisie et les mentions légales complétées. Les maquettes et le code peuvent être préparés en local.
+
 ### 10.2 Registre des affirmations
 
 | Affirmation | Statut | Preuve requise avant publication |
@@ -1213,7 +1215,7 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 > Rappel : aucun code n’est lancé avant validation explicite.
 
 1. Valider ce brief : positionnement, ton, sections, textes.
-2. Valider les affirmations et les mentions légales avec un avocat.
+2. Choisir la structure juridique, puis valider les affirmations et les mentions légales avec un avocat.
 3. Configurer Astro, Decap CMS et GitHub Pages.
 4. Produire les assets : logo, photos, schémas, captures.
 5. Créer les maquettes desktop et mobile.
@@ -1221,7 +1223,7 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 7. Intégrer les formulaires et le SEO.
 8. Tester l’accessibilité, la performance et la compréhension.
 9. Relire les pages légales.
-10. Mettre en ligne la page de pré-lancement.
+10. Mettre en ligne la page de pré-lancement, une fois les mentions légales complètes.
 11. Préparer la migration vers un hébergeur européen.
 12. Ouvrir les comptes quand l’application est prête.
 
@@ -1231,6 +1233,7 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 
 - [ ] Positionnement validé.
 - [ ] Textes relus et approuvés.
+- [ ] Structure juridique définie et responsable de traitement identifié.
 - [ ] Affirmations de sécurité vérifiées.
 - [ ] Mentions légales complètes.
 - [ ] CGU, CGV, confidentialité, cookies publiées.
@@ -1285,9 +1288,9 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 | Direction artistique | Validé | Palette du design system, Fraunces + Inter, photos sous licence + exemple fictif. |
 | Technique | Validé | Astro + Decap CMS, aucun analytics, GitHub Pages au pré-lancement puis migration européenne (D-32). |
 | Domaine | Validé | `laviequibouscule.fr` (D-33), réservation à faire. |
-| Légal | À valider | Entité, CGU, CGV, confidentialité, preuves. |
+| Légal | Reporté | Publication suspendue jusqu’à la structure juridique et aux mentions légales (D-34). |
 
-**Prochaine étape :** réserver le domaine, valider les mentions légales, puis produire les maquettes desktop et mobile.
+**Prochaine étape :** produire les maquettes desktop et mobile et préparer le code en local ; reprendre la publication après décision sur la structure juridique.
 
 ---
 

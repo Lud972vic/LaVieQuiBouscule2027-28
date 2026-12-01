@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.23 — 1er décembre 2026
+
+**Documents :** `DECISIONS.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`
+**Modification :** publication suspendue jusqu'au cadre juridique.
+**Contenu :**
+- D-34 : aucune mise en ligne, aucun formulaire et aucune collecte d'e-mails avant le choix de la structure juridique et la validation des mentions légales.
+- Porte de publication ajoutée au cadre juridique du brief.
+- Ordre de développement, checklist et journal de validation mis à jour.
+- Maquettes et code possibles en local, sans déploiement.
+- Aucun code produit.
+**Statut :** brief en version 0.8, à valider.
+**Prochaine étape :** maquettes desktop et mobile, puis reprise de la publication après décision juridique.
+
+---
+
 ## Version 0.22 — 1er décembre 2026
 
 **Documents :** `DECISIONS.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`
