@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.22 — 1er décembre 2026
+
+**Documents :** `DECISIONS.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`
+**Modification :** domaine principal retenu.
+**Contenu :**
+- D-33 : `laviequibouscule.fr` comme domaine principal ; `.com` et `.eu` non réservés à ce stade.
+- URL canonique ajoutée au brief SEO.
+- Questions ouvertes, journal de validation et prochaines étapes mis à jour.
+- Aucun code produit.
+**Statut :** brief en version 0.7, à valider.
+**Prochaine étape :** réserver le domaine, valider les mentions légales, puis produire les maquettes.
+
+---
+
 ## Version 0.21 — 1er décembre 2026
 
 **Documents :** `DECISIONS.md`, `LANDING_PAGE_BRIEF_ET_TEXTES.md`

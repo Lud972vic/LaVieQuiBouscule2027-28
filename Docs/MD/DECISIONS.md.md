@@ -1,6 +1,6 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.20
+**Version :** 0.21
 **Date :** 1er décembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
@@ -49,6 +49,7 @@
 | D-30 | Première landing page en pré-lancement : liste d'attente, engagements opérationnels au futur, bandeau de transparence | Validée |
 | D-31 | IA incluse dans Premium avec un quota d'usage raisonnable ; pas de facturation à l'usage au lancement | Validée |
 | D-32 | Landing page : Astro + Decap CMS, aucun analytics, GitHub Pages au pré-lancement puis migration européenne | Validée |
+| D-33 | Domaine principal : `laviequibouscule.fr` ; `.com` et `.eu` non réservés à ce stade | Validée — réservation à faire |
 
 ---
 
@@ -777,6 +778,25 @@ Chaque phase est conditionnée à un test de qualité, à un plafond de coût et
 
 ---
 
+## D-33 — Nom de domaine principal
+
+**Contexte :** trois domaines étaient envisagés. Au 1er décembre 2026, `laviequibouscule.fr`, `.com` et `.eu` ne présentent pas d'enregistrement actif ; la disponibilité doit être confirmée au moment de la réservation.
+
+**Décision :**
+
+1. Domaine principal : **`laviequibouscule.fr`**.
+2. Il sert d'adresse canonique pour la landing page, le centre de confiance et les e-mails professionnels.
+3. Les `.com` et `.eu` ne sont pas réservés à ce stade. Ils pourront l'être plus tard en défense, avec redirection vers le `.fr`.
+4. La réservation et le choix du registrar restent à faire. o2switch est une option pour le domaine et les e-mails ; le site reste sur GitHub Pages au pré-lancement.
+
+**Justification :** lisibilité, confiance auprès d'un public familial français, cohérence avec la langue et le marché initial.
+
+**Alternatives étudiées :** `.com` ; `.eu` ; réservation des trois en défense.
+
+**Statut :** validée. Réservation non effectuée ; vérifier la disponibilité chez le registrar avant achat.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.
@@ -789,5 +809,6 @@ Chaque phase est conditionnée à un test de qualité, à un plafond de coût et
 8. Notifications : formulation, seuils d'escalade et gestion des SMS.
 9. Export et droit à l'image : formulaire, preuve d'identité et recours.
 10. Conception détaillée : modèle de données, RLS, parcours, tests.
-11. Landing page : brief et textes produits dans `LANDING_PAGE_BRIEF_ET_TEXTES.md` ; domaine, mentions légales et preuves de sécurité à valider.
+11. Landing page : brief et textes produits dans `LANDING_PAGE_BRIEF_ET_TEXTES.md` ; mentions légales et preuves de sécurité à valider.
 12. Hébergement européen de la landing page : Infomaniak ou o2switch, avant l'ouverture des comptes.
+13. Domaine : réserver `laviequibouscule.fr` et choisir le registrar.

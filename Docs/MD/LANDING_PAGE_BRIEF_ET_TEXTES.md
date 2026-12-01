@@ -2,11 +2,11 @@
 
 **Projet :** La vie qui bouscule
 **Document :** brief de conception, de contenu et de discours public
-**Version :** 0.6
+**Version :** 0.7
 **Date :** 1er décembre 2026
-**Statut :** proposition à valider — phase de pré-lancement retenue, IA incluse avec quotas, direction artistique et choix techniques validés, aucun code produit
+**Statut :** proposition à valider — phase de pré-lancement retenue, IA incluse avec quotas, direction artistique, choix techniques et domaine validés, aucun code produit
 **Périmètre :** page publique, site vitrine, centre de confiance, pages légales associées
-**Source de vérité :** `DECISIONS.md` version 0.20, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
+**Source de vérité :** `DECISIONS.md` version 0.21, `AUDIT_ARCHITECTURAL_V0.1.md`, cahier des charges, design system
 
 ---
 
@@ -801,6 +801,8 @@ Deuxième ligne :
 | FAQ | Questions fréquentes — La vie qui bouscule | Confidentialité, transmission, abonnement, export, mineurs, IA : les réponses claires aux questions des familles. |
 | Centre de confiance | Centre de confiance — La vie qui bouscule | Le modèle de sécurité, les accès, les sauvegardes, les audits et les limites de la plateforme. |
 
+**URL canonique :** `https://laviequibouscule.fr` (D-33).
+
 ### 7.2 Mots-clés
 
 **Cœur :**
@@ -983,6 +985,7 @@ Page dédiée, structurée comme une documentation transparente :
 - **Astro** en génération statique.
 - **Decap CMS** pour l’édition des contenus en Markdown.
 - **GitHub Pages** pour le pré-lancement, puis migration vers un hébergeur européen (Infomaniak ou o2switch) avant l’ouverture publique.
+- **Domaine principal :** `laviequibouscule.fr` (D-33), réservation à faire.
 - Backend applicatif Supabase Cloud UE, uniquement pour les formulaires et les comptes.
 - Aucune dépendance à Flutter Web pour la page publique.
 
@@ -1197,7 +1200,7 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 6. **Analytics** : tranché — aucun analytics pour le pré-lancement (D-32).
 7. **Photos** : tranché — photos sous licence avec autorisations, exemple fictif identifié.
 8. **Hébergement** : tranché — GitHub Pages au pré-lancement, migration européenne avant l’ouverture (D-32).
-9. **Nom de domaine** : ouvert.
+9. **Nom de domaine** : tranché — `laviequibouscule.fr` (D-33), réservation à faire.
 10. **Entité juridique** : nom, adresse, contact à publier.
 11. **Version anglaise** : au lancement ou plus tard ?
 12. **Preuves de sécurité** : quels audits seront disponibles avant publication ?
@@ -1281,10 +1284,10 @@ La landing page ne doit publier une affirmation de sécurité, de conservation o
 | FAQ | Validé | 18 questions alignées sur les décisions. |
 | Direction artistique | Validé | Palette du design system, Fraunces + Inter, photos sous licence + exemple fictif. |
 | Technique | Validé | Astro + Decap CMS, aucun analytics, GitHub Pages au pré-lancement puis migration européenne (D-32). |
-| Domaine | À valider | `laviequibouscule.fr`, `.com` ou `.eu`. |
+| Domaine | Validé | `laviequibouscule.fr` (D-33), réservation à faire. |
 | Légal | À valider | Entité, CGU, CGV, confidentialité, preuves. |
 
-**Prochaine étape :** choisir le domaine, valider les mentions légales, puis produire les maquettes desktop et mobile.
+**Prochaine étape :** réserver le domaine, valider les mentions légales, puis produire les maquettes desktop et mobile.
 
 ---
 
