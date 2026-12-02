@@ -1,0 +1,14 @@
+---
+interface Props {
+  number: string;
+  label: string;
+  tone?: "default" | "light";
+}
+
+const { number, label, tone = "default" } = Astro.props;
+---
+
+<p class:list={["chapter-tag", tone === "light" && "chapter-tag--light"]}>
+  <span aria-hidden="true">{number}</span>
+  {label}
+</p>

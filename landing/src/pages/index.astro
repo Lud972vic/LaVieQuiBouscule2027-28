@@ -2,6 +2,9 @@
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
+import Logo from "../components/Logo.astro";
+import Waveform from "../components/Waveform.astro";
+import ChapterLabel from "../components/ChapterLabel.astro";
 import albumDeFamille from "../assets/images/album-de-famille.webp";
 import mainsGenerations from "../assets/images/mains-generations.jpg";
 import lettrageAncien from "../assets/images/lettrage-ancien.webp";
@@ -9,7 +12,6 @@ import photoArchive from "../assets/images/photo-archive.webp";
 import danieFranco from "../assets/images/danie-franco-CeZypKDceQc-unsplash.jpg";
 import irshadPathan from "../assets/images/irshad-pathan-Vxa1lSuGOBE-unsplash.jpg";
 import tourEiffel from "../assets/images/tour-eiffel.webp";
-import bgMotionUrl from "../assets/vendor/bg-motion.js?url";
 import { CONTACT_EMAIL, CONTACT_MAILTO, CONTACT_MAILTO_2027, CONTACT_FORM_EMAIL } from "../config";
 
 const base = import.meta.env.BASE_URL;
@@ -19,66 +21,84 @@ const mailtoOpening = CONTACT_MAILTO_2027;
 const formEndpoint = `https://formsubmit.co/ajax/${CONTACT_FORM_EMAIL}`;
 const mailtoFormFallback = `mailto:${CONTACT_FORM_EMAIL}?subject=${encodeURIComponent("Message depuis la vitrine La vie qui bouscule")}`;
 
+const marqueeWords = ["Photos", "Voix", "Histoires", "Messages", "Racines", "Transmission"];
+
 const pillars = [
   {
     icon: "users",
     title: "Communiquer",
     text: "Des échanges simples, dans un cercle fermé. Pas de fil public. Pas d’algorithme. Pas d’inconnus.",
+    tag: "Cercle fermé",
+    tone: "cream",
   },
   {
     icon: "archive",
     title: "Conserver",
     text: "Photos, vidéos, audios et documents. Vos souvenirs restent organisés, exportables et sous votre contrôle.",
+    tag: "Sous votre contrôle",
+    tone: "sage",
   },
   {
     icon: "pen",
     title: "Raconter",
     text: "Albums, histoires et timeline. La mémoire familiale se construit au fil des années, à plusieurs.",
+    tag: "À plusieurs",
+    tone: "sand",
   },
   {
     icon: "send",
     title: "Transmettre",
     text: "Des messages scellés, remis un jour à ceux que vous aimez. Vous choisissez les destinataires, la date et les conditions.",
+    tag: "Scellé jusqu’au jour J",
+    tone: "dark",
   },
 ] as const;
 
 const steps = [
   {
+    icon: "users",
     title: "Créez votre cercle",
     text: "Invitez vos proches. Choisissez les rôles et les permissions. Chaque famille garde ses règles.",
   },
   {
+    icon: "archive",
     title: "Rassemblez vos souvenirs",
     text: "Déposez vos photos, vidéos, audios et récits. Chaque contributeur garde le contrôle de ce qu’il partage.",
   },
   {
+    icon: "pen",
     title: "Préparez vos mots",
     text: "Écrivez, enregistrez, choisissez les destinataires. Vous décidez ce qui doit être transmis, et quand.",
   },
   {
+    icon: "send",
     title: "Transmettez",
     text: "À la date choisie, ou après un décès documenté et 14 jours de grâce. Vos proches sont accompagnés, jamais laissés seuls.",
   },
-];
+] as const;
 
 const audiences = [
   {
+    icon: "heart",
     title: "Les grands-parents",
     text: "Une voix, une histoire, un message. Parler suffit. L’application fait le reste.",
   },
   {
+    icon: "home",
     title: "Les parents",
     text: "Organiser, transmettre, sans tout porter. Un espace commun pour les souvenirs et les mots.",
   },
   {
+    icon: "spark",
     title: "Les jeunes adultes",
     text: "Retrouver les souvenirs et recevoir les mots. Au bon moment, pas dans une notification oubliable.",
   },
   {
+    icon: "globe",
     title: "Les familles éloignées",
     text: "Un espace commun, où que l’on soit. Les liens ne dépendent plus de la distance.",
   },
-];
+] as const;
 
 const engagements = [
   "Vendre vos données.",
@@ -87,6 +107,82 @@ const engagements = [
   "Laisser un administrateur parcourir vos souvenirs.",
   "Libérer un message parce que vous ne vous êtes pas connecté.",
   "Promettre une sécurité absolue.",
+];
+
+const privacyCards = [
+  {
+    icon: "lock",
+    title: "Aucun accès quotidien",
+    text: "Les administrateurs ne disposent pas d’un écran pour parcourir vos photos, vidéos ou messages. Ils voient les métadonnées nécessaires au support, jamais le contenu.",
+  },
+  {
+    icon: "shield",
+    title: "Un export encadré, pas un droit de lecture",
+    text: "Si la loi ou une demande légitime l’exige, un contenu peut être exporté vers un destinataire vérifié : une famille ou une autorité. Trois approbations sur quatre, un traitement automatisé scellé, aucune lecture à l’écran, une alerte et un journal.",
+  },
+  {
+    icon: "clock",
+    title: "Des traces vérifiables",
+    text: "Chaque accès exceptionnel est journalisé, notifié lorsque la loi le permet, et revu par le",
+    abbr: true,
+  },
+] as const;
+
+const transmissionSteps = [
+  { number: "01", title: "Écrire", text: "Un texte, une voix, une vidéo. Vous choisissez le format." },
+  { number: "02", title: "Sceller", text: "Le message est protégé et ne peut plus être modifié par erreur." },
+  { number: "03", title: "Vérifier", text: "Un décès est documenté, vérifié, puis confirmé par un contact de confiance." },
+  { number: "04", title: "Libérer", text: "Après 14 jours de grâce, le message arrive aux destinataires choisis." },
+] as const;
+
+const transmissionCards = [
+  {
+    icon: "send",
+    title: "La livraison que vous choisissez",
+    text: "À une date précise, ou après votre décès. Le message reste scellé jusque-là. Vous pouvez le modifier tant qu’il n’est pas libéré.",
+    accent: false,
+  },
+  {
+    icon: "clock",
+    title: "Un cadre clair",
+    text: "Un décès est documenté, vérifié, puis confirmé. Une période de grâce de 14 jours permet d’annuler ou de contester. Aucun message n’est libéré sur une simple inactivité.",
+    accent: false,
+  },
+  {
+    icon: "shield",
+    title: "Et si une famille ou une autorité a besoin d’un contenu ?",
+    text: "Un export exceptionnel est possible, sans qu’un administrateur le lise. Il est encadré, tracé et notifié. Pour les messages différés, cet export n’est possible que sur obligation légale, avec une validation juridique renforcée.",
+    accent: true,
+  },
+] as const;
+
+const testimonials = [
+  {
+    photo: danieFranco,
+    alt: "Gros plan sur les mains d’une personne âgée.",
+    credit: "Danie Franco / Unsplash",
+    creditUrl: "https://unsplash.com/@dani_franco",
+    quote: [
+      "Un jour, pendant mes congés d’été, je suis partie en Martinique chez ma grand-mère. Elle me dit : « Je voudrais laisser un message vidéo à mes enfants, si je pars demain. » « Oui mamie. »",
+      "Ma grand-mère est partie à 99 ans et 6 mois. Le message avait été filmé quasiment 15 ans plus tôt. Quelques années plus tard, elle a eu un AVC qui lui a pris la parole — elle ne pouvait plus nous parler.",
+      "Quand la vidéo est arrivée, toute la famille a été surprise. Nous revoyions notre maman parler, nous regarder, comme si le temps s’était arrêté. Elle qui ne pouvait plus nous adresser un mot. Mon petit-fils Ludovic a délivré ce message, gardé au chaud pendant 15 ans.",
+      "On repousse toujours à plus tard. Mais plus tard, c’est trop tard. En 15 ans, j’aurais pu partir aussi, avec un accident de la vie.",
+    ],
+    name: "Ludovic",
+    role: "petit-fils de Julie E., grand-mère.",
+  },
+  {
+    photo: irshadPathan,
+    alt: "Chambre d’hôpital avec un lit réglable.",
+    credit: "Irshad Pathan / Unsplash",
+    creditUrl: "https://unsplash.com/fr/@alrighthospital",
+    quote: [
+      "À une tante partie trop tôt, à 67 ans — malade, fatiguée, par un cancer qui ne lui laissait aucun répit. Elle m’a délivré un message plusieurs semaines avant, oralement, au téléphone : « Garde un œil sur ma seule fille, tu la connais, elle est difficile. » Message délivré en larmes.",
+      "Hélas, à quelques jours de son anniversaire — le 20 novembre 2026 — elle nous a quittés sur son lit d’hôpital. Je pense qu’elle aurait voulu laisser un message à sa famille et à son mari.",
+    ],
+    name: "Ludovic",
+    role: "neveu.",
+  },
 ];
 
 const faqs = [
@@ -209,24 +305,18 @@ const faqs = [
   title="La vie qui bouscule — L’espace privé des souvenirs de famille"
   description="Un espace familial privé pour réunir photos, voix, histoires et messages différés. Projet en cours, ouverture prévue en 2027/28. Sans publicité, sans revente de données."
 >
+  <div class="page-progress" aria-hidden="true"><span id="page-progress-bar"></span></div>
+
   <div class="announcement">
-    <strong>Projet en cours.</strong> Ouverture prévue en 2027/28. Aucune inscription n’est ouverte aujourd’hui.
+    <span class="live-dot" aria-hidden="true"></span>
+    <strong>Projet en cours.</strong>
+    <span>Ouverture prévue en 2027/28. Aucune inscription n’est ouverte aujourd’hui.</span>
   </div>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#accueil">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" rx="16" fill="#263F39"></rect>
-          <path d="M17 38c0-9.4 7.6-17 17-17 5.2 0 9.9 2.3 13.1 6" fill="none" stroke="#F7F4EE" stroke-width="4.5" stroke-linecap="round"></path>
-          <path d="M47 27c0 9.4-7.6 17-17 17-5.2 0-9.9-2.3-13.1-6" fill="none" stroke="#C47D62" stroke-width="4.5" stroke-linecap="round"></path>
-          <circle cx="32" cy="32" r="3.2" fill="#DCE5D9"></circle>
-        </svg>
-        <span>
-          La vie qui bouscule
-          <small>Mémoire familiale privée</small>
-          <span class="visually-hidden"> — retour à l’accueil</span>
-        </span>
+      <a class="brand" href="#accueil" aria-label="La vie qui bouscule — retour à l’accueil">
+        <Logo />
       </a>
 
       <nav class="site-nav" id="navigation" aria-label="Navigation principale">
@@ -237,10 +327,11 @@ const faqs = [
           <li><a href="#tarifs">Tarifs</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
+        <a class="button button--primary nav-cta" href={mailto}>Nous écrire</a>
       </nav>
 
       <div class="header-actions">
-        <a class="button button--primary" href={mailto}>Nous écrire</a>
+        <a class="button button--primary button--compact" href={mailto}>Nous écrire</a>
         <button
           class="menu-button"
           type="button"
@@ -257,165 +348,258 @@ const faqs = [
 
   <main id="contenu">
     <section class="hero" id="accueil">
-      <div
-        class="particles-bg"
-        id="particles-js"
-        data-src={bgMotionUrl}
-        aria-hidden="true"
-      ></div>
-      <div class="container hero-editorial">
-        <div class="hero-intro">
-          <p class="eyebrow">Les liens d’aujourd’hui. Les mots pour demain.</p>
+      <div class="hero-aurora" aria-hidden="true">
+        <span class="hero-orb hero-orb--peach"></span>
+        <span class="hero-orb hero-orb--sage"></span>
+        <span class="hero-orb hero-orb--gold"></span>
+        <span class="hero-grain"></span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">
+            <span class="live-dot" aria-hidden="true"></span>
+            Projet en cours <span class="hero-kicker__sep" aria-hidden="true">·</span> Ouverture 2027/28
+          </p>
+
           <h1 class="hero-title">
-            <span class="w" style="--i:0">L’espace</span>{" "}
-            <span class="w" style="--i:1">privé</span>{" "}
-            <span class="w" style="--i:2">des</span>{" "}
-            <span class="w" style="--i:3"><em>souvenirs</em></span>{" "}
-            <span class="w" style="--i:4">de</span>{" "}
-            <span class="w" style="--i:5">famille.</span>
+            <span class="hero-line">
+              <span class="hero-word" style="--i:0">L’espace</span>
+              <span class="hero-word" style="--i:1">privé</span>
+            </span>
+            <span class="hero-line">
+              <span class="hero-word" style="--i:2">des</span>
+              <span class="hero-word hero-word--accent" style="--i:3"><em>souvenirs</em></span>
+            </span>
+            <span class="hero-line">
+              <span class="hero-word" style="--i:4">de</span>
+              <span class="hero-word" style="--i:5">famille.</span>
+            </span>
           </h1>
-          <p class="hero-subtitle">
+
+          <p class="hero-lede">
             Réunissez les photos, les voix, les histoires et les messages de votre famille dans un
             espace privé, pensé pour durer et pour être transmis.
           </p>
-          <div class="button-row hero-actions">
-            <a class="button button--primary" href="#projet">Découvrir le projet</a>
+
+          <div class="hero-actions button-row">
+            <a class="button button--primary button--large" href="#projet">Découvrir le projet</a>
             <a class="text-link" href={mailto}>Nous écrire</a>
           </div>
+
           <p class="hero-note">
             Ouverture prévue en 2027/28. Gratuit pour consulter, Premium pour participer. Sans
             publicité.
           </p>
         </div>
 
-        <div class="hero-collage">
-          <figure class="collage-polaroid collage-polaroid--left">
-            <Image
-              src={photoArchive}
-              alt="Une main tend des photographies anciennes en noir et blanc."
-              widths={[480, 800]}
-              sizes="(max-width: 860px) 34vw, 28rem"
-              format="webp"
-              quality={82}
-              loading="eager"
-              decoding="async"
-            />
-            <figcaption class="photo-credit">
-              Photo d’illustration —{" "}
-              <a href={`${base}credits-photo/`}>Jonathan Borba / Pexels</a>
-            </figcaption>
-          </figure>
+        <div
+          class="hero-stage"
+          data-tilt
+          role="group"
+          aria-label="Collage de souvenirs de famille : album photo, photographies anciennes, tour Eiffel miniature, message vocal scellé et sceau d’ouverture 2027/28."
+        >
+          <div class="stage-panel">
+            <span class="stage-grid" aria-hidden="true"></span>
+            <span class="stage-label">Mémoire familiale privée</span>
+            <span class="stage-ring stage-ring--one" aria-hidden="true"></span>
+            <span class="stage-ring stage-ring--two" aria-hidden="true"></span>
 
-          <div class="collage-main-wrap">
-            <figure class="hero-photo">
+            <figure class="hero-card hero-card--main">
               <Image
                 src={albumDeFamille}
-                alt="Deux mains tiennent ouvert un album de photos de famille anciennes en noir et blanc."
+                alt=""
                 widths={[480, 720, 960, 1200]}
-                sizes="(max-width: 860px) 90vw, 36rem"
+                sizes="(max-width: 980px) 70vw, 30vw"
                 format="webp"
-                quality={82}
+                quality={84}
                 loading="eager"
                 fetchpriority="high"
               />
-              <span class="hero-badge" aria-hidden="true">2027/28</span>
               <figcaption class="photo-credit">
-                Photo d’illustration —{" "}
-                <a href={`${base}credits-photo/`}>Laura Fuhrman / Unsplash</a>
+                Photo d’illustration — <a href={`${base}credits-photo/`}>Laura Fuhrman / Unsplash</a>
               </figcaption>
             </figure>
+
+            <figure class="hero-card hero-card--left">
+              <Image
+                src={photoArchive}
+                alt=""
+                widths={[320, 480, 640]}
+                sizes="(max-width: 980px) 34vw, 16vw"
+                format="webp"
+                quality={82}
+                loading="eager"
+                decoding="async"
+              />
+              <figcaption class="photo-credit">
+                Photo d’illustration — <a href={`${base}credits-photo/`}>Jonathan Borba / Pexels</a>
+              </figcaption>
+            </figure>
+
+            <figure class="hero-card hero-card--right">
+              <Image
+                src={tourEiffel}
+                alt=""
+                widths={[320, 480, 640]}
+                sizes="(max-width: 980px) 32vw, 15vw"
+                format="webp"
+                quality={82}
+                loading="eager"
+                decoding="async"
+              />
+              <figcaption class="photo-credit">
+                Photo d’illustration — <a href={`${base}credits-photo/`}>Ulrich Derboven / Unsplash</a>
+              </figcaption>
+            </figure>
+
+            <div class="voice-note">
+              <span class="voice-note__icon"><Icon name="mic" /></span>
+              <span class="voice-note__copy">
+                <strong>Un mot pour Emma</strong>
+                <small>Message scellé</small>
+              </span>
+              <Waveform bars={11} class="waveform--small" />
+            </div>
+
+            <div class="hero-seal">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <defs>
+                  <path id="seal-path" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"></path>
+                </defs>
+                <text>
+                  <textPath href="#seal-path">LA VIE QUI BOUSCULE · OUVERTURE 2027/28 · </textPath>
+                </text>
+              </svg>
+              <span>2027<br />28</span>
+            </div>
           </div>
+        </div>
 
-          <figure class="collage-polaroid collage-polaroid--right">
-            <Image
-              src={tourEiffel}
-              alt="Une personne tient une miniature de la tour Eiffel."
-              widths={[480, 800]}
-              sizes="(max-width: 860px) 34vw, 28rem"
-              format="webp"
-              quality={82}
-              loading="eager"
-              decoding="async"
-            />
-            <figcaption class="photo-credit">
-              Photo d’illustration —{" "}
-              <a href={`${base}credits-photo/`}>Ulrich Derboven / Unsplash</a>
-            </figcaption>
-          </figure>
+        <a class="hero-credits" href={`${base}credits-photo/`}>Photos d’illustration — voir les crédits</a>
+      </div>
+
+      <div class="container hero-foot">
+        <a class="scroll-cue" href="#projet">
+          <span class="scroll-cue__line" aria-hidden="true"></span>
+          Faites défiler
+        </a>
+        <p>Un espace à part, pour ce qui compte le plus.</p>
+      </div>
+    </section>
+
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon__track">
+        {Array.from({ length: 2 }).map(() => (
+          <div class="ribbon__group">
+            {marqueeWords.map((word) => (
+              <span class="ribbon__word">{word}<i>✦</i></span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <section class="promises" aria-label="Nos engagements de conception">
+      <div class="container promises-grid">
+        <div class="promise">
+          <span class="promise-icon"><Icon name="heart" /></span>
+          <span><strong>Sans publicité.</strong><small>Jamais de bannière, jamais de tracking.</small></span>
+        </div>
+        <div class="promise">
+          <span class="promise-icon"><Icon name="shield" /></span>
+          <span><strong>Sans revente de données.</strong><small>Vos souvenirs ne sont pas un produit.</small></span>
+        </div>
+        <div class="promise">
+          <span class="promise-icon"><Icon name="spark" /></span>
+          <span><strong>Sans IA sur vos contenus.</strong><small>Aucun entraînement sans votre accord.</small></span>
+        </div>
+        <div class="promise">
+          <span class="promise-icon"><Icon name="leaf" /></span>
+          <span><strong>Hébergement européen prévu.</strong><small>Pour l’application, à l’ouverture.</small></span>
         </div>
       </div>
     </section>
 
-    <section class="trust-band" aria-label="Nos engagements de conception">
-      <div class="container trust-grid">
-        <div class="trust-item">
-          <Icon name="heart" />
-          <span>Sans publicité.</span>
-        </div>
-        <div class="trust-item">
-          <Icon name="shield" />
-          <span>Sans revente de données.</span>
-        </div>
-        <div class="trust-item">
-          <Icon name="spark" />
-          <span>Sans entraînement IA sur vos contenus.</span>
-        </div>
-        <div class="trust-item">
-          <Icon name="leaf" />
-          <span>Hébergement européen prévu pour l’application.</span>
-        </div>
-      </div>
-    </section>
+    <section class="section constat-section" id="projet">
+      <div class="container constat">
+        <div class="constat-intro" data-reveal>
+          <ChapterLabel number="01" label="Le constat" />
+          <h2 class="display">Nos souvenirs sont partout. <em>Et parfois nulle part.</em></h2>
 
-    <section class="section" id="projet">
-      <div class="container constat-grid">
-        <div>
-          <p class="eyebrow">Le constat</p>
-          <h2 class="section-title">Nos souvenirs sont partout. Et parfois nulle part.</h2>
+          <div class="memory-chips" aria-hidden="true">
+            <span class="memory-chip memory-chip--a">
+              <Icon name="image" />
+              <span>Photos<small>dans un téléphone</small></span>
+            </span>
+            <span class="memory-chip memory-chip--b">
+              <Icon name="mic" />
+              <span>Voix<small>jamais enregistrées</small></span>
+            </span>
+            <span class="memory-chip memory-chip--c">
+              <Icon name="pen" />
+              <span>Histoires<small>jamais racontées</small></span>
+            </span>
+          </div>
         </div>
-        <div class="constat-copy">
+
+        <div class="constat-body">
           <ul class="questions">
-            <li>Combien de photos de famille dorment dans un téléphone ?</li>
-            <li>Combien d’histoires n’ont jamais été racontées ?</li>
-            <li>Combien de voix n’ont jamais été enregistrées ?</li>
+            <li data-reveal>
+              <span class="question-index">01</span>
+              <span>Combien de photos de famille dorment dans un téléphone ?</span>
+            </li>
+            <li data-reveal>
+              <span class="question-index">02</span>
+              <span>Combien d’histoires n’ont jamais été racontées ?</span>
+            </li>
+            <li data-reveal>
+              <span class="question-index">03</span>
+              <span>Combien de voix n’ont jamais été enregistrées ?</span>
+            </li>
           </ul>
-          <p>
-            Nos souvenirs sont dispersés entre les applications, les clouds et les appareils. Un
-            jour, un compte ferme, un téléphone casse, une mémoire s’efface.
-          </p>
-          <p>
-            La vie qui bouscule est née d’une idée simple : ce qui compte le plus mérite un endroit
-            à part, privé et durable.
-          </p>
+
+          <div class="constat-copy" data-reveal>
+            <p>
+              Nos souvenirs sont dispersés entre les applications, les clouds et les appareils. Un
+              jour, un compte ferme, un téléphone casse, une mémoire s’efface.
+            </p>
+            <p>
+              La vie qui bouscule est née d’une idée simple : ce qui compte le plus mérite un endroit
+              à part, privé et durable.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section section--sand" id="transmission-photo" aria-labelledby="transmission-photo-title">
-      <div class="container photo-feature">
-        <figure class="photo-feature-figure">
+      <div class="container feature">
+        <figure class="feature-figure" data-reveal>
           <Image
             src={mainsGenerations}
             alt="Une petite main repose sur la main ridée d’une personne âgée, en noir et blanc."
             widths={[640, 960, 1280, 1600]}
-            sizes="(max-width: 860px) 92vw, 40rem"
+            sizes="(max-width: 980px) 92vw, 46vw"
             format="webp"
-            quality={82}
+            quality={84}
             loading="lazy"
             decoding="async"
           />
+          <span class="feature-sticker" aria-hidden="true">La transmission</span>
           <figcaption class="photo-credit">
-            Photo d’illustration —{" "}
-            <a href={`${base}credits-photo/`}>Rod Long / Unsplash</a>
+            Photo d’illustration — <a href={`${base}credits-photo/`}>Rod Long / Unsplash</a>
           </figcaption>
         </figure>
-        <div class="photo-feature-copy">
-          <p class="eyebrow">La transmission</p>
-          <h2 class="section-title" id="transmission-photo-title">Une mémoire se transmet aussi par les mains.</h2>
-          <p class="section-lede">
+
+        <div class="feature-copy" data-reveal>
+          <ChapterLabel number="02" label="La transmission" />
+          <h2 class="display" id="transmission-photo-title">Une mémoire se transmet aussi par les mains.</h2>
+          <p class="lede">
             Avant d’être des fichiers, les souvenirs sont des gestes, des voix et des histoires. Un
             endroit privé pour les garder, et les transmettre.
           </p>
+          <p class="feature-signature">Ce qui reste, souvent, c’est ce qui a été partagé.</p>
         </div>
       </div>
     </section>
@@ -423,47 +607,64 @@ const faqs = [
     <section class="section section--sage" id="reponse">
       <div class="container">
         <div class="section-head">
-          <div>
-            <p class="eyebrow">La réponse</p>
-            <h2 class="section-title">Un espace à part, pour ce qui compte le plus.</h2>
+          <div data-reveal>
+            <ChapterLabel number="03" label="La réponse" />
+            <h2 class="display">Un espace à part, pour ce qui compte le plus.</h2>
           </div>
-          <p class="section-lede">
+          <p class="lede" data-reveal>
             Ni réseau social, ni simple cloud. Un espace familial privé qui réunit vos liens, vos
             souvenirs et vos mots.
           </p>
         </div>
 
-        <div class="pillars-grid">
+        <div class="bento">
           {pillars.map((pillar, index) => (
-            <article class="pillar">
-              <span class="pillar-number">{String(index + 1).padStart(2, "0")}</span>
-              <Icon name={pillar.icon} class="pillar-icon" />
+            <article
+              class:list={[
+                "bento-card",
+                `bento-card--${index + 1}`,
+                pillar.tone === "dark" && "bento-card--dark",
+              ]}
+              data-spotlight
+              data-reveal
+            >
+              <span class="bento-index" aria-hidden="true">0{index + 1}</span>
+              <span class="bento-icon"><Icon name={pillar.icon} /></span>
               <h3>{pillar.title}</h3>
               <p>{pillar.text}</p>
+              <span class="bento-tag">{pillar.tag}</span>
+              <Icon name={pillar.icon} class="bento-watermark" />
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="section section--green" id="fonctionnement">
+    <section class="section section--forest" id="fonctionnement">
+      <div class="steps-glow" aria-hidden="true"></div>
       <div class="container">
-        <p class="eyebrow">Comment ça marche</p>
-        <h2 class="section-title section-title--wide">
-          Quatre étapes, sans technique et sans engagement caché.
-        </h2>
-
-        <div class="steps-grid" style="margin-top: 3rem;">
-          {steps.map((step, index) => (
-            <article class="step">
-              <span class="step-number">{String(index + 1).padStart(2, "0")}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </article>
-          ))}
+        <div class="section-head section-head--light">
+          <div data-reveal>
+            <ChapterLabel number="04" label="Comment ça marche" tone="light" />
+            <h2 class="display display--light">Quatre étapes, sans technique et sans engagement caché.</h2>
+          </div>
+          <p class="lede lede--light" data-reveal>
+            Un parcours pensé pour les familles. Pas pour les algorithmes.
+          </p>
         </div>
 
-        <div class="how-cta">
+        <ol class="steps">
+          {steps.map((step, index) => (
+            <li class="step" data-reveal>
+              <span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <span class="step-icon"><Icon name={step.icon} /></span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="steps-cta" data-reveal>
           <p>
             Une plateforme conçue pour les familles, pas pour les algorithmes. Vous gardez la main
             sur ce qui est partagé, et avec qui.
@@ -473,44 +674,50 @@ const faqs = [
       </div>
     </section>
 
-    <section class="section" id="confidentialite">
-      <div class="container privacy-grid">
-        <div>
-          <p class="eyebrow">Confidentialité</p>
-          <h2 class="section-title">Vos souvenirs restent privés.</h2>
-          <p class="section-lede">
+    <section class="section privacy-section" id="confidentialite">
+      <div class="container privacy">
+        <div class="privacy-intro" data-reveal>
+          <ChapterLabel number="05" label="Confidentialité" />
+          <h2 class="display">Vos souvenirs restent privés.</h2>
+          <p class="lede">
             Pas de fil public. Pas d’accès administrateur pour parcourir vos contenus. Des règles
             claires, vérifiables, et des limites assumées.
           </p>
+
           <blockquote class="privacy-quote">
+            <span aria-hidden="true">“</span>
             Un administrateur peut faire fournir un contenu. Il ne peut pas le regarder.
           </blockquote>
+
+          <div class="privacy-stamp" aria-hidden="true">
+            <span class="privacy-stamp__ring"></span>
+            <span class="privacy-stamp__ring privacy-stamp__ring--inner"></span>
+            <Icon name="lock" />
+            <small>Accès quotidien<br />inexistant</small>
+          </div>
         </div>
 
         <div class="privacy-cards">
-          <article class="privacy-card">
-            <h3>Aucun accès quotidien</h3>
-            <p>
-              Les administrateurs ne disposent pas d’un écran pour parcourir vos photos, vidéos ou
-              messages. Ils voient les métadonnées nécessaires au support, jamais le contenu.
-            </p>
-          </article>
-          <article class="privacy-card">
-            <h3>Un export encadré, pas un droit de lecture</h3>
-            <p>
-              Si la loi ou une demande légitime l’exige, un contenu peut être exporté vers un
-              destinataire vérifié : une famille ou une autorité. Trois approbations sur quatre, un
-              traitement automatisé scellé, aucune lecture à l’écran, une alerte et un journal.
-            </p>
-          </article>
-          <article class="privacy-card">
-            <h3>Des traces vérifiables</h3>
-            <p>
-              Chaque accès exceptionnel est journalisé, notifié lorsque la loi le permet, et revu
-              par le <abbr title="Délégué à la protection des données — la personne qui veille au respect du RGPD">DPO</abbr>.
-            </p>
-          </article>
-          <div class="privacy-note">
+          {privacyCards.map((card, index) => (
+            <article class="privacy-card" data-reveal>
+              <span class="privacy-card__icon"><Icon name={card.icon} /></span>
+              <div>
+                <span class="privacy-card__index" aria-hidden="true">0{index + 1}</span>
+                <h3>{card.title}</h3>
+                <p>
+                  {card.text}
+                  {card.abbr && (
+                    <>
+                      {" "}
+                      <abbr title="Délégué à la protection des données — la personne qui veille au respect du RGPD">DPO</abbr>.
+                    </>
+                  )}
+                </p>
+              </div>
+            </article>
+          ))}
+
+          <div class="privacy-note" data-reveal>
             <strong>Ce que nous ne promettons pas : une sécurité magique.</strong> La plateforme
             détiendra une part du coffre de libération. La garantie est technique et procédurale :
             quorum, séparation des rôles, journal, alerte et audit. Les détails et les limites
@@ -520,83 +727,111 @@ const faqs = [
       </div>
     </section>
 
-    <section class="section section--sand" id="transmission">
-      <div class="container transmission-grid">
-        <div>
-          <p class="eyebrow">Transmission</p>
-          <h2 class="section-title">Des mots pour plus tard, pas des messages perdus.</h2>
-          <p class="section-lede">
+    <section class="section section--sand transmission-section" id="transmission">
+      <div class="container transmit">
+        <div class="transmit-copy" data-reveal>
+          <ChapterLabel number="06" label="Transmission" />
+          <h2 class="display">Des mots pour plus tard, <em>pas des messages perdus.</em></h2>
+          <p class="lede">
             Vous choisissez qui reçoit quoi, quand et dans quelles conditions. Les messages différés
             restent scellés jusqu’à leur libération.
           </p>
 
-          <ul class="timeline" aria-label="Les étapes d’un message différé">
-            <li>
-              <span class="timeline-number">01</span>
-              <span><strong>Écrire</strong><span>Un texte, une voix, une vidéo. Vous choisissez le format.</span></span>
-            </li>
-            <li>
-              <span class="timeline-number">02</span>
-              <span><strong>Sceller</strong><span>Le message est protégé et ne peut plus être modifié par erreur.</span></span>
-            </li>
-            <li>
-              <span class="timeline-number">03</span>
-              <span><strong>Vérifier</strong><span>Un décès est documenté, vérifié, puis confirmé par un contact de confiance.</span></span>
-            </li>
-            <li>
-              <span class="timeline-number">04</span>
-              <span><strong>Libérer</strong><span>Après 14 jours de grâce, le message arrive aux destinataires choisis.</span></span>
-            </li>
-          </ul>
+          <ol class="timeline" aria-label="Les étapes d’un message différé">
+            {transmissionSteps.map((step) => (
+              <li>
+                <span class="timeline-number">{step.number}</span>
+                <span>
+                  <strong>{step.title}</strong>
+                  <span>{step.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
 
-        <div class="transmission-cards">
-          <article class="transmission-card">
-            <h3>La livraison que vous choisissez</h3>
-            <p>
-              À une date précise, ou après votre décès. Le message reste scellé jusque-là. Vous
-              pouvez le modifier tant qu’il n’est pas libéré.
+        <div class="capsule-demo" data-reveal>
+          <div class="capsule" data-capsule>
+            <div class="capsule-top">
+              <span class="capsule-label">Démonstration</span>
+              <span class="capsule-state" data-capsule-state>Scellé</span>
+            </div>
+
+            <div class="capsule-seal" aria-hidden="true">
+              <span class="capsule-seal__ring"></span>
+              <Icon name="lock" />
+            </div>
+
+            <p class="capsule-eyebrow">Pour Emma · à ouvrir le jour venu</p>
+            <h3>Un mot pour plus tard</h3>
+            <p class="capsule-text">
+              Une lettre audio de Henri, gardée à l’abri jusqu’au moment choisi.
             </p>
-          </article>
-          <article class="transmission-card">
-            <h3>Un cadre clair</h3>
-            <p>
-              Un décès est documenté, vérifié, puis confirmé. Une période de grâce de 14 jours
-              permet d’annuler ou de contester. Aucun message n’est libéré sur une simple
-              inactivité.
-            </p>
-          </article>
-          <article class="transmission-card transmission-card--accent">
-            <h3>Et si une famille ou une autorité a besoin d’un contenu ?</h3>
-            <p>
-              Un export exceptionnel est possible, sans qu’un administrateur le lise. Il est
-              encadré, tracé et notifié. Pour les messages différés, cet export n’est possible que
-              sur obligation légale, avec une validation juridique renforcée.
-            </p>
-          </article>
+            <Waveform bars={20} class="capsule-wave" />
+
+            <button
+              class="button button--light capsule-button"
+              type="button"
+              data-capsule-toggle
+              aria-expanded="false"
+              aria-controls="capsule-message"
+            >
+              Ouvrir la capsule
+            </button>
+
+            <div class="capsule-message" id="capsule-message" hidden>
+              <p>
+                « Emma, si tu lis ces mots, c’est que le moment est venu. Je t’aime, et je serai
+                toujours là dans ce que je t’ai raconté. »
+              </p>
+              <span>Henri — exemple fictif</span>
+            </div>
+
+            <span class="capsule-spark capsule-spark--one" aria-hidden="true">✦</span>
+            <span class="capsule-spark capsule-spark--two" aria-hidden="true">✦</span>
+            <span class="capsule-spark capsule-spark--three" aria-hidden="true">✦</span>
+          </div>
+          <p class="capsule-foot">Démonstration — famille fictive. Aucune donnée n’est enregistrée.</p>
         </div>
+      </div>
+
+      <div class="container transmission-cards">
+        {transmissionCards.map((card) => (
+          <article class:list={["transmission-card", card.accent && "transmission-card--accent"]} data-reveal>
+            <span class="transmission-card__icon"><Icon name={card.icon} /></span>
+            <h3>{card.title}</h3>
+            <p>{card.text}</p>
+          </article>
+        ))}
       </div>
     </section>
 
-    <section class="section section--sage" id="continuite">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Continuité</p>
-            <h2 class="section-title">Une promesse qui ne dépend pas d’une seule entreprise.</h2>
+    <section class="section section--sage continuity-section" id="continuite">
+      <div class="container continuity">
+        <div class="continuity-intro" data-reveal>
+          <ChapterLabel number="07" label="Continuité" />
+          <h2 class="display">Une promesse qui ne dépend pas d’une seule entreprise.</h2>
+          <p class="lede">Nous avons prévu la suite, même si nous ne sommes plus là.</p>
+
+          <div class="key-visual" aria-hidden="true">
+            <span class="key-node">Contact 1</span>
+            <span class="key-link"></span>
+            <span class="key-lock"><Icon name="key" /></span>
+            <span class="key-link"></span>
+            <span class="key-node">Contact 2</span>
+            <span class="key-caption">Deux parts. Une même promesse.</span>
           </div>
-          <p class="section-lede">Nous avons prévu la suite, même si nous ne sommes plus là.</p>
         </div>
 
-        <div class="continuity-grid">
-          <article class="continuity-card">
+        <div class="continuity-cards">
+          <article class="continuity-card" data-reveal>
             <h3>La conservation</h3>
             <p>
               Vos messages différés restent scellés jusqu’à leur libération, avec un plancher de
               5 ans. Ils sont financés par les revenus de la plateforme, sans frais caché.
             </p>
           </article>
-          <article class="continuity-card">
+          <article class="continuity-card" data-reveal>
             <h3>Le kit de continuité</h3>
             <p>
               Les deux contacts de confiance que vous désignez détiennent chacun une part du kit de
@@ -608,91 +843,99 @@ const faqs = [
           </article>
         </div>
 
-        <div class="continuity-quote">
+        <div class="continuity-quote" data-reveal>
           <p>Ce n’est pas une garantie éternelle. C’est une architecture conçue pour durer.</p>
           <span class="phase-note">Engagements en cours de mise en œuvre</span>
         </div>
       </div>
     </section>
 
-    <section class="section" id="pour-qui">
+    <section class="section audiences-section" id="pour-qui">
       <div class="container">
         <div class="section-head">
-          <div>
-            <p class="eyebrow">Pour qui</p>
-            <h2 class="section-title">Pour les familles qui veulent garder le lien.</h2>
+          <div data-reveal>
+            <ChapterLabel number="08" label="Pour qui" />
+            <h2 class="display">Pour les familles qui veulent garder le lien.</h2>
           </div>
-          <p class="section-lede">De la voix des grands-parents aux souvenirs des plus jeunes.</p>
+          <p class="lede" data-reveal>
+            De la voix des grands-parents aux souvenirs des plus jeunes.
+          </p>
         </div>
 
-        <div class="audiences-grid">
-          {audiences.map((audience) => (
-            <article class="audience">
+        <div class="audiences">
+          {audiences.map((audience, index) => (
+            <article class="audience" data-spotlight data-reveal>
+              <span class="audience-index" aria-hidden="true">0{index + 1}</span>
+              <span class="audience-icon"><Icon name={audience.icon} /></span>
               <h3>{audience.title}</h3>
               <p>{audience.text}</p>
+              <span class="audience-arrow" aria-hidden="true"><Icon name="arrow" /></span>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="section section--sand" id="engagements">
+    <section class="section never-section" id="engagements">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Nos limites</p>
-            <h2 class="section-title">Ce que nous ne ferons jamais.</h2>
+        <div class="never-head">
+          <div data-reveal>
+            <ChapterLabel number="09" label="Nos limites" />
+            <h2 class="display">Ce que nous ne ferons <em>jamais.</em></h2>
           </div>
-          <p class="section-lede">
+          <p class="lede" data-reveal>
             Six refus simples. Ils font partie du produit autant que les fonctionnalités.
           </p>
         </div>
 
-        <div class="engagements-grid">
-          {engagements.map((engagement) => (
-            <div class="engagement">
+        <ul class="never-list" data-reveal>
+          {engagements.map((engagement, index) => (
+            <li style={`--i:${index}`}>
+              <span class="never-index" aria-hidden="true">0{index + 1}</span>
+              <span class="never-text">{engagement}</span>
               <Icon name="x" />
-              <span>{engagement}</span>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <p class="engagements-foot">
+        <p class="engagements-foot" data-reveal>
           La distinction entre message différé et testament est expliquée dans la FAQ. La plateforme
           ne crée aucun droit successoral et ne remplace pas un notaire.
         </p>
-        <p class="engagements-quote">La confiance ne se décrète pas. Elle se prouve, et elle se limite.</p>
+        <p class="engagements-quote" data-reveal>
+          La confiance ne se décrète pas. Elle se prouve, et elle se limite.
+        </p>
       </div>
     </section>
 
-    <section class="section" id="tarifs">
+    <section class="section pricing-section" id="tarifs">
       <div class="container">
         <div class="section-head">
-          <div>
-            <p class="eyebrow">Tarifs</p>
-            <h2 class="section-title">Un abonnement simple, pour une promesse durable.</h2>
+          <div data-reveal>
+            <ChapterLabel number="10" label="Tarifs" />
+            <h2 class="display">Un abonnement simple, pour une promesse durable.</h2>
           </div>
-          <p class="section-lede">
+          <p class="lede" data-reveal>
             Le gratuit permet de consulter. Le Premium permet de participer et de préparer la
             transmission.
           </p>
         </div>
 
-        <p class="phase-note" style="margin-bottom: 1.5rem;">
+        <p class="phase-note phase-note--wide" data-reveal>
           Ouverture prévue en 2027/28 — aucune inscription n’est ouverte aujourd’hui.
         </p>
 
         <div class="pricing-grid">
-          <article class="price-card">
+          <article class="price-card" data-spotlight data-reveal>
             <span class="price-label">Gratuit</span>
             <h3>Consulter et recevoir</h3>
             <p class="price">0 €</p>
             <p class="price-for">Pour consulter et recevoir.</p>
             <ul class="price-list">
-              <li>Voir les photos, vidéos et audios partagés.</li>
-              <li>Lire les messages et les histoires.</li>
-              <li>Consulter les albums et les timelines accessibles.</li>
-              <li>Recevoir les messages qui vous sont destinés.</li>
+              <li><Icon name="check" />Voir les photos, vidéos et audios partagés.</li>
+              <li><Icon name="check" />Lire les messages et les histoires.</li>
+              <li><Icon name="check" />Consulter les albums et les timelines accessibles.</li>
+              <li><Icon name="check" />Recevoir les messages qui vous sont destinés.</li>
             </ul>
             <div class="price-cta">
               <a class="button button--secondary" href={mailto}>Nous écrire</a>
@@ -700,19 +943,21 @@ const faqs = [
             </div>
           </article>
 
-          <article class="price-card price-card--premium">
+          <article class="price-card price-card--premium" data-spotlight data-reveal>
+            <span class="price-glow" aria-hidden="true"></span>
             <span class="price-label">Premium</span>
+            <span class="price-badge">Ouverture 2027/28</span>
             <h3>Participer et transmettre</h3>
             <p class="price">10 € <small>/ mois</small></p>
             <p class="price-for">Engagement initial de 12 mois.</p>
             <ul class="price-list">
-              <li>Tout ce que permet le compte gratuit.</li>
-              <li>Publier, commenter et réagir.</li>
-              <li>Créer des albums, des souvenirs et des histoires.</li>
-              <li>Préparer des messages différés.</li>
-              <li>250 Go inclus, dans le cadre d’un usage familial raisonnable.</li>
-              <li>Assistance IA incluse avec un quota d’usage raisonnable : transcription, recherche et résumé.</li>
-              <li>Des messages différés conservés jusqu’à leur libération.</li>
+              <li><Icon name="check" />Tout ce que permet le compte gratuit.</li>
+              <li><Icon name="check" />Publier, commenter et réagir.</li>
+              <li><Icon name="check" />Créer des albums, des souvenirs et des histoires.</li>
+              <li><Icon name="check" />Préparer des messages différés.</li>
+              <li><Icon name="check" />250 Go inclus, dans le cadre d’un usage familial raisonnable.</li>
+              <li><Icon name="check" />Assistance IA incluse avec un quota d’usage raisonnable : transcription, recherche et résumé.</li>
+              <li><Icon name="check" />Des messages différés conservés jusqu’à leur libération.</li>
             </ul>
             <div class="price-cta">
               <a class="button button--light" href={mailtoOpening}>Poser une question</a>
@@ -724,196 +969,171 @@ const faqs = [
           </article>
         </div>
 
-        <p class="pricing-note">
+        <p class="pricing-note" data-reveal>
           <strong>Pourquoi 10 € ?</strong> Ce n’est pas seulement un accès à une application. C’est du
           stockage, des sauvegardes, de la sécurité, de la maintenance, des audits, l’IA
-          auto-hébergée et la conservation des messages différés. Nous ne vendons
-          pas vos données. Nous ne diffusons pas de publicité. Votre abonnement finance la durée.
+          auto-hébergée et la conservation des messages différés. Nous ne vendons pas vos données.
+          Nous ne diffusons pas de publicité. Votre abonnement finance la durée.
         </p>
-        <p class="pricing-note">
+        <p class="pricing-note" data-reveal>
           Le tarif et l’engagement de 12 mois seront confirmés dans les CGV après revue juridique.
           Aucun frais caché.
         </p>
       </div>
     </section>
 
-    <section class="section section--sage" id="parcours">
+    <section class="section section--sage story-section" id="parcours">
       <div class="container story">
-        <div>
-          <p class="eyebrow">Un exemple</p>
-          <h2 class="section-title">Une lettre pour plus tard.</h2>
-          <p class="section-lede">
+        <div class="story-copy" data-reveal>
+          <ChapterLabel number="11" label="Un exemple" />
+          <h2 class="display">Une lettre pour plus tard.</h2>
+          <p class="lede">
             Henri a 78 ans. Il enregistre une lettre audio pour Emma, sa petite-fille. Il ne veut pas
             qu’elle l’écoute maintenant. Il choisit une date. Ou peut-être après sa mort, quand le
             moment sera venu.
           </p>
-          <p class="section-lede">
+          <p class="lede">
             Le message reste scellé. Emma est prévenue. Les contacts de confiance veillent. Le jour
             venu, elle reçoit un lien personnel et découvre la voix de son grand-père.
           </p>
-          <p class="section-lede"><strong>Ce n’est pas un testament. C’est un mot pour la vie.</strong></p>
+          <p class="story-punch">Ce n’est pas un testament. C’est un mot pour la vie.</p>
           <p class="story-caption">Exemple de parcours. Famille fictive.</p>
         </div>
 
         <div class="story-media">
-          <figure class="story-photo">
+          <figure class="story-photo" data-reveal>
             <Image
               src={lettrageAncien}
               alt="Gros plan sur un lettrage ancien à l’encre, sur une feuille de papier."
               widths={[480, 720, 960, 1280]}
-              sizes="(max-width: 860px) 92vw, 34rem"
+              sizes="(max-width: 980px) 92vw, 34rem"
               format="webp"
-              quality={82}
+              quality={84}
               loading="lazy"
               decoding="async"
             />
             <figcaption class="photo-credit">
-              Photo d’illustration —{" "}
-              <a href={`${base}credits-photo/`}>Alessio Fiorentino / Unsplash</a>
+              Photo d’illustration — <a href={`${base}credits-photo/`}>Alessio Fiorentino / Unsplash</a>
             </figcaption>
           </figure>
 
-          <div class="story-card">
-            <p>
-              « Le jour où j’ai entendu sa voix, j’ai compris que ce n’était pas un fichier. C’était
-              lui. »
-            </p>
-            <p>
-              Emma, 24 ans — exemple fictif.
-            </p>
+          <div class="story-audio" aria-hidden="true">
+            <span class="story-audio__dot"></span>
+            <span class="story-audio__label">Lettre audio · Henri</span>
+            <Waveform bars={18} class="story-wave" />
+            <span class="story-audio__time">01:42</span>
           </div>
+
+          <figure class="story-card" data-reveal>
+            <blockquote>
+              <p>
+                « Le jour où j’ai entendu sa voix, j’ai compris que ce n’était pas un fichier.
+                C’était lui. »
+              </p>
+            </blockquote>
+            <figcaption>Emma, 24 ans — exemple fictif.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="section section--sand" id="temoignages">
+    <section class="section section--sand testimonials-section" id="temoignages">
       <div class="container">
         <div class="section-head">
-          <div>
-            <p class="eyebrow">Témoignages</p>
-            <h2 class="section-title">Des histoires vraies.</h2>
+          <div data-reveal>
+            <ChapterLabel number="12" label="Témoignages" />
+            <h2 class="display">Des histoires vraies.</h2>
           </div>
-          <p class="section-lede">
+          <p class="lede" data-reveal>
             Des familles qui ont déjà vécu ce que le projet veut rendre possible.
           </p>
         </div>
 
-        <div class="testimonial-list">
-          <figure class="story-card testimonial-card">
-            <div class="testimonial-photo-inline">
-              <Image
-                src={danieFranco}
-                alt="Gros plan sur les mains d’une personne âgée."
-                widths={[480, 720]}
-                sizes="(max-width: 860px) 92vw, 30rem"
-                format="webp"
-                quality={82}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="photo-credit">
-                Photo —{" "}
-                <a href="https://unsplash.com/@dani_franco">Danie Franco / Unsplash</a>
-              </figcaption>
-            </div>
-            <blockquote>
-              <p>
-                Un jour, pendant mes congés d’été, je suis partie en Martinique chez ma
-                grand-mère. Elle me dit : « Je voudrais laisser un message vidéo à mes enfants,
-                si je pars demain. » « Oui mamie. »
-              </p>
-              <p>
-                Ma grand-mère est partie à 99 ans et 6 mois. Le message avait été filmé
-                quasiment 15 ans plus tôt. Quelques années plus tard, elle a eu un AVC qui lui
-                a pris la parole — elle ne pouvait plus nous parler.
-              </p>
-              <p>
-                Quand la vidéo est arrivée, toute la famille a été surprise. Nous revoyions
-                notre maman parler, nous regarder, comme si le temps s’était arrêté. Elle qui
-                ne pouvait plus nous adresser un mot. Mon petit-fils Ludovic a délivré ce
-                message, gardé au chaud pendant 15 ans.
-              </p>
-              <p>
-                On repousse toujours à plus tard. Mais plus tard, c’est trop tard. En 15 ans,
-                j’aurais pu partir aussi, avec un accident de la vie.
-              </p>
-            </blockquote>
-            <figcaption>
-              <strong>Ludovic</strong>, petit-fils de Julie E., grand-mère.
-            </figcaption>
-          </figure>
+        <div class="testimonials">
+          {testimonials.map((testimonial) => (
+            <figure class="testimonial" data-reveal>
+              <div class="testimonial-media">
+                <Image
+                  src={testimonial.photo}
+                  alt={testimonial.alt}
+                  widths={[480, 720, 960]}
+                  sizes="(max-width: 980px) 92vw, 32rem"
+                  format="webp"
+                  quality={82}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="photo-credit">
+                  Photo — <a href={testimonial.creditUrl}>{testimonial.credit}</a>
+                </figcaption>
+              </div>
 
-          <figure class="story-card testimonial-card">
-            <div class="testimonial-photo-inline">
-              <Image
-                src={irshadPathan}
-                alt="Chambre d’hôpital avec un lit réglable."
-                widths={[480, 720]}
-                sizes="(max-width: 860px) 92vw, 30rem"
-                format="webp"
-                quality={82}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption class="photo-credit">
-                Photo —{" "}
-                <a href="https://unsplash.com/fr/@alrighthospital">Irshad Pathan / Unsplash</a>
+              <span class="testimonial-mark" aria-hidden="true">“</span>
+              <blockquote>
+                {testimonial.quote.map((paragraph) => <p>{paragraph}</p>)}
+              </blockquote>
+              <figcaption class="testimonial-author">
+                <strong>{testimonial.name}</strong>
+                <span>{testimonial.role}</span>
               </figcaption>
-            </div>
-            <blockquote>
-              <p>
-                À une tante partie trop tôt, à 67 ans — malade, fatiguée, par un cancer qui
-                ne lui laissait aucun répit. Elle m’a délivré un message plusieurs semaines
-                avant, oralement, au téléphone : « Garde un œil sur ma seule fille, tu la
-                connais, elle est difficile. » Message délivré en larmes.
-              </p>
-              <p>
-                Hélas, à quelques jours de son anniversaire — le 20 novembre 2026 — elle nous a
-                quittés sur son lit d’hôpital. Je pense qu’elle aurait voulu laisser un message
-                à sa famille et à son mari.
-              </p>
-            </blockquote>
-            <figcaption>
-              <strong>Ludovic</strong>, neveu.
-            </figcaption>
-          </figure>
+            </figure>
+          ))}
         </div>
 
-        <p class="story-caption">Témoignages réels, recueillis avec l’accord des familles.</p>
+        <p class="story-caption" data-reveal>Témoignages réels, recueillis avec l’accord des familles.</p>
       </div>
     </section>
 
-    <section class="section" id="faq">
-      <div class="container faq-wrap">
-        <div class="section-head" style="display: block;">
-          <p class="eyebrow">FAQ</p>
-          <h2 class="section-title">Questions fréquentes.</h2>
-          <p class="section-lede">
+    <section class="section faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro" data-reveal>
+          <ChapterLabel number="13" label="FAQ" />
+          <h2 class="display">Questions fréquentes.</h2>
+          <p class="lede">
             Les réponses aux questions les plus fréquentes sur le projet.
           </p>
+          <div class="faq-help">
+            <p>Une autre question ?</p>
+            <a class="button button--secondary" href={mailto}>Nous écrire</a>
+          </div>
         </div>
 
         <div class="faq-list">
-          {faqs.map((faq) => (
-            <details class="faq-item">
-              <summary>{faq.q}</summary>
-              {faq.a.map((paragraph) => <p>{paragraph}</p>)}
+          {faqs.map((faq, index) => (
+            <details class="faq-item" open={index === 0} data-reveal>
+              <summary>
+                <span class="faq-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <span class="faq-question">{faq.q}</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                {faq.a.map((paragraph) => <p>{paragraph}</p>)}
+              </div>
             </details>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="section final-cta" id="contact">
-      <div class="container final-cta-inner">
-        <p class="eyebrow">Ouverture 2027/28</p>
-        <h2>Ouverture prévue en 2027/28.</h2>
+    <section class="final-cta" id="contact">
+      <div class="final-cta-bg" aria-hidden="true">
+        <span class="final-orb final-orb--one"></span>
+        <span class="final-orb final-orb--two"></span>
+        <span class="final-grid"></span>
+      </div>
+
+      <div class="container final-cta-inner" data-reveal>
+        <p class="hero-kicker hero-kicker--light">
+          <span class="live-dot live-dot--light" aria-hidden="true"></span>
+          Ouverture 2027/28
+        </p>
+        <h2>Les liens d’aujourd’hui.<br /><em>Les mots pour demain.</em></h2>
         <p>
           En attendant, vous pouvez nous écrire. Dites-nous ce que vous aimeriez transmettre, ou
           simplement ce que vous pensez de cette idée.
         </p>
         <div class="button-row">
-          <a class="button button--light" href={mailto}>Nous écrire</a>
+          <a class="button button--light button--large" href={mailto}>Nous écrire</a>
           <a class="button button--outline-light" href="#projet">Découvrir le projet</a>
         </div>
         <p class="note">
@@ -921,24 +1141,28 @@ const faqs = [
           uniquement à vous écrire.
         </p>
       </div>
+
+      <div class="final-seal" aria-hidden="true">
+        <span class="final-seal__ring"></span>
+        <span class="final-seal__ring final-seal__ring--inner"></span>
+        <span>2027<br />28</span>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
+      <div class="footer-top">
+        <a class="brand brand--footer" href="#accueil" aria-label="La vie qui bouscule — retour à l’accueil">
+          <Logo />
+        </a>
+        <p class="footer-tagline">Les liens d’aujourd’hui.<br /><em>Les mots pour demain.</em></p>
+      </div>
+
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="#accueil">
-            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-              <rect width="64" height="64" rx="16" fill="#263F39"></rect>
-              <path d="M17 38c0-9.4 7.6-17 17-17 5.2 0 9.9 2.3 13.1 6" fill="none" stroke="#F7F4EE" stroke-width="4.5" stroke-linecap="round"></path>
-              <path d="M47 27c0 9.4-7.6 17-17 17-5.2 0-9.9-2.3-13.1-6" fill="none" stroke="#C47D62" stroke-width="4.5" stroke-linecap="round"></path>
-              <circle cx="32" cy="32" r="3.2" fill="#DCE5D9"></circle>
-            </svg>
-            <span>La vie qui bouscule<small>Mémoire familiale privée</small><span class="visually-hidden"> — retour à l’accueil</span></span>
-          </a>
-          <p>Les liens d’aujourd’hui. Les mots pour demain.</p>
           <p>Un espace privé pour les souvenirs et les mots de votre famille.</p>
+          <p>Projet en cours — ouverture prévue en 2027/28.</p>
         </div>
 
         <div>
@@ -988,6 +1212,8 @@ const faqs = [
         </div>
       </div>
     </div>
+
+    <div class="footer-wordmark" aria-hidden="true">La vie qui bouscule</div>
   </footer>
 
   <div class="contact-modal" id="contact-modal" hidden>
@@ -1007,7 +1233,13 @@ const faqs = [
       <p class="contact-modal-desc" id="contact-modal-desc">
         Dites-nous ce que vous aimeriez transmettre, ou simplement ce que vous pensez de cette idée.
       </p>
-      <form class="contact-form" id="contact-form" data-endpoint={formEndpoint} data-mailto-fallback={mailtoFormFallback} novalidate>
+      <form
+        class="contact-form"
+        id="contact-form"
+        data-endpoint={formEndpoint}
+        data-mailto-fallback={mailtoFormFallback}
+        novalidate
+      >
         <div class="contact-form-field">
           <label for="contact-email">Votre e-mail</label>
           <input
@@ -1038,22 +1270,70 @@ const faqs = [
         </button>
         <p class="contact-form-status" role="status" aria-live="polite"></p>
       </form>
-      <p class="contact-form-done" hidden>
+      <p class="contact-form-done" role="status" tabindex="-1" hidden>
         Merci, votre message est bien envoyé. Nous vous répondrons dès que possible.
       </p>
     </div>
   </div>
 
   <script>
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    // ---------- Barre de progression et en-tête ----------
+    const progressBar = document.getElementById("page-progress-bar");
+    const siteHeader = document.getElementById("site-header");
+    let scrollTicking = false;
+
+    const updateScrollUI = () => {
+      const top = window.scrollY;
+      siteHeader?.classList.toggle("is-scrolled", top > 12);
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? Math.min(1, Math.max(0, top / scrollable)) : 0;
+      if (progressBar) progressBar.style.transform = `scaleX(${ratio})`;
+      scrollTicking = false;
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollUI);
+        }
+      },
+      { passive: true }
+    );
+    updateScrollUI();
+
+    // ---------- Menu mobile ----------
     const menuButton = document.querySelector<HTMLButtonElement>(".menu-button");
     const navigation = document.querySelector<HTMLElement>("#navigation");
 
     if (menuButton && navigation) {
+      const pageMain = document.querySelector<HTMLElement>("main");
+      const pageFooter = document.querySelector<HTMLElement>(".site-footer");
+      const setPageInert = (value: boolean) => {
+        [pageMain, pageFooter].forEach((element) => {
+          if (!element) return;
+          if (value) element.setAttribute("inert", "");
+          else element.removeAttribute("inert");
+        });
+      };
+
+      const getMenuFocusables = () =>
+        Array.from(
+          document.querySelectorAll<HTMLElement>(
+            ".site-header a[href], .site-header button:not([disabled])"
+          )
+        ).filter((element) => element.offsetParent !== null);
+
       const closeMenu = (returnFocus = false) => {
         menuButton.setAttribute("aria-expanded", "false");
         menuButton.setAttribute("aria-label", "Ouvrir le menu");
         navigation.classList.remove("is-open");
         document.body.classList.remove("menu-open");
+        setPageInert(false);
         if (returnFocus) menuButton.focus();
       };
 
@@ -1062,31 +1342,150 @@ const faqs = [
         menuButton.setAttribute("aria-label", "Fermer le menu");
         navigation.classList.add("is-open");
         document.body.classList.add("menu-open");
+        setPageInert(true);
+        requestAnimationFrame(() => {
+          const firstLink = navigation.querySelector<HTMLElement>("a");
+          (firstLink ?? menuButton).focus();
+        });
       };
 
       menuButton.addEventListener("click", () => {
         const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-        if (isOpen) {
-          closeMenu();
-        } else {
-          openMenu();
-        }
+        if (isOpen) closeMenu();
+        else openMenu();
       });
 
       navigation.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => closeMenu());
+        link.addEventListener("click", () => {
+          closeMenu(true);
+
+          const hash = link.getAttribute("href");
+          if (!hash?.startsWith("#") || hash.length < 2) return;
+
+          const target = document.querySelector<HTMLElement>(hash);
+          const focusTarget = target?.querySelector<HTMLElement>("h1, h2") ?? target;
+          if (!focusTarget) return;
+
+          if (!focusTarget.hasAttribute("tabindex")) {
+            focusTarget.setAttribute("tabindex", "-1");
+          }
+          requestAnimationFrame(() => focusTarget.focus({ preventScroll: true }));
+        });
       });
 
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        if (menuButton.getAttribute("aria-expanded") !== "true") return;
+
+        if (event.key === "Escape") {
           closeMenu(true);
+          return;
+        }
+
+        if (event.key !== "Tab") return;
+
+        const focusables = getMenuFocusables();
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (event.shiftKey && (active === first || !focusables.includes(active as HTMLElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (active === last || !focusables.includes(active as HTMLElement))) {
+          event.preventDefault();
+          first.focus();
         }
       });
 
       window.addEventListener("resize", () => {
-        if (window.innerWidth > 860 && menuButton.getAttribute("aria-expanded") === "true") {
+        if (window.innerWidth > 980 && menuButton.getAttribute("aria-expanded") === "true") {
           closeMenu();
         }
+      });
+    }
+
+    // ---------- Révélations au scroll ----------
+    const revealElements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+
+    if (revealElements.length > 0) {
+      if (reduceMotion) {
+        revealElements.forEach((element) => element.classList.add("is-visible"));
+      } else {
+        const childIndexes = new Map<Element, number>();
+        revealElements.forEach((element) => {
+          const parent = element.parentElement;
+          const index = parent ? childIndexes.get(parent) ?? 0 : 0;
+          if (parent) childIndexes.set(parent, index + 1);
+          element.style.setProperty("--reveal-delay", `${Math.min(index, 8) * 60}ms`);
+          element.classList.add("reveal");
+        });
+
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -48px 0px" }
+        );
+
+        revealElements.forEach((element) => revealObserver.observe(element));
+      }
+    }
+
+    // ---------- Parallaxe douce du collage ----------
+    const heroStage = document.querySelector<HTMLElement>("[data-tilt]");
+
+    if (heroStage && finePointer && !reduceMotion) {
+      let tiltFrame = 0;
+
+      heroStage.addEventListener("pointermove", (event) => {
+        const rect = heroStage.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        if (tiltFrame) cancelAnimationFrame(tiltFrame);
+        tiltFrame = requestAnimationFrame(() => {
+          heroStage.style.setProperty("--tilt-x", `${(-y * 5).toFixed(2)}deg`);
+          heroStage.style.setProperty("--tilt-y", `${(x * 7).toFixed(2)}deg`);
+        });
+      });
+
+      heroStage.addEventListener("pointerleave", () => {
+        if (tiltFrame) cancelAnimationFrame(tiltFrame);
+        heroStage.style.setProperty("--tilt-x", "0deg");
+        heroStage.style.setProperty("--tilt-y", "0deg");
+      });
+    }
+
+    // ---------- Halo interactif sur les cartes ----------
+    if (finePointer && !reduceMotion) {
+      document.querySelectorAll<HTMLElement>("[data-spotlight]").forEach((card) => {
+        card.addEventListener("pointermove", (event) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
+          card.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    // ---------- Capsule de démonstration ----------
+    const capsule = document.querySelector<HTMLElement>("[data-capsule]");
+    const capsuleToggle = document.querySelector<HTMLButtonElement>("[data-capsule-toggle]");
+    const capsuleMessage = document.getElementById("capsule-message");
+    const capsuleState = document.querySelector<HTMLElement>("[data-capsule-state]");
+
+    if (capsule && capsuleToggle && capsuleMessage) {
+      capsuleToggle.addEventListener("click", () => {
+        const willOpen = capsuleToggle.getAttribute("aria-expanded") !== "true";
+        capsuleToggle.setAttribute("aria-expanded", String(willOpen));
+        capsule.classList.toggle("is-open", willOpen);
+        capsuleMessage.hidden = !willOpen;
+        capsuleToggle.textContent = willOpen ? "Refermer la capsule" : "Ouvrir la capsule";
+        if (capsuleState) capsuleState.textContent = willOpen ? "Ouvert" : "Scellé";
       });
     }
 
@@ -1095,7 +1494,29 @@ const faqs = [
     const contactForm = document.getElementById("contact-form") as HTMLFormElement | null;
 
     if (contactModal) {
-      const lastFocused = { el: null as HTMLElement | null };
+      const lastFocused = { element: null as HTMLElement | null };
+      const pageRegions = [
+        document.querySelector<HTMLElement>(".skip-link"),
+        document.querySelector<HTMLElement>(".announcement"),
+        document.querySelector<HTMLElement>(".site-header"),
+        document.querySelector<HTMLElement>("main"),
+        document.querySelector<HTMLElement>(".site-footer"),
+      ];
+
+      const setPageInert = (value: boolean) => {
+        pageRegions.forEach((element) => {
+          if (!element) return;
+          if (value) element.setAttribute("inert", "");
+          else element.removeAttribute("inert");
+        });
+      };
+
+      const getModalFocusables = () =>
+        Array.from(
+          contactModal.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), input:not([type="hidden"]), textarea, [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((element) => element.offsetParent !== null);
 
       const resetContactForm = () => {
         if (!contactForm) return;
@@ -1110,9 +1531,10 @@ const faqs = [
       };
 
       const openContactModal = () => {
-        lastFocused.el = document.activeElement as HTMLElement | null;
+        lastFocused.element = document.activeElement as HTMLElement | null;
         contactModal.hidden = false;
         document.body.classList.add("contact-open");
+        setPageInert(true);
         resetContactForm();
         contactModal.querySelector<HTMLElement>("#contact-email")?.focus();
       };
@@ -1120,7 +1542,16 @@ const faqs = [
       const closeContactModal = () => {
         contactModal.hidden = true;
         document.body.classList.remove("contact-open");
-        lastFocused.el?.focus();
+        setPageInert(false);
+        const previous = lastFocused.element;
+        if (previous && previous.isConnected && previous.offsetParent !== null) {
+          previous.focus();
+          return;
+        }
+        const fallback = Array.from(
+          document.querySelectorAll<HTMLElement>(".header-actions .button, .brand, .menu-button")
+        ).find((element) => element.offsetParent !== null);
+        fallback?.focus();
       };
 
       document.querySelectorAll<HTMLAnchorElement>('a[href^="mailto:"]').forEach((link) => {
@@ -1130,13 +1561,32 @@ const faqs = [
         });
       });
 
-      contactModal.querySelectorAll<HTMLElement>("[data-contact-close]").forEach((el) => {
-        el.addEventListener("click", closeContactModal);
+      contactModal.querySelectorAll<HTMLElement>("[data-contact-close]").forEach((element) => {
+        element.addEventListener("click", closeContactModal);
       });
 
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !contactModal.hidden) {
+        if (contactModal.hidden) return;
+
+        if (event.key === "Escape") {
           closeContactModal();
+          return;
+        }
+
+        if (event.key !== "Tab") return;
+
+        const focusables = getModalFocusables();
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (event.shiftKey && (active === first || !focusables.includes(active as HTMLElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (active === last || !focusables.includes(active as HTMLElement))) {
+          event.preventDefault();
+          first.focus();
         }
       });
 
@@ -1145,11 +1595,11 @@ const faqs = [
         const submitButton = contactForm.querySelector<HTMLButtonElement>(".contact-form-submit");
         const status = contactForm.querySelector<HTMLElement>(".contact-form-status");
         const message = (contactForm.elements.namedItem("message") as HTMLTextAreaElement)?.value.trim();
-        const email = (contactForm.elements.namedItem("email") as HTMLInputElement)?.value.trim();
+        const senderEmail = (contactForm.elements.namedItem("email") as HTMLInputElement)?.value.trim();
 
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        if (!email || !emailPattern.test(email)) {
+        if (!senderEmail || !emailPattern.test(senderEmail)) {
           status && (status.textContent = "Merci d’indiquer une adresse e-mail valide.");
           return;
         }
@@ -1167,7 +1617,7 @@ const faqs = [
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify({
-              email,
+              email: senderEmail,
               message,
               _subject: "Message depuis la vitrine La vie qui bouscule",
               _captcha: "false",
@@ -1178,13 +1628,19 @@ const faqs = [
 
           contactForm.hidden = true;
           const doneMessage = contactModal.querySelector<HTMLElement>(".contact-form-done");
-          if (doneMessage) doneMessage.hidden = false;
+          if (doneMessage) {
+            doneMessage.hidden = false;
+            doneMessage.focus();
+          }
         } catch {
           if (status) {
             status.textContent = "L’envoi automatique a échoué. ";
             const fallbackLink = document.createElement("a");
             const fallbackUrl = new URL(contactForm.dataset.mailtoFallback || "");
-            fallbackUrl.searchParams.set("body", `Message envoyé depuis la vitrine.\n\nAdresse de l'expéditeur : ${email}\n\n${message}`);
+            fallbackUrl.searchParams.set(
+              "body",
+              `Message envoyé depuis la vitrine.\n\nAdresse de l'expéditeur : ${senderEmail}\n\n${message}`
+            );
             fallbackLink.href = fallbackUrl.toString();
             fallbackLink.textContent = "Écrire directement par e-mail";
             status.appendChild(fallbackLink);
@@ -1193,104 +1649,6 @@ const faqs = [
           if (submitButton) submitButton.disabled = false;
         }
       });
-    }
-
-    // ---------- Particules du hero ----------
-    const particlesContainer = document.getElementById("particles-js");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (particlesContainer && !reduceMotion) {
-      const particlesScript = document.createElement("script");
-      particlesScript.src = particlesContainer.dataset.src || "";
-      particlesScript.onload = () => {
-        const particlesJS = (window as unknown as { particlesJS?: (id: string, config: object) => void }).particlesJS;
-        particlesJS?.("particles-js", {
-          particles: {
-            number: { value: 90, density: { enable: true, value_area: 800 } },
-            color: { value: ["#263F39", "#C47D62", "#DCE5D9", "#E3B7A4"] },
-            shape: { type: "circle" },
-            opacity: { value: 0.45, random: true },
-            size: { value: 2.8, random: true },
-            line_linked: {
-              enable: true,
-              distance: 150,
-              color: "#263F39",
-              opacity: 0.1,
-              width: 1,
-            },
-            move: {
-              enable: true,
-              speed: 0.5,
-              direction: "none",
-              random: true,
-              out_mode: "out",
-            },
-          },
-          interactivity: {
-            detect_on: "window",
-            events: {
-              onhover: { enable: false },
-              onclick: { enable: false },
-              resize: true,
-            },
-          },
-          retina_detect: true,
-        });
-      };
-      document.body.appendChild(particlesScript);
-    }
-
-    // ---------- Apparition au scroll ----------
-    const revealSelector = [
-      ".trust-item",
-      ".constat-grid > *",
-      ".photo-feature > *",
-      ".section-head",
-      ".pillars-grid > *",
-      ".steps-grid > *",
-      ".how-cta",
-      ".privacy-grid > *",
-      ".timeline",
-      ".transmission-cards > *",
-      ".continuity-grid > *",
-      ".continuity-quote",
-      ".audiences-grid > *",
-      ".engagements-grid > *",
-      ".engagements-foot",
-      ".engagements-quote",
-      ".pricing-grid > *",
-      ".pricing-note",
-      ".story > *",
-      ".faq-item",
-      ".final-cta-inner > *",
-      ".footer-grid > *",
-    ].join(",");
-
-    const revealEls = document.querySelectorAll<HTMLElement>(revealSelector);
-
-    if (revealEls.length > 0 && !reduceMotion) {
-      const childIndex = new Map<Element, number>();
-      revealEls.forEach((el) => {
-        const parent = el.parentElement;
-        const index = parent ? (childIndex.get(parent) ?? 0) : 0;
-        if (parent) childIndex.set(parent, index + 1);
-        el.classList.add("reveal");
-        el.style.transitionDelay = `${Math.min(index, 5) * 70}ms`;
-      });
-
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-      );
-
-      revealEls.forEach((el) => revealObserver.observe(el));
     }
   </script>
 </BaseLayout>

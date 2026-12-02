@@ -1,0 +1,15 @@
+---
+interface Props {
+  bars?: number;
+  class?: string;
+}
+
+const { bars = 14, class: className } = Astro.props;
+const heights = [34, 62, 94, 48, 78, 38, 100, 58, 86, 44, 72, 52, 90, 30, 68, 42];
+---
+
+<span class:list={["waveform", className]} aria-hidden="true">
+  {Array.from({ length: bars }).map((_, index) => (
+    <span style={`--h:${heights[index % heights.length]}%; --i:${index}`}></span>
+  ))}
+</span>

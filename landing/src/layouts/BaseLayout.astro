@@ -1,7 +1,13 @@
 ---
-import "@fontsource-variable/fraunces";
+import "@fontsource-variable/fraunces/opsz.css";
+import "@fontsource-variable/fraunces/opsz-italic.css";
 import "@fontsource-variable/inter";
-import "../styles/global.css";
+import Logo from "../components/Logo.astro";
+import "../styles/base.css";
+import "../styles/home-top.css";
+import "../styles/home-middle.css";
+import "../styles/home-bottom.css";
+import "../styles/responsive.css";
 
 interface Props {
   title: string;
@@ -12,6 +18,9 @@ const { title, description } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(`${base}og-image.jpg`, Astro.site).toString();
+const currentPath = Astro.url.pathname.replace(/\/+$/, "");
+const basePath = base.replace(/\/+$/, "");
+const isHome = currentPath === basePath || currentPath === "";
 ---
 
 <!doctype html>
@@ -22,7 +31,9 @@ const ogImage = new URL(`${base}og-image.jpg`, Astro.site).toString();
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#263f39" />
+    <meta name="theme-color" content="#f8f5ef" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
     <meta name="robots" content="index,follow" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
@@ -39,9 +50,26 @@ const ogImage = new URL(`${base}og-image.jpg`, Astro.site).toString();
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
+    {!isHome && (
+      <header class="legal-header">
+        <div class="container legal-header__inner">
+          <a class="brand" href={base} aria-label="La vie qui bouscule — retour à l’accueil">
+            <Logo />
+          </a>
+          <a class="text-link legal-header__back" href={base} aria-label="Retour à l’accueil">
+            <span aria-hidden="true">←</span>
+            <span class="legal-back-long">Retour à l’accueil</span>
+            <span class="legal-back-short" aria-hidden="true">Accueil</span>
+          </a>
+        </div>
+      </header>
+    )}
     <slot />
   </body>
 </html>
