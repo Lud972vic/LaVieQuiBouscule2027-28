@@ -89,6 +89,19 @@ Chaque module doit posséder :
 Aucune mise en production du module
 de transmission sans audit indépendant.
 
+## Améliorations envisagées (backlog)
+
+Notées lors du développement, à planifier :
+
+- Tutoriels interactifs de prise en main (type Intro.js / visite
+guidée) pour présenter le fonctionnement aux nouveaux utilisateurs.
+- Enregistreur audio intégré dans le chat.
+- Lecteur audio et vidéo intégré (actuellement : vignettes fichier).
+- Réactions aux messages et recherche dans les conversations.
+- Modération des cercles : quitter un cercle, retirer un membre,
+  renvoyer une invitation.
+- Messages privés 1-à-1 depuis la liste des membres d'un cercle.
+
 ## GESTION DES DÉCISIONS ET DES VERSIONS
 
 Les fichiers CHANGELOG.md et DECISIONS.md
