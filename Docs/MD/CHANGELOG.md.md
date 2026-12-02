@@ -13,7 +13,8 @@
 - Correctifs en route : `last_message_at` renseigné par le trigger ; policy SELECT de `media_assets` simplifiée (le check propriétaire direct passe là où la fonction security definer échouait sur INSERT…RETURNING).
 - Application Flutter : écrans « Discussions » (liste avec badges non-lus) et « Chat » (bulles, réponses citées, pièces jointes image/vidéo/audio/fichier via file_picker, suppression douce, marquage lu) ; tuiles « Discussions » et « Notifications » sur l'accueil ; bouton « Ouvrir la discussion » dans le détail cercle ; écran « Notifications» (liste, tout marquer lu, navigation vers la discussion).
 - Tests de bout en bout via API : création cercle → invitation → acceptation → salon → messages texte et média → notifications → URL signée — tous validés.
-**Statut :** en cours — Phase 3 (base posée, réactions et recherche non encore exposées dans l'UI).
+- Suite du 2 décembre : zoom plein écran + téléchargement pour les images (InteractiveViewer, FileSaver) ; bouton de téléchargement sur toutes les pièces jointes ; **enregistreur de messages vocaux** dans le chat (record 7 — codec détecté automatiquement opus/mp4/wav selon le navigateur, envoi en audio). Correctif : `startStream` n'accepte que pcm16bits sur le web → passage par `start()`/`stop()` + récupération des octets depuis la blob URL.
+**Statut :** en cours — Phase 3 (réactions et recherche dans les conversations non encore exposées dans l'UI ; lecteur audio/vidéo intégré à venir).
 **Prochaine étape :** tests UI du chat par le propriétaire, puis enregistreur audio, lecteur audio/vidéo intégré, réactions et recherche dans les conversations ; finitions Phase 2 (quitter cercle, retirer membre).
 
 ---

@@ -1,6 +1,13 @@
+import 'dart:async';
+import 'dart:typed_data';
+
 import 'package:file_picker/file_picker.dart';
+import 'package:file_saver/file_saver.dart';
+import 'package:flutter/services.dart' show PlatformException;
+import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:record/record.dart';
 
 import 'messaging_repository.dart';
 
@@ -29,8 +36,25 @@ class ChatScreen extends ConsumerStatefulWidget {
 class _ChatScreenState extends ConsumerState<ChatScreen> {
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
+  final _recorder = AudioRecorder();
   ChatMessage? _replyTo;
   bool _sending = false;
+
+  // Enregistrement vocal en cours
+  bool _recording = false;
+  Timer? _recordTimer;
+  int _recordSeconds = 0;
+  AudioEncoder _activeEncoder = AudioEncoder.opus;
+  String _recordMimeType = 'audio/webm';
+  String _recordExt = 'webm';
+
+  /// Codec à utiliser selon ce que le navigateur sait encoder
+  /// (Chrome/Firefox : opus/webm ; Safari : mp4/aac ou wav).
+  static const _encoderCandidates = [
+    (AudioEncoder.opus, 'audio/webm', 'webm'),
+    (AudioEncoder.aacLc, 'audio/mp4', 'm4a'),
+    (AudioEncoder.wav, 'audio/wav', 'wav'),
+  ];
 
   @override
   void initState() {
@@ -45,6 +69,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   void dispose() {
     _controller.dispose();
     _scrollController.dispose();
+    _recordTimer?.cancel();
+    _recorder.dispose();
     super.dispose();
   }
 
@@ -123,6 +149,151 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     }
   }
 
+  // ---------- Message vocal ----------
+
+  Future<void> _toggleRecording() async {
+    if (_recording) {
+      await _stopAndSendRecording();
+      return;
+    }
+    try {
+      final permitted = await _recorder.hasPermission();
+      if (!permitted) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+                content: Text('Accès au micro refusé.')),
+          );
+        }
+        return;
+      }
+      // Choix du codec supporté par le navigateur.
+      (AudioEncoder, String, String)? chosen;
+      for (final candidate in _encoderCandidates) {
+        if (await _recorder.isEncoderSupported(candidate.$1)) {
+          chosen = candidate;
+          break;
+        }
+      }
+      if (chosen == null) {
+        throw Exception('Aucun codec audio supporté par ce navigateur');
+      }
+      _activeEncoder = chosen.$1;
+      _recordMimeType = chosen.$2;
+      _recordExt = chosen.$3;
+
+      // Sur le web, startStream n'accepte que pcm16bits : on utilise
+      // start()/stop() qui renvoie une blob URL à la fin de la prise.
+      // (path ignoré sur web ; conservé pour les plateformes natives.)
+      await _recorder.start(
+        RecordConfig(
+          encoder: _activeEncoder,
+          bitRate: 48000,
+          sampleRate: 44100,
+        ),
+        path: 'voice-message',
+      );
+      _recordSeconds = 0;
+      setState(() => _recording = true);
+      _recordTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (mounted) setState(() => _recordSeconds++);
+      });
+    } catch (e) {
+      debugPrint('Enregistrement vocal impossible : $e');
+      final detail = e is PlatformException ? (e.message ?? '$e') : '$e';
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Enregistrement impossible : $detail')),
+        );
+      }
+    }
+  }
+
+  Future<void> _cancelRecording() async {
+    _recordTimer?.cancel();
+    await _recorder.stop();
+    if (mounted) setState(() => _recording = false);
+  }
+
+  Future<void> _stopAndSendRecording() async {
+    _recordTimer?.cancel();
+    final url = await _recorder.stop();
+    if (mounted) setState(() => _recording = false);
+
+    if (url == null || url.isEmpty) return;
+
+    // Récupération des octets depuis la blob URL.
+    final Uint8List bytes;
+    try {
+      final response = await http.get(Uri.parse(url));
+      if (response.statusCode != 200) {
+        throw Exception('HTTP ${response.statusCode}');
+      }
+      bytes = response.bodyBytes;
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Audio illisible.')),
+        );
+      }
+      return;
+    }
+    if (bytes.isEmpty) return;
+
+    final name =
+        'vocal-${DateTime.now().millisecondsSinceEpoch}.$_recordExt';
+    setState(() => _sending = true);
+    try {
+      await ref.read(messagingRepositoryProvider).sendMedia(
+            conversationId: widget.conversationId,
+            fileName: name,
+            bytes: bytes,
+            mimeType: _recordMimeType,
+            kind: 'audio',
+          );
+      ref.invalidate(chatMessagesProvider(widget.conversationId));
+      _scrollToBottom();
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Envoi du vocal impossible.')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
+
+  // ---------- Téléchargement / zoom des médias ----------
+
+  Future<void> _downloadMedia(MessageMedia media, BuildContext context) async {
+    try {
+      final response = await http.get(Uri.parse(media.signedUrl));
+      if (response.statusCode != 200) throw Exception('HTTP ${response.statusCode}');
+      final ext = media.fileName.contains('.')
+          ? media.fileName.split('.').last
+          : '';
+      await FileSaver.instance.saveFile(
+        name: media.fileName,
+        bytes: response.bodyBytes,
+        fileExtension: ext,
+        mimeType: MimeType.custom,
+        customMimeType: media.mimeType,
+      );
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('« ${media.fileName} » téléchargé.')),
+        );
+      }
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Téléchargement impossible.')),
+        );
+      }
+    }
+  }
+
   static String _mediaKind(String name) {
     final ext = name.split('.').last.toLowerCase();
     if (const ['jpg', 'jpeg', 'png', 'gif', 'webp', 'heic'].contains(ext)) {
@@ -152,6 +323,97 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 : kind == 'audio'
                     ? 'audio/mpeg'
                     : 'application/octet-stream');
+  }
+
+  Widget _buildComposer() {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        IconButton(
+          tooltip: 'Joindre un fichier',
+          icon: const Icon(Icons.attach_file),
+          color: const Color(0xFF263F39),
+          onPressed: _sending ? null : _attach,
+        ),
+        Expanded(
+          child: TextField(
+            controller: _controller,
+            minLines: 1,
+            maxLines: 5,
+            textInputAction: TextInputAction.send,
+            onSubmitted: (_) => _send(),
+            decoration: InputDecoration(
+              hintText: 'Votre message…',
+              contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16, vertical: 12),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(24),
+              ),
+              filled: true,
+              fillColor: const Color(0xFFFFFDF9),
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        IconButton.filledTonal(
+          tooltip: 'Message vocal',
+          icon: const Icon(Icons.mic_none),
+          color: const Color(0xFF8B422A),
+          onPressed: _sending ? null : _toggleRecording,
+        ),
+        const SizedBox(width: 4),
+        IconButton.filled(
+          tooltip: 'Envoyer',
+          icon: _sending
+              ? const SizedBox(
+                  height: 18,
+                  width: 18,
+                  child: CircularProgressIndicator(
+                      strokeWidth: 2, color: Colors.white),
+                )
+              : const Icon(Icons.send),
+          onPressed: _sending ? null : _send,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildRecordingBar() {
+    final mm = (_recordSeconds ~/ 60).toString().padLeft(2, '0');
+    final ss = (_recordSeconds % 60).toString().padLeft(2, '0');
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF6EF),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: const Color(0xFFC47D62)),
+      ),
+      child: Row(
+        children: [
+          IconButton(
+            tooltip: 'Annuler',
+            icon: const Icon(Icons.delete_outline,
+                color: Colors.red),
+            onPressed: _cancelRecording,
+          ),
+          const Icon(Icons.fiber_manual_record,
+              color: Colors.red, size: 14),
+          const SizedBox(width: 8),
+          Text(
+            'Enregistrement $mm:$ss',
+            style: const TextStyle(
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF8B422A)),
+          ),
+          const Spacer(),
+          IconButton.filled(
+            tooltip: 'Envoyer le vocal',
+            icon: const Icon(Icons.send),
+            onPressed: _stopAndSendRecording,
+          ),
+        ],
+      ),
+    );
   }
 
   void _onLongPress(ChatMessage message) {
@@ -232,6 +494,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     return _Bubble(
                       message: message,
                       onLongPress: () => _onLongPress(message),
+                      onMediaDownload: (media) =>
+                          _downloadMedia(media, context),
                     );
                   },
                 );
@@ -263,49 +527,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  IconButton(
-                    tooltip: 'Joindre un fichier',
-                    icon: const Icon(Icons.attach_file),
-                    color: const Color(0xFF263F39),
-                    onPressed: _sending ? null : _attach,
-                  ),
-                  Expanded(
-                    child: TextField(
-                      controller: _controller,
-                      minLines: 1,
-                      maxLines: 5,
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: (_) => _send(),
-                      decoration: InputDecoration(
-                        hintText: 'Votre message…',
-                        contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 12),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(24),
-                        ),
-                        filled: true,
-                        fillColor: const Color(0xFFFFFDF9),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  IconButton.filled(
-                    tooltip: 'Envoyer',
-                    icon: _sending
-                        ? const SizedBox(
-                            height: 18,
-                            width: 18,
-                            child: CircularProgressIndicator(
-                                strokeWidth: 2, color: Colors.white),
-                          )
-                        : const Icon(Icons.send),
-                    onPressed: _sending ? null : _send,
-                  ),
-                ],
-              ),
+              child: _recording ? _buildRecordingBar() : _buildComposer(),
             ),
           ),
         ],
@@ -315,10 +537,15 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 }
 
 class _Bubble extends StatelessWidget {
-  const _Bubble({required this.message, required this.onLongPress});
+  const _Bubble({
+    required this.message,
+    required this.onLongPress,
+    required this.onMediaDownload,
+  });
 
   final ChatMessage message;
   final VoidCallback onLongPress;
+  final void Function(MessageMedia media) onMediaDownload;
 
   @override
   Widget build(BuildContext context) {
@@ -392,7 +619,11 @@ class _Bubble extends StatelessWidget {
                     ),
                   ),
                 ),
-              if (message.media != null) _MediaContent(media: message.media!),
+              if (message.media != null)
+                _MediaContent(
+                  media: message.media!,
+                  onDownload: () => onMediaDownload(message.media!),
+                ),
               if (message.body != null && message.body!.isNotEmpty)
                 Padding(
                   padding: EdgeInsets.only(
@@ -428,24 +659,69 @@ class _Bubble extends StatelessWidget {
 }
 
 class _MediaContent extends StatelessWidget {
-  const _MediaContent({required this.media});
+  const _MediaContent({required this.media, required this.onDownload});
 
   final MessageMedia media;
+  final VoidCallback onDownload;
 
   @override
   Widget build(BuildContext context) {
     if (media.kind == 'image') {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(10),
-        child: Image.network(
-          media.signedUrl,
-          width: 220,
-          fit: BoxFit.cover,
-          errorBuilder: (_, _, _) => _fileTile(context),
+      return GestureDetector(
+        onTap: () => _openZoom(context),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(10),
+          child: Image.network(
+            media.signedUrl,
+            width: 220,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => _fileTile(context),
+          ),
         ),
       );
     }
     return _fileTile(context);
+  }
+
+  void _openZoom(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (context) => Dialog.fullscreen(
+        backgroundColor: Colors.black,
+        child: Stack(
+          children: [
+            InteractiveViewer(
+              maxScale: 6,
+              child: Center(
+                child: Image.network(media.signedUrl),
+              ),
+            ),
+            Positioned(
+              top: 12,
+              right: 12,
+              child: Row(
+                children: [
+                  IconButton.filledTonal(
+                    tooltip: 'Télécharger',
+                    icon: const Icon(Icons.download),
+                    onPressed: () {
+                      onDownload();
+                      Navigator.pop(context);
+                    },
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton.filledTonal(
+                    tooltip: 'Fermer',
+                    icon: const Icon(Icons.close),
+                    onPressed: () => Navigator.pop(context),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _fileTile(BuildContext context) {
@@ -472,6 +748,13 @@ class _MediaContent extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 13),
             ),
+          ),
+          IconButton(
+            tooltip: 'Télécharger',
+            icon: const Icon(Icons.download, size: 18),
+            color: const Color(0xFF263F39),
+            visualDensity: VisualDensity.compact,
+            onPressed: onDownload,
           ),
         ],
       ),
