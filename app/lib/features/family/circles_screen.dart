@@ -44,8 +44,9 @@ class CirclesScreen extends ConsumerWidget {
     if (name == null || name.trim().isEmpty || !context.mounted) return;
 
     try {
-      final circleId =
-          await ref.read(familyRepositoryProvider).createCircle(name);
+      final circleId = await ref
+          .read(familyRepositoryProvider)
+          .createCircle(name);
       ref.invalidate(myCirclesProvider);
       if (context.mounted) context.push('/circles/$circleId');
     } catch (_) {
@@ -70,9 +71,8 @@ class CirclesScreen extends ConsumerWidget {
       ),
       body: circles.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => Center(
-          child: Text('Erreur de chargement : $error'),
-        ),
+        error: (error, _) =>
+            Center(child: Text('Erreur de chargement : $error')),
         data: (list) => list.isEmpty
             ? Center(
                 child: Padding(
@@ -110,11 +110,25 @@ class CirclesScreen extends ConsumerWidget {
                           width: 44,
                           height: 44,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFDCE5D9),
+                            gradient: const LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [Color(0xFFC47D62), Color(0xFF8B422A)],
+                            ),
                             borderRadius: BorderRadius.circular(12),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFFC47D62)
+                                    .withValues(alpha: 0.3),
+                                blurRadius: 8,
+                                offset: const Offset(0, 3),
+                              ),
+                            ],
                           ),
-                          child: const Icon(Icons.groups_outlined,
-                              color: Color(0xFF263F39)),
+                          child: const Icon(
+                            Icons.groups_outlined,
+                            color: Colors.white,
+                          ),
                         ),
                         title: Text(circle.name),
                         subtitle: Text('Votre rôle : ${circle.role}'),

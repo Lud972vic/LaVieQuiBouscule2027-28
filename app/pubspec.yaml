@@ -44,6 +44,10 @@ dependencies:
   file_saver: ^0.7.0
   record: ^7.2.0
   http: ^1.6.0
+  audioplayers: ^6.8.1
+  video_player: ^2.14.1
+  flex_color_scheme: ^9.0.0
+  cupertino_ui: ^1.1.7
 
 dev_dependencies:
   flutter_test:

@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../theme/app_theme.dart';
 import 'auth_controller.dart';
 
 /// Écran d'inscription — le trigger handle_new_user crée le profil.
@@ -34,7 +35,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   Future<void> _submit() async {
     final password = _passwordController.text;
     if (password.length < 8) {
-      setState(() => _error = 'Le mot de passe doit contenir au moins 8 caractères.');
+      setState(
+        () => _error = 'Le mot de passe doit contenir au moins 8 caractères.',
+      );
       return;
     }
     setState(() {
@@ -42,7 +45,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       _error = null;
     });
     try {
-      await ref.read(authControllerProvider.notifier).signUp(
+      await ref
+          .read(authControllerProvider.notifier)
+          .signUp(
             email: _emailController.text.trim(),
             password: password,
             displayName: _nameController.text.trim(),
@@ -60,13 +65,22 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 40),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: _accountCreated ? _buildConfirmation() : _buildForm(),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [AppColors.ivory, Color(0xFFE9EFE7)],
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 40),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: _accountCreated ? _buildConfirmation() : _buildForm(),
+              ),
             ),
           ),
         ),
@@ -85,17 +99,17 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        Text('Rejoindre la famille',
-            style: Theme.of(context).textTheme.headlineLarge),
+        Text(
+          'Rejoindre la famille',
+          style: Theme.of(context).textTheme.headlineLarge,
+        ),
         const SizedBox(height: 8),
         Text(
           'Un espace privé pour vos souvenirs et vos mots.',
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: Theme.of(context)
-                    .colorScheme
-                    .onSurface
-                    .withValues(alpha: 0.7),
-              ),
+            color: Theme.of(context).colorScheme.onSurface
+                .withValues(alpha: 0.7),
+          ),
         ),
         const SizedBox(height: 40),
         TextField(
@@ -164,12 +178,17 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Icon(Icons.mark_email_read_outlined,
-            size: 56, color: Color(0xFFC47D62)),
+        const Icon(
+          Icons.mark_email_read_outlined,
+          size: 56,
+          color: Color(0xFFC47D62),
+        ),
         const SizedBox(height: 24),
-        Text('Vérifiez votre boîte mail',
-            style: Theme.of(context).textTheme.headlineMedium,
-            textAlign: TextAlign.center),
+        Text(
+          'Vérifiez votre boîte mail',
+          style: Theme.of(context).textTheme.headlineMedium,
+          textAlign: TextAlign.center,
+        ),
         const SizedBox(height: 12),
         Text(
           'Un e-mail de confirmation a été envoyé à ${_emailController.text.trim()}. '

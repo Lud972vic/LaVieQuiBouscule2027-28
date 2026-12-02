@@ -1,8 +1,12 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 
-/// Design system « La vie qui bouscule » — reprise des tokens de la vitrine
+/// Design system « La vie qui bouscule » — tokens de la vitrine
 /// (landing/src/styles/global.css) : ivoire, vert profond, terracotta.
+/// Thème basé sur FlexColorScheme (flexcolor.com) pour les sous-thèmes
+/// de composants, avec la palette de marque par-dessus.
 class AppColors {
   AppColors._();
 
@@ -22,20 +26,50 @@ class AppColors {
 class AppTheme {
   AppTheme._();
 
+  static const _subThemes = FlexSubThemesData(
+    inputDecoratorIsFilled: true,
+    alignedDropdown: true,
+    tooltipRadius: 4,
+    tooltipSchemeColor: SchemeColor.inverseSurface,
+    tooltipOpacity: 0.9,
+    snackBarElevation: 6,
+    snackBarBackgroundSchemeColor: SchemeColor.inverseSurface,
+    navigationRailUseIndicator: true,
+  );
+
+  static const _keyColors = FlexKeyColors(
+    useSecondary: true,
+    useTertiary: true,
+    useError: true,
+  );
+
   static ThemeData light() {
+    final base = FlexThemeData.light(
+      scheme: FlexScheme.jungle,
+      subThemesData: _subThemes,
+      keyColors: _keyColors,
+      visualDensity: FlexColorScheme.comfortablePlatformDensity,
+      cupertinoOverrideTheme: const CupertinoThemeData(applyThemeToAll: true),
+    );
+
     final textTheme = GoogleFonts.interTextTheme().apply(
       bodyColor: AppColors.charcoal,
       displayColor: AppColors.green,
     );
 
-    return ThemeData(
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.green,
+    return base.copyWith(
+      colorScheme: base.colorScheme.copyWith(
         primary: AppColors.green,
+        onPrimary: AppColors.ivoryStrong,
+        primaryContainer: AppColors.sage,
+        onPrimaryContainer: AppColors.greenDeep,
         secondary: AppColors.terracotta,
+        onSecondary: AppColors.ivoryStrong,
+        secondaryContainer: AppColors.terracottaSoft,
+        onSecondaryContainer: AppColors.terracottaInk,
         surface: AppColors.ivory,
         onSurface: AppColors.charcoal,
+        surfaceContainerHighest: AppColors.sand,
       ),
       scaffoldBackgroundColor: AppColors.ivory,
       textTheme: textTheme.copyWith(
@@ -67,8 +101,10 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.ivoryStrong,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: 16,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide(
@@ -119,6 +155,26 @@ class AppTheme {
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
+    );
+  }
+
+  static ThemeData dark() {
+    final base = FlexThemeData.dark(
+      scheme: FlexScheme.jungle,
+      subThemesData: _subThemes.copyWith(blendOnColors: true),
+      keyColors: _keyColors,
+      visualDensity: FlexColorScheme.comfortablePlatformDensity,
+      cupertinoOverrideTheme: const CupertinoThemeData(applyThemeToAll: true),
+    );
+
+    return base.copyWith(
+      colorScheme: base.colorScheme.copyWith(
+        primary: AppColors.sage,
+        onPrimary: AppColors.greenDeep,
+        secondary: AppColors.terracottaSoft,
+        onSecondary: AppColors.terracottaInk,
+      ),
+      scaffoldBackgroundColor: AppColors.greenDeep,
     );
   }
 }

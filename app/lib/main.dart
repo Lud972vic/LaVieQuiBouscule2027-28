@@ -27,6 +27,8 @@ class LaVieQuiBousculeApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'La vie qui bouscule',
       theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.system,
       routerConfig: router,
       debugShowCheckedModeBanner: false,
     );

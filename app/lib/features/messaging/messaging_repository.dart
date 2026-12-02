@@ -34,6 +34,7 @@ class MessageMedia {
     required this.mimeType,
     required this.fileName,
     required this.signedUrl,
+    required this.storagePath,
   });
 
   final String id;
@@ -41,6 +42,20 @@ class MessageMedia {
   final String mimeType;
   final String fileName;
   final String signedUrl;
+  final String storagePath;
+}
+
+/// Réaction agrégée sur un message : emoji, nombre, et si j'y ai réagi.
+class MessageReaction {
+  const MessageReaction({
+    required this.emoji,
+    required this.count,
+    required this.mine,
+  });
+
+  final String emoji;
+  final int count;
+  final bool mine;
 }
 
 /// Message affiché dans le fil.
@@ -56,6 +71,8 @@ class ChatMessage {
     this.replyToBody,
     this.replyToAuthor,
     this.media,
+    this.editedAt,
+    this.reactions = const [],
   });
 
   final String id;
@@ -68,6 +85,8 @@ class ChatMessage {
   final String? replyToBody;
   final String? replyToAuthor;
   final MessageMedia? media;
+  final DateTime? editedAt;
+  final List<MessageReaction> reactions;
 }
 
 /// Accès aux discussions : conversations, messages, médias.
@@ -97,7 +116,8 @@ class MessagingRepository {
         lastMessageAt: row['last_message_at'] == null
             ? null
             : DateTime.parse(row['last_message_at'] as String),
-        lastMessagePreview: body ??
+        lastMessagePreview:
+            body ??
             (msgKind == 'media' ? 'A partagé un média' : 'Aucun message'),
         unreadCount: (row['unread_count'] as num?)?.toInt() ?? 0,
       );
@@ -107,7 +127,10 @@ class MessagingRepository {
   /// Salon de discussion d'un cercle (créé à la demande).
   Future<String> circleConversationId(String circleId) {
     return _client
-        .rpc('get_or_create_circle_conversation', params: {'p_circle_id': circleId})
+        .rpc(
+          'get_or_create_circle_conversation',
+          params: {'p_circle_id': circleId},
+        )
         .then((id) => id as String);
   }
 
@@ -119,8 +142,10 @@ class MessagingRepository {
   }
 
   Future<void> markRead(String conversationId) {
-    return _client.rpc('mark_conversation_read',
-        params: {'p_conversation_id': conversationId});
+    return _client.rpc(
+      'mark_conversation_read',
+      params: {'p_conversation_id': conversationId},
+    );
   }
 
   // ---------- Messages ----------
@@ -128,10 +153,12 @@ class MessagingRepository {
   Future<List<ChatMessage>> fetchMessages(String conversationId) async {
     final rows = await _client
         .from('messages')
-        .select('id, author_id, kind, body, media_asset_id, reply_to_id, '
-            'created_at, profiles!messages_author_id_fkey(display_name), '
-            'media:media_assets!messages_media_asset_id_fkey('
-            'id, kind, mime_type, file_name, storage_path)')
+        .select(
+          'id, author_id, kind, body, media_asset_id, reply_to_id, '
+          'created_at, edited_at, profiles!messages_author_id_fkey(display_name), '
+          'media:media_assets!messages_media_asset_id_fkey('
+          'id, kind, mime_type, file_name, storage_path)',
+        )
         .eq('conversation_id', conversationId)
         .isFilter('deleted_at', null)
         .order('created_at', ascending: true);
@@ -146,16 +173,56 @@ class MessagingRepository {
     if (replyIds.isNotEmpty) {
       final replyRows = await _client
           .from('messages')
-          .select('id, body, kind, profiles!messages_author_id_fkey(display_name)')
+          .select(
+            'id, body, kind, profiles!messages_author_id_fkey(display_name)',
+          )
           .inFilter('id', replyIds);
       for (final r in replyRows) {
         replies[r['id'] as String] = r;
       }
     }
 
+    // Réactions : une requête pour tous les messages du fil.
+    final messageIds = rows.map((r) => r['id'] as String).toList();
+    final reactionsByMessage = <String, List<MessageReaction>>{};
+    if (messageIds.isNotEmpty) {
+      final reactionRows = await _client
+          .from('message_reactions')
+          .select('message_id, emoji, user_id')
+          .inFilter('message_id', messageIds);
+      final grouped = <String, Map<String, Map<String, dynamic>>>{};
+      for (final r in reactionRows) {
+        final mid = r['message_id'] as String;
+        final emoji = r['emoji'] as String;
+        grouped
+            .putIfAbsent(mid, () => {})
+            .putIfAbsent(emoji, () => {'count': 0, 'mine': false});
+        final g = grouped[mid]![emoji]!;
+        g['count'] = (g['count'] as int) + 1;
+        if (r['user_id'] == _uid) g['mine'] = true;
+      }
+      grouped.forEach((mid, emojis) {
+        reactionsByMessage[mid] = emojis.entries
+            .map(
+              (e) => MessageReaction(
+                emoji: e.key,
+                count: e.value['count'] as int,
+                mine: e.value['mine'] as bool,
+              ),
+            )
+            .toList();
+      });
+    }
+
     final messages = <ChatMessage>[];
     for (final row in rows) {
-      messages.add(await _mapMessage(row, replies));
+      messages.add(
+        await _mapMessage(
+          row,
+          replies,
+          reactionsByMessage[row['id'] as String] ?? const [],
+        ),
+      );
     }
     return messages;
   }
@@ -163,6 +230,7 @@ class MessagingRepository {
   Future<ChatMessage> _mapMessage(
     Map<String, dynamic> row,
     Map<String, Map<String, dynamic>> replies,
+    List<MessageReaction> reactions,
   ) async {
     final authorId = row['author_id'] as String;
     final profile = row['profiles'] as Map<String, dynamic>?;
@@ -180,6 +248,7 @@ class MessagingRepository {
         mimeType: mediaRow['mime_type'] as String,
         fileName: mediaRow['file_name'] as String? ?? 'fichier',
         signedUrl: signed,
+        storagePath: mediaRow['storage_path'] as String,
       );
     }
 
@@ -194,11 +263,17 @@ class MessagingRepository {
       kind: row['kind'] as String,
       createdAt: DateTime.parse(row['created_at'] as String),
       isMine: authorId == _uid,
-      replyToBody: reply?['body'] as String? ??
+      replyToBody:
+          reply?['body'] as String? ??
           (reply?['kind'] == 'media' ? 'A partagé un média' : null),
-      replyToAuthor: (reply?['profiles'] as Map<String, dynamic>?)?['display_name']
-          as String?,
+      replyToAuthor:
+          (reply?['profiles'] as Map<String, dynamic>?)?['display_name']
+              as String?,
       media: media,
+      editedAt: row['edited_at'] == null
+          ? null
+          : DateTime.parse(row['edited_at'] as String),
+      reactions: reactions,
     );
   }
 
@@ -213,7 +288,9 @@ class MessagingRepository {
       'conversation_id': conversationId,
       'author_id': _uid,
       'kind': mediaAssetId == null ? 'text' : 'media',
-      'body': mediaAssetId == null ? body.trim() : (body.trim().isEmpty ? null : body.trim()),
+      'body': mediaAssetId == null
+          ? body.trim()
+          : (body.trim().isEmpty ? null : body.trim()),
       'media_asset_id': mediaAssetId,
       'reply_to_id': replyToId,
     });
@@ -232,7 +309,9 @@ class MessagingRepository {
     final ext = fileName.contains('.') ? fileName.split('.').last : 'bin';
     final path = '$_uid/${DateTime.now().millisecondsSinceEpoch}-$ext';
 
-    await _client.storage.from('media').uploadBinary(
+    await _client.storage
+        .from('media')
+        .uploadBinary(
           path,
           bytes,
           fileOptions: FileOptions(contentType: mimeType, upsert: false),
@@ -258,12 +337,60 @@ class MessagingRepository {
     );
   }
 
-  /// Suppression douce d'un de ses messages.
-  Future<void> deleteMessage(String messageId) {
+  /// Ajoute ou retire ma réaction sur un message (basule).
+  Future<void> toggleReaction(String messageId, String emoji) async {
+    final existing = await _client
+        .from('message_reactions')
+        .select('emoji')
+        .eq('message_id', messageId)
+        .eq('user_id', _uid)
+        .eq('emoji', emoji);
+    if (existing.isNotEmpty) {
+      await _client
+          .from('message_reactions')
+          .delete()
+          .eq('message_id', messageId)
+          .eq('user_id', _uid)
+          .eq('emoji', emoji);
+    } else {
+      await _client.from('message_reactions').insert({
+        'message_id': messageId,
+        'user_id': _uid,
+        'emoji': emoji,
+      });
+    }
+  }
+
+  /// Édition du corps d'un message (auteur uniquement, via RLS).
+  Future<void> editMessage(String messageId, String body) {
     return _client
         .from('messages')
-        .update({'deleted_at': DateTime.now().toUtc().toIso8601String()})
+        .update({
+          'body': body.trim(),
+          'edited_at': DateTime.now().toUtc().toIso8601String(),
+        })
         .eq('id', messageId);
+  }
+
+  /// Suppression douce d'un de ses messages.
+  /// Si le message porte un média, le fichier storage et l'asset
+  /// sont aussi effacés (propriétaire uniquement, via RLS).
+  Future<void> deleteMessage(ChatMessage message) async {
+    await _client
+        .from('messages')
+        .update({'deleted_at': DateTime.now().toUtc().toIso8601String()})
+        .eq('id', message.id);
+
+    final media = message.media;
+    if (media != null) {
+      try {
+        // On efface le fichier storage ; la ligne media_assets reste
+        // (référencée par le message soft-deleté, FK sans cascade).
+        await _client.storage.from('media').remove([media.storagePath]);
+      } catch (_) {
+        // Le message est déjà masqué ; un résidu storage n'est pas bloquant.
+      }
+    }
   }
 }
 

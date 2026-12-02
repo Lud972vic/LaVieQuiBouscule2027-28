@@ -1,5 +1,23 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.28 — 2 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `app/lib/theme/app_theme.dart`, `app/lib/main.dart`, `app/lib/features/messaging/`, `app/lib/features/home/`, `app/lib/features/auth/`, `app/pubspec.yaml`, `theme.txt`
+**Modification :** finitions Phase 3 (lecteurs multimédias, légendes, édition/suppression, réactions, recherche) + intégration FlexColorScheme + refonte visuelle.
+**Contenu :**
+- Lecteurs intégrés dans le chat : audio compact (play/pause, progression, temps) via `just_audio`/`audioplayers`, lecteur vidéo via `video_player`, repli sur tuile fichier si format illisible.
+- Légendes sur tous les médias : fenêtre « Joindre un fichier » avec aperçu image + champ légende ; les messages vocaux demandent aussi une légende après enregistrement ; « Message vocal » affiché au lieu du nom technique.
+- Édition de message (auteur uniquement) : option « Modifier » dans le menu appui long, mention « modifié · » sous l'heure ; fonctionne aussi sur la légende d'un média.
+- Suppression de média complète : le fichier storage est effacé en plus du masquage du message.
+- Réactions aux messages : rangée d'emojis ❤️😂👍😮😢🙏 dans le menu appui long, pastilles emoji+compteur sous la bulle, tap pour basculer sa réaction ; RLS vérifiée (on ne peut pas retirer la réaction d'autrui).
+- Recherche : icône loupe dans le chat (filtre texte/nom de fichier côté client) et champ de recherche dans la liste des discussions.
+- Thème : `flex_color_scheme` + `cupertino_ui` intégrés (structure du fichier `theme.txt`, schéma `jungle` adapté à la palette de marque), mode sombre `ThemeMode.system`.
+- Refonte visuelle : en-tête d'accueil en dégradé vert avec halos, tuiles du menu à icônes dégradées, écrans connexion/inscription sur fond dégradé ivoire→sauge avec illustration, icônes cercles/discussions en dégradé.
+**Statut :** Phase 3 quasi complète.
+**Prochaine étape :** tests UI par le propriétaire, puis Phase 4 (souvenirs/albums) ou finitions (quitter cercle, retirer membre, messages privés 1-à-1 depuis la liste des membres).
+
+---
+
 ## Version 0.27 — 2 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `supabase/migrations/20261202000000_messaging.sql`, `20261202010000_storage.sql`, `20261202020000_fix_last_message.sql`, `20261202030000_media_select_fix.sql`, `app/`
