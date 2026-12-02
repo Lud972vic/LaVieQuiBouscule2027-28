@@ -8,6 +8,9 @@ import '../features/family/circle_detail_screen.dart';
 import '../features/family/circles_screen.dart';
 import '../features/family/invitations_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/messaging/chat_screen.dart';
+import '../features/messaging/conversations_screen.dart';
+import '../features/notifications/notifications_screen.dart';
 import '../features/profile/profile_screen.dart';
 
 /// Routeur de l'application avec garde d'authentification :
@@ -46,6 +49,19 @@ final routerProvider = Provider<GoRouter>(
         GoRoute(
             path: '/invitations',
             builder: (context, state) => const InvitationsScreen()),
+        GoRoute(
+            path: '/conversations',
+            builder: (context, state) => const ConversationsScreen()),
+        GoRoute(
+          path: '/chat/:conversationId',
+          builder: (context, state) => ChatScreen(
+            conversationId: state.pathParameters['conversationId']!,
+            title: state.uri.queryParameters['title'] ?? 'Discussion',
+          ),
+        ),
+        GoRoute(
+            path: '/notifications',
+            builder: (context, state) => const NotificationsScreen()),
       ],
     );
   },

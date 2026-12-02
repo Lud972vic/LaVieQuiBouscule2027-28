@@ -7,6 +7,7 @@ import '../../core/providers.dart';
 import '../../theme/app_theme.dart';
 import '../auth/auth_controller.dart';
 import '../family/invitations_screen.dart';
+import '../notifications/notifications_screen.dart';
 
 /// Écran d'accueil : accès au profil, aux cercles et aux invitations.
 class HomeScreen extends ConsumerWidget {
@@ -17,6 +18,8 @@ class HomeScreen extends ConsumerWidget {
     final user = ref.watch(currentUserProvider);
     final pendingCount =
         ref.watch(pendingInvitationsProvider).value?.length ?? 0;
+    final unreadNotifs =
+        ref.watch(unreadNotificationsCountProvider).value ?? 0;
 
     return Scaffold(
       body: SafeArea(
@@ -94,6 +97,15 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 12),
                   _MenuTile(
+                    icon: Icons.forum_outlined,
+                    iconColor: AppColors.green,
+                    iconBg: AppColors.sage,
+                    title: 'Discussions',
+                    subtitle: 'Vos échanges familiaux',
+                    onTap: () => context.push('/conversations'),
+                  ),
+                  const SizedBox(height: 12),
+                  _MenuTile(
                     icon: Icons.mail_outline,
                     iconColor: AppColors.greenDeep,
                     iconBg: AppColors.sand,
@@ -102,6 +114,18 @@ class HomeScreen extends ConsumerWidget {
                         ? '$pendingCount en attente'
                         : 'Aucune invitation en attente',
                     onTap: () => context.push('/invitations'),
+                  ),
+                  const SizedBox(height: 12),
+                  _MenuTile(
+                    icon: Icons.notifications_outlined,
+                    iconColor: AppColors.terracottaInk,
+                    iconBg: AppColors.terracottaSoft.withValues(alpha: 0.35),
+                    title: 'Notifications',
+                    subtitle: unreadNotifs > 0
+                        ? '$unreadNotifs non lue${unreadNotifs > 1 ? 's' : ''}'
+                        : 'Aucune notification',
+                    badge: unreadNotifs > 0 ? '$unreadNotifs' : null,
+                    onTap: () => context.push('/notifications'),
                   ),
                 ],
               ),

@@ -1,5 +1,23 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.27 — 2 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `supabase/migrations/20261202000000_messaging.sql`, `20261202010000_storage.sql`, `20261202020000_fix_last_message.sql`, `20261202030000_media_select_fix.sql`, `app/`
+**Modification :** démarrage de la Phase 3 — communication (messagerie, médias, notifications).
+**Contenu :**
+- Purge des données de test de la Phase 2 (comptes, cercles, invitations) avant reprise.
+- Schéma messagerie (migration 005) : `conversations` (kind `circle`/`direct`), `conversation_members` (avec `last_read_at`), `messages` (texte/média, réponse citée, suppression douce, édition), `media_assets`, `message_reactions`. RLS complet : un admin ne lit jamais les messages d'autrui (CDC §3) ; helpers `is_conversation_member` et `can_read_media_asset` en security definer.
+- Synchronisation automatique : salon de cercle créé à la demande (`get_or_create_circle_conversation`), membres du cercle ajoutés au salon (trigger), conversation directe 1-à-1 réservée aux cercles communs (`get_or_create_direct_conversation`), `my_conversations` (titre, dernier message, non-lus), `mark_conversation_read`.
+- Notifications automatiques à chaque message (trigger `notify_new_message`) avec payload `conversation_id`.
+- Bucket Storage privé `media` : upload dans le dossier `{uid}/`, lecture propriétaire ou membre de conversation (`can_read_media_asset`), URL signées 1 h.
+- Correctifs en route : `last_message_at` renseigné par le trigger ; policy SELECT de `media_assets` simplifiée (le check propriétaire direct passe là où la fonction security definer échouait sur INSERT…RETURNING).
+- Application Flutter : écrans « Discussions » (liste avec badges non-lus) et « Chat » (bulles, réponses citées, pièces jointes image/vidéo/audio/fichier via file_picker, suppression douce, marquage lu) ; tuiles « Discussions » et « Notifications » sur l'accueil ; bouton « Ouvrir la discussion » dans le détail cercle ; écran « Notifications» (liste, tout marquer lu, navigation vers la discussion).
+- Tests de bout en bout via API : création cercle → invitation → acceptation → salon → messages texte et média → notifications → URL signée — tous validés.
+**Statut :** en cours — Phase 3 (base posée, réactions et recherche non encore exposées dans l'UI).
+**Prochaine étape :** tests UI du chat par le propriétaire, puis enregistreur audio, lecteur audio/vidéo intégré, réactions et recherche dans les conversations ; finitions Phase 2 (quitter cercle, retirer membre).
+
+---
+
 ## Version 0.26 — 1er décembre 2026
 
 **Documents :** `CHANGELOG.md`, `supabase/migrations/20261201000000_init_schema.sql`, `app/`

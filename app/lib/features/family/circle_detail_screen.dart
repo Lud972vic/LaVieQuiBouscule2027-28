@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../messaging/messaging_repository.dart';
 import 'family_repository.dart';
 
 /// Nom du cercle (lecture directe ; la policy SELECT
@@ -41,6 +43,25 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
   void dispose() {
     _emailController.dispose();
     super.dispose();
+  }
+
+  Future<void> _openChat() async {
+    try {
+      final convId = await ref
+          .read(messagingRepositoryProvider)
+          .circleConversationId(widget.circleId);
+      if (mounted) {
+        final name = ref.read(circleNameProvider(widget.circleId)).value ??
+            'Discussion';
+        context.push('/chat/$convId?title=${Uri.encodeComponent(name)}');
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Discussion indisponible.')),
+        );
+      }
+    }
   }
 
   Future<void> _invite() async {
@@ -101,6 +122,15 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.tonalIcon(
+                  onPressed: _openChat,
+                  icon: const Icon(Icons.forum_outlined),
+                  label: const Text('Ouvrir la discussion'),
+                ),
+              ),
+              const SizedBox(height: 24),
               Text('Membres', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
             ...list.map(
