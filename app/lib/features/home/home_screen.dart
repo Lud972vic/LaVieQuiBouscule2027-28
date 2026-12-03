@@ -5,172 +5,426 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
 import '../../theme/app_theme.dart';
-import '../auth/auth_controller.dart';
+import '../../ui/app_motion.dart';
+import '../../ui/brand.dart';
+import '../family/family_repository.dart';
 import '../family/invitations_screen.dart';
 import '../notifications/notifications_screen.dart';
 
-/// Écran d'accueil : accès au profil, aux cercles et aux invitations.
+/// Écran d'accueil : tableau de bord chaleureux de la famille.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
+
+  Future<void> _refresh(WidgetRef ref) async {
+    ref.invalidate(displayNameProvider);
+    ref.invalidate(myCirclesProvider);
+    ref.invalidate(pendingInvitationsProvider);
+    ref.invalidate(unreadNotificationsCountProvider);
+    await Future<void>.delayed(const Duration(milliseconds: 420));
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(currentUserProvider);
+    final displayName = ref.watch(displayNameProvider).value;
+    final circlesAsync = ref.watch(myCirclesProvider);
+    final circleCount = circlesAsync.value?.length ?? 0;
     final pendingCount =
         ref.watch(pendingInvitationsProvider).value?.length ?? 0;
     final unreadNotifs = ref.watch(unreadNotificationsCountProvider).value ?? 0;
 
+    final firstName = _firstName(displayName, user?.email);
+    final now = DateTime.now();
+
     return Scaffold(
-      body: SafeArea(
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: [
-            // En-tête héro avec dégradé et halos décoratifs
-            Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    AppColors.greenDeep,
-                    AppColors.green,
-                    Color(0xFF2E5248),
-                  ],
+      body: AppBackground(
+        child: SafeArea(
+          bottom: false,
+          child: RefreshIndicator(
+            onRefresh: () => _refresh(ref),
+            edgeOffset: 10,
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 34),
+              children: [
+                FadeSlideIn(
+                  child: _HeroHeader(
+                    firstName: firstName,
+                    dateLabel: _frenchDate(now),
+                    greeting: now.hour >= 18 ? 'Bonsoir' : 'Bonjour',
+                    circleCount: circleCount,
+                    pendingCount: pendingCount,
+                    unreadCount: unreadNotifs,
+                    onNotifications: () => context.push('/notifications'),
+                    onProfile: () => context.push('/profile'),
+                  ),
                 ),
-              ),
-              child: Stack(
-                children: [
-                  // Halos décoratifs
-                  Positioned(
-                    top: -40,
-                    right: -30,
-                    child: Container(
-                      width: 180,
-                      height: 180,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppColors.terracotta.withValues(alpha: 0.18),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    bottom: -60,
-                    left: -50,
-                    child: Container(
-                      width: 200,
-                      height: 200,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white.withValues(alpha: 0.06),
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 32, 24, 44),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                'La vie qui bouscule',
-                                style: Theme.of(context).textTheme.headlineLarge
-                                    ?.copyWith(color: AppColors.ivoryStrong),
-                              ),
-                            ),
-                            IconButton(
-                              tooltip: 'Se déconnecter',
-                              icon: const Icon(Icons.logout, size: 22),
-                              color: AppColors.ivoryStrong.withValues(
-                                alpha: 0.8,
-                              ),
-                              onPressed: () => ref
-                                  .read(authControllerProvider.notifier)
-                                  .signOut(),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Bonjour, ${user?.email ?? ''}',
-                          style: Theme.of(context).textTheme.bodyLarge
-                              ?.copyWith(
-                                color: AppColors.ivoryStrong.withValues(
-                                  alpha: 0.75,
-                                ),
-                              ),
-                        ),
-                        const SizedBox(height: 8),
-                        Center(
-                          child: SvgPicture.asset(
-                            'assets/illustrations/walking-together_2u0k.svg',
-                            height: 130,
-                          ),
-                        ),
-                      ],
+                if (circlesAsync.hasValue && circleCount == 0) ...[
+                  const SizedBox(height: 18),
+                  FadeSlideIn(
+                    delay: const Duration(milliseconds: 90),
+                    child: _FirstCircleCard(
+                      onTap: () => context.push('/circles'),
                     ),
                   ),
                 ],
+                const SizedBox(height: 26),
+                FadeSlideIn(
+                  delay: const Duration(milliseconds: 120),
+                  child: SectionHeader(
+                    eyebrow: 'Au quotidien',
+                    title: 'Tout votre espace',
+                    trailing: StatusPill(
+                      label: '$circleCount cercle${circleCount > 1 ? 's' : ''}',
+                      icon: Icons.groups_outlined,
+                      tone: PillTone.success,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final wide = constraints.maxWidth >= 680;
+                    final tiles = <Widget>[
+                      _DashboardTile(
+                        icon: Icons.groups_outlined,
+                        gradient: const [
+                          AppColors.terracotta,
+                          AppColors.terracottaInk,
+                        ],
+                        title: 'Mes cercles',
+                        subtitle: circleCount == 0
+                            ? 'Créez votre premier cercle'
+                            : '$circleCount cercle${circleCount > 1 ? 's' : ''} '
+                                  'pour rester en lien',
+                        badge: pendingCount > 0
+                            ? '$pendingCount invitation${pendingCount > 1 ? 's' : ''}'
+                            : null,
+                        onTap: () => context.push('/circles'),
+                      ),
+                      _DashboardTile(
+                        icon: Icons.forum_outlined,
+                        gradient: const [
+                          Color(0xFF3E6B5F),
+                          AppColors.greenDeep,
+                        ],
+                        title: 'Discussions',
+                        subtitle: 'Vos échanges, vos photos, vos vocaux',
+                        onTap: () => context.push('/conversations'),
+                      ),
+                      _DashboardTile(
+                        icon: Icons.mail_outline_rounded,
+                        gradient: const [
+                          AppColors.sage,
+                          Color(0xFFA9C0AB),
+                        ],
+                        title: 'Invitations',
+                        subtitle: pendingCount > 0
+                            ? '$pendingCount en attente de votre réponse'
+                            : 'Aucune invitation en attente',
+                        badge: pendingCount > 0 ? '$pendingCount' : null,
+                        onTap: () => context.push('/invitations'),
+                      ),
+                      _DashboardTile(
+                        icon: Icons.notifications_outlined,
+                        gradient: const [
+                          AppColors.terracottaSoft,
+                          AppColors.terracotta,
+                        ],
+                        title: 'Notifications',
+                        subtitle: unreadNotifs > 0
+                            ? '$unreadNotifs nouveauté${unreadNotifs > 1 ? 's' : ''}'
+                            : 'Tout est à jour',
+                        badge: unreadNotifs > 0 ? '$unreadNotifs' : null,
+                        onTap: () => context.push('/notifications'),
+                      ),
+                      _DashboardTile(
+                        icon: Icons.person_outline_rounded,
+                        gradient: const [
+                          Color(0xFF7C8F85),
+                          AppColors.green,
+                        ],
+                        title: 'Mon profil',
+                        subtitle: 'Votre nom, votre adresse, vos réglages',
+                        onTap: () => context.push('/profile'),
+                      ),
+                    ];
+
+                    if (!wide) {
+                      return Column(
+                        children: [
+                          for (var i = 0; i < tiles.length; i++) ...[
+                            FadeSlideIn(
+                              delay: Duration(milliseconds: 160 + i * 55),
+                              child: tiles[i],
+                            ),
+                            if (i != tiles.length - 1)
+                              const SizedBox(height: 12),
+                          ],
+                        ],
+                      );
+                    }
+
+                    return Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: [
+                        for (var i = 0; i < tiles.length; i++)
+                          SizedBox(
+                            width: (constraints.maxWidth - 12) / 2,
+                            child: FadeSlideIn(
+                              delay: Duration(milliseconds: 160 + i * 55),
+                              child: tiles[i],
+                            ),
+                          ),
+                      ],
+                    );
+                  },
+                ),
+                const SizedBox(height: 22),
+                FadeSlideIn(
+                  delay: const Duration(milliseconds: 440),
+                  child: const _PrivacyNote(),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  static String _firstName(String? displayName, String? email) {
+    final name = displayName?.trim();
+    if (name != null && name.isNotEmpty) {
+      return _titleCase(name.split(RegExp(r'\s+')).first);
+    }
+    final local = email?.split('@').first.replaceAll(RegExp(r'[._-]+'), ' ');
+    if (local == null || local.trim().isEmpty) return 'à vous';
+    return _titleCase(local.trim().split(RegExp(r'\s+')).first);
+  }
+
+  static String _titleCase(String value) {
+    if (value.isEmpty) return value;
+    return '${value.characters.first.toUpperCase()}'
+        '${value.substring(1).toLowerCase()}';
+  }
+
+  static String _frenchDate(DateTime date) {
+    const days = [
+      'lundi',
+      'mardi',
+      'mercredi',
+      'jeudi',
+      'vendredi',
+      'samedi',
+      'dimanche',
+    ];
+    const months = [
+      'janvier',
+      'février',
+      'mars',
+      'avril',
+      'mai',
+      'juin',
+      'juillet',
+      'août',
+      'septembre',
+      'octobre',
+      'novembre',
+      'décembre',
+    ];
+    return '${days[date.weekday - 1]} ${date.day} ${months[date.month - 1]}';
+  }
+}
+
+class _HeroHeader extends StatelessWidget {
+  const _HeroHeader({
+    required this.firstName,
+    required this.dateLabel,
+    required this.greeting,
+    required this.circleCount,
+    required this.pendingCount,
+    required this.unreadCount,
+    required this.onNotifications,
+    required this.onProfile,
+  });
+
+  final String firstName;
+  final String dateLabel;
+  final String greeting;
+  final int circleCount;
+  final int pendingCount;
+  final int unreadCount;
+  final VoidCallback onNotifications;
+  final VoidCallback onProfile;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.greenDeep,
+            AppColors.green,
+            Color(0xFF31594E),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(30),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.greenDeep.withValues(alpha: 0.24),
+            blurRadius: 30,
+            offset: const Offset(0, 16),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(30),
+        child: Stack(
+          children: [
+            Positioned(
+              top: -70,
+              right: -40,
+              child: Container(
+                width: 210,
+                height: 210,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      AppColors.terracotta.withValues(alpha: 0.32),
+                      AppColors.terracotta.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
               ),
             ),
-
+            Positioned(
+              bottom: -80,
+              left: -50,
+              child: Container(
+                width: 220,
+                height: 220,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      AppColors.sage.withValues(alpha: 0.16),
+                      AppColors.sage.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              right: -22,
+              top: 58,
+              child: IgnorePointer(
+                child: Opacity(
+                  opacity: 0.10,
+                  child: SvgPicture.asset(
+                    'assets/illustrations/walking-together_2u0k.svg',
+                    height: 190,
+                  ),
+                ),
+              ),
+            ),
             Padding(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _MenuTile(
-                    icon: Icons.person_outline,
-                    gradient: const [Color(0xFF2E5248), AppColors.green],
-                    title: 'Mon profil',
-                    subtitle: 'Votre identité et votre nom affiché',
-                    onTap: () => context.push('/profile'),
-                  ),
-                  const SizedBox(height: 12),
-                  _MenuTile(
-                    icon: Icons.groups_outlined,
-                    gradient: const [
-                      AppColors.terracotta,
-                      AppColors.terracottaInk,
+                  Row(
+                    children: [
+                      const Expanded(
+                        child: BrandWordmark(
+                          onDark: true,
+                          markSize: 38,
+                          showTagline: true,
+                        ),
+                      ),
+                      _HeroIconButton(
+                        icon: Icons.notifications_outlined,
+                        tooltip: 'Notifications',
+                        badgeCount: unreadCount,
+                        onTap: onNotifications,
+                      ),
+                      const SizedBox(width: 8),
+                      PressableScale(
+                        onTap: onProfile,
+                        borderRadius: BorderRadius.circular(14),
+                        semanticLabel: 'Ouvrir mon profil',
+                        child: InitialsAvatar(
+                          name: firstName,
+                          size: 42,
+                          onDark: true,
+                        ),
+                      ),
                     ],
-                    title: 'Mes cercles',
-                    subtitle: 'Vos familles et vos proches',
-                    badge: pendingCount > 0
-                        ? '$pendingCount invitation${pendingCount > 1 ? 's' : ''}'
-                        : null,
-                    onTap: () => context.push('/circles'),
                   ),
-                  const SizedBox(height: 12),
-                  _MenuTile(
-                    icon: Icons.forum_outlined,
-                    gradient: const [Color(0xFF3E6B5F), AppColors.greenDeep],
-                    title: 'Discussions',
-                    subtitle: 'Vos échanges familiaux',
-                    onTap: () => context.push('/conversations'),
+                  const SizedBox(height: 30),
+                  Text(
+                    dateLabel.toUpperCase(),
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: AppColors.terracottaSoft,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.8,
+                    ),
                   ),
-                  const SizedBox(height: 12),
-                  _MenuTile(
-                    icon: Icons.mail_outline,
-                    gradient: const [AppColors.sage, Color(0xFFB9CBB9)],
-                    title: 'Invitations',
-                    subtitle: pendingCount > 0
-                        ? '$pendingCount en attente'
-                        : 'Aucune invitation en attente',
-                    onTap: () => context.push('/invitations'),
+                  const SizedBox(height: 8),
+                  Text(
+                    '$greeting, $firstName',
+                    style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                      color: AppColors.ivoryStrong,
+                      fontSize: 34,
+                    ),
                   ),
-                  const SizedBox(height: 12),
-                  _MenuTile(
-                    icon: Icons.notifications_outlined,
-                    gradient: const [
-                      AppColors.terracottaSoft,
-                      AppColors.terracotta,
-                    ],
-                    title: 'Notifications',
-                    subtitle: unreadNotifs > 0
-                        ? '$unreadNotifs non lue${unreadNotifs > 1 ? 's' : ''}'
-                        : 'Aucune notification',
-                    badge: unreadNotifs > 0 ? '$unreadNotifs' : null,
-                    onTap: () => context.push('/notifications'),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Voici ce qui se passe dans votre famille aujourd’hui.',
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: AppColors.ivoryStrong.withValues(alpha: 0.68),
+                      height: 1.5,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 14,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.10),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        _HeroStat(
+                          value: circleCount,
+                          label: circleCount > 1 ? 'Cercles' : 'Cercle',
+                        ),
+                        _HeroDivider(),
+                        _HeroStat(
+                          value: pendingCount,
+                          label: pendingCount > 1
+                              ? 'Invitations'
+                              : 'Invitation',
+                          accent: pendingCount > 0,
+                        ),
+                        _HeroDivider(),
+                        _HeroStat(
+                          value: unreadCount,
+                          label: unreadCount > 1 ? 'Non lues' : 'Non lue',
+                          accent: unreadCount > 0,
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -182,8 +436,190 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _MenuTile extends StatelessWidget {
-  const _MenuTile({
+class _HeroStat extends StatelessWidget {
+  const _HeroStat({
+    required this.value,
+    required this.label,
+    this.accent = false,
+  });
+
+  final int value;
+  final String label;
+  final bool accent;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Column(
+        children: [
+          AnimatedCount(
+            value: value,
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+              color: accent ? AppColors.terracottaSoft : AppColors.ivoryStrong,
+              fontSize: 25,
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            label.toUpperCase(),
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: AppColors.ivoryStrong.withValues(alpha: 0.55),
+              fontSize: 9.5,
+              letterSpacing: 1.1,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeroDivider extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 1,
+      height: 30,
+      color: Colors.white.withValues(alpha: 0.12),
+    );
+  }
+}
+
+class _HeroIconButton extends StatelessWidget {
+  const _HeroIconButton({
+    required this.icon,
+    required this.tooltip,
+    required this.onTap,
+    this.badgeCount = 0,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onTap;
+  final int badgeCount;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        IconButton(
+          tooltip: tooltip,
+          onPressed: onTap,
+          icon: Icon(icon, size: 21),
+          style: IconButton.styleFrom(
+            backgroundColor: Colors.white.withValues(alpha: 0.09),
+            foregroundColor: AppColors.ivoryStrong,
+            side: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
+            minimumSize: const Size(42, 42),
+          ),
+        ),
+        if (badgeCount > 0)
+          Positioned(
+            top: -2,
+            right: -2,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+              constraints: const BoxConstraints(minWidth: 18),
+              decoration: BoxDecoration(
+                color: AppColors.terracotta,
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(
+                  color: AppColors.greenDeep,
+                  width: 1.5,
+                ),
+              ),
+              child: Text(
+                badgeCount > 9 ? '9+' : '$badgeCount',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 9,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _FirstCircleCard extends StatelessWidget {
+  const _FirstCircleCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return PressableScale(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(24),
+      semanticLabel: 'Créer votre premier cercle',
+      child: SurfaceCard(
+        padding: const EdgeInsets.fromLTRB(20, 18, 16, 18),
+        child: Row(
+          children: [
+            Container(
+              width: 74,
+              height: 74,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: colors.primaryContainer,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: SvgPicture.asset(
+                'assets/illustrations/houses_owky.svg',
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Votre premier cercle',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Réunissez vos proches dans un espace privé, '
+                    'à vous.',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                      height: 1.45,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Text(
+                        'Créer un cercle',
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: colors.secondary,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Icon(
+                        Icons.arrow_forward_rounded,
+                        size: 16,
+                        color: colors.secondary,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DashboardTile extends StatelessWidget {
+  const _DashboardTile({
     required this.icon,
     required this.gradient,
     required this.title,
@@ -201,76 +637,107 @@ class _MenuTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.ivoryStrong,
-      borderRadius: BorderRadius.circular(20),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.green.withValues(alpha: 0.1)),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.green.withValues(alpha: 0.06),
-                blurRadius: 16,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 52,
-                height: 52,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: gradient,
+    final colors = Theme.of(context).colorScheme;
+
+    return PressableScale(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(22),
+      semanticLabel: title,
+      child: SurfaceCard(
+        padding: const EdgeInsets.all(16),
+        radius: 22,
+        child: Row(
+          children: [
+            GradientIcon(icon: icon, gradient: gradient, size: 52),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  borderRadius: BorderRadius.circular(14),
-                  boxShadow: [
-                    BoxShadow(
-                      color: gradient.last.withValues(alpha: 0.3),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
+                  const SizedBox(height: 3),
+                  Text(
+                    badge ?? subtitle,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: badge != null
+                          ? colors.secondary
+                          : colors.onSurfaceVariant,
+                      fontWeight: badge != null
+                          ? FontWeight.w600
+                          : FontWeight.normal,
+                      height: 1.4,
                     ),
-                  ],
-                ),
-                child: Icon(icon, color: Colors.white, size: 26),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
               ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: Theme.of(context).textTheme.titleLarge
-                          ?.copyWith(fontSize: 17),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      badge ?? subtitle,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: badge != null
-                            ? AppColors.terracottaInk
-                            : AppColors.muted,
-                        fontWeight: badge != null
-                            ? FontWeight.w600
-                            : FontWeight.normal,
-                      ),
-                    ),
-                  ],
-                ),
+            ),
+            const SizedBox(width: 6),
+            Container(
+              width: 32,
+              height: 32,
+              decoration: BoxDecoration(
+                color: colors.surfaceContainerHigh,
+                shape: BoxShape.circle,
               ),
-              const Icon(Icons.chevron_right, color: AppColors.muted),
-            ],
-          ),
+              child: Icon(
+                Icons.arrow_forward_rounded,
+                size: 16,
+                color: colors.onSurfaceVariant,
+              ),
+            ),
+          ],
         ),
+      ),
+    );
+  }
+}
+
+class _PrivacyNote extends StatelessWidget {
+  const _PrivacyNote();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: colors.primaryContainer.withValues(alpha: 0.45),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: colors.primary.withValues(alpha: 0.10),
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.lock_outline_rounded, size: 20, color: colors.primary),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Un espace rien qu’à vous',
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  'Vos cercles sont privés. Personne en dehors des membres '
+                  'invités ne peut lire vos échanges.',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: colors.onSurfaceVariant,
+                    height: 1.45,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

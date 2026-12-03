@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
+import '../../theme/app_theme.dart';
+import '../../ui/app_motion.dart';
+import '../../ui/brand.dart';
 
 /// Notification telle qu'affichée.
 class AppNotification {
@@ -70,10 +73,18 @@ class NotificationsScreen extends ConsumerWidget {
         .isFilter('read_at', null);
     ref.invalidate(notificationsProvider);
     ref.invalidate(unreadNotificationsCountProvider);
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Toutes les notifications sont lues.')),
+      );
+    }
   }
 
-  Future<void> _open(BuildContext context, WidgetRef ref,
-      AppNotification notification) async {
+  Future<void> _open(
+    BuildContext context,
+    WidgetRef ref,
+    AppNotification notification,
+  ) async {
     final client = ref.read(supabaseClientProvider);
     if (!notification.read) {
       await client
@@ -91,83 +102,223 @@ class NotificationsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final notifications = ref.watch(notificationsProvider);
+    final unread = notifications.value?.where((n) => !n.read).length ?? 0;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Notifications'),
+        leading: const Padding(
+          padding: EdgeInsets.only(left: 8),
+          child: SoftBackButton(),
+        ),
+        leadingWidth: 64,
         actions: [
-          TextButton(
-            onPressed: () => _markAllRead(context, ref),
-            child: const Text('Tout marquer lu'),
+          Padding(
+            padding: const EdgeInsets.only(right: 10),
+            child: TextButton.icon(
+              onPressed: unread == 0
+                  ? null
+                  : () => _markAllRead(context, ref),
+              icon: const Icon(Icons.done_all_rounded, size: 18),
+              label: const Text('Tout lire'),
+            ),
           ),
         ],
       ),
-      body: notifications.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => Center(child: Text('Erreur : $error')),
-        data: (list) => list.isEmpty
-            ? Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.notifications_none,
-                        size: 64, color: Color(0xFF55605B)),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Aucune notification.',
-                      style: Theme.of(context).textTheme.bodyLarge,
-                    ),
-                  ],
+      body: AppBackground(
+        child: SafeArea(
+          top: false,
+          child: RefreshIndicator(
+            onRefresh: () async {
+              ref.invalidate(notificationsProvider);
+              ref.invalidate(unreadNotificationsCountProvider);
+              await Future<void>.delayed(const Duration(milliseconds: 320));
+            },
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 34),
+              children: [
+                PageIntro(
+                  eyebrow: 'Le fil',
+                  title: 'Notifications',
+                  subtitle:
+                      'Les nouvelles de vos cercles, au même endroit.',
+                  trailing: notifications.hasValue
+                      ? StatusPill(
+                          label: unread == 0 ? 'À jour' : '$unread',
+                          icon: unread == 0
+                              ? Icons.check_circle_outline_rounded
+                              : Icons.mark_email_unread_outlined,
+                          tone: unread == 0
+                              ? PillTone.success
+                              : PillTone.accent,
+                        )
+                      : null,
                 ),
-              )
-            : RefreshIndicator(
-                onRefresh: () async {
-                  ref.invalidate(notificationsProvider);
-                  ref.invalidate(unreadNotificationsCountProvider);
-                },
-                child: ListView.separated(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.all(16),
-                  itemCount: list.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 8),
-                  itemBuilder: (context, index) {
-                    final n = list[index];
-                    return Card(
-                      color: n.read
-                          ? null
-                          : const Color(0xFFFFF6EF),
-                      child: ListTile(
-                        leading: Icon(
-                          n.type == 'message'
-                              ? Icons.chat_bubble_outline
-                              : Icons.notifications_outlined,
-                          color: const Color(0xFF263F39),
+                const SizedBox(height: 22),
+                notifications.when(
+                  loading: () => const SkeletonList(
+                    count: 4,
+                    height: 72,
+                    padding: EdgeInsets.zero,
+                  ),
+                  error: (error, _) => ErrorState(
+                    message:
+                        'Impossible de charger vos notifications pour le moment.',
+                    onRetry: () {
+                      ref.invalidate(notificationsProvider);
+                      ref.invalidate(unreadNotificationsCountProvider);
+                    },
+                  ),
+                  data: (list) {
+                    if (list.isEmpty) {
+                      return const FadeSlideIn(
+                        child: EmptyState(
+                          icon: Icons.notifications_none_rounded,
+                          title: 'Aucune notification',
+                          message:
+                              'Les nouveaux messages et invitations '
+                              'apparaîtront ici.',
                         ),
-                        title: Text(
-                          n.title,
-                          style: TextStyle(
-                            fontWeight:
-                                n.read ? FontWeight.normal : FontWeight.w600,
+                      );
+                    }
+
+                    return Column(
+                      children: [
+                        for (var i = 0; i < list.length; i++) ...[
+                          FadeSlideIn(
+                            delay: Duration(
+                              milliseconds: 40 + (i > 8 ? 8 : i) * 45,
+                            ),
+                            child: _NotificationCard(
+                              notification: list[i],
+                              onTap: () => _open(context, ref, list[i]),
+                            ),
                           ),
-                        ),
-                        subtitle: Text(
-                          n.body ?? '',
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        trailing: Text(
-                          _relativeTime(n.createdAt),
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodySmall
-                              ?.copyWith(color: const Color(0xFF55605B)),
-                        ),
-                        onTap: () => _open(context, ref, n),
-                      ),
+                          if (i != list.length - 1)
+                            const SizedBox(height: 10),
+                        ],
+                      ],
                     );
                   },
                 ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NotificationCard extends StatelessWidget {
+  const _NotificationCard({
+    required this.notification,
+    required this.onTap,
+  });
+
+  final AppNotification notification;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final unread = !notification.read;
+
+    final (icon, gradient) = switch (notification.type) {
+      'message' => (
+        Icons.chat_bubble_outline_rounded,
+        const [AppColors.green, Color(0xFF3E6B5F)],
+      ),
+      'invitation' => (
+        Icons.mail_outline_rounded,
+        const [AppColors.terracotta, AppColors.terracottaInk],
+      ),
+      _ => (
+        Icons.notifications_none_rounded,
+        const [Color(0xFFB9926B), Color(0xFF8B5E3C)],
+      ),
+    };
+
+    return PressableScale(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(22),
+      semanticLabel: notification.title,
+      child: SurfaceCard(
+        padding: const EdgeInsets.all(16),
+        borderColor: unread
+            ? colors.secondary.withValues(alpha: 0.45)
+            : null,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            GradientIcon(icon: icon, gradient: gradient, size: 46),
+            const SizedBox(width: 13),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    notification.title,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: unread ? FontWeight.w700 : FontWeight.w600,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (notification.body != null &&
+                      notification.body!.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      notification.body!,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                        height: 1.45,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.schedule_rounded,
+                        size: 13,
+                        color: colors.outline,
+                      ),
+                      const SizedBox(width: 5),
+                      Text(
+                        _relativeTime(notification.createdAt),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: colors.outline,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      if (notification.conversationId != null) ...[
+                        const SizedBox(width: 10),
+                        Icon(
+                          Icons.arrow_forward_rounded,
+                          size: 14,
+                          color: colors.secondary,
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
               ),
+            ),
+            if (unread)
+              Container(
+                width: 9,
+                height: 9,
+                margin: const EdgeInsets.only(top: 6, left: 8),
+                decoration: const BoxDecoration(
+                  color: AppColors.terracotta,
+                  shape: BoxShape.circle,
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

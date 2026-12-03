@@ -2,6 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../theme/app_theme.dart';
+import '../../ui/app_motion.dart';
+import '../../ui/brand.dart';
 import '../messaging/messaging_repository.dart';
 import 'family_repository.dart';
 
@@ -45,14 +48,20 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
     super.dispose();
   }
 
+  Future<void> _refresh() async {
+    ref.invalidate(circleNameProvider(widget.circleId));
+    ref.invalidate(circleMembersProvider(widget.circleId));
+    await Future<void>.delayed(const Duration(milliseconds: 380));
+  }
+
   Future<void> _openChat() async {
     try {
       final convId = await ref
           .read(messagingRepositoryProvider)
           .circleConversationId(widget.circleId);
       if (mounted) {
-        final name = ref.read(circleNameProvider(widget.circleId)).value ??
-            'Discussion';
+        final name =
+            ref.read(circleNameProvider(widget.circleId)).value ?? 'Discussion';
         context.push('/chat/$convId?title=${Uri.encodeComponent(name)}');
       }
     } catch (_) {
@@ -104,98 +113,492 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(circleName.value ?? 'Cercle'),
-      ),
-      body: members.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => Center(child: Text('Erreur : $error')),
-        data: (list) {
-          // Mon rôle vient de la liste des membres elle-même
-          // (isSelf) — pas de provider supplémentaire qui peut échouer.
-          final myRole = list
-              .firstWhere((m) => m.isSelf,
-                  orElse: () => const CircleMemberInfo(
-                      userId: '', displayName: '', role: 'member', isSelf: true))
-              .role;
-          final canInvite = myRole == 'owner' || myRole == 'admin';
-
-          return ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.tonalIcon(
-                  onPressed: _openChat,
-                  icon: const Icon(Icons.forum_outlined),
-                  label: const Text('Ouvrir la discussion'),
+        leading: const Padding(
+          padding: EdgeInsets.only(left: 8),
+          child: SoftBackButton(),
+        ),
+        leadingWidth: 64,
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: IconButton(
+              tooltip: 'Actualiser',
+              onPressed: _refresh,
+              icon: const Icon(Icons.refresh_rounded),
+              style: IconButton.styleFrom(
+                backgroundColor: Theme.of(
+                  context,
+                ).colorScheme.surfaceContainerLowest,
+                side: BorderSide(
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.outlineVariant.withValues(alpha: 0.6),
                 ),
-              ),
-              const SizedBox(height: 24),
-              Text('Membres', style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 8),
-            ...list.map(
-              (member) => ListTile(
-                leading: CircleAvatar(
-                  child: Text(
-                    member.displayName.isEmpty
-                        ? '?'
-                        : member.displayName.characters.first.toUpperCase(),
-                  ),
-                ),
-                title: Text(member.displayName),
-                subtitle: Text(member.role),
-                trailing:
-                    member.isSelf ? const Chip(label: Text('Vous')) : null,
               ),
             ),
-            if (canInvite) ...[
-              const SizedBox(height: 32),
-              Text('Inviter un proche',
-                  style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: 12),
-              TextField(
-                controller: _emailController,
+          ),
+        ],
+      ),
+      body: AppBackground(
+        child: SafeArea(
+          top: false,
+          child: RefreshIndicator(
+            onRefresh: _refresh,
+            child: members.when(
+              loading: () => ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+                children: [
+                  PageIntro(
+                    eyebrow: 'Cercle familial',
+                    title: circleName.value ?? 'Votre cercle',
+                    subtitle: 'Chargement des membres…',
+                  ),
+                  const SizedBox(height: 22),
+                  const SkeletonList(
+                    count: 3,
+                    padding: EdgeInsets.zero,
+                  ),
+                ],
+              ),
+              error: (error, _) => ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+                children: [
+                  PageIntro(
+                    eyebrow: 'Cercle familial',
+                    title: circleName.value ?? 'Votre cercle',
+                  ),
+                  const SizedBox(height: 22),
+                  ErrorState(
+                    message: 'Impossible de charger les membres du cercle.',
+                    onRetry: () => _refresh(),
+                  ),
+                ],
+              ),
+              data: (list) {
+                final myRole = list
+                    .firstWhere(
+                      (m) => m.isSelf,
+                      orElse: () => const CircleMemberInfo(
+                        userId: '',
+                        displayName: '',
+                        role: 'member',
+                        isSelf: true,
+                      ),
+                    )
+                    .role;
+                final canInvite = myRole == 'owner' || myRole == 'admin';
+                final sorted = [...list]..sort((a, b) {
+                    if (a.isSelf) return -1;
+                    if (b.isSelf) return 1;
+                    return a.displayName.toLowerCase().compareTo(
+                          b.displayName.toLowerCase(),
+                        );
+                  });
+
+                return ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),
+                  children: [
+                    FadeSlideIn(
+                      child: PageIntro(
+                        eyebrow: 'Cercle familial',
+                        title: circleName.value ?? 'Votre cercle',
+                        subtitle:
+                            '${list.length} membre${list.length > 1 ? 's' : ''} '
+                            'réuni${list.length > 1 ? 's' : ''} dans un espace privé.',
+                        trailing: StatusPill(
+                          label: '${list.length}',
+                          icon: Icons.people_outline_rounded,
+                          tone: PillTone.success,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 60),
+                      child: _ConversationCard(
+                        members: sorted,
+                        onOpen: _openChat,
+                      ),
+                    ),
+                    const SizedBox(height: 26),
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 110),
+                      child: SectionHeader(
+                        eyebrow: 'Les visages',
+                        title: 'Membres du cercle',
+                        trailing: StatusPill(
+                          label: '${list.length}',
+                          tone: PillTone.neutral,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 150),
+                      child: SurfaceCard(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Column(
+                          children: [
+                            for (var i = 0; i < sorted.length; i++) ...[
+                              _MemberRow(member: sorted[i], index: i),
+                              if (i != sorted.length - 1)
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 18,
+                                  ),
+                                  child: Divider(
+                                    height: 1,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .outlineVariant
+                                        .withValues(alpha: 0.45),
+                                  ),
+                                ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (canInvite) ...[
+                      const SizedBox(height: 28),
+                      FadeSlideIn(
+                        delay: const Duration(milliseconds: 210),
+                        child: SectionHeader(
+                          eyebrow: 'Faire grandir le cercle',
+                          title: 'Inviter un proche',
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      FadeSlideIn(
+                        delay: const Duration(milliseconds: 250),
+                        child: _InviteCard(
+                          emailController: _emailController,
+                          role: _inviteRole,
+                          inviting: _inviting,
+                          onRoleChanged: (value) =>
+                              setState(() => _inviteRole = value),
+                          onInvite: _invite,
+                        ),
+                      ),
+                    ],
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ConversationCard extends StatelessWidget {
+  const _ConversationCard({required this.members, required this.onOpen});
+
+  final List<CircleMemberInfo> members;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final preview = members.take(4).toList();
+
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.green,
+            AppColors.greenDeep,
+            Color(0xFF31594E),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(26),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.greenDeep.withValues(alpha: 0.2),
+            blurRadius: 24,
+            offset: const Offset(0, 12),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              for (var i = 0; i < preview.length; i++)
+                Padding(
+                  padding: EdgeInsets.only(right: i == preview.length - 1 ? 0 : 0),
+                  child: Transform.translate(
+                    offset: Offset(i * -8.0, 0),
+                    child: InitialsAvatar(
+                      name: preview[i].displayName,
+                      size: 42,
+                      seed: i,
+                      onDark: true,
+                    ),
+                  ),
+                ),
+              if (members.length > 4)
+                Transform.translate(
+                  offset: const Offset(-24, 0),
+                  child: Container(
+                    width: 42,
+                    height: 42,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.2),
+                      ),
+                    ),
+                    child: Text(
+                      '+${members.length - 4}',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: AppColors.ivoryStrong,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Tout le cercle au même endroit',
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+              color: AppColors.ivoryStrong,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Un message, une photo, un vocal : les petits riens '
+            'qui gardent le lien.',
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: AppColors.ivoryStrong.withValues(alpha: 0.68),
+              height: 1.5,
+            ),
+          ),
+          const SizedBox(height: 18),
+          FilledButton.icon(
+            onPressed: onOpen,
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.ivoryStrong,
+              foregroundColor: AppColors.green,
+              minimumSize: const Size(0, 48),
+            ),
+            icon: const Icon(Icons.forum_outlined, size: 19),
+            label: const Text('Ouvrir la discussion'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MemberRow extends StatelessWidget {
+  const _MemberRow({required this.member, required this.index});
+
+  final CircleMemberInfo member;
+  final int index;
+
+  String get _role {
+    return switch (member.role) {
+      'owner' => 'Propriétaire',
+      'admin' => 'Admin',
+      'guest' => 'Invité',
+      _ => 'Membre',
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: Row(
+        children: [
+          InitialsAvatar(name: member.displayName, size: 44, seed: index),
+          const SizedBox(width: 13),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        member.displayName.isEmpty
+                            ? 'Membre'
+                            : member.displayName,
+                        style: Theme.of(context).textTheme.titleMedium,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    if (member.isSelf) ...[
+                      const SizedBox(width: 8),
+                      StatusPill(label: 'Vous', tone: PillTone.accent),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  _role,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (!member.isSelf)
+            Icon(
+              Icons.circle,
+              size: 8,
+              color: colors.primary.withValues(alpha: 0.45),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _InviteCard extends StatelessWidget {
+  const _InviteCard({
+    required this.emailController,
+    required this.role,
+    required this.inviting,
+    required this.onRoleChanged,
+    required this.onInvite,
+  });
+
+  final TextEditingController emailController;
+  final String role;
+  final bool inviting;
+  final ValueChanged<String> onRoleChanged;
+  final VoidCallback onInvite;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
+    return SurfaceCard(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: colors.secondaryContainer,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(
+                  Icons.person_add_alt_1_outlined,
+                  size: 20,
+                  color: colors.onSecondaryContainer,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'Un proche vous manque ?',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Il recevra une invitation par e-mail. Vous choisissez son rôle '
+            'dans le cercle.',
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: colors.onSurfaceVariant,
+              height: 1.45,
+            ),
+          ),
+          const SizedBox(height: 16),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final narrow = constraints.maxWidth < 540;
+              final emailField = TextField(
+                controller: emailController,
                 keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
                 decoration: const InputDecoration(
                   labelText: 'Adresse e-mail',
                   hintText: 'prenom@exemple.fr',
+                  prefixIcon: Icon(Icons.mail_outline_rounded),
                 ),
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: DropdownButtonFormField<String>(
-                      initialValue: _inviteRole,
-                      decoration: const InputDecoration(labelText: 'Rôle'),
-                      items: const [
-                        DropdownMenuItem(value: 'member', child: Text('Membre')),
-                        DropdownMenuItem(value: 'admin', child: Text('Admin')),
-                        DropdownMenuItem(value: 'guest', child: Text('Invité')),
-                      ],
-                      onChanged: (value) =>
-                          setState(() => _inviteRole = value ?? 'member'),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Flexible(
-                    child: FilledButton(
-                      onPressed: _inviting ? null : _invite,
-                      child: _inviting
+              );
+              final roleField = DropdownButtonFormField<String>(
+                initialValue: role,
+                decoration: const InputDecoration(labelText: 'Rôle'),
+                items: const [
+                  DropdownMenuItem(value: 'member', child: Text('Membre')),
+                  DropdownMenuItem(value: 'admin', child: Text('Admin')),
+                  DropdownMenuItem(value: 'guest', child: Text('Invité')),
+                ],
+                onChanged: (value) => onRoleChanged(value ?? 'member'),
+              );
+
+              if (narrow) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    emailField,
+                    const SizedBox(height: 12),
+                    roleField,
+                    const SizedBox(height: 14),
+                    FilledButton.icon(
+                      onPressed: inviting ? null : onInvite,
+                      icon: inviting
                           ? const SizedBox(
-                              height: 18,
                               width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.send_rounded, size: 18),
+                      label: Text(inviting ? 'Envoi…' : 'Envoyer l’invitation'),
+                    ),
+                  ],
+                );
+              }
+
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(flex: 5, child: emailField),
+                  const SizedBox(width: 12),
+                  SizedBox(width: 150, child: roleField),
+                  const SizedBox(width: 12),
+                  SizedBox(
+                    height: 56,
+                    child: FilledButton(
+                      onPressed: inviting ? null : onInvite,
+                      child: inviting
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
                           : const Text('Inviter'),
                     ),
                   ),
                 ],
-              ),
-            ],
-          ],
-          );
-        },
+              );
+            },
+          ),
+        ],
       ),
     );
   }

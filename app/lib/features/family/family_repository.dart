@@ -161,3 +161,13 @@ class FamilyRepository {
 final familyRepositoryProvider = Provider<FamilyRepository>(
   (ref) => FamilyRepository(ref.watch(supabaseClientProvider)),
 );
+
+/// Cercles de l'utilisateur courant (partagé entre l'accueil et la liste).
+final myCirclesProvider = FutureProvider.autoDispose<List<MyCircle>>(
+  (ref) => ref.watch(familyRepositoryProvider).fetchMyCircles(),
+);
+
+/// Nom affiché sur le profil, utilisé pour saluer l'utilisateur.
+final displayNameProvider = FutureProvider.autoDispose<String>(
+  (ref) => ref.watch(familyRepositoryProvider).fetchDisplayName(),
+);

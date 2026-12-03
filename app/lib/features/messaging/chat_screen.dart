@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
@@ -11,6 +12,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:record/record.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../theme/app_theme.dart';
+import '../../ui/app_motion.dart';
+import '../../ui/brand.dart';
 import 'messaging_repository.dart';
 
 final chatMessagesProvider = FutureProvider.autoDispose
@@ -40,6 +44,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   final _recorder = AudioRecorder();
   ChatMessage? _replyTo;
   bool _sending = false;
+  bool _didInitialScroll = false;
+  bool _showJumpButton = false;
 
   // Recherche dans le fil
   bool _searching = false;
@@ -65,6 +71,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   @override
   void initState() {
     super.initState();
+    _scrollController.addListener(_onScroll);
     // Marque la conversation comme lue à l'ouverture.
     Future.microtask(
       () =>
@@ -76,16 +83,34 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   void dispose() {
     _controller.dispose();
     _searchController.dispose();
-    _scrollController.dispose();
+    _scrollController
+      ..removeListener(_onScroll)
+      ..dispose();
     _recordTimer?.cancel();
     _recorder.dispose();
     super.dispose();
   }
 
-  void _scrollToBottom() {
+  void _onScroll() {
+    if (!_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    final atBottom = position.maxScrollExtent - position.pixels <= 160;
+    if (atBottom == !_showJumpButton) return;
+    setState(() => _showJumpButton = !atBottom);
+  }
+
+  void _scrollToBottom({bool animate = true}) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollController.hasClients) {
-        _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
+      if (!mounted || !_scrollController.hasClients) return;
+      final target = _scrollController.position.maxScrollExtent;
+      if (animate && !appReducesMotion(context)) {
+        _scrollController.animateTo(
+          target,
+          duration: const Duration(milliseconds: 320),
+          curve: Curves.easeOutCubic,
+        );
+      } else {
+        _scrollController.jumpTo(target);
       }
     });
   }
@@ -452,92 +477,164 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   }
 
   Widget _buildComposer() {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        IconButton(
-          tooltip: 'Joindre un fichier',
-          icon: const Icon(Icons.attach_file),
-          color: const Color(0xFF263F39),
-          onPressed: _sending ? null : _attach,
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      key: const ValueKey('composer'),
+      padding: const EdgeInsets.fromLTRB(8, 7, 7, 7),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(26),
+        border: Border.all(
+          color: colors.outlineVariant.withValues(alpha: 0.65),
         ),
-        Expanded(
-          child: TextField(
-            controller: _controller,
-            minLines: 1,
-            maxLines: 5,
-            textInputAction: TextInputAction.send,
-            onSubmitted: (_) => _send(),
-            decoration: InputDecoration(
-              hintText: 'Votre message…',
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 12,
+        boxShadow: [
+          BoxShadow(
+            color: colors.shadow.withValues(alpha: 0.06),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          _ComposerIconButton(
+            icon: Icons.attach_file_rounded,
+            tooltip: 'Joindre un fichier',
+            onPressed: _sending ? null : _attach,
+          ),
+          const SizedBox(width: 2),
+          Expanded(
+            child: TextField(
+              controller: _controller,
+              minLines: 1,
+              maxLines: 5,
+              textInputAction: TextInputAction.send,
+              onSubmitted: (_) => _send(),
+              style: Theme.of(context).textTheme.bodyMedium,
+              decoration: InputDecoration(
+                hintText: 'Votre message…',
+                filled: false,
+                isDense: true,
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 12,
+                ),
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
               ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(24),
-              ),
-              filled: true,
-              fillColor: const Color(0xFFFFFDF9),
             ),
           ),
-        ),
-        const SizedBox(width: 8),
-        IconButton.filledTonal(
-          tooltip: 'Message vocal',
-          icon: const Icon(Icons.mic_none),
-          color: const Color(0xFF8B422A),
-          onPressed: _sending ? null : _toggleRecording,
-        ),
-        const SizedBox(width: 4),
-        IconButton.filled(
-          tooltip: 'Envoyer',
-          icon: _sending
-              ? const SizedBox(
-                  height: 18,
-                  width: 18,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: Colors.white,
+          const SizedBox(width: 2),
+          _ComposerIconButton(
+            icon: Icons.mic_none_rounded,
+            tooltip: 'Message vocal',
+            onPressed: _sending ? null : _toggleRecording,
+          ),
+          const SizedBox(width: 4),
+          ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _controller,
+            builder: (context, value, _) {
+              final hasText = value.text.trim().isNotEmpty;
+              return AnimatedScale(
+                scale: hasText ? 1 : 0.94,
+                duration: appMotion(
+                  context,
+                  const Duration(milliseconds: 160),
+                ),
+                child: IconButton(
+                  tooltip: 'Envoyer',
+                  onPressed: _sending ? null : _send,
+                  style: IconButton.styleFrom(
+                    backgroundColor: hasText
+                        ? colors.primary
+                        : colors.surfaceContainerHigh,
+                    foregroundColor: hasText
+                        ? colors.onPrimary
+                        : colors.onSurfaceVariant,
+                    minimumSize: const Size(46, 46),
                   ),
-                )
-              : const Icon(Icons.send),
-          onPressed: _sending ? null : _send,
-        ),
-      ],
+                  icon: _sending
+                      ? const SizedBox(
+                          height: 18,
+                          width: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.send_rounded, size: 21),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
     );
   }
 
   Widget _buildRecordingBar() {
+    final colors = Theme.of(context).colorScheme;
     final mm = (_recordSeconds ~/ 60).toString().padLeft(2, '0');
     final ss = (_recordSeconds % 60).toString().padLeft(2, '0');
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      key: const ValueKey('recording'),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF6EF),
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFC47D62)),
+        gradient: LinearGradient(
+          colors: [
+            colors.secondaryContainer,
+            colors.secondary.withValues(alpha: 0.28),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(26),
+        border: Border.all(color: colors.secondary.withValues(alpha: 0.55)),
       ),
       child: Row(
         children: [
           IconButton(
-            tooltip: 'Annuler',
-            icon: const Icon(Icons.delete_outline, color: Colors.red),
+            tooltip: 'Annuler l’enregistrement',
+            icon: Icon(Icons.delete_outline_rounded, color: colors.error),
             onPressed: _cancelRecording,
           ),
-          const Icon(Icons.fiber_manual_record, color: Colors.red, size: 14),
-          const SizedBox(width: 8),
-          Text(
-            'Enregistrement $mm:$ss',
-            style: const TextStyle(
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF8B422A),
+          const PulseDot(size: 9, color: AppColors.terracottaInk),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Enregistrement en cours',
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    color: colors.onSecondaryContainer,
+                  ),
+                ),
+                Text(
+                  'Appuyez sur envoyer pour partager.',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: colors.onSecondaryContainer.withValues(alpha: 0.7),
+                  ),
+                ),
+              ],
             ),
           ),
-          const Spacer(),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: colors.surfaceContainerLowest.withValues(alpha: 0.65),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(
+              '$mm:$ss',
+              style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                color: colors.onSecondaryContainer,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          const SizedBox(width: 6),
           IconButton.filled(
             tooltip: 'Envoyer le vocal',
-            icon: const Icon(Icons.send),
+            icon: const Icon(Icons.send_rounded),
             onPressed: _stopAndSendRecording,
           ),
         ],
@@ -614,90 +711,164 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   void _onLongPress(ChatMessage message) {
     showModalBottomSheet<void>(
       context: context,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Réactions rapides
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  for (final emoji in const [
-                    '❤️',
-                    '😂',
-                    '👍',
-                    '😮',
-                    '😢',
-                    '🙏',
-                  ])
-                    IconButton(
-                      tooltip: 'Réagir $emoji',
-                      onPressed: () {
-                        Navigator.pop(context);
-                        _toggleReaction(message, emoji);
-                      },
-                      icon: Text(emoji, style: const TextStyle(fontSize: 24)),
+      showDragHandle: true,
+      builder: (sheetContext) {
+        final colors = Theme.of(sheetContext).colorScheme;
+        final preview = message.body?.trim().isNotEmpty == true
+            ? message.body!
+            : (message.media != null ? 'Média joint' : 'Message');
+
+        return SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 11,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colors.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Text(
+                    preview,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(sheetContext).textTheme.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                      height: 1.4,
                     ),
-                ],
-              ),
-            ),
-            const Divider(height: 1),
-            ListTile(
-              leading: const Icon(Icons.reply),
-              title: const Text('Répondre'),
-              onTap: () {
-                setState(() => _replyTo = message);
-                Navigator.pop(context);
-              },
-            ),
-            if (message.isMine) ...[
-              ListTile(
-                leading: const Icon(Icons.edit_outlined),
-                title: const Text('Modifier'),
-                onTap: () {
-                  Navigator.pop(context);
-                  _editMessage(message);
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.delete_outline, color: Colors.red),
-                title: const Text(
-                  'Supprimer',
-                  style: TextStyle(color: Colors.red),
+                  ),
                 ),
-                onTap: () async {
-                  Navigator.pop(context);
-                  try {
-                    await ref
-                        .read(messagingRepositoryProvider)
-                        .deleteMessage(message);
-                    ref.invalidate(chatMessagesProvider(widget.conversationId));
-                  } catch (_) {
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Suppression impossible.'),
+                const SizedBox(height: 16),
+                Text(
+                  'Réagir',
+                  style: Theme.of(sheetContext).textTheme.labelMedium
+                      ?.copyWith(color: colors.onSurfaceVariant),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    for (final emoji in const [
+                      '❤️',
+                      '😂',
+                      '👍',
+                      '😮',
+                      '😢',
+                      '🙏',
+                    ])
+                      InkWell(
+                        borderRadius: BorderRadius.circular(15),
+                        onTap: () {
+                          Navigator.pop(sheetContext);
+                          _toggleReaction(message, emoji);
+                        },
+                        child: Container(
+                          width: 46,
+                          height: 46,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: colors.surfaceContainerHigh,
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          child: Text(
+                            emoji,
+                            style: const TextStyle(fontSize: 23),
+                          ),
                         ),
-                      );
-                    }
-                  }
-                },
-              ),
-            ],
-          ],
-        ),
-      ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Divider(color: colors.outlineVariant),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  leading: const Icon(Icons.reply_rounded),
+                  title: const Text('Répondre'),
+                  onTap: () {
+                    setState(() => _replyTo = message);
+                    Navigator.pop(sheetContext);
+                  },
+                ),
+                if (message.isMine) ...[
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    leading: const Icon(Icons.edit_outlined),
+                    title: const Text('Modifier'),
+                    onTap: () {
+                      Navigator.pop(sheetContext);
+                      _editMessage(message);
+                    },
+                  ),
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    leading: Icon(
+                      Icons.delete_outline_rounded,
+                      color: colors.error,
+                    ),
+                    title: Text(
+                      'Supprimer',
+                      style: TextStyle(color: colors.error),
+                    ),
+                    onTap: () async {
+                      Navigator.pop(sheetContext);
+                      try {
+                        await ref
+                            .read(messagingRepositoryProvider)
+                            .deleteMessage(message);
+                        ref.invalidate(
+                          chatMessagesProvider(widget.conversationId),
+                        );
+                      } catch (_) {
+                        if (mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Suppression impossible.'),
+                            ),
+                          );
+                        }
+                      }
+                    },
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final messages = ref.watch(chatMessagesProvider(widget.conversationId));
+    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: 68,
+        leadingWidth: 60,
+        leading: const Padding(
+          padding: EdgeInsets.only(left: 8),
+          child: SoftBackButton(),
+        ),
+        titleSpacing: 6,
         title: _searching
             ? TextField(
                 controller: _searchController,
@@ -705,17 +876,55 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 decoration: const InputDecoration(
                   hintText: 'Rechercher dans la discussion…',
                   border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
                   filled: false,
+                  isDense: true,
                 ),
-                style: const TextStyle(fontSize: 16),
+                style: Theme.of(context).textTheme.bodyLarge,
                 onChanged: (v) =>
                     setState(() => _searchQuery = v.trim().toLowerCase()),
               )
-            : Text(widget.title),
+            : Row(
+                children: [
+                  InitialsAvatar(
+                    name: widget.title,
+                    size: 38,
+                    seed: widget.title.length,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          widget.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontSize: 17),
+                        ),
+                        const SizedBox(height: 1),
+                        Text(
+                          'Discussion familiale',
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
+                                color: colors.onSurfaceVariant,
+                                fontWeight: FontWeight.w500,
+                              ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
         actions: [
           IconButton(
             tooltip: _searching ? 'Fermer la recherche' : 'Rechercher',
-            icon: Icon(_searching ? Icons.close : Icons.search),
+            icon: Icon(
+              _searching ? Icons.close_rounded : Icons.search_rounded,
+            ),
             onPressed: () => setState(() {
               _searching = !_searching;
               if (!_searching) {
@@ -724,90 +933,174 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               }
             }),
           ),
+          const SizedBox(width: 4),
         ],
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: messages.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (error, _) => Center(child: Text('Erreur : $error')),
-              data: (list) {
-                final visible = _searchQuery.isEmpty
-                    ? list
-                    : list
-                          .where(
-                            (m) =>
-                                (m.body ?? '').toLowerCase().contains(
-                                  _searchQuery,
-                                ) ||
-                                (m.media?.fileName ?? '')
-                                    .toLowerCase()
-                                    .contains(_searchQuery),
-                          )
-                          .toList();
-                if (visible.isEmpty) {
-                  return Center(
-                    child: Text(
-                      _searchQuery.isEmpty
-                          ? 'Soyez le premier à écrire.'
-                          : 'Aucun message ne correspond.',
-                      style: Theme.of(context).textTheme.bodyLarge,
+      body: AppBackground(
+        showGlow: false,
+        child: SafeArea(
+          top: false,
+          child: Column(
+            children: [
+              Expanded(
+                child: messages.when(
+                  loading: () => const _ChatSkeleton(),
+                  error: (error, _) => Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: ErrorState(
+                        message:
+                            'Impossible de charger les messages pour le moment.',
+                        onRetry: () => ref.invalidate(
+                          chatMessagesProvider(widget.conversationId),
+                        ),
+                      ),
                     ),
-                  );
-                }
-                _scrollToBottom();
-                return ListView.builder(
-                  controller: _scrollController,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 16,
                   ),
-                  itemCount: visible.length,
-                  itemBuilder: (context, index) {
-                    final message = visible[index];
-                    return _Bubble(
-                      message: message,
-                      onLongPress: () => _onLongPress(message),
-                      onMediaDownload: (media) =>
-                          _downloadMedia(media, context),
-                      onReact: (emoji) => _toggleReaction(message, emoji),
+                  data: (list) {
+                    final visible = _searchQuery.isEmpty
+                        ? list
+                        : list
+                              .where(
+                                (m) =>
+                                    (m.body ?? '').toLowerCase().contains(
+                                      _searchQuery,
+                                    ) ||
+                                    (m.media?.fileName ?? '')
+                                        .toLowerCase()
+                                        .contains(_searchQuery),
+                              )
+                              .toList();
+
+                    if (!_didInitialScroll && _searchQuery.isEmpty) {
+                      _didInitialScroll = true;
+                      _scrollToBottom(animate: false);
+                    }
+
+                    if (visible.isEmpty) {
+                      return Center(
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.all(24),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 380),
+                            child: EmptyState(
+                              icon: _searchQuery.isEmpty
+                                  ? Icons.forum_outlined
+                                  : Icons.search_off_rounded,
+                              title: _searchQuery.isEmpty
+                                  ? 'La conversation commence ici'
+                                  : 'Aucun message trouvé',
+                              message: _searchQuery.isEmpty
+                                  ? 'Écrivez le premier message, envoyez une '
+                                        'photo ou un vocal. Vos proches seront '
+                                        'prévenus.'
+                                  : 'Essayez un autre mot ou une autre '
+                                        'expression.',
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+
+                    return Stack(
+                      children: [
+                        ListView.builder(
+                          controller: _scrollController,
+                          padding: const EdgeInsets.fromLTRB(14, 14, 14, 22),
+                          itemCount: visible.length,
+                          itemBuilder: (context, index) {
+                            final message = visible[index];
+                            final showDate =
+                                index == 0 ||
+                                !_sameDay(
+                                  visible[index - 1].createdAt,
+                                  message.createdAt,
+                                );
+                            return Column(
+                              children: [
+                                if (showDate)
+                                  _DateDivider(date: message.createdAt),
+                                FadeSlideIn(
+                                  key: ValueKey('message-${message.id}'),
+                                  duration: const Duration(milliseconds: 340),
+                                  offset: const Offset(0, 0.03),
+                                  child: _Bubble(
+                                    message: message,
+                                    onLongPress: () => _onLongPress(message),
+                                    onMediaDownload: (media) =>
+                                        _downloadMedia(media, context),
+                                    onReact: (emoji) =>
+                                        _toggleReaction(message, emoji),
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                        Positioned(
+                          right: 14,
+                          bottom: 12,
+                          child: AnimatedScale(
+                            scale: _showJumpButton ? 1 : 0.85,
+                            duration: appMotion(
+                              context,
+                              const Duration(milliseconds: 180),
+                            ),
+                            child: AnimatedOpacity(
+                              opacity: _showJumpButton ? 1 : 0,
+                              duration: appMotion(
+                                context,
+                                const Duration(milliseconds: 180),
+                              ),
+                              child: _JumpToLatest(
+                                onTap: () => _scrollToBottom(),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     );
                   },
-                );
-              },
-            ),
-          ),
-          if (_replyTo != null)
-            Material(
-              color: const Color(0xFFF1ECE2),
-              child: ListTile(
-                dense: true,
-                leading: const Icon(Icons.reply, size: 18),
-                title: Text(
-                  'En réponse à ${_replyTo!.authorName}',
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
-                subtitle: Text(
-                  _replyTo!.body ?? (_replyTo!.media != null ? 'Média' : ''),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                trailing: IconButton(
-                  icon: const Icon(Icons.close, size: 18),
-                  onPressed: () => setState(() => _replyTo = null),
                 ),
               ),
-            ),
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-              child: _recording ? _buildRecordingBar() : _buildComposer(),
-            ),
+              AnimatedSwitcher(
+                duration: appMotion(context, const Duration(milliseconds: 220)),
+                child: _replyTo == null
+                    ? const SizedBox(key: ValueKey('no-reply'))
+                    : _ReplyPreview(
+                        key: ValueKey('reply-${_replyTo!.id}'),
+                        message: _replyTo!,
+                        onClose: () => setState(() => _replyTo = null),
+                      ),
+              ),
+              SafeArea(
+                top: false,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+                  child: AnimatedSwitcher(
+                    duration: appMotion(
+                      context,
+                      const Duration(milliseconds: 220),
+                    ),
+                    child: _recording
+                        ? _buildRecordingBar()
+                        : _buildComposer(),
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
+  }
+
+  static bool _sameDay(DateTime a, DateTime b) {
+    final localA = a.toLocal();
+    final localB = b.toLocal();
+    return localA.year == localB.year &&
+        localA.month == localB.month &&
+        localA.day == localB.day;
   }
 }
 
@@ -827,144 +1120,448 @@ class _Bubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isMine = message.isMine;
+    final colors = Theme.of(context).colorScheme;
     final time =
         '${message.createdAt.toLocal().hour.toString().padLeft(2, '0')}:'
         '${message.createdAt.toLocal().minute.toString().padLeft(2, '0')}';
+    final textColor = isMine ? AppColors.ivoryStrong : colors.onSurface;
+    final secondaryText = isMine
+        ? Colors.white.withValues(alpha: 0.62)
+        : colors.onSurfaceVariant;
 
     return Align(
       alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
-      child: GestureDetector(
-        onLongPress: onLongPress,
-        child: Container(
-          margin: const EdgeInsets.only(bottom: 10),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          constraints: BoxConstraints(
-            maxWidth: MediaQuery.of(context).size.width * 0.78,
-          ),
-          decoration: BoxDecoration(
-            color: isMine ? const Color(0xFF263F39) : const Color(0xFFFFFDF9),
-            borderRadius: BorderRadius.only(
-              topLeft: const Radius.circular(16),
-              topRight: const Radius.circular(16),
-              bottomLeft: Radius.circular(isMine ? 16 : 4),
-              bottomRight: Radius.circular(isMine ? 4 : 16),
-            ),
-            border: isMine ? null : Border.all(color: const Color(0xFFE7DED1)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (!isMine)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 2),
-                  child: Text(
-                    message.authorName,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF8B422A),
-                    ),
-                  ),
-                ),
-              if (message.replyToBody != null || message.replyToAuthor != null)
-                Container(
-                  margin: const EdgeInsets.only(bottom: 6),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: isMine
-                        ? Colors.white.withValues(alpha: 0.12)
-                        : const Color(0xFFF1ECE2),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    '↩ ${message.replyToAuthor ?? ''} : '
-                    '${message.replyToBody ?? ''}',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontStyle: FontStyle.italic,
-                      color: isMine
-                          ? Colors.white.withValues(alpha: 0.85)
-                          : const Color(0xFF55605B),
-                    ),
-                  ),
-                ),
-              if (message.media != null)
-                _MediaContent(
-                  media: message.media!,
-                  onDownload: () => onMediaDownload(message.media!),
-                ),
-              if (message.body != null && message.body!.isNotEmpty)
-                Padding(
-                  padding: EdgeInsets.only(top: message.media != null ? 6 : 0),
-                  child: Text(
-                    message.body!,
-                    style: TextStyle(
-                      color: isMine ? Colors.white : const Color(0xFF252B29),
-                      fontSize: 15,
-                      height: 1.4,
-                    ),
-                  ),
-                ),
-              const SizedBox(height: 2),
-              Align(
-                alignment: Alignment.centerRight,
-                child: Text(
-                  '${message.editedAt != null ? 'modifié · ' : ''}$time',
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: isMine
-                        ? Colors.white.withValues(alpha: 0.6)
-                        : const Color(0xFF55605B),
-                  ),
-                ),
+      child: Semantics(
+        label: 'Message de ${message.authorName}',
+        child: GestureDetector(
+          onLongPress: onLongPress,
+          child: Container(
+            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.fromLTRB(14, 10, 12, 8),
+            constraints: BoxConstraints(
+              maxWidth: math.min(
+                MediaQuery.sizeOf(context).width * 0.78,
+                560,
               ),
-              if (message.reactions.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Wrap(
-                    spacing: 4,
-                    runSpacing: 4,
-                    children: [
-                      for (final r in message.reactions)
-                        GestureDetector(
-                          onTap: () => onReact(r.emoji),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 7,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: r.mine
-                                  ? (isMine
-                                        ? Colors.white.withValues(alpha: 0.25)
-                                        : const Color(0xFFE3B7A4))
-                                  : (isMine
-                                        ? Colors.white.withValues(alpha: 0.12)
-                                        : const Color(0xFFF1ECE2)),
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(
-                                color: r.mine
-                                    ? const Color(0xFFC47D62)
-                                    : Colors.transparent,
-                              ),
-                            ),
-                            child: Text(
-                              '${r.emoji} ${r.count > 1 ? r.count : ''}',
-                              style: const TextStyle(fontSize: 12),
+            ),
+            decoration: BoxDecoration(
+              gradient: isMine
+                  ? const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [AppColors.green, AppColors.greenDeep],
+                    )
+                  : null,
+              color: isMine ? null : colors.surfaceContainerLowest,
+              borderRadius: BorderRadius.only(
+                topLeft: const Radius.circular(20),
+                topRight: const Radius.circular(20),
+                bottomLeft: Radius.circular(isMine ? 20 : 6),
+                bottomRight: Radius.circular(isMine ? 6 : 20),
+              ),
+              border: isMine
+                  ? null
+                  : Border.all(
+                      color: colors.outlineVariant.withValues(alpha: 0.55),
+                    ),
+              boxShadow: [
+                BoxShadow(
+                  color: colors.shadow.withValues(
+                    alpha: isMine ? 0.12 : 0.05,
+                  ),
+                  blurRadius: 14,
+                  offset: const Offset(0, 6),
+                ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (!isMine)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 3),
+                    child: Text(
+                      message.authorName,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: colors.secondary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                if (message.replyToBody != null ||
+                    message.replyToAuthor != null)
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isMine
+                          ? Colors.white.withValues(alpha: 0.12)
+                          : colors.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(9),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.reply_rounded,
+                          size: 13,
+                          color: secondaryText,
+                        ),
+                        const SizedBox(width: 5),
+                        Flexible(
+                          child: Text(
+                            '${message.replyToAuthor ?? ''} : '
+                            '${message.replyToBody ?? ''}',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontStyle: FontStyle.italic,
+                              color: secondaryText,
+                              height: 1.35,
                             ),
                           ),
                         ),
-                    ],
+                      ],
+                    ),
+                  ),
+                if (message.media != null)
+                  _MediaContent(
+                    media: message.media!,
+                    onDownload: () => onMediaDownload(message.media!),
+                  ),
+                if (message.body != null && message.body!.isNotEmpty)
+                  Padding(
+                    padding: EdgeInsets.only(
+                      top: message.media != null ? 7 : 0,
+                    ),
+                    child: Text(
+                      message.body!,
+                      style: TextStyle(
+                        color: textColor,
+                        fontSize: 15,
+                        height: 1.45,
+                      ),
+                    ),
+                  ),
+                const SizedBox(height: 3),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    '${message.editedAt != null ? 'modifié · ' : ''}$time',
+                    style: TextStyle(fontSize: 10, color: secondaryText),
                   ),
                 ),
-            ],
+                if (message.reactions.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Wrap(
+                      spacing: 4,
+                      runSpacing: 4,
+                      children: [
+                        for (final r in message.reactions)
+                          GestureDetector(
+                            onTap: () => onReact(r.emoji),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: r.mine
+                                    ? (isMine
+                                          ? Colors.white.withValues(alpha: 0.25)
+                                          : colors.secondaryContainer)
+                                    : (isMine
+                                          ? Colors.white.withValues(alpha: 0.12)
+                                          : colors.surfaceContainerHigh),
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(
+                                  color: r.mine
+                                      ? AppColors.terracotta
+                                      : Colors.transparent,
+                                ),
+                              ),
+                              child: Text(
+                                '${r.emoji} ${r.count > 1 ? r.count : ''}',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: isMine
+                                      ? AppColors.ivoryStrong
+                                      : colors.onSurface,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _DateDivider extends StatelessWidget {
+  const _DateDivider({required this.date});
+
+  final DateTime date;
+
+  String get _label {
+    final local = date.toLocal();
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final day = DateTime(local.year, local.month, local.day);
+    final diff = today.difference(day).inDays;
+    if (diff == 0) return 'Aujourd’hui';
+    if (diff == 1) return 'Hier';
+
+    const days = [
+      'lundi',
+      'mardi',
+      'mercredi',
+      'jeudi',
+      'vendredi',
+      'samedi',
+      'dimanche',
+    ];
+    const months = [
+      'janvier',
+      'février',
+      'mars',
+      'avril',
+      'mai',
+      'juin',
+      'juillet',
+      'août',
+      'septembre',
+      'octobre',
+      'novembre',
+      'décembre',
+    ];
+    if (local.year == now.year) {
+      return '${days[local.weekday - 1]} ${local.day} '
+          '${months[local.month - 1]}';
+    }
+    return '${local.day} ${months[local.month - 1]} ${local.year}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Row(
+        children: [
+          Expanded(
+            child: Divider(
+              color: colors.outlineVariant.withValues(alpha: 0.55),
+            ),
+          ),
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+            decoration: BoxDecoration(
+              color: colors.surfaceContainerHigh.withValues(alpha: 0.75),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              _label,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: colors.onSurfaceVariant,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Divider(
+              color: colors.outlineVariant.withValues(alpha: 0.55),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _JumpToLatest extends StatelessWidget {
+  const _JumpToLatest({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return IconButton(
+      tooltip: 'Aller aux derniers messages',
+      onPressed: onTap,
+      icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 22),
+      style: IconButton.styleFrom(
+        backgroundColor: colors.surfaceContainerLowest,
+        foregroundColor: colors.onSurface,
+        side: BorderSide(
+          color: colors.outlineVariant.withValues(alpha: 0.7),
+        ),
+        elevation: 3,
+        shadowColor: colors.shadow.withValues(alpha: 0.2),
+        minimumSize: const Size(42, 42),
+      ),
+    );
+  }
+}
+
+class _ReplyPreview extends StatelessWidget {
+  const _ReplyPreview({
+    super.key,
+    required this.message,
+    required this.onClose,
+  });
+
+  final ChatMessage message;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final preview = message.body?.trim().isNotEmpty == true
+        ? message.body!
+        : (message.media != null ? 'Média joint' : 'Message');
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(12, 0, 12, 0),
+      padding: const EdgeInsets.fromLTRB(12, 8, 6, 8),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+        border: Border(
+          left: BorderSide(color: colors.secondary, width: 3),
+          top: BorderSide(
+            color: colors.outlineVariant.withValues(alpha: 0.5),
+          ),
+          right: BorderSide(
+            color: colors.outlineVariant.withValues(alpha: 0.5),
+          ),
+        ),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.reply_rounded, size: 17, color: colors.secondary),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'En réponse à ${message.authorName}',
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: colors.secondary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 1),
+                Text(
+                  preview,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            tooltip: 'Annuler la réponse',
+            icon: const Icon(Icons.close_rounded, size: 18),
+            onPressed: onClose,
+            visualDensity: VisualDensity.compact,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ComposerIconButton extends StatelessWidget {
+  const _ComposerIconButton({
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return IconButton(
+      tooltip: tooltip,
+      onPressed: onPressed,
+      icon: Icon(icon, size: 21),
+      style: IconButton.styleFrom(
+        backgroundColor: colors.surfaceContainerHigh,
+        foregroundColor: colors.onSurfaceVariant,
+        disabledBackgroundColor: colors.surfaceContainerHigh.withValues(
+          alpha: 0.5,
+        ),
+        disabledForegroundColor: colors.onSurfaceVariant.withValues(
+          alpha: 0.4,
+        ),
+        minimumSize: const Size(42, 42),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+      ),
+    );
+  }
+}
+
+class _ChatSkeleton extends StatelessWidget {
+  const _ChatSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return IgnorePointer(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
+        children: [
+          for (var i = 0; i < 6; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: Row(
+                mainAxisAlignment: i.isEven
+                    ? MainAxisAlignment.start
+                    : MainAxisAlignment.end,
+                children: [
+                  if (i.isEven) ...[
+                    PulseSkeleton(
+                      width: 32,
+                      height: 32,
+                      borderRadius: 12,
+                      color: colors.surfaceContainerHigh,
+                    ),
+                    const SizedBox(width: 9),
+                  ],
+                  PulseSkeleton(
+                    width: 160.0 + ((i * 37) % 110),
+                    height: 58.0 + ((i * 13) % 26),
+                    borderRadius: 18,
+                    color: colors.surfaceContainerHigh.withValues(alpha: 0.8),
+                  ),
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -1049,7 +1646,7 @@ class _MediaContent extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFFF1ECE2),
+        color: Theme.of(context).colorScheme.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
@@ -1068,7 +1665,7 @@ class _MediaContent extends StatelessWidget {
           IconButton(
             tooltip: 'Télécharger',
             icon: const Icon(Icons.download, size: 18),
-            color: const Color(0xFF263F39),
+            color: Theme.of(context).colorScheme.primary,
             visualDensity: VisualDensity.compact,
             onPressed: onDownload,
           ),
@@ -1152,7 +1749,7 @@ class _AudioPlayerTileState extends State<_AudioPlayerTile> {
       width: 230,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFFF1ECE2),
+        color: Theme.of(context).colorScheme.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -1197,7 +1794,7 @@ class _AudioPlayerTileState extends State<_AudioPlayerTile> {
               IconButton(
                 tooltip: 'Télécharger',
                 icon: const Icon(Icons.download, size: 18),
-                color: const Color(0xFF263F39),
+                color: Theme.of(context).colorScheme.primary,
                 visualDensity: VisualDensity.compact,
                 onPressed: widget.onDownload,
               ),
@@ -1209,8 +1806,10 @@ class _AudioPlayerTileState extends State<_AudioPlayerTile> {
             child: LinearProgressIndicator(
               value: progress.clamp(0.0, 1.0),
               minHeight: 4,
-              backgroundColor: const Color(0xFFE7DED1),
-              valueColor: const AlwaysStoppedAnimation(Color(0xFF263F39)),
+              backgroundColor: Theme.of(context).colorScheme.outlineVariant,
+              valueColor: AlwaysStoppedAnimation(
+                Theme.of(context).colorScheme.primary,
+              ),
             ),
           ),
         ],
@@ -1222,16 +1821,16 @@ class _AudioPlayerTileState extends State<_AudioPlayerTile> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFFF1ECE2),
+        color: Theme.of(context).colorScheme.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(
+          Icon(
             Icons.audio_file_outlined,
             size: 20,
-            color: Color(0xFF263F39),
+            color: Theme.of(context).colorScheme.primary,
           ),
           const SizedBox(width: 8),
           Flexible(
@@ -1245,7 +1844,7 @@ class _AudioPlayerTileState extends State<_AudioPlayerTile> {
           IconButton(
             tooltip: 'Télécharger',
             icon: const Icon(Icons.download, size: 18),
-            color: const Color(0xFF263F39),
+            color: Theme.of(context).colorScheme.primary,
             visualDensity: VisualDensity.compact,
             onPressed: widget.onDownload,
           ),
@@ -1320,7 +1919,7 @@ class _VideoPlayerTileState extends State<_VideoPlayerTile> {
         width: 220,
         height: 140,
         decoration: BoxDecoration(
-          color: const Color(0xFFF1ECE2),
+          color: Theme.of(context).colorScheme.surfaceContainerHigh,
           borderRadius: BorderRadius.circular(10),
         ),
         child: const Center(child: CircularProgressIndicator()),
@@ -1369,16 +1968,16 @@ class _VideoPlayerTileState extends State<_VideoPlayerTile> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFFF1ECE2),
+        color: Theme.of(context).colorScheme.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(
+          Icon(
             Icons.videocam_outlined,
             size: 20,
-            color: Color(0xFF263F39),
+            color: Theme.of(context).colorScheme.primary,
           ),
           const SizedBox(width: 8),
           Flexible(
@@ -1392,7 +1991,7 @@ class _VideoPlayerTileState extends State<_VideoPlayerTile> {
           IconButton(
             tooltip: 'Télécharger',
             icon: const Icon(Icons.download, size: 18),
-            color: const Color(0xFF263F39),
+            color: Theme.of(context).colorScheme.primary,
             visualDensity: VisualDensity.compact,
             onPressed: widget.onDownload,
           ),
