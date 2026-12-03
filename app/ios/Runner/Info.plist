@@ -24,6 +24,12 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>La caméra permet de prendre votre photo de profil et de partager des photos dans vos discussions.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>La photothèque permet de choisir votre photo de profil et des photos à partager dans vos discussions.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Le micro permet d’envoyer des messages vocaux dans vos discussions.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

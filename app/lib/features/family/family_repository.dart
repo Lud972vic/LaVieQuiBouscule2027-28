@@ -1,15 +1,33 @@
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/providers.dart';
 
+/// Aperçu d'un membre affiché sur une carte de cercle.
+class CircleMemberPreview {
+  const CircleMemberPreview({required this.displayName, this.avatarUrl});
+
+  final String displayName;
+  final String? avatarUrl;
+}
+
 /// Cercle familial vu par l'utilisateur courant (avec son rôle dedans).
 class MyCircle {
-  const MyCircle({required this.id, required this.name, required this.role});
+  const MyCircle({
+    required this.id,
+    required this.name,
+    required this.role,
+    this.memberCount = 0,
+    this.members = const [],
+  });
 
   final String id;
   final String name;
   final String role;
+  final int memberCount;
+  final List<CircleMemberPreview> members;
 }
 
 /// Membre d'un cercle, joint à son profil.
@@ -19,12 +37,22 @@ class CircleMemberInfo {
     required this.displayName,
     required this.role,
     required this.isSelf,
+    this.avatarUrl,
   });
 
   final String userId;
   final String displayName;
   final String role;
   final bool isSelf;
+  final String? avatarUrl;
+}
+
+/// Identité du profil courant.
+class ProfileInfo {
+  const ProfileInfo({required this.displayName, this.avatarUrl});
+
+  final String displayName;
+  final String? avatarUrl;
 }
 
 /// Invitation reçue par l'utilisateur courant.
@@ -56,13 +84,29 @@ class FamilyRepository {
 
   // ---------- Profil ----------
 
-  Future<String> fetchDisplayName() async {
+  Future<ProfileInfo> fetchProfile() async {
     final row = await _client
         .from('profiles')
-        .select('display_name')
+        .select('display_name, avatar_url')
         .eq('id', _uid)
         .single();
-    return row['display_name'] as String;
+    return ProfileInfo(
+      displayName: row['display_name'] as String,
+      avatarUrl: row['avatar_url'] as String?,
+    );
+  }
+
+  Future<String> fetchDisplayName() async {
+    return (await fetchProfile()).displayName;
+  }
+
+  Future<String?> fetchAvatarUrl() async {
+    final row = await _client
+        .from('profiles')
+        .select('avatar_url')
+        .eq('id', _uid)
+        .single();
+    return row['avatar_url'] as String?;
   }
 
   Future<void> updateDisplayName(String name) {
@@ -71,21 +115,77 @@ class FamilyRepository {
         .update({'display_name': name.trim()}).eq('id', _uid);
   }
 
+  Future<void> updateAvatarUrl(String? avatarUrl) {
+    return _client
+        .from('profiles')
+        .update({'avatar_url': avatarUrl}).eq('id', _uid);
+  }
+
+  /// Envoie la photo dans le bucket public « avatars »
+  /// puis retourne son URL publique.
+  Future<String> uploadAvatar({
+    required Uint8List bytes,
+    required String extension,
+    required String mimeType,
+  }) async {
+    final cleanExt = extension.toLowerCase().replaceAll('.', '');
+    final path =
+        '$_uid/avatar-${DateTime.now().millisecondsSinceEpoch}.$cleanExt';
+    await _client.storage.from('avatars').uploadBinary(
+          path,
+          bytes,
+          fileOptions: FileOptions(contentType: mimeType, upsert: true),
+        );
+    return _client.storage.from('avatars').getPublicUrl(path);
+  }
+
   // ---------- Cercles ----------
 
-  /// Cercles dont l'utilisateur est membre, avec son rôle.
+  /// Cercles dont l'utilisateur est membre, avec son rôle,
+  /// le nombre de membres et un aperçu des visages.
   Future<List<MyCircle>> fetchMyCircles() async {
     final rows = await _client
         .from('circle_members')
         .select('role, circles(id, name)')
         .eq('user_id', _uid);
 
-    return rows.map((row) {
+    final bases = rows.map((row) {
       final circle = row['circles'] as Map<String, dynamic>;
-      return MyCircle(
+      return (
         id: circle['id'] as String,
         name: circle['name'] as String,
         role: row['role'] as String,
+      );
+    }).toList();
+
+    if (bases.isEmpty) return const [];
+
+    final ids = bases.map((b) => b.id).toList();
+    final memberRows = await _client
+        .from('circle_members')
+        .select('circle_id, profiles(display_name, avatar_url)')
+        .inFilter('circle_id', ids);
+
+    final membersByCircle = <String, List<CircleMemberPreview>>{};
+    for (final row in memberRows) {
+      final profile = row['profiles'] as Map<String, dynamic>?;
+      final circleId = row['circle_id'] as String;
+      membersByCircle.putIfAbsent(circleId, () => []).add(
+        CircleMemberPreview(
+          displayName: profile?['display_name'] as String? ?? 'Membre',
+          avatarUrl: profile?['avatar_url'] as String?,
+        ),
+      );
+    }
+
+    return bases.map((b) {
+      final members = membersByCircle[b.id] ?? const <CircleMemberPreview>[];
+      return MyCircle(
+        id: b.id,
+        name: b.name,
+        role: b.role,
+        memberCount: members.length,
+        members: members.take(4).toList(),
       );
     }).toList();
   }
@@ -94,7 +194,7 @@ class FamilyRepository {
   Future<List<CircleMemberInfo>> fetchCircleMembers(String circleId) async {
     final rows = await _client
         .from('circle_members')
-        .select('user_id, role, profiles(display_name)')
+        .select('user_id, role, profiles(display_name, avatar_url)')
         .eq('circle_id', circleId);
 
     return rows.map((row) {
@@ -105,6 +205,7 @@ class FamilyRepository {
         displayName: profile?['display_name'] as String? ?? 'Membre',
         role: row['role'] as String,
         isSelf: userId == _uid,
+        avatarUrl: profile?['avatar_url'] as String?,
       );
     }).toList();
   }
@@ -116,6 +217,21 @@ class FamilyRepository {
     final circleId =
         await _client.rpc('create_circle', params: {'p_name': name.trim()});
     return circleId as String;
+  }
+
+  /// Renomme un cercle (owner/admin via la policy UPDATE).
+  Future<void> renameCircle({required String circleId, required String name}) {
+    return _client
+        .from('circles')
+        .update({'name': name.trim()})
+        .eq('id', circleId);
+  }
+
+  /// Supprime définitivement un cercle (propriétaire uniquement,
+  /// via la policy DELETE). Membres, discussions et invitations
+  /// sont supprimés en cascade.
+  Future<void> deleteCircle(String circleId) {
+    return _client.from('circles').delete().eq('id', circleId);
   }
 
   /// Invite un membre par e-mail dans un cercle.
@@ -170,4 +286,9 @@ final myCirclesProvider = FutureProvider.autoDispose<List<MyCircle>>(
 /// Nom affiché sur le profil, utilisé pour saluer l'utilisateur.
 final displayNameProvider = FutureProvider.autoDispose<String>(
   (ref) => ref.watch(familyRepositoryProvider).fetchDisplayName(),
+);
+
+/// Photo de profil de l'utilisateur courant (null = initiales).
+final profileAvatarUrlProvider = FutureProvider.autoDispose<String?>(
+  (ref) => ref.watch(familyRepositoryProvider).fetchAvatarUrl(),
 );

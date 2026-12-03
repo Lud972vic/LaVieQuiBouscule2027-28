@@ -17,6 +17,7 @@ class HomeScreen extends ConsumerWidget {
 
   Future<void> _refresh(WidgetRef ref) async {
     ref.invalidate(displayNameProvider);
+    ref.invalidate(profileAvatarUrlProvider);
     ref.invalidate(myCirclesProvider);
     ref.invalidate(pendingInvitationsProvider);
     ref.invalidate(unreadNotificationsCountProvider);
@@ -27,6 +28,7 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(currentUserProvider);
     final displayName = ref.watch(displayNameProvider).value;
+    final avatarUrl = ref.watch(profileAvatarUrlProvider).value;
     final circlesAsync = ref.watch(myCirclesProvider);
     final circleCount = circlesAsync.value?.length ?? 0;
     final pendingCount =
@@ -50,6 +52,7 @@ class HomeScreen extends ConsumerWidget {
                 FadeSlideIn(
                   child: _HeroHeader(
                     firstName: firstName,
+                    avatarUrl: avatarUrl,
                     dateLabel: _frenchDate(now),
                     greeting: now.hour >= 18 ? 'Bonsoir' : 'Bonjour',
                     circleCount: circleCount,
@@ -241,6 +244,7 @@ class HomeScreen extends ConsumerWidget {
 class _HeroHeader extends StatelessWidget {
   const _HeroHeader({
     required this.firstName,
+    required this.avatarUrl,
     required this.dateLabel,
     required this.greeting,
     required this.circleCount,
@@ -251,6 +255,7 @@ class _HeroHeader extends StatelessWidget {
   });
 
   final String firstName;
+  final String? avatarUrl;
   final String dateLabel;
   final String greeting;
   final int circleCount;
@@ -357,10 +362,12 @@ class _HeroHeader extends StatelessWidget {
                         onTap: onProfile,
                         borderRadius: BorderRadius.circular(14),
                         semanticLabel: 'Ouvrir mon profil',
-                        child: InitialsAvatar(
+                        child: UserAvatar(
                           name: firstName,
+                          imageUrl: avatarUrl,
                           size: 42,
                           onDark: true,
+                          circular: true,
                         ),
                       ),
                     ],

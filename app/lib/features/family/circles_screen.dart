@@ -5,7 +5,20 @@ import 'package:go_router/go_router.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
+import '../messaging/messaging_repository.dart';
 import 'family_repository.dart';
+
+/// Discussions de cercle indexées par circle_id : permet d'afficher
+/// sur chaque carte l'aperçu du dernier message et les non lus.
+final circleConversationsProvider =
+    FutureProvider.autoDispose<Map<String, ConversationInfo>>((ref) async {
+  final conversations =
+      await ref.watch(messagingRepositoryProvider).fetchConversations();
+  return {
+    for (final c in conversations)
+      if (c.kind == 'circle' && c.circleId != null) c.circleId!: c,
+  };
+});
 
 /// Liste des cercles familiaux de l'utilisateur + création.
 class CirclesScreen extends ConsumerWidget {
@@ -91,9 +104,34 @@ class CirclesScreen extends ConsumerWidget {
     }
   }
 
+  /// Ouvre (ou crée) le salon de discussion du cercle et y navigue.
+  Future<void> _openCircleChat(
+    BuildContext context,
+    WidgetRef ref,
+    MyCircle circle,
+  ) async {
+    try {
+      final convId = await ref
+          .read(messagingRepositoryProvider)
+          .circleConversationId(circle.id);
+      if (context.mounted) {
+        context.push('/chat/$convId?title=${Uri.encodeComponent(circle.name)}');
+      }
+    } catch (e) {
+      debugPrint('openCircleChat failed: $e');
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Discussion indisponible : $e')),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final circles = ref.watch(myCirclesProvider);
+    final conversations =
+        ref.watch(circleConversationsProvider).value ?? const {};
     final count = circles.value?.length ?? 0;
 
     return Scaffold(
@@ -187,8 +225,11 @@ class CirclesScreen extends ConsumerWidget {
                             child: _CircleCard(
                               circle: list[i],
                               index: i,
+                              conversation: conversations[list[i].id],
                               onTap: () =>
                                   context.push('/circles/${list[i].id}'),
+                              onChat: () =>
+                                  _openCircleChat(context, ref, list[i]),
                             ),
                           ),
                           if (i != list.length - 1)
@@ -212,11 +253,15 @@ class _CircleCard extends StatelessWidget {
     required this.circle,
     required this.index,
     required this.onTap,
+    required this.onChat,
+    this.conversation,
   });
 
   final MyCircle circle;
   final int index;
   final VoidCallback onTap;
+  final VoidCallback onChat;
+  final ConversationInfo? conversation;
 
   String get _role {
     return switch (circle.role) {
@@ -271,10 +316,46 @@ class _CircleCard extends StatelessWidget {
                       ),
                     ],
                   ),
+                  if (conversation != null) ...[
+                    const SizedBox(height: 7),
+                    Row(
+                      children: [
+                        Icon(
+                          conversation!.lastMessageIsMedia
+                              ? Icons.perm_media_outlined
+                              : Icons.chat_bubble_outline_rounded,
+                          size: 13,
+                          color: colors.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: 5),
+                        Expanded(
+                          child: Text(
+                            conversation!.lastMessagePreview,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
+                              color: conversation!.unreadCount > 0
+                                  ? colors.onSurface
+                                  : colors.onSurfaceVariant,
+                              fontWeight: conversation!.unreadCount > 0
+                                  ? FontWeight.w600
+                                  : FontWeight.w400,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ],
               ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 6),
+            _ChatButton(
+              unread: conversation?.unreadCount ?? 0,
+              onTap: onChat,
+            ),
+            const SizedBox(width: 6),
             Container(
               width: 36,
               height: 36,
@@ -291,6 +372,67 @@ class _CircleCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Bouton « ouvrir la discussion du cercle » avec pastille non lus.
+class _ChatButton extends StatelessWidget {
+  const _ChatButton({required this.unread, required this.onTap});
+
+  final int unread;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        IconButton(
+          tooltip: 'Ouvrir la discussion',
+          onPressed: onTap,
+          icon: Icon(
+            Icons.forum_outlined,
+            size: 20,
+            color: colors.primary,
+          ),
+          style: IconButton.styleFrom(
+            backgroundColor: colors.primaryContainer.withValues(alpha: 0.55),
+            minimumSize: const Size(40, 40),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(13),
+            ),
+          ),
+        ),
+        if (unread > 0)
+          Positioned(
+            top: -3,
+            right: -3,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
+              constraints: const BoxConstraints(minWidth: 17),
+              decoration: BoxDecoration(
+                color: AppColors.terracotta,
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(
+                  color: colors.surfaceContainerLowest,
+                  width: 1.5,
+                ),
+              ),
+              child: Text(
+                unread > 9 ? '9+' : '$unread',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 9,
+                  fontWeight: FontWeight.w700,
+                  height: 1.2,
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

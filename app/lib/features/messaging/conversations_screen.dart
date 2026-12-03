@@ -12,7 +12,7 @@ final conversationsProvider =
       (ref) => ref.watch(messagingRepositoryProvider).fetchConversations(),
     );
 
-enum _ConversationFilter { all, circles, direct }
+enum _ConversationFilter { all, circles, direct, media }
 
 /// Liste des discussions : salons de cercles et échanges privés.
 class ConversationsScreen extends ConsumerStatefulWidget {
@@ -32,6 +32,11 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
   void dispose() {
     _searchController.dispose();
     super.dispose();
+  }
+
+  String _conversationCount(int count) {
+    if (count == 0) return 'Aucune';
+    return '$count conversation${count > 1 ? 's' : ''}';
   }
 
   @override
@@ -55,174 +60,213 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
               ref.invalidate(conversationsProvider);
               await Future<void>.delayed(const Duration(milliseconds: 320));
             },
-            child: ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 34),
-              children: [
-                PageIntro(
-                  eyebrow: 'Vos échanges',
-                  title: 'Discussions',
-                  subtitle:
-                      'Les conversations de vos cercles et vos échanges privés, '
-                      'réunis au même endroit.',
-                  trailing: conversations.hasValue
-                      ? StatusPill(
-                          label: '${conversations.value!.length}',
-                          icon: Icons.forum_outlined,
-                          tone: PillTone.success,
-                        )
-                      : null,
-                ),
-                const SizedBox(height: 20),
-                FadeSlideIn(
-                  delay: const Duration(milliseconds: 60),
-                  child: TextField(
-                    controller: _searchController,
-                    textInputAction: TextInputAction.search,
-                    decoration: InputDecoration(
-                      hintText: 'Rechercher une discussion…',
-                      prefixIcon: const Icon(Icons.search_rounded),
-                      suffixIcon: _query.isEmpty
-                          ? null
-                          : IconButton(
-                              tooltip: 'Effacer la recherche',
-                              icon: const Icon(Icons.close_rounded),
-                              onPressed: () {
-                                _searchController.clear();
-                                setState(() => _query = '');
-                              },
-                            ),
-                    ),
-                    onChanged: (value) =>
-                        setState(() => _query = value.trim().toLowerCase()),
-                  ),
-                ),
-                const SizedBox(height: 14),
-                FadeSlideIn(
-                  delay: const Duration(milliseconds: 100),
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      _FilterChip(
-                        label: 'Tout',
-                        icon: Icons.all_inclusive_rounded,
-                        selected: _filter == _ConversationFilter.all,
-                        onTap: () => setState(
-                          () => _filter = _ConversationFilter.all,
-                        ),
-                      ),
-                      _FilterChip(
-                        label: 'Cercles',
-                        icon: Icons.groups_outlined,
-                        selected: _filter == _ConversationFilter.circles,
-                        onTap: () => setState(
-                          () => _filter = _ConversationFilter.circles,
-                        ),
-                      ),
-                      _FilterChip(
-                        label: 'Privé',
-                        icon: Icons.person_outline_rounded,
-                        selected: _filter == _ConversationFilter.direct,
-                        onTap: () => setState(
-                          () => _filter = _ConversationFilter.direct,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 18),
-                conversations.when(
-                  loading: () => const SkeletonList(
-                    count: 4,
-                    height: 76,
-                    padding: EdgeInsets.zero,
-                  ),
-                  error: (error, _) => ErrorState(
-                    message:
-                        'Impossible de charger vos discussions pour le moment.',
-                    onRetry: () => ref.invalidate(conversationsProvider),
-                  ),
-                  data: (list) {
-                    final filtered = list.where((conversation) {
-                      final matchesFilter = switch (_filter) {
-                        _ConversationFilter.all => true,
-                        _ConversationFilter.circles =>
-                          conversation.kind == 'circle',
-                        _ConversationFilter.direct =>
-                          conversation.kind == 'direct',
-                      };
-                      final matchesQuery =
-                          _query.isEmpty ||
-                          conversation.title.toLowerCase().contains(_query) ||
-                          conversation.peerName.toLowerCase().contains(
-                            _query,
-                          ) ||
-                          conversation.lastMessagePreview
-                              .toLowerCase()
-                              .contains(_query);
-                      return matchesFilter && matchesQuery;
-                    }).toList();
-
-                    if (filtered.isEmpty) {
-                      final noConversation = list.isEmpty;
-                      return FadeSlideIn(
-                        child: EmptyState(
-                          illustration: noConversation
-                              ? 'assets/illustrations/hey-chat_lo3e.svg'
-                              : null,
-                          icon: noConversation
-                              ? null
-                              : Icons.search_off_rounded,
-                          title: noConversation
-                              ? 'Aucune discussion pour l’instant'
-                              : 'Aucun résultat',
-                          message: noConversation
-                              ? 'Ouvrez la discussion d’un cercle depuis '
-                                    'son détail pour commencer à échanger.'
-                              : 'Essayez un autre mot ou un autre filtre.',
-                          actionLabel: noConversation ? 'Voir mes cercles' : null,
-                          onAction: noConversation
-                              ? () => context.push('/circles')
-                              : null,
-                        ),
-                      );
-                    }
-
-                    return Column(
-                      children: [
-                        for (var i = 0; i < filtered.length; i++) ...[
-                          FadeSlideIn(
-                            delay: Duration(
-                              milliseconds: 40 + (i > 7 ? 7 : i) * 45,
-                            ),
-                            child: _ConversationTile(
-                              conversation: filtered[i],
-                              index: i,
-                              onTap: () => context.push(
-                                '/chat/${filtered[i].id}'
-                                '?title=${Uri.encodeComponent(filtered[i].title)}',
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 960),
+                child: ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 34),
+                  children: [
+                    PageIntro(
+                      eyebrow: 'Vos échanges',
+                      title: 'Discussions',
+                      subtitle:
+                          'Les conversations de vos cercles et vos échanges '
+                          'privés, réunis au même endroit.',
+                      trailing: conversations.hasValue
+                          ? StatusPill(
+                              label: _conversationCount(
+                                conversations.value!.length,
                               ),
+                              icon: Icons.forum_outlined,
+                              tone: PillTone.success,
+                            )
+                          : null,
+                    ),
+                    const SizedBox(height: 20),
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 60),
+                      child: TextField(
+                        controller: _searchController,
+                        textInputAction: TextInputAction.search,
+                        decoration: InputDecoration(
+                          hintText: 'Rechercher une discussion…',
+                          prefixIcon: const Icon(Icons.search_rounded),
+                          suffixIcon: _query.isEmpty
+                              ? null
+                              : IconButton(
+                                  tooltip: 'Effacer la recherche',
+                                  icon: const Icon(Icons.close_rounded),
+                                  onPressed: () {
+                                    _searchController.clear();
+                                    setState(() => _query = '');
+                                  },
+                                ),
+                        ),
+                        onChanged: (value) =>
+                            setState(() => _query = value.trim().toLowerCase()),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 100),
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          _FilterChip(
+                            label: 'Tout',
+                            icon: Icons.all_inclusive_rounded,
+                            selected: _filter == _ConversationFilter.all,
+                            onTap: () => setState(
+                              () => _filter = _ConversationFilter.all,
                             ),
                           ),
-                          if (i != filtered.length - 1)
-                            const SizedBox(height: 10),
+                          _FilterChip(
+                            label: 'Cercles',
+                            icon: Icons.groups_outlined,
+                            selected: _filter == _ConversationFilter.circles,
+                            onTap: () => setState(
+                              () => _filter = _ConversationFilter.circles,
+                            ),
+                          ),
+                          _FilterChip(
+                            label: 'Privé',
+                            icon: Icons.person_outline_rounded,
+                            selected: _filter == _ConversationFilter.direct,
+                            onTap: () => setState(
+                              () => _filter = _ConversationFilter.direct,
+                            ),
+                          ),
+                          _FilterChip(
+                            label: 'Avec médias',
+                            icon: Icons.perm_media_outlined,
+                            selected: _filter == _ConversationFilter.media,
+                            onTap: () => setState(
+                              () => _filter = _ConversationFilter.media,
+                            ),
+                          ),
                         ],
-                      ],
-                    );
-                  },
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    conversations.when(
+                      loading: () => const SkeletonList(
+                        count: 4,
+                        height: 76,
+                        padding: EdgeInsets.zero,
+                      ),
+                      error: (error, _) => ErrorState(
+                        message: 'Impossible de charger vos discussions pour le moment.',
+                        onRetry: () => ref.invalidate(conversationsProvider),
+                      ),
+                      data: (list) {
+                        final filtered = list.where((conversation) {
+                          final matchesFilter = switch (_filter) {
+                            _ConversationFilter.all => true,
+                            _ConversationFilter.circles =>
+                              conversation.kind == 'circle',
+                            _ConversationFilter.direct =>
+                              conversation.kind == 'direct',
+                            _ConversationFilter.media =>
+                              conversation.lastMessageIsMedia,
+                          };
+                          final matchesQuery =
+                              _query.isEmpty ||
+                              conversation.title.toLowerCase().contains(
+                                _query,
+                              ) ||
+                              conversation.peerName.toLowerCase().contains(
+                                _query,
+                              ) ||
+                              conversation.lastMessagePreview
+                                  .toLowerCase()
+                                  .contains(_query);
+                          return matchesFilter && matchesQuery;
+                        }).toList();
+
+                        if (filtered.isEmpty) {
+                          final noConversation = list.isEmpty;
+                          return FadeSlideIn(
+                            child: EmptyState(
+                              illustration: noConversation
+                                  ? 'assets/illustrations/hey-chat_lo3e.svg'
+                                  : null,
+                              icon: noConversation
+                                  ? null
+                                  : Icons.search_off_rounded,
+                              title: noConversation
+                                  ? 'Aucune discussion pour l’instant'
+                                  : 'Aucun résultat',
+                              message: noConversation
+                                  ? 'Ouvrez la discussion d’un cercle depuis '
+                                        'son détail pour commencer à échanger.'
+                                  : 'Essayez un autre mot ou un autre filtre.',
+                              actionLabel: noConversation
+                                  ? 'Voir mes cercles'
+                                  : null,
+                              onAction: noConversation
+                                  ? () => context.push('/circles')
+                                  : null,
+                            ),
+                          );
+                        }
+
+                        return Column(
+                          children: [
+                            for (var i = 0; i < filtered.length; i++) ...[
+                              FadeSlideIn(
+                                delay: Duration(
+                                  milliseconds: 40 + (i > 7 ? 7 : i) * 45,
+                                ),
+                                child: _ConversationTile(
+                                  conversation: filtered[i],
+                                  index: i,
+                                  onTap: () => context.push(
+                                    '/chat/${filtered[i].id}'
+                                    '?title=${Uri.encodeComponent(filtered[i].title)}',
+                                  ),
+                                ),
+                              ),
+                              if (i != filtered.length - 1)
+                                const SizedBox(height: 10),
+                            ],
+                          ],
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 20),
+                    SurfaceCard(
+                      padding: const EdgeInsets.all(14),
+                      child: Row(
+                        children: [
+                          const GradientIcon(
+                            icon: Icons.auto_awesome_rounded,
+                            size: 40,
+                            radius: 12,
+                            gradient: [
+                              AppColors.terracottaSoft,
+                              AppColors.terracotta,
+                            ],
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              'Astuce : appuyez longuement sur un message pour y '
+                              'réagir, le modifier ou le supprimer.',
+                              style: Theme.of(context).textTheme.bodySmall
+                                  ?.copyWith(
+                                    color: colors.onSurfaceVariant,
+                                    height: 1.45,
+                                  ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 18),
-                Text(
-                  'Astuce : appuyez longuement sur un message pour y réagir, '
-                  'le modifier ou le supprimer.',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: colors.outline,
-                    height: 1.45,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ],
+              ),
             ),
           ),
         ),
@@ -262,6 +306,15 @@ class _FilterChip extends StatelessWidget {
                 ? colors.primary
                 : colors.outlineVariant.withValues(alpha: 0.55),
           ),
+          boxShadow: selected
+              ? [
+                  BoxShadow(
+                    color: colors.primary.withValues(alpha: 0.18),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ]
+              : null,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -301,137 +354,211 @@ class _ConversationTile extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final isCircle = conversation.kind == 'circle';
     final unread = conversation.unreadCount > 0;
+    final author = conversation.lastMessageAuthor?.trim();
+    final preview =
+        isCircle &&
+            conversation.lastMessageAt != null &&
+            author != null &&
+            author.isNotEmpty
+        ? '$author : ${conversation.lastMessagePreview}'
+        : conversation.lastMessagePreview;
 
     return PressableScale(
       onTap: onTap,
       borderRadius: BorderRadius.circular(22),
       semanticLabel: 'Ouvrir la discussion ${conversation.title}',
-      child: SurfaceCard(
-        padding: const EdgeInsets.all(15),
-        borderColor: unread
-            ? colors.secondary.withValues(alpha: 0.45)
-            : null,
-        child: Row(
-          children: [
-            Stack(
-              clipBehavior: Clip.none,
+      child: Stack(
+        children: [
+          SurfaceCard(
+            padding: const EdgeInsets.fromLTRB(15, 14, 14, 14),
+            borderColor: unread
+                ? colors.secondary.withValues(alpha: 0.45)
+                : null,
+            child: Row(
               children: [
-                InitialsAvatar(
-                  name: conversation.title,
-                  size: 52,
-                  seed: index + (isCircle ? 0 : 2),
-                ),
-                Positioned(
-                  right: -4,
-                  bottom: -4,
-                  child: Container(
-                    width: 22,
-                    height: 22,
-                    decoration: BoxDecoration(
-                      color: colors.surfaceContainerLowest,
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: colors.outlineVariant,
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    InitialsAvatar(
+                      name: conversation.title,
+                      size: 52,
+                      seed: conversation.title.length,
+                    ),
+                    Positioned(
+                      right: -4,
+                      bottom: -4,
+                      child: Container(
+                        width: 23,
+                        height: 23,
+                        decoration: BoxDecoration(
+                          color: unread
+                              ? colors.secondaryContainer
+                              : colors.surfaceContainerLowest,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: unread
+                                ? colors.secondary.withValues(alpha: 0.5)
+                                : colors.outlineVariant,
+                          ),
+                        ),
+                        child: Icon(
+                          isCircle
+                              ? Icons.groups_rounded
+                              : Icons.person_rounded,
+                          size: 12,
+                          color: colors.secondary,
+                        ),
                       ),
                     ),
-                    child: Icon(
-                      isCircle
-                          ? Icons.groups_outlined
-                          : Icons.person_outline_rounded,
-                      size: 12,
-                      color: colors.secondary,
-                    ),
+                  ],
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              conversation.title,
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(
+                                    fontWeight: unread
+                                        ? FontWeight.w700
+                                        : FontWeight.w600,
+                                  ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          if (conversation.lastMessageAt != null)
+                            Text(
+                              _formatTime(conversation.lastMessageAt!),
+                              style: Theme.of(context).textTheme.labelSmall
+                                  ?.copyWith(
+                                    color: unread
+                                        ? colors.secondary
+                                        : colors.outline,
+                                    fontWeight: unread
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
+                                  ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 5),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              preview,
+                              style: Theme.of(context).textTheme.bodySmall
+                                  ?.copyWith(
+                                    color: unread
+                                        ? colors.onSurface
+                                        : colors.onSurfaceVariant,
+                                    height: 1.35,
+                                    fontWeight: unread
+                                        ? FontWeight.w500
+                                        : FontWeight.w400,
+                                  ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          if (unread)
+                            Container(
+                              constraints: const BoxConstraints(minWidth: 22),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.terracotta,
+                                borderRadius: BorderRadius.circular(999),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: AppColors.terracotta.withValues(
+                                      alpha: 0.3,
+                                    ),
+                                    blurRadius: 8,
+                                    offset: const Offset(0, 3),
+                                  ),
+                                ],
+                              ),
+                              child: Text(
+                                conversation.unreadCount > 99
+                                    ? '99+'
+                                    : '${conversation.unreadCount}',
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            )
+                          else
+                            Icon(
+                              Icons.chevron_right_rounded,
+                              size: 19,
+                              color: colors.outline,
+                            ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    conversation.title,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: unread ? FontWeight.w700 : FontWeight.w600,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+          ),
+          if (unread)
+            Positioned(
+              left: 0,
+              top: 20,
+              bottom: 20,
+              child: Container(
+                width: 3,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [AppColors.terracottaSoft, AppColors.terracotta],
                   ),
-                  const SizedBox(height: 3),
-                  Text(
-                    conversation.lastMessagePreview,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colors.onSurfaceVariant,
-                      height: 1.35,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
+                  borderRadius: BorderRadius.circular(999),
+                ),
               ),
             ),
-            const SizedBox(width: 10),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                if (conversation.lastMessageAt != null)
-                  Text(
-                    _formatTime(conversation.lastMessageAt!),
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: unread ? colors.secondary : colors.outline,
-                      fontWeight: unread ? FontWeight.w700 : FontWeight.w500,
-                    ),
-                  ),
-                const SizedBox(height: 6),
-                if (unread)
-                  Container(
-                    constraints: const BoxConstraints(minWidth: 21),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.terracotta,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      conversation.unreadCount > 99
-                          ? '99+'
-                          : '${conversation.unreadCount}',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  )
-                else
-                  Icon(
-                    Icons.arrow_forward_rounded,
-                    size: 16,
-                    color: colors.outline,
-                  ),
-              ],
-            ),
-          ],
-        ),
+        ],
       ),
     );
   }
 
+  static const _monthsShort = [
+    'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin',
+    'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.',
+  ];
+
+  /// Date + heure du dernier message : heure seule si aujourd'hui,
+  /// « Hier » hier, sinon « 3 déc. 14:32 ».
   static String _formatTime(DateTime dt) {
     final local = dt.toLocal();
     final now = DateTime.now();
-    if (local.year == now.year &&
-        local.month == now.month &&
-        local.day == now.day) {
-      return '${local.hour.toString().padLeft(2, '0')}:'
-          '${local.minute.toString().padLeft(2, '0')}';
+    final time =
+        '${local.hour.toString().padLeft(2, '0')}:'
+        '${local.minute.toString().padLeft(2, '0')}';
+    final today = DateTime(now.year, now.month, now.day);
+    final day = DateTime(local.year, local.month, local.day);
+    final diff = today.difference(day).inDays;
+    if (diff == 0) return time;
+    if (diff == 1) return 'Hier $time';
+    if (diff < 7) {
+      const days = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'];
+      return '${days[local.weekday - 1]} $time';
     }
-    return '${local.day.toString().padLeft(2, '0')}/'
-        '${local.month.toString().padLeft(2, '0')}';
+    return '${local.day} ${_monthsShort[local.month - 1]} $time';
   }
 }

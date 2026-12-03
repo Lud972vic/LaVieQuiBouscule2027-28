@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
 import 'app_motion.dart';
+import 'particles.dart';
 
 /// Fond commun : ivoire chaud et halos très doux.
 class AppBackground extends StatelessWidget {
@@ -51,6 +52,18 @@ class AppBackground extends StatelessWidget {
                 ),
               ),
             ],
+            // Particules discrètes aux couleurs du thème, derrière le
+            // contenu et sans intercepter les gestes.
+            Positioned.fill(
+              child: IgnorePointer(
+                child: ParticlesField(
+                  count: 30,
+                  color: colors.primary,
+                  maxDistance: 80,
+                  opacity: 0.30,
+                ),
+              ),
+            ),
             Padding(padding: padding, child: child),
           ],
         ),
@@ -439,12 +452,14 @@ class InitialsAvatar extends StatelessWidget {
     this.size = 48,
     this.seed = 0,
     this.onDark = false,
+    this.circular = false,
   });
 
   final String name;
   final double size;
   final int seed;
   final bool onDark;
+  final bool circular;
 
   static const _gradients = <List<Color>>[
     [AppColors.green, Color(0xFF3E6B5F)],
@@ -487,7 +502,9 @@ class InitialsAvatar extends StatelessWidget {
             end: Alignment.bottomRight,
             colors: gradient,
           ),
-          borderRadius: BorderRadius.circular(size * 0.34),
+          borderRadius: circular
+              ? BorderRadius.circular(size / 2)
+              : BorderRadius.circular(size * 0.34),
           border: Border.all(
             color: onDark
                 ? Colors.white.withValues(alpha: 0.22)
@@ -502,6 +519,74 @@ class InitialsAvatar extends StatelessWidget {
             fontWeight: FontWeight.w700,
             fontSize: size * 0.33,
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Avatar utilisateur : photo de profil si disponible, initiales sinon.
+class UserAvatar extends StatelessWidget {
+  const UserAvatar({
+    super.key,
+    required this.name,
+    this.imageUrl,
+    this.size = 48,
+    this.seed = 0,
+    this.onDark = false,
+    this.circular = false,
+  });
+
+  final String name;
+  final String? imageUrl;
+  final double size;
+  final int seed;
+  final bool onDark;
+  final bool circular;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final url = imageUrl?.trim();
+    final fallback = InitialsAvatar(
+      name: name,
+      size: size,
+      seed: seed,
+      onDark: onDark,
+      circular: circular,
+    );
+
+    if (url == null || url.isEmpty) return fallback;
+
+    return Semantics(
+      label: name,
+      image: true,
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: colors.surfaceContainerHigh,
+          borderRadius: circular
+              ? BorderRadius.circular(size / 2)
+              : BorderRadius.circular(size * 0.34),
+          border: Border.all(
+            color: onDark
+                ? Colors.white.withValues(alpha: 0.24)
+                : colors.surfaceContainerLowest.withValues(alpha: 0.7),
+            width: 1.5,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Image.network(
+          url,
+          fit: BoxFit.cover,
+          width: size,
+          height: size,
+          errorBuilder: (_, _, _) => fallback,
+          loadingBuilder: (context, child, progress) {
+            if (progress == null) return child;
+            return fallback;
+          },
         ),
       ),
     );

@@ -14,15 +14,21 @@ class ConversationInfo {
     required this.peerName,
     required this.lastMessageAt,
     required this.lastMessagePreview,
+    required this.lastMessageAuthor,
+    required this.lastMessageIsMedia,
     required this.unreadCount,
+    this.circleId,
   });
 
   final String id;
   final String kind; // 'circle' | 'direct'
+  final String? circleId; // renseigné pour les discussions de cercle
   final String title; // nom du cercle, ou nom du pair (direct)
   final String peerName;
   final DateTime? lastMessageAt;
   final String lastMessagePreview;
+  final String? lastMessageAuthor;
+  final bool lastMessageIsMedia;
   final int unreadCount;
 }
 
@@ -68,6 +74,7 @@ class ChatMessage {
     required this.kind,
     required this.createdAt,
     required this.isMine,
+    this.authorAvatarUrl,
     this.replyToBody,
     this.replyToAuthor,
     this.media,
@@ -78,6 +85,7 @@ class ChatMessage {
   final String id;
   final String authorId;
   final String authorName;
+  final String? authorAvatarUrl;
   final String? body;
   final String kind;
   final DateTime createdAt;
@@ -87,6 +95,15 @@ class ChatMessage {
   final MessageMedia? media;
   final DateTime? editedAt;
   final List<MessageReaction> reactions;
+}
+
+/// Une page de messages : les plus récents, avec l'indication
+/// qu'il reste des messages plus anciens à charger.
+class MessagePage {
+  const MessagePage({required this.messages, required this.hasMore});
+
+  final List<ChatMessage> messages;
+  final bool hasMore;
 }
 
 /// Accès aux discussions : conversations, messages, médias.
@@ -119,7 +136,10 @@ class MessagingRepository {
         lastMessagePreview:
             body ??
             (msgKind == 'media' ? 'A partagé un média' : 'Aucun message'),
+        lastMessageAuthor: row['last_message_author'] as String?,
+        lastMessageIsMedia: row['last_message_kind'] == 'media',
         unreadCount: (row['unread_count'] as num?)?.toInt() ?? 0,
+        circleId: row['circle_id'] as String?,
       );
     }).toList();
   }
@@ -150,19 +170,110 @@ class MessagingRepository {
 
   // ---------- Messages ----------
 
-  Future<List<ChatMessage>> fetchMessages(String conversationId) async {
-    final rows = await _client
+  /// Derniers messages du fil, paginés. On demande un message de plus
+  /// que la page pour savoir s'il en reste d'autres avant.
+  /// [before] permet de remonter dans l'historique : ne retourne que
+  /// les messages strictement plus anciens que cette date.
+  Future<MessagePage> fetchMessages(
+    String conversationId, {
+    int limit = 40,
+    DateTime? before,
+  }) async {
+    var query = _client
         .from('messages')
-        .select(
-          'id, author_id, kind, body, media_asset_id, reply_to_id, '
-          'created_at, edited_at, profiles!messages_author_id_fkey(display_name), '
-          'media:media_assets!messages_media_asset_id_fkey('
-          'id, kind, mime_type, file_name, storage_path)',
-        )
+        .select(_messageSelect)
+        .eq('conversation_id', conversationId)
+        .isFilter('deleted_at', null);
+    if (before != null) {
+      query = query.lt(
+        'created_at',
+        before.toUtc().toIso8601String(),
+      );
+    }
+    final rawRows = await query
+        .order('created_at', ascending: false)
+        .limit(limit + 1);
+
+    final hasMore = rawRows.length > limit;
+    final rows = (hasMore ? rawRows.take(limit) : rawRows).toList().reversed
+        .toList();
+
+    return MessagePage(
+      messages: await _mapRows(rows),
+      hasMore: hasMore,
+    );
+  }
+
+  /// Colonnes lues pour chaque message du fil.
+  static const _messageSelect =
+      'id, author_id, kind, body, media_asset_id, reply_to_id, '
+      'created_at, edited_at, profiles!messages_author_id_fkey('
+      'display_name, avatar_url), '
+      'media:media_assets!messages_media_asset_id_fkey('
+      'id, kind, mime_type, file_name, storage_path)';
+
+  /// Recherche dans le fil : corps des messages et noms de fichiers
+  /// joints. Retourne les résultats du plus récent au plus ancien.
+  Future<List<ChatMessage>> searchMessages(
+    String conversationId,
+    String query, {
+    int limit = 60,
+  }) async {
+    final trimmed = query.trim();
+    if (trimmed.isEmpty) return const [];
+    final pattern = '%$trimmed%';
+
+    // Les médias sont dans une table jointe : on récupère d'abord les
+    // assets dont le nom correspond, puis les messages associés.
+    final mediaRows = await _client
+        .from('media_assets')
+        .select('id')
+        .ilike('file_name', pattern)
+        .limit(100);
+    final mediaIds = mediaRows
+        .map((r) => r['id'] as String)
+        .toList();
+
+    // Deux requêtes fusionnées : corps du message et noms de fichiers.
+    final textRows = await _client
+        .from('messages')
+        .select(_messageSelect)
         .eq('conversation_id', conversationId)
         .isFilter('deleted_at', null)
-        .order('created_at', ascending: true);
+        .ilike('body', pattern)
+        .order('created_at', ascending: false)
+        .limit(limit);
 
+    var mediaMessageRows = <Map<String, dynamic>>[];
+    if (mediaIds.isNotEmpty) {
+      mediaMessageRows = await _client
+          .from('messages')
+          .select(_messageSelect)
+          .eq('conversation_id', conversationId)
+          .isFilter('deleted_at', null)
+          .inFilter('media_asset_id', mediaIds)
+          .order('created_at', ascending: false)
+          .limit(limit);
+    }
+
+    // Déduplique par id et trie du plus récent au plus ancien.
+    final byId = <String, Map<String, dynamic>>{};
+    for (final row in [...textRows, ...mediaMessageRows]) {
+      byId[row['id'] as String] = row;
+    }
+    final sorted = byId.values.toList()
+      ..sort(
+        (a, b) => (b['created_at'] as String).compareTo(a['created_at'] as String),
+      );
+    final chronological = sorted.take(limit).toList().reversed.toList();
+    return _mapRows(chronological);
+  }
+
+  /// Transforme des lignes brutes en messages affichables :
+  /// réponses citées, réactions agrégées et URL signées des médias.
+  Future<List<ChatMessage>> _mapRows(
+    List<Map<String, dynamic>> rows,
+  ) async {
     // Réponses citées : on récupère leur corps/auteur en une requête.
     final replyIds = rows
         .map((r) => r['reply_to_id'] as String?)
@@ -259,6 +370,7 @@ class MessagingRepository {
       id: row['id'] as String,
       authorId: authorId,
       authorName: profile?['display_name'] as String? ?? 'Membre',
+      authorAvatarUrl: profile?['avatar_url'] as String?,
       body: row['body'] as String?,
       kind: row['kind'] as String,
       createdAt: DateTime.parse(row['created_at'] as String),

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
+import '../../ui/particles.dart';
 
 /// Coquille commune aux écrans de connexion et d'inscription.
 ///
@@ -258,6 +259,7 @@ class _BrandPanel extends StatelessWidget {
                 color: AppColors.sage.withValues(alpha: 0.10),
               ),
             ),
+            const Positioned.fill(child: ParticlesField()),
             Positioned(
               right: -30,
               bottom: 40,

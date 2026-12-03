@@ -1,3 +1,4 @@
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,8 +22,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   bool _loading = true;
   bool _saving = false;
   bool _loadFailed = false;
+  bool _avatarBusy = false;
   String _displayName = '';
   String _initialName = '';
+  String? _avatarUrl;
 
   @override
   void initState() {
@@ -32,12 +35,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   Future<void> _load() async {
     try {
-      final name = await ref.read(familyRepositoryProvider).fetchDisplayName();
+      final profile = await ref.read(familyRepositoryProvider).fetchProfile();
       if (!mounted) return;
-      _nameController.text = name;
+      _nameController.text = profile.displayName;
       setState(() {
-        _displayName = name;
-        _initialName = name;
+        _displayName = profile.displayName;
+        _initialName = profile.displayName;
+        _avatarUrl = profile.avatarUrl;
       });
     } catch (_) {
       if (mounted) setState(() => _loadFailed = true);
@@ -75,6 +79,160 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       }
     } finally {
       if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  // ---------- Photo de profil ----------
+
+  static const _avatarMimes = {
+    'jpg': 'image/jpeg',
+    'jpeg': 'image/jpeg',
+    'png': 'image/png',
+    'webp': 'image/webp',
+    'heic': 'image/heic',
+    'gif': 'image/gif',
+  };
+
+  /// Propose de prendre ou importer une photo, ou de la retirer.
+  Future<void> _editAvatar() async {
+    if (_avatarBusy) return;
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        final colors = Theme.of(sheetContext).colorScheme;
+        Widget tile(IconData icon, String label, String value, {bool danger = false}) {
+          return ListTile(
+            contentPadding: EdgeInsets.zero,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+            leading: Icon(
+              icon,
+              color: danger ? colors.error : colors.primary,
+            ),
+            title: Text(
+              label,
+              style: danger
+                  ? TextStyle(color: colors.error)
+                  : null,
+            ),
+            onTap: () => Navigator.pop(sheetContext, value),
+          );
+        }
+
+        return SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SheetHandle(),
+                Text(
+                  'Votre photo de profil',
+                  style: Theme.of(sheetContext).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Elle sera visible par les membres de vos cercles.',
+                  style: Theme.of(sheetContext).textTheme.bodySmall?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                tile(
+                  Icons.photo_camera_outlined,
+                  'Prendre une photo',
+                  'camera',
+                ),
+                tile(
+                  Icons.photo_library_outlined,
+                  'Choisir dans la galerie',
+                  'gallery',
+                ),
+                if (_avatarUrl != null) ...[
+                  const SizedBox(height: 6),
+                  tile(
+                    Icons.person_off_outlined,
+                    'Supprimer la photo',
+                    'remove',
+                    danger: true,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    );
+    if (action == null || !mounted) return;
+
+    if (action == 'remove') {
+      await _removeAvatar();
+      return;
+    }
+
+    final picker = ImagePicker();
+    final picked = await picker.pickImage(
+      source: action == 'camera' ? ImageSource.camera : ImageSource.gallery,
+      maxWidth: 1200,
+      maxHeight: 1200,
+      imageQuality: 88,
+    );
+    if (picked == null || !mounted) return;
+
+    setState(() => _avatarBusy = true);
+    try {
+      final bytes = await picked.readAsBytes();
+      final ext = picked.name.contains('.')
+          ? picked.name.split('.').last.toLowerCase()
+          : 'jpg';
+      final mime = _avatarMimes[ext] ?? 'image/jpeg';
+
+      final url = await ref
+          .read(familyRepositoryProvider)
+          .uploadAvatar(bytes: bytes, extension: ext, mimeType: mime);
+      await ref.read(familyRepositoryProvider).updateAvatarUrl(url);
+      ref.invalidate(profileAvatarUrlProvider);
+      if (!mounted) return;
+      setState(() => _avatarUrl = url);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Photo de profil mise à jour.')),
+      );
+    } catch (e) {
+      debugPrint('Upload avatar impossible : $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Envoi de la photo impossible : $e'),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _avatarBusy = false);
+    }
+  }
+
+  Future<void> _removeAvatar() async {
+    setState(() => _avatarBusy = true);
+    try {
+      await ref.read(familyRepositoryProvider).updateAvatarUrl(null);
+      ref.invalidate(profileAvatarUrlProvider);
+      if (!mounted) return;
+      setState(() => _avatarUrl = null);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Photo de profil supprimée.')),
+      );
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Suppression impossible.')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _avatarBusy = false);
     }
   }
 
@@ -150,6 +308,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       child: _ProfileHero(
                         name: avatarName,
                         email: user?.email ?? '',
+                        avatarUrl: _avatarUrl,
+                        avatarBusy: _avatarBusy,
+                        onEditAvatar: _editAvatar,
                       ),
                     ),
                     const SizedBox(height: 26),
@@ -309,10 +470,19 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 }
 
 class _ProfileHero extends StatelessWidget {
-  const _ProfileHero({required this.name, required this.email});
+  const _ProfileHero({
+    required this.name,
+    required this.email,
+    required this.avatarUrl,
+    required this.avatarBusy,
+    required this.onEditAvatar,
+  });
 
   final String name;
   final String email;
+  final String? avatarUrl;
+  final bool avatarBusy;
+  final VoidCallback onEditAvatar;
 
   @override
   Widget build(BuildContext context) {
@@ -359,7 +529,49 @@ class _ProfileHero extends StatelessWidget {
           const SizedBox(height: 26),
           Row(
             children: [
-              InitialsAvatar(name: name, size: 74, onDark: true),
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  UserAvatar(
+                    name: name,
+                    imageUrl: avatarUrl,
+                    size: 74,
+                    onDark: true,
+                    circular: true,
+                  ),
+                  Positioned(
+                    right: -4,
+                    bottom: -4,
+                    child: Material(
+                      color: AppColors.terracotta,
+                      shape: const CircleBorder(),
+                      elevation: 3,
+                      shadowColor: AppColors.greenDeep.withValues(alpha: 0.4),
+                      child: InkWell(
+                        onTap: avatarBusy ? null : onEditAvatar,
+                        customBorder: const CircleBorder(),
+                        child: SizedBox(
+                          width: 30,
+                          height: 30,
+                          child: avatarBusy
+                              ? const Padding(
+                                  padding: EdgeInsets.all(7),
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : const Icon(
+                                  Icons.photo_camera_rounded,
+                                  size: 15,
+                                  color: Colors.white,
+                                ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(

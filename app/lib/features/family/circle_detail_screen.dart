@@ -6,6 +6,7 @@ import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../messaging/messaging_repository.dart';
+import 'circles_screen.dart';
 import 'family_repository.dart';
 
 /// Nom du cercle (lecture directe ; la policy SELECT
@@ -64,10 +65,103 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
             ref.read(circleNameProvider(widget.circleId)).value ?? 'Discussion';
         context.push('/chat/$convId?title=${Uri.encodeComponent(name)}');
       }
-    } catch (_) {
+    } catch (e, st) {
+      debugPrint('openChat failed: $e\n$st');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Discussion indisponible.')),
+          SnackBar(content: Text('Discussion indisponible : $e')),
+        );
+      }
+    }
+  }
+
+  /// Renomme le cercle (owner/admin).
+  Future<void> _renameCircle(String currentName) async {
+    final controller = TextEditingController(text: currentName);
+    final name = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Renommer le cercle'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: const InputDecoration(labelText: 'Nom du cercle'),
+          onSubmitted: (value) => Navigator.pop(dialogContext, value),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, controller.text),
+            child: const Text('Enregistrer'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (name == null || name.trim().isEmpty || !mounted) return;
+
+    try {
+      await ref.read(familyRepositoryProvider).renameCircle(
+            circleId: widget.circleId,
+            name: name,
+          );
+      ref.invalidate(circleNameProvider(widget.circleId));
+      ref.invalidate(myCirclesProvider);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Renommage impossible : $e')),
+        );
+      }
+    }
+  }
+
+  /// Supprime définitivement le cercle (propriétaire uniquement).
+  Future<void> _deleteCircle() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: Icon(
+          Icons.warning_amber_rounded,
+          color: Theme.of(dialogContext).colorScheme.error,
+        ),
+        title: const Text('Supprimer ce cercle ?'),
+        content: const Text(
+          'Le cercle, ses membres, ses discussions et ses invitations '
+          'seront définitivement supprimés. Cette action est irréversible.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+            ),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Supprimer'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    try {
+      await ref
+          .read(familyRepositoryProvider)
+          .deleteCircle(widget.circleId);
+      ref.invalidate(myCirclesProvider);
+      ref.invalidate(circleConversationsProvider);
+      if (mounted) context.go('/circles');
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Suppression impossible : $e')),
         );
       }
     }
@@ -110,6 +204,11 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
   Widget build(BuildContext context) {
     final circleName = ref.watch(circleNameProvider(widget.circleId));
     final members = ref.watch(circleMembersProvider(widget.circleId));
+    final myRole = members.value
+        ?.where((m) => m.isSelf)
+        .map((m) => m.role)
+        .firstOrNull;
+    final canManage = myRole == 'owner' || myRole == 'admin';
 
     return Scaffold(
       appBar: AppBar(
@@ -119,6 +218,49 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
         ),
         leadingWidth: 64,
         actions: [
+          if (canManage)
+            Padding(
+              padding: const EdgeInsets.only(right: 4),
+              child: IconButton(
+                tooltip: 'Renommer le cercle',
+                onPressed: () => _renameCircle(
+                  circleName.value ?? 'Nouveau cercle',
+                ),
+                icon: const Icon(Icons.edit_outlined),
+                style: IconButton.styleFrom(
+                  backgroundColor: Theme.of(
+                    context,
+                  ).colorScheme.surfaceContainerLowest,
+                  side: BorderSide(
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.outlineVariant.withValues(alpha: 0.6),
+                  ),
+                ),
+              ),
+            ),
+          if (myRole == 'owner')
+            Padding(
+              padding: const EdgeInsets.only(right: 4),
+              child: IconButton(
+                tooltip: 'Supprimer le cercle',
+                onPressed: _deleteCircle,
+                icon: Icon(
+                  Icons.delete_outline_rounded,
+                  color: Theme.of(context).colorScheme.error,
+                ),
+                style: IconButton.styleFrom(
+                  backgroundColor: Theme.of(
+                    context,
+                  ).colorScheme.surfaceContainerLowest,
+                  side: BorderSide(
+                    color: Theme.of(context).colorScheme.error.withValues(
+                      alpha: 0.4,
+                    ),
+                  ),
+                ),
+              ),
+            ),
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: IconButton(
@@ -336,11 +478,13 @@ class _ConversationCard extends StatelessWidget {
                   padding: EdgeInsets.only(right: i == preview.length - 1 ? 0 : 0),
                   child: Transform.translate(
                     offset: Offset(i * -8.0, 0),
-                    child: InitialsAvatar(
+                    child: UserAvatar(
                       name: preview[i].displayName,
+                      imageUrl: preview[i].avatarUrl,
                       size: 42,
                       seed: i,
                       onDark: true,
+                      circular: true,
                     ),
                   ),
                 ),
@@ -424,7 +568,13 @@ class _MemberRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(
         children: [
-          InitialsAvatar(name: member.displayName, size: 44, seed: index),
+          UserAvatar(
+            name: member.displayName,
+            imageUrl: member.avatarUrl,
+            size: 44,
+            seed: index,
+            circular: true,
+          ),
           const SizedBox(width: 13),
           Expanded(
             child: Column(
