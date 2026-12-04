@@ -248,6 +248,27 @@ class FamilyRepository {
     return _client.from('circles').delete().eq('id', circleId);
   }
 
+  /// Quitte un cercle dont on n'est pas propriétaire (RPC `leave_circle`).
+  /// La base retire aussi l'accès au salon de discussion du cercle.
+  Future<void> leaveCircle(String circleId) {
+    return _client.rpc('leave_circle', params: {'p_circle_id': circleId});
+  }
+
+  /// Retire un membre du cercle (RPC `remove_circle_member`).
+  ///
+  /// Les règles (owner/admin, pas le propriétaire, pas un admin par un
+  /// admin) sont appliquées en base : l'UI ne fait que masquer les actions
+  /// impossibles.
+  Future<void> removeMember({
+    required String circleId,
+    required String userId,
+  }) {
+    return _client.rpc(
+      'remove_circle_member',
+      params: {'p_circle_id': circleId, 'p_user_id': userId},
+    );
+  }
+
   /// Invite un membre par e-mail dans un cercle.
   Future<void> inviteToCircle({
     required String circleId,

@@ -1,12 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../../ui/hover_shine.dart';
 import '../../ui/lively_icon.dart';
+import '../documents/document_preview_dialog.dart';
+import '../documents/documents_repository.dart';
 import '../messaging/messaging_repository.dart';
 import 'family_repository.dart';
 
@@ -143,6 +146,166 @@ class CirclesScreen extends ConsumerWidget {
     }
   }
 
+  /// Renomme un cercle (owner/admin, contrôlé aussi par la policy UPDATE).
+  Future<void> _renameCircle(
+    BuildContext context,
+    WidgetRef ref,
+    MyCircle circle,
+  ) async {
+    final controller = TextEditingController(text: circle.name);
+    final name = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Renommer le cercle'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: const InputDecoration(
+            labelText: 'Nom du cercle',
+            prefixIcon: Icon(Icons.edit_outlined),
+          ),
+          onSubmitted: (value) => Navigator.pop(dialogContext, value),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, controller.text),
+            child: const Text('Enregistrer'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (name == null || name.trim().isEmpty || !context.mounted) return;
+
+    try {
+      await ref
+          .read(familyRepositoryProvider)
+          .renameCircle(circleId: circle.id, name: name.trim());
+      if (!context.mounted) return;
+      ref.invalidate(myCirclesProvider);
+      ref.invalidate(circleConversationsProvider);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Cercle renommé.')),
+      );
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Renommage impossible.')),
+        );
+      }
+    }
+  }
+
+  /// Supprime définitivement un cercle (propriétaire uniquement).
+  Future<void> _deleteCircle(
+    BuildContext context,
+    WidgetRef ref,
+    MyCircle circle,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: Icon(
+          Icons.delete_forever_outlined,
+          color: Theme.of(dialogContext).colorScheme.error,
+        ),
+        title: const Text('Supprimer ce cercle ?'),
+        content: Text(
+          '« ${circle.name} » et tous ses contenus (messages, documents, '
+          'photos) seront définitivement supprimés pour tous les membres.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+              foregroundColor: Theme.of(dialogContext).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Supprimer'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+
+    try {
+      await ref.read(familyRepositoryProvider).deleteCircle(circle.id);
+      if (!context.mounted) return;
+      ref.invalidate(myCirclesProvider);
+      ref.invalidate(circleConversationsProvider);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Cercle supprimé.')),
+      );
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Suppression impossible.')),
+        );
+      }
+    }
+  }
+
+  /// Quitte un cercle dont on n'est pas propriétaire (RPC `leave_circle`).
+  Future<void> _leaveCircle(
+    BuildContext context,
+    WidgetRef ref,
+    MyCircle circle,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Quitter ce cercle ?'),
+        content: Text(
+          'Vous ne verrez plus les messages, les documents ni les membres '
+          'de « ${circle.name} ». Le propriétaire devra vous réinviter '
+          'pour revenir.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Quitter'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+
+    try {
+      await ref.read(familyRepositoryProvider).leaveCircle(circle.id);
+      if (!context.mounted) return;
+      ref.invalidate(myCirclesProvider);
+      ref.invalidate(circleConversationsProvider);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Vous avez quitté « ${circle.name} ».')),
+      );
+    } catch (error) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              error is PostgrestException
+                  ? error.message
+                  : 'Impossible de quitter le cercle.',
+            ),
+          ),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final circles = ref.watch(myCirclesProvider);
@@ -249,6 +412,12 @@ class CirclesScreen extends ConsumerWidget {
                                   context.push('/circles/${list[i].id}'),
                               onChat: () =>
                                   _openCircleChat(context, ref, list[i]),
+                              onRename: () =>
+                                  _renameCircle(context, ref, list[i]),
+                              onDelete: () =>
+                                  _deleteCircle(context, ref, list[i]),
+                              onLeave: () =>
+                                  _leaveCircle(context, ref, list[i]),
                             ),
                           ),
                           if (i != list.length - 1)
@@ -267,12 +436,15 @@ class CirclesScreen extends ConsumerWidget {
   }
 }
 
-class _CircleCard extends StatelessWidget {
+class _CircleCard extends ConsumerWidget {
   const _CircleCard({
     required this.circle,
     required this.index,
     required this.onTap,
     required this.onChat,
+    required this.onRename,
+    required this.onDelete,
+    required this.onLeave,
     this.conversation,
   });
 
@@ -280,6 +452,9 @@ class _CircleCard extends StatelessWidget {
   final int index;
   final VoidCallback onTap;
   final VoidCallback onChat;
+  final VoidCallback onRename;
+  final VoidCallback onDelete;
+  final VoidCallback onLeave;
   final ConversationInfo? conversation;
 
   String get _role {
@@ -292,8 +467,91 @@ class _CircleCard extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
+    // Sous 380 px, les actions passent SOUS le texte : la colonne garde
+    // toute la largeur pour le nom, le dernier message et les documents.
+    final compact = MediaQuery.sizeOf(context).width < 380;
+
+    final textBlock = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          circle.name,
+          style: Theme.of(context).textTheme.titleLarge,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        const SizedBox(height: 5),
+        Row(
+          children: [
+            StatusPill(
+              label: _role,
+              tone: circle.role == 'owner' || circle.role == 'admin'
+                  ? PillTone.accent
+                  : PillTone.neutral,
+            ),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                'Espace privé',
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
+        if (conversation != null) ...[
+          const SizedBox(height: 7),
+          Row(
+            children: [
+              Icon(
+                conversation!.lastMessageIsMedia
+                    ? Icons.perm_media_outlined
+                    : Icons.chat_bubble_outline_rounded,
+                size: 13,
+                color: colors.onSurfaceVariant,
+              ),
+              const SizedBox(width: 5),
+              Expanded(
+                child: Text(
+                  conversation!.lastMessagePreview,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: conversation!.unreadCount > 0
+                        ? colors.onSurface
+                        : colors.onSurfaceVariant,
+                    fontWeight: conversation!.unreadCount > 0
+                        ? FontWeight.w600
+                        : FontWeight.w400,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+        _CircleDocuments(circleId: circle.id),
+      ],
+    );
+
+    final avatar = InitialsAvatar(
+      name: circle.name,
+      size: compact ? 46 : 56,
+      seed: index,
+    );
+    final chatButton = _ChatButton(
+      unread: conversation?.unreadCount ?? 0,
+      onTap: onChat,
+    );
+    final menuButton = _CircleMenu(
+      circle: circle,
+      onRename: onRename,
+      onDelete: onDelete,
+      onLeave: onLeave,
+    );
 
     return PressableScale(
       onTap: onTap,
@@ -301,95 +559,211 @@ class _CircleCard extends StatelessWidget {
       semanticLabel: 'Ouvrir le cercle ${circle.name}',
       child: SurfaceCard(
         padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            InitialsAvatar(name: circle.name, size: 56, seed: index),
-            const SizedBox(width: 15),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+        child: compact
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    circle.name,
-                    style: Theme.of(context).textTheme.titleLarge,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 5),
                   Row(
                     children: [
-                      StatusPill(
-                        label: _role,
-                        tone: circle.role == 'owner' || circle.role == 'admin'
-                            ? PillTone.accent
-                            : PillTone.neutral,
+                      avatar,
+                      const SizedBox(width: 10),
+                      Expanded(child: textBlock),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      chatButton,
+                      const SizedBox(width: 6),
+                      menuButton,
+                      const Spacer(),
+                      Icon(
+                        Icons.arrow_forward_rounded,
+                        size: 17,
+                        color: colors.onSurfaceVariant,
                       ),
-                      const SizedBox(width: 8),
+                    ],
+                  ),
+                ],
+              )
+            : Row(
+                children: [
+                  avatar,
+                  const SizedBox(width: 15),
+                  Expanded(child: textBlock),
+                  const SizedBox(width: 6),
+                  chatButton,
+                  const SizedBox(width: 6),
+                  menuButton,
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+/// Menu d'actions d'une carte de cercle (renommer, quitter, supprimer).
+class _CircleMenu extends StatelessWidget {
+  const _CircleMenu({
+    required this.circle,
+    required this.onRename,
+    required this.onDelete,
+    required this.onLeave,
+  });
+
+  final MyCircle circle;
+  final VoidCallback onRename;
+  final VoidCallback onDelete;
+  final VoidCallback onLeave;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return PopupMenuButton<_CircleAction>(
+      tooltip: 'Actions du cercle',
+      icon: const Icon(Icons.more_horiz_rounded, size: 20),
+      style: IconButton.styleFrom(
+        backgroundColor: colors.surfaceContainerHigh,
+        foregroundColor: colors.onSurfaceVariant,
+        minimumSize: const Size(36, 36),
+        shape: const CircleBorder(),
+      ),
+      onSelected: (action) => switch (action) {
+        _CircleAction.rename => onRename(),
+        _CircleAction.leave => onLeave(),
+        _CircleAction.delete => onDelete(),
+      },
+      itemBuilder: (context) => [
+        if (circle.role == 'owner' || circle.role == 'admin')
+          const PopupMenuItem(
+            value: _CircleAction.rename,
+            child: _MenuRow(icon: Icons.edit_outlined, label: 'Renommer'),
+          ),
+        if (circle.role != 'owner')
+          const PopupMenuItem(
+            value: _CircleAction.leave,
+            child: _MenuRow(
+              icon: Icons.logout_rounded,
+              label: 'Quitter le cercle',
+            ),
+          ),
+        if (circle.role == 'owner')
+          PopupMenuItem(
+            value: _CircleAction.delete,
+            child: _MenuRow(
+              icon: Icons.delete_outline_rounded,
+              label: 'Supprimer',
+              color: colors.error,
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Actions disponibles dans le menu d'une carte de cercle.
+enum _CircleAction { rename, leave, delete }
+
+/// Ligne d'un menu contextuel (icône + libellé).
+class _MenuRow extends StatelessWidget {
+  const _MenuRow({required this.icon, required this.label, this.color});
+
+  final IconData icon;
+  final String label;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = color ?? Theme.of(context).colorScheme.onSurface;
+    return Row(
+      children: [
+        Icon(icon, size: 19, color: tone),
+        const SizedBox(width: 12),
+        Text(label, style: TextStyle(color: tone)),
+      ],
+    );
+  }
+}
+
+/// Documents récents affichés sous un cercle (D-44).
+///
+/// Chargés par cercle via [circleDocumentsProvider] ; un appui ouvre
+/// l'aperçu en modale (lecture seule). Rien n'est affiché si le cercle
+/// n'a pas encore de document.
+class _CircleDocuments extends ConsumerWidget {
+  const _CircleDocuments({required this.circleId});
+
+  final String circleId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final documents = ref.watch(circleDocumentsProvider(circleId));
+    final list = documents.value ?? const <FamilyDocument>[];
+    if (list.isEmpty) return const SizedBox.shrink();
+
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: 9),
+      child: Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        children: [
+          for (final document in list.take(2))
+            Material(
+              color: colors.primaryContainer.withValues(alpha: 0.45),
+              borderRadius: BorderRadius.circular(999),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () => showDocumentPreview(context, document),
+                child: Container(
+                  constraints: const BoxConstraints(maxWidth: 210),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(
+                      color: colors.primary.withValues(alpha: 0.22),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.description_outlined,
+                        size: 14,
+                        color: colors.primary,
+                      ),
+                      const SizedBox(width: 5),
                       Flexible(
                         child: Text(
-                          'Espace privé',
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(color: colors.onSurfaceVariant),
+                          document.title,
+                          maxLines: 1,
                           overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
+                                color: colors.onSurface,
+                                fontWeight: FontWeight.w600,
+                              ),
                         ),
                       ),
                     ],
                   ),
-                  if (conversation != null) ...[
-                    const SizedBox(height: 7),
-                    Row(
-                      children: [
-                        Icon(
-                          conversation!.lastMessageIsMedia
-                              ? Icons.perm_media_outlined
-                              : Icons.chat_bubble_outline_rounded,
-                          size: 13,
-                          color: colors.onSurfaceVariant,
-                        ),
-                        const SizedBox(width: 5),
-                        Expanded(
-                          child: Text(
-                            conversation!.lastMessagePreview,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(
-                              color: conversation!.unreadCount > 0
-                                  ? colors.onSurface
-                                  : colors.onSurfaceVariant,
-                              fontWeight: conversation!.unreadCount > 0
-                                  ? FontWeight.w600
-                                  : FontWeight.w400,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ],
+                ),
               ),
             ),
-            const SizedBox(width: 6),
-            _ChatButton(
-              unread: conversation?.unreadCount ?? 0,
-              onTap: onChat,
-            ),
-            const SizedBox(width: 6),
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: colors.surfaceContainerHigh,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.arrow_forward_rounded,
-                size: 17,
-                color: colors.onSurfaceVariant,
+          if (list.length > 2)
+            Padding(
+              padding: const EdgeInsets.only(top: 5, left: 2),
+              child: Text(
+                '+${list.length - 2}',
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
               ),
             ),
-          ],
-        ),
+        ],
       ),
     );
   }

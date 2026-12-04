@@ -205,6 +205,18 @@ class MessagingRepository {
         .then((id) => id as String);
   }
 
+  /// Cercle auquel appartient une conversation de cercle, ou `null` pour
+  /// une discussion privée. Sert au chat pour proposer la création d'un
+  /// document familial (qui doit être rattaché à un cercle).
+  Future<String?> circleIdForConversation(String conversationId) async {
+    final row = await _client
+        .from('conversations')
+        .select('circle_id')
+        .eq('id', conversationId)
+        .maybeSingle();
+    return row?['circle_id'] as String?;
+  }
+
   Future<void> markRead(String conversationId) {
     return _client.rpc(
       'mark_conversation_read',
@@ -507,28 +519,33 @@ class MessagingRepository {
     );
   }
 
-  /// Ajoute ou retire ma réaction sur un message (basule).
+  /// Ajoute, remplace ou retire ma réaction sur un message.
+  ///
+  /// D-43 : un utilisateur n'a qu'**une seule** réaction par message.
+  /// - même emoji que la réaction existante → on la retire ;
+  /// - emoji différent → on remplace l'ancienne.
   Future<void> toggleReaction(String messageId, String emoji) async {
     final existing = await _client
         .from('message_reactions')
         .select('emoji')
         .eq('message_id', messageId)
         .eq('user_id', _uid)
-        .eq('emoji', emoji);
-    if (existing.isNotEmpty) {
+        .maybeSingle();
+
+    if (existing != null) {
       await _client
           .from('message_reactions')
           .delete()
           .eq('message_id', messageId)
-          .eq('user_id', _uid)
-          .eq('emoji', emoji);
-    } else {
-      await _client.from('message_reactions').insert({
-        'message_id': messageId,
-        'user_id': _uid,
-        'emoji': emoji,
-      });
+          .eq('user_id', _uid);
+      if (existing['emoji'] == emoji) return;
     }
+
+    await _client.from('message_reactions').insert({
+      'message_id': messageId,
+      'user_id': _uid,
+      'emoji': emoji,
+    });
   }
 
   /// Édition du corps d'un message (auteur uniquement, via RLS).

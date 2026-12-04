@@ -67,13 +67,13 @@ class _DocumentEditorScreenState
       // Charge le Delta stocké dans un nouveau contrôleur (l'ancien,
       // encore vide, est détruit — l'éditeur n'est pas encore affiché
       // car `_loading` vaut true).
-      // `Document.fromJson` attend la LISTE des ops (pas la map
-      // {"ops": [...]} stockée en base).
-      final decoded = jsonDecode(doc.contentJson);
-      final ops = decoded is Map ? decoded['ops'] as List? : decoded as List?;
+      // `FamilyDocument.deltaOps` extrait la LISTE des ops attendue par
+      // `Document.fromJson` (et non la map `{"ops": [...]}` stockée).
       _quillController.dispose();
       _quillController = QuillController(
-        document: Document.fromJson(ops ?? const []),
+        document: doc.deltaOps.isEmpty
+            ? Document()
+            : Document.fromJson(doc.deltaOps),
         selection: const TextSelection.collapsed(offset: 0),
         readOnly: false,
       );

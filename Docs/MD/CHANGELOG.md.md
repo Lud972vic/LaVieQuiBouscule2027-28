@@ -1,5 +1,24 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.30 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `supabase/migrations/20261209000000_circle_moderation.sql`, `app/lib/features/family/`, `app/lib/features/messaging/`, `app/lib/features/documents/`, `app/test/documents_test.dart`
+**Modification :** modération des cercles, réactions uniques, création de documents depuis le chat, documents visibles sous les cercles et raffinement visuel de la discussion.
+**Contenu :**
+- D-42 : modération des cercles. Tout membre non propriétaire peut **quitter** un cercle (RPC `leave_circle`) ; owner/admin peuvent **retirer** un membre (RPC `remove_circle_member`). Un admin ne peut pas retirer un autre admin ni le propriétaire ; le propriétaire ne peut pas quitter (il supprime le cercle). La RLS interdit aussi ces suppressions directes. Quitter ou être retiré supprime l'accès au salon de discussion (trigger `circle_members_remove_chat`).
+- D-43 : **une seule réaction par utilisateur et par message**. La clé primaire de `message_reactions` devient `(message_id, user_id)` ; l'application remplace la réaction existante ou la retire si l'utilisateur retape le même emoji.
+- D-44 : **création d'un document depuis le chat**. La modale de pièce jointe propose « Document familial » : titre + éditeur riche Quill, puis création dans le cercle et partage dans la discussion en une action. Les amorces de conversation proposent aussi « Un écrit ».
+- Liste des cercles : chaque carte affiche ses documents récents sous le dernier message ; un appui ouvre un **aperçu en modale** (lecture seule) avec accès à l'éditeur. Menu d'actions par cercle : renommer, quitter, supprimer.
+- Détail du cercle : bouton « Retirer du cercle » sur les membres (selon le rôle) et « Quitter le cercle » en bas de page.
+- Design de la discussion : les bulles de médias et de documents ne prennent plus le vert de marque (fond ivoire/neutre, bord discret) ; tuiles de fichiers, lecteur audio et carte de document harmonisés ; pastilles de réaction plus compactes ; images arrondies ; bulles ajustées à leur contenu (plus de grand vide à droite) ; horodatage et réactions discrets.
+- Responsive : cartes de cercle qui placent les actions sous le texte sur écran étroit, en-têtes `PageIntro` et connexion qui réduisent la typographie, modales dont les boutons passent à la ligne.
+- Tests : `documents_test.dart` (format Delta et aperçu en modale). Flux backend rejoué : départ, retrait, refus admin/propriétaire, perte du salon, réaction unique.
+- Vérifications : `flutter analyze` sans erreur, `flutter test` 12/12, build web, contrôle visuel desktop et mobile (liste des cercles, pastilles documents, aperçu, chat, média, réactions, éditeur).
+**Statut :** fonctionnalités livrées et vérifiées en local ; reste le test UI par le propriétaire.
+**Prochaine étape :** test UI, puis Phase 4 (souvenirs/albums) ou peaufiner les tutoriels de prise en main.
+
+---
+
 ## Version 0.29 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `supabase/migrations/20261207000000_documents.sql`, `supabase/migrations/20261208000000_document_chat.sql`, `app/lib/features/documents/`, `app/lib/features/messaging/`, `app/lib/features/family/circle_detail_screen.dart`, `app/lib/main.dart`, `app/lib/router/app_router.dart`, `app/lib/ui/`, `app/lib/theme/`, `app/pubspec.yaml`, `app/test/`

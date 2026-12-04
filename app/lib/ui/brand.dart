@@ -421,6 +421,52 @@ class PageIntro extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    // Sur écran très étroit, la pastille passe au-dessus du titre et la
+    // police descend d'un cran : sinon le titre se coupe lettre par lettre.
+    final narrow = MediaQuery.sizeOf(context).width < 360;
+    final titleStyle = narrow
+        ? Theme.of(context).textTheme.headlineMedium
+        : Theme.of(context).textTheme.headlineLarge;
+
+    if (narrow) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(
+                  eyebrow.toUpperCase(),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: colors.secondary,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1.6,
+                  ),
+                ),
+              ),
+              if (trailing != null) ...[
+                const SizedBox(width: 8),
+                trailing!,
+              ],
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(title, style: titleStyle),
+          if (subtitle != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              subtitle!,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: colors.onSurfaceVariant,
+                height: 1.5,
+              ),
+            ),
+          ],
+        ],
+      );
+    }
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -437,7 +483,7 @@ class PageIntro extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              Text(title, style: Theme.of(context).textTheme.headlineLarge),
+              Text(title, style: titleStyle),
               if (subtitle != null) ...[
                 const SizedBox(height: 8),
                 Text(

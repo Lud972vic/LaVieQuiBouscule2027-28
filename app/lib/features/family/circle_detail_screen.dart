@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
@@ -182,6 +183,107 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
     }
   }
 
+  /// Quitte le cercle (tout membre non propriétaire, RPC `leave_circle`).
+  Future<void> _leaveCircle(String circleName) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Quitter ce cercle ?'),
+        content: Text(
+          'Vous ne verrez plus les messages, les documents ni les membres '
+          'de « $circleName ». Le propriétaire devra vous réinviter pour '
+          'revenir.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Quitter'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    try {
+      await ref.read(familyRepositoryProvider).leaveCircle(widget.circleId);
+      if (!mounted) return;
+      ref.invalidate(myCirclesProvider);
+      ref.invalidate(circleConversationsProvider);
+      context.go('/circles');
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              error is PostgrestException
+                  ? error.message
+                  : 'Impossible de quitter le cercle.',
+            ),
+          ),
+        );
+      }
+    }
+  }
+
+  /// Retire un membre du cercle (owner/admin, règles appliquées en base).
+  Future<void> _removeMember(CircleMemberInfo member) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Retirer ce membre ?'),
+        content: Text(
+          '« ${member.displayName} » perdra l’accès aux messages, documents '
+          'et membres de ce cercle.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+              foregroundColor: Theme.of(dialogContext).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Retirer'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    try {
+      await ref.read(familyRepositoryProvider).removeMember(
+            circleId: widget.circleId,
+            userId: member.userId,
+          );
+      if (!mounted) return;
+      ref.invalidate(circleMembersProvider(widget.circleId));
+      ref.invalidate(myCirclesProvider);
+      ref.invalidate(circleConversationsProvider);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('« ${member.displayName} » a été retiré.')),
+      );
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              error is PostgrestException
+                  ? error.message
+                  : 'Retrait impossible.',
+            ),
+          ),
+        );
+      }
+    }
+  }
+
   Future<void> _invite() async {
     final email = _emailController.text.trim();
     if (email.isEmpty || !email.contains('@')) {
@@ -347,6 +449,7 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
                     )
                     .role;
                 final canInvite = myRole == 'owner' || myRole == 'admin';
+                final canModerate = canInvite;
                 final sorted = [...list]..sort((a, b) {
                     if (a.isSelf) return -1;
                     if (b.isSelf) return 1;
@@ -410,7 +513,19 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
                         child: Column(
                           children: [
                             for (var i = 0; i < sorted.length; i++) ...[
-                              _MemberRow(member: sorted[i], index: i),
+                              _MemberRow(
+                                member: sorted[i],
+                                index: i,
+                                // Un admin ne peut retirer que les membres et
+                                // invités ; le propriétaire ne peut pas être
+                                // retiré. Les RPC refont ce contrôle en base.
+                                canRemove: canModerate &&
+                                    !sorted[i].isSelf &&
+                                    sorted[i].role != 'owner' &&
+                                    (myRole == 'owner' ||
+                                        sorted[i].role != 'admin'),
+                                onRemove: () => _removeMember(sorted[i]),
+                              ),
                               if (i != sorted.length - 1)
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
@@ -448,6 +563,31 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
                           onRoleChanged: (value) =>
                               setState(() => _inviteRole = value),
                           onInvite: _invite,
+                        ),
+                      ),
+                    ],
+                    // Le propriétaire ne peut pas quitter : il supprime le
+                    // cercle. Les autres membres peuvent partir à tout moment.
+                    if (myRole != 'owner') ...[
+                      const SizedBox(height: 26),
+                      FadeSlideIn(
+                        delay: const Duration(milliseconds: 290),
+                        child: OutlinedButton.icon(
+                          onPressed: () =>
+                              _leaveCircle(circleName.value ?? 'ce cercle'),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor:
+                                Theme.of(context).colorScheme.error,
+                            minimumSize: const Size(0, 52),
+                            side: BorderSide(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .error
+                                  .withValues(alpha: 0.4),
+                            ),
+                          ),
+                          icon: const Icon(Icons.logout_rounded, size: 19),
+                          label: const Text('Quitter le cercle'),
                         ),
                       ),
                     ],
@@ -634,10 +774,17 @@ class _DocumentsCard extends StatelessWidget {
 }
 
 class _MemberRow extends StatelessWidget {
-  const _MemberRow({required this.member, required this.index});
+  const _MemberRow({
+    required this.member,
+    required this.index,
+    this.canRemove = false,
+    this.onRemove,
+  });
 
   final CircleMemberInfo member;
   final int index;
+  final bool canRemove;
+  final VoidCallback? onRemove;
 
   String get _role {
     return switch (member.role) {
@@ -695,7 +842,17 @@ class _MemberRow extends StatelessWidget {
               ],
             ),
           ),
-          if (!member.isSelf)
+          if (canRemove)
+            IconButton(
+              tooltip: 'Retirer du cercle',
+              onPressed: onRemove,
+              icon: Icon(
+                Icons.person_remove_outlined,
+                size: 20,
+                color: colors.error,
+              ),
+            )
+          else if (!member.isSelf)
             Icon(
               Icons.circle,
               size: 8,

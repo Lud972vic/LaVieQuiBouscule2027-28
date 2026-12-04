@@ -1,6 +1,6 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.25
+**Version :** 0.26
 **Date :** 4 décembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
@@ -58,6 +58,9 @@
 | D-39 | Fonds de dotation supprimé ; conservation financée par les revenus d'exploitation | Validée |
 | D-40 | Documents familiaux texte riche (Quill, Delta JSONB, rattachés au cercle) | Validée |
 | D-41 | Partage d'un document dans le chat de son cercle via une carte liée (document vivant, pas une copie) | Validée |
+| D-42 | Modération des cercles : quitter un cercle (hors propriétaire) et retirer un membre (owner/admin) | Validée |
+| D-43 | Une seule réaction par utilisateur et par message ; une nouvelle réaction remplace la précédente | Validée |
+| D-44 | Création d'un document depuis le chat et aperçu en modale depuis la liste des cercles | Validée |
 
 ---
 
@@ -962,6 +965,48 @@ Les dépenses de conservation des messages différés (stockage, procédures de 
 **Justification :** évite les doublons et les versions obsolètes ; le chat devient un point d'entrée vers les écrits du cercle sans mélanger stockage fichier et texte riche.
 
 **Alternatives étudiées :** exporter le document en fichier (HTML/PDF) et l'envoyer comme média ; publier automatiquement chaque création/modification ; dupliquer le Delta dans le message.
+
+**Statut :** validée.
+
+---
+
+## D-42 — Modération des cercles
+
+**Contexte :** les membres ne pouvaient ni quitter un cercle ni être retirés ; seul le propriétaire pouvait supprimer le cercle entier.
+
+**Décision :** tout membre **non propriétaire** peut **quitter** un cercle (son accès au salon de discussion est retiré). Le **propriétaire ne peut pas quitter** : il doit supprimer le cercle. Un **owner** peut retirer un admin, un membre ou un invité ; un **admin** peut retirer un membre ou un invité, mais pas un autre admin ni le propriétaire. Le retrait et le départ passent par des RPC qui contrôlent les rôles en base.
+
+**Justification :** permet de gérer les départs sans donner à l'admin le pouvoir de déloger ses pairs ou le propriétaire ; évite les cercles orphelins.
+
+**Alternatives étudiées :** laisser les membres partir par une simple suppression RLS (impossible à contrôler finement) ; transfert de propriété (hors périmètre à ce stade).
+
+**Statut :** validée.
+
+---
+
+## D-43 — Une seule réaction par utilisateur et par message
+
+**Contexte :** un utilisateur pouvait cumuler plusieurs emojis sur le même message, ce qui surchargeait les bulles.
+
+**Décision :** chaque utilisateur ne peut avoir **qu'une seule réaction par message**. Choisir un autre emoji **remplace** la réaction existante ; taper le même emoji la **retire**. La contrainte est portée par la clé primaire `(message_id, user_id)` de `message_reactions`.
+
+**Justification :** lisibilité des conversations et comportement attendu des messageries modernes.
+
+**Alternatives étudiées :** plusieurs réactions par utilisateur (comportement précédent) ; limite à trois.
+
+**Statut :** validée.
+
+---
+
+## D-44 — Création de documents depuis le chat et aperçu depuis les cercles
+
+**Contexte :** créer un document demandait de quitter la discussion ; les documents d'un cercle n'étaient visibles qu'en ouvrant sa fiche.
+
+**Décision :** la modale de pièce jointe du chat propose **« Document familial »** : un éditeur riche (Quill) permet d'écrire un titre et un texte, puis le document est créé dans le cercle et partagé dans le chat en une action. La liste des cercles affiche les documents récents sous chaque cercle ; un appui ouvre un **aperçu en modale** (lecture seule) avec accès à l'éditeur. Le document reste rattaché au cercle, jamais copié dans le message (cohérent avec D-41).
+
+**Justification :** réduit la friction (écrire sans quitter la conversation) et rend les écrits du cercle visibles dès la liste.
+
+**Alternatives étudiées :** rediriger vers l'écran Documents puis revenir ; afficher le contenu complet dans la carte du cercle.
 
 **Statut :** validée.
 

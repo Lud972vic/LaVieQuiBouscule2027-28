@@ -145,6 +145,12 @@ class _FormContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    // Très petit écran : on masque l'illustration d'en-tête et on réduit
+    // le titre, sinon la colonne de texte devient illisible.
+    final narrow = MediaQuery.sizeOf(context).width < 360;
+    final titleStyle = narrow
+        ? Theme.of(context).textTheme.headlineMedium
+        : Theme.of(context).textTheme.headlineLarge;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -167,14 +173,11 @@ class _FormContent extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 10),
-                    Text(
-                      title,
-                      style: Theme.of(context).textTheme.headlineLarge,
-                    ),
+                    Text(title, style: titleStyle),
                   ],
                 ),
               ),
-              if (showIllustration) ...[
+              if (showIllustration && !narrow) ...[
                 const SizedBox(width: 12),
                 Floating(
                   amplitude: 5,

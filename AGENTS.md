@@ -67,6 +67,7 @@ flutter test           # tests (SVG, boutons, icônes, traductions Quill)
 
 # Depuis la racine — backend local Supabase
 supabase start         # démarre Postgres/Auth/Storage en local
+supabase migration up  # applique les migrations en attente SANS effacer les données
 supabase db reset      # ⚠️ EFFACE TOUTES les données locales
 supabase migration new <nom>   # nouvelle migration SQL
 ```
@@ -117,6 +118,8 @@ Règles à respecter :
 | Délégués Quill + locale `fr` | `main.dart` | Sans `FlutterQuillLocalizations.delegate`, l'éditeur de documents plante au premier rendu |
 | JSON Delta des documents | `documents_repository.dart`, `document_editor_screen.dart` | Stocké en JSONB `{"ops": [...]}` ; `Document.fromJson` attend la **liste** `ops`, pas la map |
 | Partage document → chat | migration `20261208000000_document_chat.sql` | Le message ne stocke qu'un `document_id` ; le trigger refuse un partage hors du cercle ou en privé — ne pas le contourner |
+| Une réaction par utilisateur | migration `20261209000000_circle_moderation.sql` | Clé primaire `(message_id, user_id)` ; `toggleReaction` remplace par delete + insert |
+| Modération des cercles | RPC `leave_circle`, `remove_circle_member` | Règles en base (owner/admin, pas le propriétaire, pas un admin par un admin) ; le retrait coupe aussi l'accès au salon via trigger |
 
 ## Commentaire du code
 

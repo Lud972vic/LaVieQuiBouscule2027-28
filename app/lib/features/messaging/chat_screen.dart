@@ -45,12 +45,24 @@ import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../../ui/lively_icon.dart';
+import '../documents/document_composer_dialog.dart';
 import 'messaging_repository.dart';
 
 final chatMessagesProvider = FutureProvider.autoDispose
     .family<MessagePage, String>(
       (ref, conversationId) =>
           ref.watch(messagingRepositoryProvider).fetchMessages(conversationId),
+    );
+
+/// Cercle auquel appartient la conversation (`null` en privé).
+///
+/// Sert à proposer « Document familial » dans le chat : un document est
+/// toujours rattaché à un cercle (D-40).
+final conversationCircleIdProvider = FutureProvider.autoDispose
+    .family<String?, String>(
+      (ref, conversationId) => ref
+          .watch(messagingRepositoryProvider)
+          .circleIdForConversation(conversationId),
     );
 
 /// Aperçu court d'un message pour les bandeaux de réponse et la feuille
@@ -514,6 +526,78 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     }
   }
 
+  /// Modale de pièce jointe : fichier classique ou document familial.
+  ///
+  /// Le document familial n'est proposé que dans le chat d'un cercle
+  /// ([circleId] non nul) : un document est toujours rattaché à un cercle.
+  Future<void> _openAttachSheet(String? circleId) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        final colors = Theme.of(sheetContext).colorScheme;
+        return SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(6, 0, 6, 8),
+                  child: Text(
+                    'Partager dans la discussion',
+                    style: Theme.of(sheetContext).textTheme.titleLarge,
+                  ),
+                ),
+                _AttachOption(
+                  icon: Icons.photo_library_outlined,
+                  title: 'Photo, vidéo ou fichier',
+                  subtitle: 'Images, vidéos, audio et documents à joindre',
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    _attach();
+                  },
+                ),
+                if (circleId != null)
+                  _AttachOption(
+                    icon: Icons.edit_note_rounded,
+                    title: 'Document familial',
+                    subtitle:
+                        'Écrire un texte riche (titre, mise en forme) '
+                        'et le partager',
+                    accent: colors.primary,
+                    onTap: () {
+                      Navigator.pop(sheetContext);
+                      _createDocument(circleId);
+                    },
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  /// Crée un document dans le cercle et le partage dans le chat (D-44).
+  Future<void> _createDocument(String circleId) async {
+    final created = await showDocumentComposer(
+      context,
+      ref,
+      circleId: circleId,
+    );
+    if (!mounted || !created) return;
+    ref.invalidate(chatMessagesProvider(widget.conversationId));
+    _scrollToBottom();
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Document ajouté au cercle et partagé dans la discussion.'),
+      ),
+    );
+  }
+
   /// Ouvre le sélecteur de fichiers, demande une éventuelle légende,
   /// puis envoie le média via `MessagingRepository.sendMedia`
   /// (upload Storage + insert `media_assets` + insert `messages`).
@@ -862,6 +946,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
   Widget _buildComposer() {
     final colors = Theme.of(context).colorScheme;
+    // Le cercle permet de proposer la création d'un document familial.
+    final circleId = ref
+        .watch(conversationCircleIdProvider(widget.conversationId))
+        .value;
     return Container(
       key: const ValueKey('composer'),
       padding: const EdgeInsets.all(5),
@@ -883,7 +971,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           _ComposerIconButton(
             icon: Icons.attach_file_rounded,
             tooltip: 'Joindre un fichier',
-            onPressed: _sending ? null : _attach,
+            onPressed: _sending ? null : () => _openAttachSheet(circleId),
           ),
           const SizedBox(width: 2),
           Expanded(
@@ -896,7 +984,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               onSubmitted: (_) => _send(),
               style: Theme.of(context).textTheme.bodyMedium,
               decoration: InputDecoration(
-                hintText: 'Écrivez à la famille…',
+                // Sur écran étroit, l'indicatif long se coupe mot à mot.
+                hintText: MediaQuery.sizeOf(context).width < 360
+                    ? 'Écrire…'
+                    : 'Écrivez à la famille…',
                 filled: false,
                 isDense: true,
                 contentPadding: const EdgeInsets.symmetric(
@@ -1375,6 +1466,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final searchResults = _searchQuery.isEmpty
         ? const <ChatMessage>[]
         : _filterSearchResults(_searchResults ?? const []);
+    // `null` en discussion privée : pas de document familial possible.
+    final circleId = ref
+        .watch(conversationCircleIdProvider(widget.conversationId))
+        .value;
 
     return Scaffold(
       appBar: AppBar(
@@ -1469,6 +1564,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                               _prefillComposer('Bonjour la famille 👋'),
                           onPhoto: _attach,
                           onVoice: _toggleRecording,
+                          onDocument: circleId == null
+                              ? null
+                              : () => _createDocument(circleId),
                         );
                       }
                       if (_searchQuery.isEmpty) {
@@ -1609,6 +1707,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                             ),
                                             onPhoto: _attach,
                                             onVoice: _toggleRecording,
+                                            onDocument: circleId == null
+                                                ? null
+                                                : () =>
+                                                    _createDocument(circleId),
                                           ),
                                         );
                                       }
@@ -2034,6 +2136,85 @@ class _HeaderIconButton extends StatelessWidget {
 }
 
 /// Carte d'accueil du fil : identité, promesse et amorces de conversation.
+/// Option de la modale « Partager dans la discussion ».
+class _AttachOption extends StatelessWidget {
+  const _AttachOption({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    this.accent,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+  final Color? accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final tone = accent ?? colors.primary;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Material(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(18),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(
+                color: colors.outlineVariant.withValues(alpha: 0.5),
+              ),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 42,
+                  height: 42,
+                  decoration: BoxDecoration(
+                    color: tone.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(13),
+                  ),
+                  child: Icon(icon, size: 21, color: tone),
+                ),
+                const SizedBox(width: 13),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        subtitle,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: colors.onSurfaceVariant,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _ThreadIntro extends StatelessWidget {
   const _ThreadIntro({
     required this.title,
@@ -2042,6 +2223,7 @@ class _ThreadIntro extends StatelessWidget {
     required this.onGreet,
     required this.onPhoto,
     required this.onVoice,
+    this.onDocument,
   });
 
   final String title;
@@ -2050,6 +2232,10 @@ class _ThreadIntro extends StatelessWidget {
   final VoidCallback onGreet;
   final VoidCallback onPhoto;
   final VoidCallback onVoice;
+
+  /// `null` en discussion privée : la création de document est réservée
+  /// aux cercles (le document doit y être rattaché).
+  final VoidCallback? onDocument;
 
   @override
   Widget build(BuildContext context) {
@@ -2182,6 +2368,12 @@ class _ThreadIntro extends StatelessWidget {
                         label: 'Un vocal',
                         onTap: onVoice,
                       ),
+                      if (onDocument != null)
+                        _StarterChip(
+                          emoji: '✍️',
+                          label: 'Un écrit',
+                          onTap: onDocument!,
+                        ),
                     ],
                   ),
                 ],
@@ -2244,12 +2436,14 @@ class _EmptyThread extends StatelessWidget {
     required this.onGreet,
     required this.onPhoto,
     required this.onVoice,
+    this.onDocument,
   });
 
   final String title;
   final VoidCallback onGreet;
   final VoidCallback onPhoto;
   final VoidCallback onVoice;
+  final VoidCallback? onDocument;
 
   @override
   Widget build(BuildContext context) {
@@ -2301,6 +2495,12 @@ class _EmptyThread extends StatelessWidget {
                     label: 'Envoyer un vocal',
                     onTap: onVoice,
                   ),
+                  if (onDocument != null)
+                    _StarterChip(
+                      emoji: '✍️',
+                      label: 'Écrire un document',
+                      onTap: onDocument!,
+                    ),
                 ],
               ),
             ],
@@ -2510,14 +2710,16 @@ class _Bubble extends StatelessWidget {
     final stamp = (message.media != null || message.document != null)
         ? _dateTimeLabel(message.createdAt)
         : time;
-    // Les bulles « à moi » contenant une pièce jointe utilisent un vert
-    // clair bien distinct du vert profond des bulles texte.
-    final lightMediaBubble =
-        isMine && (message.media != null || message.document != null);
-    final textColor = isMine && !lightMediaBubble
-        ? AppColors.ivoryStrong
-        : colors.onSurface;
-    final secondaryText = isMine && !lightMediaBubble
+    // Les bulles « à moi » contenant une pièce jointe ne reprennent PAS le
+    // vert de marque : la photo, la vidéo ou le document doit respirer sur
+    // un fond neutre. Seuls les messages texte portent le vert profond.
+    final hasAttachment = message.media != null || message.document != null;
+    final darkBubble = isMine && !hasAttachment;
+    // Pièce jointe seule (sans légende) : la bulle se réduit au média.
+    final mediaOnly =
+        hasAttachment && (message.body?.trim().isEmpty ?? true);
+    final textColor = darkBubble ? AppColors.ivoryStrong : colors.onSurface;
+    final secondaryText = darkBubble
         ? Colors.white.withValues(alpha: 0.65)
         : colors.onSurfaceVariant;
 
@@ -2525,25 +2727,21 @@ class _Bubble extends StatelessWidget {
       onLongPress: onLongPress,
       child: Container(
         margin: EdgeInsets.only(bottom: lastInGroup ? 12 : 3),
-        padding: const EdgeInsets.fromLTRB(14, 10, 13, 8),
+        padding: mediaOnly
+            ? const EdgeInsets.fromLTRB(6, 6, 6, 5)
+            : const EdgeInsets.fromLTRB(14, 10, 13, 8),
         constraints: BoxConstraints(
           maxWidth: math.min(MediaQuery.sizeOf(context).width * 0.78, 540),
         ),
         decoration: BoxDecoration(
-          gradient: isMine
-              ? (lightMediaBubble
-                    ? const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [Color(0xFFD9E8DF), Color(0xFFB9D2C4)],
-                      )
-                    : const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [AppColors.green, AppColors.greenDeep],
-                      ))
+          gradient: darkBubble
+              ? const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [AppColors.green, AppColors.greenDeep],
+                )
               : null,
-          color: isMine ? null : colors.surfaceContainerLowest,
+          color: darkBubble ? null : colors.surfaceContainerLowest,
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(isMine || !firstInGroup ? 20 : 7),
             topRight: Radius.circular(!isMine || !firstInGroup ? 20 : 7),
@@ -2551,14 +2749,16 @@ class _Bubble extends StatelessWidget {
             bottomRight: Radius.circular(!isMine || !lastInGroup ? 20 : 7),
           ),
           border: Border.all(
-            color: isMine && !lightMediaBubble
+            color: darkBubble
                 ? Colors.white.withValues(alpha: 0.08)
-                : colors.outlineVariant.withValues(alpha: 0.55),
+                : colors.outlineVariant.withValues(
+                    alpha: hasAttachment ? 0.45 : 0.55,
+                  ),
           ),
           boxShadow: [
             BoxShadow(
-              color: colors.shadow.withValues(alpha: isMine ? 0.12 : 0.05),
-              blurRadius: 16,
+              color: colors.shadow.withValues(alpha: darkBubble ? 0.12 : 0.04),
+              blurRadius: hasAttachment ? 20 : 16,
               offset: const Offset(0, 7),
             ),
           ],
@@ -2597,7 +2797,7 @@ class _Bubble extends StatelessWidget {
                 margin: const EdgeInsets.only(bottom: 7),
                 padding: const EdgeInsets.fromLTRB(8, 7, 10, 7),
                 decoration: BoxDecoration(
-                  color: isMine && !lightMediaBubble
+                  color: darkBubble
                       ? Colors.white.withValues(alpha: 0.10)
                       : colors.surfaceContainerLow,
                   borderRadius: BorderRadius.circular(10),
@@ -2609,7 +2809,7 @@ class _Bubble extends StatelessWidget {
                       width: 3,
                       height: 28,
                       decoration: BoxDecoration(
-                        color: isMine && !lightMediaBubble
+                        color: darkBubble
                             ? AppColors.terracottaSoft
                             : colors.secondary,
                         borderRadius: BorderRadius.circular(999),
@@ -2682,6 +2882,10 @@ class _Bubble extends StatelessWidget {
             const SizedBox(height: 3),
             Align(
               alignment: Alignment.centerRight,
+              // `widthFactor` : sans lui, l'Align s'étire jusqu'à la largeur
+              // maximale de la bulle et laisse un grand vide à droite des
+              // médias ou des messages courts.
+              widthFactor: 1,
               child: Text(
                 '${message.editedAt != null ? 'modifié · ' : ''}$stamp',
                 style: TextStyle(fontSize: 10, color: secondaryText),
@@ -2694,6 +2898,7 @@ class _Bubble extends StatelessWidget {
                   alignment: isMine
                       ? Alignment.centerRight
                       : Alignment.centerLeft,
+                  widthFactor: 1,
                   child: Wrap(
                     spacing: 4,
                     runSpacing: 4,
@@ -2703,31 +2908,32 @@ class _Bubble extends StatelessWidget {
                           onTap: () => onReact(r.emoji),
                           child: Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 4,
+                              horizontal: 7,
+                              vertical: 3,
                             ),
                             decoration: BoxDecoration(
                               color: r.mine
-                                  ? (isMine && !lightMediaBubble
-                                        ? Colors.white.withValues(alpha: 0.22)
-                                        : colors.secondaryContainer)
-                                  : (isMine && !lightMediaBubble
-                                        ? Colors.white.withValues(alpha: 0.10)
+                                  ? (darkBubble
+                                        ? Colors.white.withValues(alpha: 0.18)
+                                        : colors.primaryContainer)
+                                  : (darkBubble
+                                        ? Colors.white.withValues(alpha: 0.08)
                                         : colors.surfaceContainerLow),
                               borderRadius: BorderRadius.circular(999),
                               border: Border.all(
                                 color: r.mine
-                                    ? colors.secondary
+                                    ? colors.primary.withValues(alpha: 0.45)
                                     : colors.outlineVariant.withValues(
-                                        alpha: 0.55,
+                                        alpha: 0.45,
                                       ),
                               ),
                             ),
                             child: Text(
                               '${r.emoji}${r.count > 1 ? ' ${r.count}' : ''}',
                               style: TextStyle(
-                                fontSize: 12,
-                                color: isMine && !lightMediaBubble
+                                fontSize: 11.5,
+                                height: 1.2,
+                                color: darkBubble
                                     ? AppColors.ivoryStrong
                                     : colors.onSurface,
                               ),
@@ -3105,6 +3311,76 @@ class _ChatSkeleton extends StatelessWidget {
   }
 }
 
+/// Tuile sobre pour un fichier joint (audio, vidéo illisible, document).
+///
+/// Fond neutre et bord discret : elle s'intègre dans la bulle sans créer
+/// de bloc de couleur trop visible.
+class _FileTile extends StatelessWidget {
+  const _FileTile({
+    required this.icon,
+    required this.fileName,
+    required this.downloadTooltip,
+    required this.onDownload,
+    this.onOpen,
+    this.openTooltip = 'Agrandir',
+  });
+
+  final IconData icon;
+  final String fileName;
+  final String downloadTooltip;
+  final VoidCallback onDownload;
+  final VoidCallback? onOpen;
+  final String openTooltip;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(10, 6, 4, 6),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: colors.outlineVariant.withValues(alpha: 0.5),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 20, color: colors.primary),
+          const SizedBox(width: 9),
+          Flexible(
+            child: Text(
+              fileName,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                fontSize: 13,
+                color: colors.onSurface,
+              ),
+            ),
+          ),
+          if (onOpen != null)
+            IconButton(
+              tooltip: openTooltip,
+              icon: const Icon(Icons.zoom_in_rounded, size: 18),
+              color: colors.primary,
+              visualDensity: VisualDensity.compact,
+              onPressed: onOpen,
+            ),
+          IconButton(
+            tooltip: downloadTooltip,
+            icon: const Icon(Icons.download_rounded, size: 18),
+            color: colors.primary,
+            visualDensity: VisualDensity.compact,
+            onPressed: onDownload,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _MediaContent extends StatelessWidget {
   const _MediaContent({required this.media, required this.onDownload});
 
@@ -3133,8 +3409,8 @@ class _MediaContent extends StatelessWidget {
             width: 230,
             height: 150,
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surfaceContainerHigh,
-              borderRadius: BorderRadius.circular(10),
+              color: Theme.of(context).colorScheme.surfaceContainerLow,
+              borderRadius: BorderRadius.circular(12),
             ),
             child: const Center(child: CircularProgressIndicator()),
           ),
@@ -3209,41 +3485,13 @@ class _MediaContent extends StatelessWidget {
       'audio' => Icons.audio_file_outlined,
       _ => Icons.insert_drive_file_outlined,
     };
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 20, color: const Color(0xFF263F39)),
-          const SizedBox(width: 8),
-          Flexible(
-            child: Text(
-              media.fileName,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 13),
-            ),
-          ),
-          IconButton(
-            tooltip: 'Agrandir le document',
-            icon: const Icon(Icons.zoom_in_rounded, size: 18),
-            color: Theme.of(context).colorScheme.primary,
-            visualDensity: VisualDensity.compact,
-            onPressed: () => _openFileDialog(context),
-          ),
-          IconButton(
-            tooltip: 'Télécharger le document',
-            icon: const Icon(Icons.download, size: 18),
-            color: Theme.of(context).colorScheme.primary,
-            visualDensity: VisualDensity.compact,
-            onPressed: onDownload,
-          ),
-        ],
-      ),
+    return _FileTile(
+      icon: icon,
+      fileName: media.fileName,
+      openTooltip: 'Agrandir le document',
+      onOpen: () => _openFileDialog(context),
+      downloadTooltip: 'Télécharger le document',
+      onDownload: onDownload,
     );
   }
 
@@ -3284,12 +3532,18 @@ class _DocumentMessageCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return Material(
-      color: colors.surfaceContainerHigh,
-      borderRadius: BorderRadius.circular(10),
+      color: colors.surfaceContainerLow,
+      borderRadius: BorderRadius.circular(12),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onOpen,
-        child: Padding(
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: colors.outlineVariant.withValues(alpha: 0.5),
+            ),
+          ),
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -3665,7 +3919,7 @@ class _AdaptiveImageState extends State<_AdaptiveImage> {
     return GestureDetector(
       onTap: widget.onTap,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
         child: Image.network(
           widget.url,
           width: width,
@@ -3756,14 +4010,18 @@ class _AudioPlayerTileState extends State<_AudioPlayerTile> {
   }
 
   Widget _buildTile(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final progress = _duration.inMilliseconds > 0
         ? _position.inMilliseconds / _duration.inMilliseconds
         : 0.0;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      padding: const EdgeInsets.fromLTRB(8, 7, 4, 8),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(10),
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: colors.outlineVariant.withValues(alpha: 0.5),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -3775,8 +4033,8 @@ class _AudioPlayerTileState extends State<_AudioPlayerTile> {
                 iconSize: 20,
                 style: IconButton.styleFrom(
                   minimumSize: const Size(36, 36),
-                  backgroundColor: const Color(0xFF263F39),
-                  foregroundColor: Colors.white,
+                  backgroundColor: colors.primary,
+                  foregroundColor: colors.onPrimary,
                 ),
                 icon: Icon(_playing ? Icons.pause : Icons.play_arrow),
                 onPressed: _toggle,
@@ -3792,13 +4050,16 @@ class _AudioPlayerTileState extends State<_AudioPlayerTile> {
                           : widget.media.fileName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 12),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        fontSize: 12.5,
+                        color: colors.onSurface,
+                      ),
                     ),
                     Text(
                       '${_fmt(_position)} / ${_fmt(_duration)}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF55605B),
+                        color: colors.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -3806,22 +4067,23 @@ class _AudioPlayerTileState extends State<_AudioPlayerTile> {
               ),
               IconButton(
                 tooltip: 'Télécharger l’audio',
-                icon: const Icon(Icons.download, size: 18),
-                color: Theme.of(context).colorScheme.primary,
+                icon: const Icon(Icons.download_rounded, size: 18),
+                color: colors.primary,
                 visualDensity: VisualDensity.compact,
                 onPressed: widget.onDownload,
               ),
             ],
           ),
           const SizedBox(height: 6),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              value: progress.clamp(0.0, 1.0),
-              minHeight: 4,
-              backgroundColor: Theme.of(context).colorScheme.outlineVariant,
-              valueColor: AlwaysStoppedAnimation(
-                Theme.of(context).colorScheme.primary,
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: progress.clamp(0.0, 1.0),
+                minHeight: 4,
+                backgroundColor: colors.outlineVariant,
+                valueColor: AlwaysStoppedAnimation(colors.primary),
               ),
             ),
           ),
@@ -3831,38 +4093,11 @@ class _AudioPlayerTileState extends State<_AudioPlayerTile> {
   }
 
   Widget _fallbackTile(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.audio_file_outlined,
-            size: 20,
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          const SizedBox(width: 8),
-          Flexible(
-            child: Text(
-              widget.media.fileName,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 13),
-            ),
-          ),
-          IconButton(
-            tooltip: 'Télécharger l’audio',
-            icon: const Icon(Icons.download, size: 18),
-            color: Theme.of(context).colorScheme.primary,
-            visualDensity: VisualDensity.compact,
-            onPressed: widget.onDownload,
-          ),
-        ],
-      ),
+    return _FileTile(
+      icon: Icons.audio_file_outlined,
+      fileName: widget.media.fileName,
+      downloadTooltip: 'Télécharger l’audio',
+      onDownload: widget.onDownload,
     );
   }
 }
@@ -3952,8 +4187,8 @@ class _VideoPlayerTileState extends State<_VideoPlayerTile> {
         width: 220,
         height: 140,
         decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(10),
+          color: Theme.of(context).colorScheme.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(12),
         ),
         child: const Center(child: CircularProgressIndicator()),
       );
@@ -3962,7 +4197,7 @@ class _VideoPlayerTileState extends State<_VideoPlayerTile> {
       width: 240,
       decoration: BoxDecoration(
         color: Colors.black,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
       ),
       clipBehavior: Clip.antiAlias,
       child: Stack(
@@ -4012,38 +4247,11 @@ class _VideoPlayerTileState extends State<_VideoPlayerTile> {
   }
 
   Widget _fallbackTile(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.videocam_outlined,
-            size: 20,
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          const SizedBox(width: 8),
-          Flexible(
-            child: Text(
-              widget.media.fileName,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 13),
-            ),
-          ),
-          IconButton(
-            tooltip: 'Télécharger la vidéo',
-            icon: const Icon(Icons.download, size: 18),
-            color: Theme.of(context).colorScheme.primary,
-            visualDensity: VisualDensity.compact,
-            onPressed: widget.onDownload,
-          ),
-        ],
-      ),
+    return _FileTile(
+      icon: Icons.videocam_outlined,
+      fileName: widget.media.fileName,
+      downloadTooltip: 'Télécharger la vidéo',
+      onDownload: widget.onDownload,
     );
   }
 }

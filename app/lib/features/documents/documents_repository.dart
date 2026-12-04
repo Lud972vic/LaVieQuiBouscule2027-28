@@ -54,6 +54,21 @@ class FamilyDocument {
       updatedAt: DateTime.parse(row['updated_at'] as String),
     );
   }
+
+  /// Liste des opérations Delta attendue par `Document.fromJson`.
+  ///
+  /// ⚠️ En base on stocke `{"ops": [...]}` ; Quill veut la **liste**.
+  /// Une base vide ou un JSON abîmé retombe sur un document vide.
+  List<dynamic> get deltaOps {
+    try {
+      final decoded = jsonDecode(contentJson);
+      if (decoded is Map) return (decoded['ops'] as List?) ?? const [];
+      if (decoded is List) return decoded;
+    } catch (_) {
+      // Contenu illisible : on affiche un document vide plutôt que crasher.
+    }
+    return const [];
+  }
 }
 
 class DocumentsRepository {
