@@ -118,6 +118,7 @@ declare
   v_uid uuid := auth.uid();
   v_bot uuid := public.demo_user_id(1);
   v_notifications int := 0;
+  v_demo_notifications int := 0;
   v_media int := 0;
   v_direct int := 0;
   v_circles int := 0;
@@ -157,6 +158,15 @@ begin
       )
     );
   get diagnostics v_notifications = row_count;
+
+  -- Notifications reçues par les profils de démonstration eux-mêmes.
+  delete from public.notifications
+  where user_id in (
+    select id from auth.users
+    where email like 'demo.%@laviequibouscule.test'
+  );
+  get diagnostics v_demo_notifications = row_count;
+  v_notifications := v_notifications + v_demo_notifications;
 
   -- Conversations privées avec les profils de démonstration.
   delete from public.conversations c
