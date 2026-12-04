@@ -58,9 +58,8 @@ dependencies:
   cupertino_ui: ^1.1.7
   image_picker: ^1.2.4
   url_launcher: ^6.3.3
-  # Chiffrement local des messages différés (AES-GCM).
+  # Chiffrement des messages différés (AES-GCM), clé gérée par la plateforme.
   cryptography: ^2.7.0
-  shared_preferences: ^2.5.3
   flutter_quill: ^11.6.0
 
 dev_dependencies:

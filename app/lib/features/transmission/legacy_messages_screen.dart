@@ -1,7 +1,7 @@
 /// Liste « Mes mots pour demain » et accès au composeur.
 ///
 /// Route : `/transmission/mots`. Le contenu est déchiffré localement pour
-/// l'aperçu ; sans la clé de cet appareil, il reste illisible.
+/// l'aperçu ; si la clé n'est pas disponible, il reste illisible.
 library;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -73,8 +73,8 @@ class LegacyMessagesScreen extends ConsumerWidget {
                 const SizedBox(height: 14),
                 Text(
                   text ??
-                      'Contenu chiffré — la clé de cet appareil est absente. '
-                          'Ce message ne peut pas être lu ici.',
+                      'Impossible de déchiffrer ce message. '
+                          'Vérifiez votre connexion.',
                   style: Theme.of(dialogContext).textTheme.bodyMedium?.copyWith(
                     height: 1.55,
                   ),
@@ -186,8 +186,8 @@ class LegacyMessagesScreen extends ConsumerWidget {
                         icon: Icons.mark_email_unread_outlined,
                         title: 'Aucun message pour l’instant',
                         message:
-                            'Votre premier message sera chiffré sur cet '
-                            'appareil avant d’être conservé.',
+                            'Votre premier message sera chiffré avant '
+                            'd’être conservé, et récupérable sur vos appareils.',
                         actionLabel: 'Écrire un message',
                         onAction: () =>
                             context.push('/transmission/mots/nouveau'),
@@ -209,7 +209,7 @@ class LegacyMessagesScreen extends ConsumerWidget {
                             '${list.length} message'
                             '${list.length > 1 ? 's' : ''} conservé'
                             '${list.length > 1 ? 's' : ''} et chiffré'
-                            '${list.length > 1 ? 's' : ''} sur cet appareil.',
+                            '${list.length > 1 ? 's' : ''} sur vos appareils.',
                       );
                     }
                     final message = list[index - 1];

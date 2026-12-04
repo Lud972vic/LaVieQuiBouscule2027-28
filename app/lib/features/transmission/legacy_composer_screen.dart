@@ -125,7 +125,7 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
                 title: 'Un mot\npour demain',
                 subtitle:
                     'Il sera remis à la date choisie, ou après votre décès. '
-                    'Le texte est chiffré sur cet appareil.',
+                    'Le texte est chiffré avant d’être conservé.',
               ),
               const SizedBox(height: 16),
               SurfaceCard(
@@ -136,9 +136,10 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'La clé de chiffrement reste sur cet appareil. '
-                        'Sur un autre appareil, le message ne pourra pas être '
-                        'relu.',
+                        'La clé est conservée de façon chiffrée par la '
+                        'plateforme pour permettre la récupération sur un '
+                        'autre appareil. L’équipe s’interdit de lire vos '
+                        'messages ; aucun écran d’administration ne le permet.',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: colors.onSurfaceVariant,
                           height: 1.45,

@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.45 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `README.md`, `landing/src/pages/index.astro`, `supabase/migrations/20261216000000_platform_legacy_key.sql`, `app/lib/features/transmission/`, `app/pubspec.yaml`
+**Modification :** la clé des messages différés est gérée par la plateforme (D-50).
+**Contenu :**
+- Suppression de la clé locale : la clé AES-GCM est conservée dans **Supabase Vault**, chiffrée au repos, et récupérable sur n'importe quel appareil via `get_legacy_key`.
+- Plus de perte des messages après un changement d'appareil ou un nettoyage du navigateur.
+- **Conséquence assumée :** ce n'est plus un chiffrement de bout en bout. La plateforme peut techniquement déchiffrer ; la protection repose sur la politique d'accès (aucun écran de lecture, engagement de non-accès, accès technique réservé à la maintenance).
+- Textes de l'application, décisions, README et **vitrine** mis à jour pour refléter cette limite sans surestimer la sécurité.
+- Vérifications : `get_legacy_key` testé (même clé retournée deux fois), `flutter analyze` OK, `flutter test` 13/13, build web.
+**Statut :** livré.
+**Prochaine étape :** moteur de libération (date fixe / au décès, grâce 14 j) et kit de continuité.
+
+---
+
 ## Version 0.44 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `AGENTS.md`, `app/pubspec.yaml`, `app/lib/features/transmission/`, `app/lib/router/app_router.dart`, `app/lib/features/profile/profile_screen.dart`

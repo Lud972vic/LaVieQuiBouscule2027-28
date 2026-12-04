@@ -1,6 +1,6 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.31
+**Version :** 0.32
 **Date :** 4 décembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
@@ -66,6 +66,7 @@
 | D-47 | Favoris et commentaires sur les souvenirs de « Notre histoire » | Validée |
 | D-48 | Favoris et commentaires sur les albums photo/vidéo | Validée |
 | D-49 | Contacts de confiance : désignation par e-mail, acceptation explicite, deux parts A/B | Validée |
+| D-50 | Clé des messages différés gérée par la plateforme (Vault), récupération multi-appareils, engagement de non-accès | Validée |
 
 ---
 
@@ -1088,6 +1089,20 @@ Un membre du cercle peut consulter les albums, les souvenirs et leurs médias. L
 **Alternatives étudiées :** désignation sans acceptation ; contacts limités aux comptes existants ; plus de deux contacts.
 
 **Statut :** validée.
+
+---
+
+## D-50 — Clé des messages différés gérée par la plateforme
+
+**Contexte :** une clé de chiffrement stockée uniquement sur l'appareil rend les messages illisibles après un changement d'appareil ou un nettoyage du navigateur. Ce risque est inacceptable pour des mots destinés à être transmis.
+
+**Décision :** la clé AES-GCM des messages différés est **conservée par la plateforme dans Supabase Vault**, chiffrée au repos, et récupérable par l'utilisateur sur n'importe quel appareil via la RPC `get_legacy_key`. Le contenu reste chiffré dans `content_envelope`.
+
+**Conséquence assumée :** ce n'est **pas** un chiffrement de bout en bout. La plateforme (et un administrateur disposant des accès techniques) peut techniquement déchiffrer. La protection repose sur la **politique d'accès** : aucun écran d'administration ne permet de lire les messages, l'équipe s'interdit de les consulter, et les accès techniques sont réservés à la maintenance. Cette règle morale et opérationnelle doit être rappelée dans la documentation et la vitrine.
+
+**Alternatives écartées :** clé locale seule (perte au changement d'appareil) ; phrase de récupération (plus sûre mais friction) ; récupération par les contacts de confiance (à envisager plus tard).
+
+**Statut :** validée par le propriétaire.
 
 ---
 

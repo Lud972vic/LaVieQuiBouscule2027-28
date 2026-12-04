@@ -10,26 +10,24 @@ import 'dart:convert';
 
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/providers.dart';
 
 class LegacyCryptoService {
-  LegacyCryptoService(this._uid);
+  LegacyCryptoService(this._client);
 
-  final String _uid;
+  final SupabaseClient _client;
   final _algorithm = AesGcm.with256bits();
   Future<SecretKey>? _keyFuture;
 
   Future<SecretKey> _key() async {
-    final prefs = await SharedPreferences.getInstance();
-    final stored = prefs.getString('legacy_key_$_uid');
-    if (stored != null) return SecretKeyData(base64Decode(stored));
-    final key = await _algorithm.newSecretKey();
-    final bytes = await key.extractBytes();
-    await prefs.setString('legacy_key_$_uid', base64Encode(bytes));
-    return key;
+    return _keyFuture ??= _fetchKey();
+  }
+
+  Future<SecretKey> _fetchKey() async {
+    final value = await _client.rpc('get_legacy_key');
+    return SecretKeyData(base64Decode(value as String));
   }
 
   Future<Map<String, dynamic>> encrypt(String text) async {
@@ -65,10 +63,9 @@ class LegacyCryptoService {
   }
 }
 
-final legacyCryptoProvider = Provider<LegacyCryptoService>((ref) {
-  final uid = ref.watch(currentUserProvider)?.id ?? 'anonyme';
-  return LegacyCryptoService(uid);
-});
+final legacyCryptoProvider = Provider<LegacyCryptoService>(
+  (ref) => LegacyCryptoService(ref.watch(supabaseClientProvider)),
+);
 
 class LegacyRecipientOption {
   const LegacyRecipientOption({
