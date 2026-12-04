@@ -1,6 +1,6 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.32
+**Version :** 0.33
 **Date :** 4 décembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
@@ -67,6 +67,7 @@
 | D-48 | Favoris et commentaires sur les albums photo/vidéo | Validée |
 | D-49 | Contacts de confiance : désignation par e-mail, acceptation explicite, deux parts A/B | Validée |
 | D-50 | Clé des messages différés gérée par la plateforme (Vault), récupération multi-appareils, engagement de non-accès | Validée |
+| D-51 | XChaCha20-Poly1305 pour les messages différés et les pièces jointes (nonce 24 octets) | Validée |
 
 ---
 
@@ -1103,6 +1104,20 @@ Un membre du cercle peut consulter les albums, les souvenirs et leurs médias. L
 **Alternatives écartées :** clé locale seule (perte au changement d'appareil) ; phrase de récupération (plus sûre mais friction) ; récupération par les contacts de confiance (à envisager plus tard).
 
 **Statut :** validée par le propriétaire.
+
+---
+
+## D-51 — XChaCha20-Poly1305 pour les messages différés et les pièces jointes
+
+**Contexte :** les messages différés doivent pouvoir contenir du texte, un écrit, une image, une vidéo, un audio ou un fichier. AES-GCM impose une gestion stricte du nonce ; un nonce de 96 bits réutilisé avec la même clé casse toute la sécurité.
+
+**Décision :** le chiffrement des messages différés et de leurs pièces jointes utilise **XChaCha20-Poly1305** (clé 256 bits, nonce de 24 octets). Chaque chiffrement génère un nonce aléatoire ; pour les fichiers, une **clé aléatoire par fichier** est générée puis chiffrée par la clé utilisateur (key wrapping), et le contenu est traité en blocs avec un nonce unique par bloc. Les anciens messages chiffrés en AES-GCM restent lisibles (rétrocompatibilité de lecture).
+
+**Justification :** le nonce de 24 octets rend la réutilisation accidentelle négligeable, ce qui simplifie fortement la sécurité des nombreux fichiers et blocs ; XChaCha20-Poly1305 est un AEAD reconnu, disponible dans `cryptography`.
+
+**Alternatives étudiées :** AES-256-GCM chunké (plus rapide sur web, mais gestion de nonce plus délicate) ; AES-GCM une-shot pour les fichiers (écarté : mémoire et nonce).
+
+**Statut :** validée.
 
 ---
 

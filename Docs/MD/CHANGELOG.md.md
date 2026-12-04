@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.46 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `app/lib/features/transmission/legacy_messages_repository.dart`
+**Modification :** passage à XChaCha20-Poly1305 pour les messages différés.
+**Contenu :**
+- Les nouveaux messages sont chiffrés en **XChaCha20-Poly1305** (nonce 24 octets) au lieu d'AES-GCM.
+- Les anciens messages AES-GCM restent lisibles : le déchiffrement choisit l'algorithme indiqué dans l'enveloppe.
+- D-51 : XChaCha20-Poly1305 pour le texte et les futures pièces jointes ; clé par fichier + nonce unique par bloc prévus.
+- Vérifications : `flutter analyze` OK, `flutter test` 13/13, build web.
+**Statut :** livré.
+**Prochaine étape :** pièces jointes chiffrées, puis moteur de libération.
+
+---
+
 ## Version 0.45 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `README.md`, `landing/src/pages/index.astro`, `supabase/migrations/20261216000000_platform_legacy_key.sql`, `app/lib/features/transmission/`, `app/pubspec.yaml`

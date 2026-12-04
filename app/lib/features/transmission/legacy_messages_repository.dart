@@ -18,7 +18,8 @@ class LegacyCryptoService {
   LegacyCryptoService(this._client);
 
   final SupabaseClient _client;
-  final _algorithm = AesGcm.with256bits();
+  final _xchacha = Xchacha20.poly1305Aead();
+  final _aesGcm = AesGcm.with256bits();
   Future<SecretKey>? _keyFuture;
 
   Future<SecretKey> _key() async {
@@ -32,15 +33,15 @@ class LegacyCryptoService {
 
   Future<Map<String, dynamic>> encrypt(String text) async {
     final key = await (_keyFuture ??= _key());
-    final nonce = _algorithm.newNonce();
-    final box = await _algorithm.encrypt(
+    final nonce = _xchacha.newNonce();
+    final box = await _xchacha.encrypt(
       utf8.encode(text),
       secretKey: key,
       nonce: nonce,
     );
     return {
       'v': 1,
-      'alg': 'AES-GCM',
+      'alg': 'XChaCha20-Poly1305',
       'nonce': base64Encode(box.nonce),
       'cipher': base64Encode(box.cipherText),
       'mac': base64Encode(box.mac.bytes),
@@ -55,7 +56,10 @@ class LegacyCryptoService {
         nonce: base64Decode(envelope['nonce'] as String),
         mac: Mac(base64Decode(envelope['mac'] as String)),
       );
-      final clear = await _algorithm.decrypt(box, secretKey: key);
+      final algorithm = envelope['alg'] == 'AES-GCM'
+          ? _aesGcm
+          : _xchacha;
+      final clear = await algorithm.decrypt(box, secretKey: key);
       return utf8.decode(clear);
     } catch (_) {
       return null;

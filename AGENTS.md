@@ -136,7 +136,7 @@ Règles à respecter :
 | Favoris/commentaires albums | migration `20261214000000_album_social.sql` | Un favori par `(album_id, user_id)` ; mêmes règles de suppression des commentaires |
 | Export complet du cercle | `circle_export_service.dart` | Construit le ZIP côté client (médias via URL signées) ; inclut le chat en `chat/chat.html` ; peut être long et volumineux |
 | Contacts de confiance | migration `20261215000000_trusted_contacts_acceptance.sql` | Deux parts A/B ; désignation/acceptation via RPC ; un contact rattaché à un compte doit accepter |
-| Messages différés | `legacy_messages_repository.dart`, `legacy_messages_screen.dart` | Contenu AES-GCM chiffré dans `content_envelope` ; clé dans Supabase Vault via `get_legacy_key` (plateforme, **pas E2E**) ; INSERT brouillon puis UPDATE scellé (RLS) |
+| Messages différés | `legacy_messages_repository.dart`, `legacy_messages_screen.dart` | Contenu **XChaCha20-Poly1305** (nonce 24 octets) dans `content_envelope` ; clé Vault via `get_legacy_key` (plateforme, **pas E2E**) ; AES-GCM encore accepté en lecture ; INSERT brouillon puis UPDATE scellé (RLS) |
 
 ## Commentaire du code
 
