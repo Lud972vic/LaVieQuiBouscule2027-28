@@ -11,6 +11,7 @@ import 'dart:math' as math;
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import 'documents_repository.dart';
 
@@ -73,29 +74,81 @@ class _DocumentComposerDialogState
 
   Future<void> _publish() async {
     if (_saving) return;
-    final title = _titleController.text.trim().isEmpty
-        ? 'Sans titre'
-        : _titleController.text.trim();
+    final typedTitle = _titleController.text.trim();
+    final bodyText = _quillController.document.toPlainText().trim();
+    // Titre facultatif : à défaut, la première ligne du texte sert de titre.
+    final title = typedTitle.isNotEmpty
+        ? typedTitle
+        : _autoTitle(bodyText);
+
+    final messenger = ScaffoldMessenger.of(context);
+    if (title.isEmpty) {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Ajoutez un titre ou un peu de texte avant de publier.'),
+        ),
+      );
+      return;
+    }
+
+    final repo = ref.read(documentsRepositoryProvider);
     setState(() => _saving = true);
+
+    // 1. Enregistrement du document dans le cercle.
+    final String id;
     try {
-      final repo = ref.read(documentsRepositoryProvider);
-      final id = await repo.createDocument(
+      id = await repo.createDocument(
         circleId: widget.circleId,
         title: title,
         contentJson: _serialize(),
       );
-      await repo.shareInCircleChat(id);
-      if (!mounted) return;
-      Navigator.pop(context, true);
     } catch (error) {
+      debugPrint('createDocument failed: $error');
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Création du document impossible. Réessayez.'),
-        ),
+      messenger.showSnackBar(
+        SnackBar(content: Text(_creationError(error))),
       );
       setState(() => _saving = false);
+      return;
     }
+
+    // 2. Partage dans le chat. Si seul le partage échoue, le document
+    //    reste enregistré : on ferme la modale et on prévient clairement.
+    try {
+      await repo.shareInCircleChat(id);
+    } catch (error) {
+      debugPrint('shareInCircleChat failed: $error');
+      if (!mounted) return;
+      Navigator.pop(context, true);
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Document enregistré dans le cercle, mais partage dans le chat '
+            'impossible.',
+          ),
+        ),
+      );
+      return;
+    }
+
+    if (!mounted) return;
+    Navigator.pop(context, true);
+  }
+
+  /// Première ligne du texte, coupée à 60 caractères, comme titre de repli.
+  String _autoTitle(String text) {
+    if (text.isEmpty) return '';
+    final first = text.split('\n').first.trim();
+    return first.length > 60 ? '${first.substring(0, 60)}…' : first;
+  }
+
+  /// Message d'erreur lisible : la cause SQL est souvent explicite
+  /// (table absente, migration non appliquée, permission…).
+  String _creationError(Object error) {
+    final detail = error is PostgrestException ? error.message : null;
+    return detail == null || detail.isEmpty
+        ? 'Création du document impossible. Réessayez.'
+        : 'Création impossible : $detail';
   }
 
   @override
@@ -163,7 +216,7 @@ class _DocumentComposerDialogState
                   autofocus: true,
                   textInputAction: TextInputAction.next,
                   decoration: const InputDecoration(
-                    hintText: 'Titre du document',
+                    hintText: 'Titre du document (facultatif)',
                     isDense: true,
                     prefixIcon: Icon(Icons.title_rounded),
                   ),

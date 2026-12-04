@@ -355,7 +355,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   }
 
   /// Fiche d'identité de la discussion : chiffres et raccourcis.
-  void _showConversationInfo(List<ChatMessage> messages) {
+  void _showConversationInfo(List<ChatMessage> messages, String? circleId) {
     final participants = messages.map((m) => m.authorId).toSet().length;
     final mediaCount = messages.where((m) => m.media != null).length;
 
@@ -476,6 +476,35 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   ),
                 ),
                 const SizedBox(height: 14),
+                if (circleId != null) ...[
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.tonalIcon(
+                      onPressed: () {
+                        Navigator.pop(sheetContext);
+                        _createDocument(circleId);
+                      },
+                      icon: const Icon(Icons.edit_note_rounded, size: 20),
+                      label: const Text('Écrire un document du cercle'),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: () {
+                        Navigator.pop(sheetContext);
+                        context.push('/circles/$circleId/documents');
+                      },
+                      icon: const Icon(
+                        Icons.auto_stories_outlined,
+                        size: 19,
+                      ),
+                      label: const Text('Voir les documents du cercle'),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                ],
                 SizedBox(
                   width: double.infinity,
                   child: OutlinedButton.icon(
@@ -563,10 +592,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 if (circleId != null)
                   _AttachOption(
                     icon: Icons.edit_note_rounded,
-                    title: 'Document familial',
+                    title: 'Écrire un document',
                     subtitle:
-                        'Écrire un texte riche (titre, mise en forme) '
-                        'et le partager',
+                        'Titre, mise en forme… puis partage dans la discussion',
                     accent: colors.primary,
                     onTap: () {
                       Navigator.pop(sheetContext);
@@ -973,6 +1001,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             tooltip: 'Joindre un fichier',
             onPressed: _sending ? null : () => _openAttachSheet(circleId),
           ),
+          // Raccourci direct visible (hors très petits écrans, où la modale
+          // « Joindre » reste le point d'entrée).
+          if (circleId != null && MediaQuery.sizeOf(context).width >= 320)
+            _ComposerIconButton(
+              icon: Icons.edit_note_rounded,
+              tooltip: 'Écrire un document',
+              onPressed: _sending ? null : () => _createDocument(circleId),
+            ),
           const SizedBox(width: 2),
           Expanded(
             child: TextField(
@@ -1514,7 +1550,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               _periodFilter = 'all';
             }
           }),
-          onOpenInfo: () => _showConversationInfo(allMessages),
+          onOpenInfo: () => _showConversationInfo(allMessages, circleId),
         ),
       ),
       body: AppBackground(
@@ -2381,7 +2417,7 @@ class _ThreadIntro extends StatelessWidget {
                       if (onDocument != null)
                         _StarterChip(
                           emoji: '✍️',
-                          label: 'Un écrit',
+                          label: 'Écrire un document',
                           onTap: onDocument!,
                         ),
                     ],
