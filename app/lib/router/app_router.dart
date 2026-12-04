@@ -129,17 +129,6 @@ final routerProvider = Provider<GoRouter>(
         GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
         GoRoute(
             path: '/signup', builder: (context, state) => const SignupScreen()),
-        // Éditeur de document ouvert en plein écran depuis une modale
-        // (aperçu dans le chat ou liste des cercles). Route hors du shell :
-        // la navigation depuis une modale est fiable et le retour ramène
-        // à l'écran d'origine.
-        GoRoute(
-          path: '/document-editor/:circleId/:documentId',
-          builder: (context, state) => DocumentEditorScreen(
-            circleId: state.pathParameters['circleId']!,
-            documentId: state.pathParameters['documentId']!,
-          ),
-        ),
         GoRoute(
           path: '/chat/:conversationId',
           builder: (context, state) => ChatScreen(

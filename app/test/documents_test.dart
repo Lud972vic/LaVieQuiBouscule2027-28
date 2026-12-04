@@ -83,9 +83,9 @@ void main() {
     expect(_document('{}').deltaOps, isEmpty);
   });
 
-  testWidgets('l’aperçu affiche le titre et le texte du document', (
-    tester,
-  ) async {    final doc = _document('{"ops":[{"insert":"La recette de mamie\\n"}]}');
+  testWidgets('l’aperçu affiche le texte et demande l’édition', (tester) async {
+    final doc = _document('{"ops":[{"insert":"La recette de mamie\\n"}]}');
+    var editRequested = false;
 
     await tester.pumpWidget(
       MaterialApp(
@@ -102,7 +102,11 @@ void main() {
           body: Builder(
             builder: (context) => Center(
               child: TextButton(
-                onPressed: () => showDocumentPreview(context, doc),
+                onPressed: () => showDocumentPreview(
+                  context,
+                  doc,
+                  onEdit: () => editRequested = true,
+                ),
                 child: const Text('Ouvrir'),
               ),
             ),
@@ -124,7 +128,11 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.text('Ouvrir dans l’éditeur'), findsOneWidget);
+    expect(find.text('Modifier'), findsOneWidget);
+
+    await tester.tap(find.text('Modifier'));
+    await tester.pumpAndSettle();
+    expect(editRequested, isTrue);
     expect(tester.takeException(), isNull);
   });
 

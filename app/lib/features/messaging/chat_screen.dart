@@ -3579,7 +3579,16 @@ class _DocumentMessageCard extends ConsumerWidget {
       borderRadius: BorderRadius.circular(12),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => showDocumentPreviewById(context, document.id),
+        onTap: () => showDocumentPreviewById(
+          context,
+          document.id,
+          onEdit: () => showDocumentEditor(
+            context,
+            ref,
+            circleId: document.circleId,
+            documentId: document.id,
+          ),
+        ),
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),

@@ -8,6 +8,7 @@ import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../../ui/hover_shine.dart';
 import '../../ui/lively_icon.dart';
+import '../documents/document_composer_dialog.dart';
 import '../documents/document_preview_dialog.dart';
 import '../documents/documents_repository.dart';
 import '../messaging/messaging_repository.dart';
@@ -714,7 +715,16 @@ class _CircleDocuments extends ConsumerWidget {
               borderRadius: BorderRadius.circular(999),
               clipBehavior: Clip.antiAlias,
               child: InkWell(
-                onTap: () => showDocumentPreview(context, document),
+                onTap: () => showDocumentPreview(
+                  context,
+                  document,
+                  onEdit: () => showDocumentEditor(
+                    context,
+                    ref,
+                    circleId: circleId,
+                    documentId: document.id,
+                  ),
+                ),
                 child: Container(
                   constraints: const BoxConstraints(maxWidth: 210),
                   padding: const EdgeInsets.symmetric(

@@ -1,22 +1,29 @@
 /// Aperçu en lecture seule d'un document familial, dans une modale.
 ///
 /// Utilisé depuis la liste des cercles et depuis les cartes du chat (D-44).
-/// Le bouton « Ouvrir dans l'éditeur » bascule vers l'écran complet.
+/// « Ouvrir dans l'éditeur » ouvre l'édition **dans une autre modale**,
+/// sans changer de page.
 library;
 
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'documents_repository.dart';
 
 /// Ouvre la modale d'aperçu d'un [document] déjà chargé.
+///
+/// [onEdit] est appelé après la fermeture de l'aperçu ; l'appelant y ouvre
+/// l'éditeur en modale (`showDocumentEditor`).
 Future<void> showDocumentPreview(
   BuildContext context,
-  FamilyDocument document,
-) {
-  return _showPreviewDialog(context, _DocumentPreview(document: document));
+  FamilyDocument document, {
+  VoidCallback? onEdit,
+}) {
+  return _showPreviewDialog(
+    context,
+    _DocumentPreview(document: document, onEdit: onEdit),
+  );
 }
 
 /// Ouvre l'aperçu d'un document à partir de son identifiant.
@@ -26,8 +33,9 @@ Future<void> showDocumentPreview(
 /// chargement et une erreur lisible dans la modale.
 Future<void> showDocumentPreviewById(
   BuildContext context,
-  String documentId,
-) {
+  String documentId, {
+  VoidCallback? onEdit,
+}) {
   return _showPreviewDialog(
     context,
     Consumer(
@@ -41,7 +49,7 @@ Future<void> showDocumentPreviewById(
           error: (_, _) => const _PreviewError(
             message: 'Impossible de charger ce document.',
           ),
-          data: (value) => _DocumentPreview(document: value),
+          data: (value) => _DocumentPreview(document: value, onEdit: onEdit),
         );
       },
     ),
@@ -100,9 +108,10 @@ class _PreviewError extends StatelessWidget {
 }
 
 class _DocumentPreview extends StatefulWidget {
-  const _DocumentPreview({required this.document});
+  const _DocumentPreview({required this.document, this.onEdit});
 
   final FamilyDocument document;
+  final VoidCallback? onEdit;
 
   @override
   State<_DocumentPreview> createState() => _DocumentPreviewState();
@@ -228,30 +237,24 @@ class _DocumentPreviewState extends State<_DocumentPreview> {
                     onPressed: () => Navigator.pop(context),
                     child: const Text('Fermer'),
                   ),
-                  FilledButton.tonalIcon(
-                    onPressed: () {
-                      // On garde le routeur avant de fermer : après le pop,
-                      // le contexte de la modale n'est plus utilisable.
-                      // La route est volontairement HORS du shell : ouvrir
-                      // une route imbriquée depuis une modale laissait un
-                      // écran vide sur certaines tailles d'écran.
-                      final router = GoRouter.of(context);
-                      Navigator.pop(context);
-                      WidgetsBinding.instance.addPostFrameCallback((_) {
-                        router.push(
-                          '/document-editor/'
-                          '${widget.document.circleId}/'
-                          '${widget.document.id}',
+                  if (widget.onEdit != null)
+                    FilledButton.tonalIcon(
+                      onPressed: () {
+                        final edit = widget.onEdit!;
+                        Navigator.pop(context);
+                        // L'édition s'ouvre dans une AUTRE modale, une fois
+                        // l'aperçu refermé : pas de changement de page.
+                        WidgetsBinding.instance.addPostFrameCallback(
+                          (_) => edit(),
                         );
-                      });
-                    },
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size(0, 42),
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      },
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(0, 42),
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                      ),
+                      icon: const Icon(Icons.edit_outlined, size: 18),
+                      label: const Text('Modifier'),
                     ),
-                    icon: const Icon(Icons.edit_outlined, size: 18),
-                    label: const Text('Ouvrir dans l’éditeur'),
-                  ),
                 ],
               ),
             ),
