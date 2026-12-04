@@ -524,28 +524,14 @@ class MessagingRepository {
   /// D-43 : un utilisateur n'a qu'**une seule** réaction par message.
   /// - même emoji que la réaction existante → on la retire ;
   /// - emoji différent → on remplace l'ancienne.
-  Future<void> toggleReaction(String messageId, String emoji) async {
-    final existing = await _client
-        .from('message_reactions')
-        .select('emoji')
-        .eq('message_id', messageId)
-        .eq('user_id', _uid)
-        .maybeSingle();
-
-    if (existing != null) {
-      await _client
-          .from('message_reactions')
-          .delete()
-          .eq('message_id', messageId)
-          .eq('user_id', _uid);
-      if (existing['emoji'] == emoji) return;
-    }
-
-    await _client.from('message_reactions').insert({
-      'message_id': messageId,
-      'user_id': _uid,
-      'emoji': emoji,
-    });
+  ///
+  /// Tout se joue dans la RPC `set_message_reaction` (une transaction) :
+  /// pas de fenêtre où l'ancienne réaction et la nouvelle coexistent.
+  Future<void> toggleReaction(String messageId, String emoji) {
+    return _client.rpc(
+      'set_message_reaction',
+      params: {'p_message_id': messageId, 'p_emoji': emoji},
+    );
   }
 
   /// Édition du corps d'un message (auteur uniquement, via RLS).

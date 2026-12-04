@@ -1330,6 +1330,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   style: Theme.of(sheetContext).textTheme.labelMedium
                       ?.copyWith(color: colors.onSurfaceVariant),
                 ),
+                if (message.reactions.any((r) => r.mine)) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    'Une seule réaction : en choisir une autre remplacera '
+                    'la vôtre.',
+                    style: Theme.of(sheetContext).textTheme.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant.withValues(alpha: 0.8),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 8),
                 Row(
                   children: [
