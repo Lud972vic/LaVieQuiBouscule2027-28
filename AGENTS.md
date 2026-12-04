@@ -130,6 +130,7 @@ Règles à respecter :
 | Renvoi d'invitation | RPC `resend_invitation` | Owner/admin uniquement ; prolonge `expires_at` de 14 jours et renseigne `last_sent_at` |
 | Médias d'album/souvenir | migration `20261212000000_albums_memories.sql` | `can_read_media_asset` doit couvrir messages, albums ET souvenirs, sinon les URL signées échouent pour les autres membres |
 | Export d'album | `album_detail_screen.dart` | ZIP construit côté client (archive + file_saver) ; les URL signées expirent en 1 h |
+| Favoris/commentaires souvenirs | migration `20261213000000_memory_social.sql` | Un favori par `(memory_id, user_id)` ; un commentaire n'est supprimable que par son auteur |
 
 ## Commentaire du code
 

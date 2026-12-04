@@ -1,5 +1,21 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.35 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `supabase/migrations/20261213000000_memory_social.sql`, `supabase/seed.sql`, `app/lib/features/memories/`
+**Modification :** favoris et commentaires sur les souvenirs de « Notre histoire ».
+**Contenu :**
+- D-47 : chaque membre peut marquer un souvenir comme **favori** (un seul par personne) et le **commenter**.
+- Migration : `memory_favorites` (clé primaire souvenir + utilisateur) et `memory_comments`, RLS cercle, suppression d'un commentaire par son auteur.
+- Timeline : compteurs favoris/commentaires sur chaque carte, bouton cœur, bouton commentaires.
+- Feuille de commentaires : liste des messages, auteur, date, suppression de ses propres commentaires, champ d'envoi.
+- Mode démo : chaque souvenir reçoit un favori et un commentaire.
+- Vérifications : `flutter analyze` OK, `flutter test` 13/13, seed/purge validés.
+**Statut :** livré.
+**Prochaine étape :** recherche dans Notre histoire, commentaires/favoris sur les albums, export complet du cercle.
+
+---
+
 ## Version 0.34 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `app/lib/features/memories/story_screen.dart`, `app/lib/features/memories/album_detail_screen.dart`

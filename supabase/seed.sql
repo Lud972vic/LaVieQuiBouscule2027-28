@@ -250,6 +250,7 @@ declare
   v_media_count int;
   v_doc_count int;
   v_album_id uuid;
+  v_memory_id uuid;
   v_albums int := 0;
   v_memories int := 0;
 begin
@@ -392,8 +393,19 @@ begin
           else null
         end,
         v_uid
-      );
+      )
+      returning id into v_memory_id;
       v_memories := v_memories + 1;
+      -- Un favori et un commentaire pour animer la timeline.
+      insert into public.memory_favorites (memory_id, user_id)
+      values (v_memory_id, v_uid)
+      on conflict do nothing;
+      insert into public.memory_comments (memory_id, author_id, body)
+      values (
+        v_memory_id,
+        public.demo_user_id(v_circle.member_idxs[1]),
+        'Quel beau souvenir, merci pour le partage !'
+      );
     end loop;
 
     -- Messages : texte, un média, un document partagé, réactions.

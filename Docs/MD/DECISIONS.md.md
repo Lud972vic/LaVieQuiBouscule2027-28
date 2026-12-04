@@ -1,6 +1,6 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.28
+**Version :** 0.29
 **Date :** 4 décembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
@@ -63,6 +63,7 @@
 | D-44 | Création d'un document depuis le chat et aperçu en modale depuis la liste des cercles | Validée |
 | D-45 | Mode démonstration local (5 familles, invités, médias, notifications) et purge, réservé à localhost | Validée |
 | D-46 | Souvenirs de cercle : albums photo/vidéo, « Notre histoire » datée, stockage visible et export ZIP | Validée |
+| D-47 | Favoris et commentaires sur les souvenirs de « Notre histoire » | Validée |
 
 ---
 
@@ -1041,6 +1042,20 @@ Un membre du cercle peut consulter les albums, les souvenirs et leurs médias. L
 **Justification :** réutilise l'infrastructure médias existante, reste simple à modérer et à exporter, et prépare les albums partagés prévus par le cahier des charges.
 
 **Alternatives étudiées :** albums par utilisateur (hors vision familiale) ; arborescence de dossiers ; export uniquement par lien signé (moins pratique).
+
+**Statut :** validée.
+
+---
+
+## D-47 — Favoris et commentaires sur les souvenirs
+
+**Contexte :** la timeline « Notre histoire » est consultée par plusieurs générations ; les familles veulent réagir et discuter d'un souvenir sans créer un message dans le chat.
+
+**Décision :** chaque membre du cercle peut **marquer un souvenir comme favori** (un favori par personne et par souvenir) et **commenter** un souvenir. Les commentaires sont visibles par les membres du cercle ; seul leur auteur peut les supprimer. Les compteurs (favoris, commentaires) apparaissent sur la carte de la timeline et dans la modale de lecture.
+
+**Justification :** garde l'échange au plus près du souvenir, sans polluer le chat, et donne des repères affectifs dans la timeline.
+
+**Alternatives étudiées :** réactions emoji comme dans le chat ; commentaires dans le chat uniquement ; favoris au niveau de l'album.
 
 **Statut :** validée.
 

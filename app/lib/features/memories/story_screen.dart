@@ -105,6 +105,32 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
     );
   }
 
+  Future<void> _toggleFavorite(MemoryInfo memory) async {
+    try {
+      await ref
+          .read(memoriesRepositoryProvider)
+          .toggleMemoryFavorite(memory.id);
+      if (mounted) ref.invalidate(memoriesProvider(widget.circleId));
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Favori impossible.')),
+        );
+      }
+    }
+  }
+
+  void _openComments(MemoryInfo memory) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _CommentsSheet(memory: memory),
+    ).then((_) {
+      if (mounted) ref.invalidate(memoriesProvider(widget.circleId));
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final memories = ref.watch(memoriesProvider(widget.circleId));
@@ -256,6 +282,8 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                           delay: Duration(milliseconds: 40 * (entryIndex++)),
                           onTap: () => _openMemory(memory),
                           onDelete: () => _delete(memory),
+                          onFavorite: () => _toggleFavorite(memory),
+                          onComments: () => _openComments(memory),
                         ),
                       ],
                       const SizedBox(height: 10),
@@ -314,6 +342,8 @@ class _TimelineEntry extends StatelessWidget {
     required this.delay,
     required this.onTap,
     required this.onDelete,
+    required this.onFavorite,
+    required this.onComments,
   });
 
   final MemoryInfo memory;
@@ -322,6 +352,8 @@ class _TimelineEntry extends StatelessWidget {
   final Duration delay;
   final VoidCallback onTap;
   final VoidCallback onDelete;
+  final VoidCallback onFavorite;
+  final VoidCallback onComments;
 
   Widget _line() {
     return Container(
@@ -368,6 +400,8 @@ class _TimelineEntry extends StatelessWidget {
           memory: memory,
           onTap: onTap,
           onDelete: onDelete,
+          onFavorite: onFavorite,
+          onComments: onComments,
         ),
       ),
     );
@@ -421,11 +455,15 @@ class _TimelineCard extends StatelessWidget {
     required this.memory,
     required this.onTap,
     required this.onDelete,
+    required this.onFavorite,
+    required this.onComments,
   });
 
   final MemoryInfo memory;
   final VoidCallback onTap;
   final VoidCallback onDelete;
+  final VoidCallback onFavorite;
+  final VoidCallback onComments;
 
   String get _dateLabel {
     final date = memory.memoryDate ?? memory.createdAt;
@@ -523,7 +561,89 @@ class _TimelineCard extends StatelessWidget {
                 ),
               ),
             ],
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                _SocialButton(
+                  icon: memory.isFavorite
+                      ? Icons.favorite_rounded
+                      : Icons.favorite_border_rounded,
+                  label: memory.favoriteCount,
+                  active: memory.isFavorite,
+                  activeColor: colors.error,
+                  tooltip: memory.isFavorite
+                      ? 'Retirer des favoris'
+                      : 'Ajouter aux favoris',
+                  onTap: onFavorite,
+                ),
+                const SizedBox(width: 6),
+                _SocialButton(
+                  icon: Icons.chat_bubble_outline_rounded,
+                  label: memory.commentCount,
+                  tooltip: 'Commentaires',
+                  onTap: onComments,
+                ),
+              ],
+            ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Petit bouton social (favori / commentaires) avec compteur.
+class _SocialButton extends StatelessWidget {
+  const _SocialButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    required this.tooltip,
+    this.active = false,
+    this.activeColor,
+  });
+
+  final IconData icon;
+  final int label;
+  final VoidCallback onTap;
+  final String tooltip;
+  final bool active;
+  final Color? activeColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final tone = active ? (activeColor ?? colors.primary) : colors.onSurfaceVariant;
+    return Tooltip(
+      message: tooltip,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(999),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+          decoration: BoxDecoration(
+            color: active
+                ? tone.withValues(alpha: 0.12)
+                : colors.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(999),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 17, color: tone),
+              if (label > 0) ...[
+                const SizedBox(width: 4),
+                Text(
+                  '$label',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: tone,
+                  ),
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );
@@ -635,6 +755,247 @@ class _MemoryDetailDialog extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Commentaires d'un souvenir, dans une feuille modale.
+class _CommentsSheet extends ConsumerStatefulWidget {
+  const _CommentsSheet({required this.memory});
+
+  final MemoryInfo memory;
+
+  @override
+  ConsumerState<_CommentsSheet> createState() => _CommentsSheetState();
+}
+
+class _CommentsSheetState extends ConsumerState<_CommentsSheet> {
+  final _controller = TextEditingController();
+  bool _sending = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _send() async {
+    final body = _controller.text.trim();
+    if (body.isEmpty || _sending) return;
+    setState(() => _sending = true);
+    try {
+      await ref.read(memoriesRepositoryProvider).addMemoryComment(
+            memoryId: widget.memory.id,
+            body: body,
+          );
+      _controller.clear();
+      ref.invalidate(memoryCommentsProvider(widget.memory.id));
+      ref.invalidate(memoriesProvider(widget.memory.circleId));
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Commentaire impossible.')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
+
+  Future<void> _deleteComment(MemoryComment comment) async {
+    try {
+      await ref.read(memoriesRepositoryProvider).deleteMemoryComment(comment.id);
+      ref.invalidate(memoryCommentsProvider(widget.memory.id));
+      ref.invalidate(memoriesProvider(widget.memory.circleId));
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Suppression impossible.')),
+        );
+      }
+    }
+  }
+
+  String _time(DateTime date) {
+    final local = date.toLocal();
+    return '${local.day.toString().padLeft(2, '0')}/'
+        '${local.month.toString().padLeft(2, '0')} · '
+        '${local.hour.toString().padLeft(2, '0')}:'
+        '${local.minute.toString().padLeft(2, '0')}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final comments = ref.watch(memoryCommentsProvider(widget.memory.id));
+    final colors = Theme.of(context).colorScheme;
+    final height = MediaQuery.sizeOf(context).height * 0.72;
+
+    return Padding(
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.viewInsetsOf(context).bottom,
+      ),
+      child: SizedBox(
+        height: height,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 0, 8, 8),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.chat_bubble_outline_rounded,
+                    size: 20,
+                    color: colors.primary,
+                  ),
+                  const SizedBox(width: 9),
+                  Expanded(
+                    child: Text(
+                      'Commentaires · ${widget.memory.title}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Fermer',
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                ],
+              ),
+            ),
+            Divider(height: 1, color: colors.outlineVariant),
+            Expanded(
+              child: comments.when(
+                loading: () =>
+                    const Center(child: CircularProgressIndicator()),
+                error: (_, _) => Center(
+                  child: Text(
+                    'Impossible de charger les commentaires.',
+                    style: TextStyle(color: colors.onSurfaceVariant),
+                  ),
+                ),
+                data: (list) {
+                  if (list.isEmpty) {
+                    return Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Text(
+                          'Aucun commentaire pour l’instant. '
+                          'Soyez le premier à réagir.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: colors.onSurfaceVariant),
+                        ),
+                      ),
+                    );
+                  }
+                  return ListView.separated(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: list.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 12),
+                    itemBuilder: (context, index) {
+                      final comment = list[index];
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          UserAvatar(
+                            name: comment.authorName,
+                            imageUrl: comment.authorAvatarUrl,
+                            size: 34,
+                            seed: comment.authorName.hashCode,
+                            circular: true,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        comment.authorName,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleSmall,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      _time(comment.createdAt),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall
+                                          ?.copyWith(color: colors.outline),
+                                    ),
+                                    const Spacer(),
+                                    if (comment.isMine)
+                                      IconButton(
+                                        tooltip: 'Supprimer le commentaire',
+                                        visualDensity: VisualDensity.compact,
+                                        onPressed: () =>
+                                            _deleteComment(comment),
+                                        icon: Icon(
+                                          Icons.delete_outline_rounded,
+                                          size: 17,
+                                          color: colors.error,
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                                Text(
+                                  comment.body,
+                                  style: Theme.of(context).textTheme.bodyMedium
+                                      ?.copyWith(height: 1.45),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+            Divider(height: 1, color: colors.outlineVariant),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _controller,
+                      minLines: 1,
+                      maxLines: 3,
+                      textCapitalization: TextCapitalization.sentences,
+                      decoration: const InputDecoration(
+                        hintText: 'Écrire un commentaire…',
+                        isDense: true,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton.filled(
+                    tooltip: 'Envoyer',
+                    onPressed: _sending ? null : _send,
+                    icon: _sending
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.send_rounded, size: 19),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

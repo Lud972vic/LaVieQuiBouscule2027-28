@@ -93,6 +93,9 @@ class MemoryInfo {
     required this.memoryDate,
     required this.createdAt,
     required this.media,
+    this.favoriteCount = 0,
+    this.isFavorite = false,
+    this.commentCount = 0,
   });
 
   final String id;
@@ -102,6 +105,28 @@ class MemoryInfo {
   final DateTime? memoryDate;
   final DateTime createdAt;
   final MemoryMedia? media;
+  final int favoriteCount;
+  final bool isFavorite;
+  final int commentCount;
+}
+
+/// Commentaire d'un souvenir de « Notre histoire ».
+class MemoryComment {
+  const MemoryComment({
+    required this.id,
+    required this.body,
+    required this.authorName,
+    required this.authorAvatarUrl,
+    required this.isMine,
+    required this.createdAt,
+  });
+
+  final String id;
+  final String body;
+  final String authorName;
+  final String? authorAvatarUrl;
+  final bool isMine;
+  final DateTime createdAt;
 }
 
 class MemoriesRepository {
@@ -219,6 +244,7 @@ class MemoriesRepository {
         .from('memories')
         .select(
           'id, circle_id, title, story, memory_date, created_at, '
+          'memory_favorites(user_id), memory_comments(count), '
           'media:media_assets!memories_media_asset_id_fkey('
           'kind, mime_type, file_name, storage_path, '
           'profiles!media_assets_owner_id_fkey(display_name))',
@@ -239,6 +265,8 @@ class MemoriesRepository {
       final media = row['media'] as Map<String, dynamic>?;
       final profile = media?['profiles'] as Map<String, dynamic>?;
       final path = media?['storage_path'] as String? ?? '';
+      final favorites = row['memory_favorites'] as List? ?? const [];
+      final comments = row['memory_comments'] as List? ?? const [];
       return MemoryInfo(
         id: row['id'] as String,
         circleId: row['circle_id'] as String,
@@ -248,6 +276,13 @@ class MemoriesRepository {
             ? null
             : DateTime.parse(row['memory_date'] as String),
         createdAt: DateTime.parse(row['created_at'] as String),
+        favoriteCount: favorites.length,
+        isFavorite: favorites.any(
+          (favorite) => (favorite as Map)['user_id'] == _uid,
+        ),
+        commentCount: comments.isEmpty
+            ? 0
+            : ((comments.first as Map)['count'] as int? ?? 0),
         media: media == null
             ? null
             : MemoryMedia(
@@ -286,6 +321,67 @@ class MemoriesRepository {
 
   Future<void> deleteMemory(String memoryId) async {
     await _client.from('memories').delete().eq('id', memoryId);
+  }
+
+  /// Ajoute ou retire mon favori sur un souvenir (D-47).
+  Future<void> toggleMemoryFavorite(String memoryId) async {
+    final existing = await _client
+        .from('memory_favorites')
+        .select('memory_id')
+        .eq('memory_id', memoryId)
+        .eq('user_id', _uid)
+        .maybeSingle();
+    if (existing != null) {
+      await _client
+          .from('memory_favorites')
+          .delete()
+          .eq('memory_id', memoryId)
+          .eq('user_id', _uid);
+    } else {
+      await _client.from('memory_favorites').insert({
+        'memory_id': memoryId,
+        'user_id': _uid,
+      });
+    }
+  }
+
+  /// Commentaires d'un souvenir, du plus ancien au plus récent.
+  Future<List<MemoryComment>> fetchMemoryComments(String memoryId) async {
+    final rows = await _client
+        .from('memory_comments')
+        .select(
+          'id, body, created_at, author_id, '
+          'profiles!memory_comments_author_id_fkey(display_name, avatar_url)',
+        )
+        .eq('memory_id', memoryId)
+        .order('created_at', ascending: true);
+    return (rows as List).map((raw) {
+      final row = raw as Map<String, dynamic>;
+      final profile = row['profiles'] as Map<String, dynamic>?;
+      return MemoryComment(
+        id: row['id'] as String,
+        body: row['body'] as String,
+        authorName: profile?['display_name'] as String? ?? 'Membre',
+        authorAvatarUrl: profile?['avatar_url'] as String?,
+        isMine: row['author_id'] == _uid,
+        createdAt: DateTime.parse(row['created_at'] as String),
+      );
+    }).toList();
+  }
+
+  Future<void> addMemoryComment({
+    required String memoryId,
+    required String body,
+  }) async {
+    await _client.from('memory_comments').insert({
+      'memory_id': memoryId,
+      'author_id': _uid,
+      'body': body.trim(),
+    });
+  }
+
+  Future<void> deleteMemoryComment(String commentId) async {
+    await _client.from('memory_comments').delete().eq('id', commentId);
   }
 
   // ---------- Médias et stockage ----------
@@ -368,6 +464,12 @@ final memoriesProvider = FutureProvider.autoDispose
     .family<List<MemoryInfo>, String>(
       (ref, circleId) =>
           ref.watch(memoriesRepositoryProvider).fetchMemories(circleId),
+    );
+
+final memoryCommentsProvider = FutureProvider.autoDispose
+    .family<List<MemoryComment>, String>(
+      (ref, memoryId) =>
+          ref.watch(memoriesRepositoryProvider).fetchMemoryComments(memoryId),
     );
 
 final circleStorageProvider = FutureProvider.autoDispose
