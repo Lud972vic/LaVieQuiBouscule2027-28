@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.36 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `app/lib/features/memories/story_screen.dart`
+**Modification :** recherche et filtre favoris dans « Notre histoire ».
+**Contenu :**
+- Champ de recherche dans la timeline : filtre sur le titre et le récit, avec bouton d'effacement.
+- Filtre **« Favoris »** dans la barre d'années : n'affiche que les souvenirs marqués d'un cœur.
+- Les filtres se combinent (année + favoris + recherche) ; le compteur affiche les souvenirs visibles sur le total.
+- État vide adapté : « Aucun souvenir trouvé » avec suggestion de changer de filtre.
+- Vérifications : `flutter analyze` OK, `flutter test` 13/13, build web.
+**Statut :** livré.
+**Prochaine étape :** commentaires/favoris sur les albums, export complet du cercle.
+
+---
+
 ## Version 0.35 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `supabase/migrations/20261213000000_memory_social.sql`, `supabase/seed.sql`, `app/lib/features/memories/`

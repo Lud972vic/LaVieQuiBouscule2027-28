@@ -26,6 +26,15 @@ class StoryScreen extends ConsumerStatefulWidget {
 
 class _StoryScreenState extends ConsumerState<StoryScreen> {
   int? _yearFilter;
+  final _searchController = TextEditingController();
+  String _query = '';
+  bool _favoritesOnly = false;
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   Future<void> _addMemory() async {
     final draft = await showDialog<_MemoryDraft>(
@@ -209,15 +218,17 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                     .toSet()
                     .toList()
                   ..sort((a, b) => b.compareTo(a));
-                final filtered = _yearFilter == null
-                    ? list
-                    : list
-                        .where(
-                          (m) =>
-                              (m.memoryDate ?? m.createdAt).year ==
-                              _yearFilter,
-                        )
-                        .toList();
+                final filtered = list.where((memory) {
+                  final date = memory.memoryDate ?? memory.createdAt;
+                  final yearOk =
+                      _yearFilter == null || date.year == _yearFilter;
+                  final favoriteOk = !_favoritesOnly || memory.isFavorite;
+                  final query = _query.trim().toLowerCase();
+                  final textOk = query.isEmpty ||
+                      memory.title.toLowerCase().contains(query) ||
+                      (memory.story?.toLowerCase().contains(query) ?? false);
+                  return yearOk && favoriteOk && textOk;
+                }).toList();
                 final groups = <int, List<MemoryInfo>>{};
                 for (final memory in filtered) {
                   final year = (memory.memoryDate ?? memory.createdAt).year;
@@ -236,10 +247,32 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                       eyebrow: 'Mémoire familiale',
                       title: 'Notre histoire',
                       subtitle:
-                          '${list.length} souvenir${list.length > 1 ? 's' : ''} '
-                          'partagé${list.length > 1 ? 's' : ''} par le cercle.',
+                          '${filtered.length} souvenir'
+                          '${filtered.length > 1 ? 's' : ''} '
+                          'affiché${filtered.length > 1 ? 's' : ''} sur '
+                          '${list.length}.',
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: _searchController,
+                      onChanged: (value) => setState(() => _query = value),
+                      decoration: InputDecoration(
+                        hintText: 'Rechercher un souvenir…',
+                        isDense: true,
+                        prefixIcon: const Icon(Icons.search_rounded),
+                        suffixIcon: _query.isEmpty
+                            ? null
+                            : IconButton(
+                                tooltip: 'Effacer la recherche',
+                                onPressed: () {
+                                  _searchController.clear();
+                                  setState(() => _query = '');
+                                },
+                                icon: const Icon(Icons.close_rounded),
+                              ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
                     SizedBox(
                       height: 40,
                       child: ListView(
@@ -252,6 +285,24 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                               selected: _yearFilter == null,
                               onSelected: (_) =>
                                   setState(() => _yearFilter = null),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(right: 6),
+                            child: ChoiceChip(
+                              avatar: Icon(
+                                Icons.favorite_rounded,
+                                size: 16,
+                                color: _favoritesOnly
+                                    ? Theme.of(context).colorScheme.error
+                                    : Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant,
+                              ),
+                              label: const Text('Favoris'),
+                              selected: _favoritesOnly,
+                              onSelected: (value) =>
+                                  setState(() => _favoritesOnly = value),
                             ),
                           ),
                           for (final year in years)
@@ -270,10 +321,11 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                     const SizedBox(height: 18),
                     if (filtered.isEmpty)
                       EmptyState(
-                        icon: Icons.event_outlined,
-                        title: 'Aucun souvenir pour $_yearFilter',
+                        icon: Icons.search_off_rounded,
+                        title: 'Aucun souvenir trouvé',
                         message:
-                            'Choisissez une autre année ou ajoutez un souvenir.',
+                            'Essayez un autre mot, une autre année, ou '
+                            'désactivez le filtre « Favoris ».',
                       ),
                     for (final year in groupYears) ...[
                       _TimelineYearHeader(
