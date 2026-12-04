@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
+import '../../ui/hover_shine.dart';
+import '../../ui/lively_icon.dart';
 import '../messaging/messaging_repository.dart';
 import 'family_repository.dart';
 
@@ -20,7 +22,20 @@ final circleConversationsProvider =
   };
 });
 
-/// Liste des cercles familiaux de l'utilisateur + création.
+/// Écran « Cercles » : liste des cercles familiaux de l'utilisateur.
+///
+/// Route : `/circles` (branche 2 du shell de navigation, voir app_router.dart).
+///
+/// Fonctionnalités :
+/// - afficher chaque cercle avec rôle, membres et dernier message
+///   (via [circleConversationsProvider], qui pioche dans le module messaging) ;
+/// - créer un cercle ([_createCircle] → RPC `create_circle`) ;
+/// - ouvrir directement la discussion d'un cercle ([_openCircleChat]).
+///
+/// Dépendances : [myCirclesProvider] et [familyRepositoryProvider]
+/// (family_repository.dart), [messagingRepositoryProvider]
+/// (messaging_repository.dart). Après une création, `ref.invalidate`
+/// force le rechargement des cercles.
 class CirclesScreen extends ConsumerWidget {
   const CirclesScreen({super.key});
 
@@ -93,8 +108,9 @@ class CirclesScreen extends ConsumerWidget {
       final circleId = await ref
           .read(familyRepositoryProvider)
           .createCircle(name.trim());
+      if (!context.mounted) return;
       ref.invalidate(myCirclesProvider);
-      if (context.mounted) context.push('/circles/$circleId');
+      context.push('/circles/$circleId');
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -162,10 +178,13 @@ class CirclesScreen extends ConsumerWidget {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _createCircle(context, ref),
-        icon: const Icon(Icons.add_rounded),
-        label: const Text('Nouveau cercle'),
+      floatingActionButton: HoverShine(
+        borderRadius: 999,
+        child: FloatingActionButton.extended(
+          onPressed: () => _createCircle(context, ref),
+          icon: const LivelyIcon(icon: Icons.add_rounded, size: 22),
+          label: const Text('Nouveau cercle'),
+        ),
       ),
       body: AppBackground(
         child: SafeArea(
@@ -392,8 +411,8 @@ class _ChatButton extends StatelessWidget {
         IconButton(
           tooltip: 'Ouvrir la discussion',
           onPressed: onTap,
-          icon: Icon(
-            Icons.forum_outlined,
+          icon: LivelyIcon(
+            icon: Icons.forum_outlined,
             size: 20,
             color: colors.primary,
           ),
@@ -409,25 +428,31 @@ class _ChatButton extends StatelessWidget {
           Positioned(
             top: -3,
             right: -3,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
-              constraints: const BoxConstraints(minWidth: 17),
-              decoration: BoxDecoration(
-                color: AppColors.terracotta,
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(
-                  color: colors.surfaceContainerLowest,
-                  width: 1.5,
+            // Décoratif : ne doit pas intercepter le tap du bouton discussion.
+            child: IgnorePointer(
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 5,
+                  vertical: 1.5,
                 ),
-              ),
-              child: Text(
-                unread > 9 ? '9+' : '$unread',
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 9,
-                  fontWeight: FontWeight.w700,
-                  height: 1.2,
+                constraints: const BoxConstraints(minWidth: 17),
+                decoration: BoxDecoration(
+                  color: AppColors.terracotta,
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(
+                    color: colors.surfaceContainerLowest,
+                    width: 1.5,
+                  ),
+                ),
+                child: Text(
+                  unread > 9 ? '9+' : '$unread',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 9,
+                    fontWeight: FontWeight.w700,
+                    height: 1.2,
+                  ),
                 ),
               ),
             ),

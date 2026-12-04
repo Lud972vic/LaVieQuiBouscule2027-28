@@ -1,3 +1,25 @@
+/// Couche « données » du module messagerie : conversations et messages.
+///
+/// Comme [FamilyRepository], c'est le SEUL endroit où le module messaging
+/// parle à Supabase. Les écrans (conversations, chat) passent par lui.
+///
+/// Modèle de données (côté Supabase) :
+/// - `conversations` : un salon (de cercle ou direct) ;
+/// - `messages` : un message texte ou média, avec `reply_to_id` pour les
+///   citations et `deleted_at` pour la suppression douce ;
+/// - `media_assets` : métadonnées d'un fichier ; le fichier lui-même est
+///   dans le bucket Storage `media` (privé → URL signées) ;
+/// - `message_reactions` : réactions emoji par utilisateur.
+///
+/// ⚠️ La plupart des lectures passent par des RPC (`my_conversations`,
+/// `mark_conversation_read`, `get_or_create_*_conversation`) car la RLS
+/// rend ces vues impossibles en requêtes directes. Les messages médias
+/// sont servis par URL signées valables 1 h (voir `_mapMessage`).
+///
+/// ⚠️ Sensible : `_uid` suppose un utilisateur connecté ; la sécurité
+/// réelle est dans les policies RLS, pas ici.
+library;
+
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -51,6 +73,22 @@ class MessageMedia {
   final String storagePath;
 }
 
+/// Un document familial partagé dans le chat.
+///
+/// Le message ne contient pas le texte : il référence la ligne `documents`
+/// (titre vivant, contenu modifiable). Un clic ouvre l'éditeur du document.
+class MessageDocument {
+  const MessageDocument({
+    required this.id,
+    required this.circleId,
+    required this.title,
+  });
+
+  final String id;
+  final String circleId;
+  final String title;
+}
+
 /// Réaction agrégée sur un message : emoji, nombre, et si j'y ai réagi.
 class MessageReaction {
   const MessageReaction({
@@ -78,6 +116,7 @@ class ChatMessage {
     this.replyToBody,
     this.replyToAuthor,
     this.media,
+    this.document,
     this.editedAt,
     this.reactions = const [],
   });
@@ -93,6 +132,7 @@ class ChatMessage {
   final String? replyToBody;
   final String? replyToAuthor;
   final MessageMedia? media;
+  final MessageDocument? document;
   final DateTime? editedAt;
   final List<MessageReaction> reactions;
 }
@@ -135,7 +175,11 @@ class MessagingRepository {
             : DateTime.parse(row['last_message_at'] as String),
         lastMessagePreview:
             body ??
-            (msgKind == 'media' ? 'A partagé un média' : 'Aucun message'),
+            switch (msgKind) {
+              'media' => 'A partagé un média',
+              'document' => 'A partagé un document',
+              _ => 'Aucun message',
+            },
         lastMessageAuthor: row['last_message_author'] as String?,
         lastMessageIsMedia: row['last_message_kind'] == 'media',
         unreadCount: (row['unread_count'] as num?)?.toInt() ?? 0,
@@ -206,11 +250,12 @@ class MessagingRepository {
 
   /// Colonnes lues pour chaque message du fil.
   static const _messageSelect =
-      'id, author_id, kind, body, media_asset_id, reply_to_id, '
+      'id, author_id, kind, body, media_asset_id, document_id, reply_to_id, '
       'created_at, edited_at, profiles!messages_author_id_fkey('
       'display_name, avatar_url), '
       'media:media_assets!messages_media_asset_id_fkey('
-      'id, kind, mime_type, file_name, storage_path)';
+      'id, kind, mime_type, file_name, storage_path), '
+      'document:documents!messages_document_id_fkey(id, circle_id, title)';
 
   /// Recherche dans le fil : corps des messages et noms de fichiers
   /// joints. Retourne les résultats du plus récent au plus ancien.
@@ -346,6 +391,7 @@ class MessagingRepository {
     final authorId = row['author_id'] as String;
     final profile = row['profiles'] as Map<String, dynamic>?;
     final mediaRow = row['media'] as Map<String, dynamic>?;
+    final documentRow = row['document'] as Map<String, dynamic>?;
 
     MessageMedia? media;
     if (mediaRow != null) {
@@ -365,6 +411,7 @@ class MessagingRepository {
 
     final replyId = row['reply_to_id'] as String?;
     final reply = replyId == null ? null : replies[replyId];
+    final replyKind = reply?['kind'] as String?;
 
     return ChatMessage(
       id: row['id'] as String,
@@ -377,11 +424,22 @@ class MessagingRepository {
       isMine: authorId == _uid,
       replyToBody:
           reply?['body'] as String? ??
-          (reply?['kind'] == 'media' ? 'A partagé un média' : null),
+          (replyKind == 'media'
+              ? 'A partagé un média'
+              : replyKind == 'document'
+                  ? 'A partagé un document'
+                  : null),
       replyToAuthor:
           (reply?['profiles'] as Map<String, dynamic>?)?['display_name']
               as String?,
       media: media,
+      document: documentRow == null
+          ? null
+          : MessageDocument(
+              id: documentRow['id'] as String,
+              circleId: documentRow['circle_id'] as String,
+              title: (documentRow['title'] as String?) ?? 'Sans titre',
+            ),
       editedAt: row['edited_at'] == null
           ? null
           : DateTime.parse(row['edited_at'] as String),
@@ -506,6 +564,8 @@ class MessagingRepository {
   }
 }
 
+/// Provider global du repository messaging (partagé par toute l'app :
+/// liste des discussions, chats, et badges de non-lus dans AppShell).
 final messagingRepositoryProvider = Provider<MessagingRepository>(
   (ref) => MessagingRepository(ref.watch(supabaseClientProvider)),
 );

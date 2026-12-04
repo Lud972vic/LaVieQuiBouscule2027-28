@@ -1,3 +1,21 @@
+/// Boîte à outils des animations de l'application.
+///
+/// Toutes les animations de ce fichier respectent une règle d'accessibilité :
+/// si l'utilisateur a activé « réduire les animations » dans les réglages de
+/// son téléphone, elles sont court-circuitées (durée zéro ou widget affiché
+/// tel quel). C'est pour ça qu'on passe toujours par [appMotion] /
+/// [appReducesMotion] au lieu de créer des durées en dur.
+///
+/// Contient :
+/// - [AppPageTransitionsBuilder] : transition de page commune (fondu + glissement).
+/// - [FadeSlideIn] : fait apparaître un élément en fondu.
+/// - [PressableScale] : effet de pression sur les cartes/boutons custom.
+/// - [Floating], [SlowDrift] : légers mouvements continus décoratifs.
+/// - [PulseSkeleton] : squelette de chargement animé.
+/// - [AnimatedCount] : compteur qui anime les chiffres du tableau de bord.
+/// - [PulseDot] : point rouge pulsant (ex. enregistrement vocal).
+library;
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -275,6 +293,69 @@ class _FloatingState extends State<Floating>
       builder: (context, child) {
         final dy = (curved.value - 0.5) * -2 * widget.amplitude;
         return Transform.translate(offset: Offset(0, dy), child: child);
+      },
+    );
+  }
+}
+
+/// Respiration douce et continue : le widget grandit et rétrécit
+/// légèrement (idéal pour un logo ou une icône « vivante »).
+class Breathing extends StatefulWidget {
+  const Breathing({
+    super.key,
+    required this.child,
+    this.minScale = 0.97,
+    this.maxScale = 1.04,
+    this.duration = const Duration(milliseconds: 3200),
+  });
+
+  final Widget child;
+  final double minScale;
+  final double maxScale;
+  final Duration duration;
+
+  @override
+  State<Breathing> createState() => _BreathingState();
+}
+
+class _BreathingState extends State<Breathing>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  bool _started = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(vsync: this, duration: widget.duration);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (!appReducesMotion(context)) {
+      _controller.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      child: widget.child,
+      builder: (context, child) {
+        final t = Curves.easeInOutSine.transform(_controller.value);
+        return Transform.scale(
+          scale: widget.minScale + (widget.maxScale - widget.minScale) * t,
+          child: child,
+        );
       },
     );
   }

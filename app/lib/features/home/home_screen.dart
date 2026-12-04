@@ -12,6 +12,19 @@ import '../family/invitations_screen.dart';
 import '../notifications/notifications_screen.dart';
 
 /// Écran d'accueil : tableau de bord chaleureux de la famille.
+///
+/// Route : `/` (branche 1 du shell de navigation — c'est le point
+/// d'atterrissage après connexion, voir la redirection du routeur).
+///
+/// Ce fichier est un AGREGATEUR : il ne fait aucune requête lui-même,
+/// il assemble les providers des autres modules pour afficher :
+/// - la salutation + avatar ([displayNameProvider], [profileAvatarUrlProvider],
+///   [currentUserProvider]) ;
+/// - les compteurs : cercles, invitations en attente, notifications non lues ;
+/// - 5 tuiles de navigation vers les autres écrans.
+///
+/// Si un compteur semble faux, le problème vient du provider correspondant
+/// (family_repository.dart ou notifications_screen.dart), pas d'ici.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -58,8 +71,11 @@ class HomeScreen extends ConsumerWidget {
                     circleCount: circleCount,
                     pendingCount: pendingCount,
                     unreadCount: unreadNotifs,
-                    onNotifications: () => context.push('/notifications'),
-                    onProfile: () => context.push('/profile'),
+                    // `go` et non `push` : ces pages sont des branches du
+                    // shell de navigation. Les empiler créerait une seconde
+                    // coquille (navbar) par-dessus la première.
+                    onNotifications: () => context.go('/notifications'),
+                    onProfile: () => context.go('/profile'),
                   ),
                 ),
                 if (circlesAsync.hasValue && circleCount == 0) ...[
@@ -67,7 +83,7 @@ class HomeScreen extends ConsumerWidget {
                   FadeSlideIn(
                     delay: const Duration(milliseconds: 90),
                     child: _FirstCircleCard(
-                      onTap: () => context.push('/circles'),
+                      onTap: () => context.go('/circles'),
                     ),
                   ),
                 ],
@@ -103,7 +119,7 @@ class HomeScreen extends ConsumerWidget {
                         badge: pendingCount > 0
                             ? '$pendingCount invitation${pendingCount > 1 ? 's' : ''}'
                             : null,
-                        onTap: () => context.push('/circles'),
+                        onTap: () => context.go('/circles'),
                       ),
                       _DashboardTile(
                         icon: Icons.forum_outlined,
@@ -113,7 +129,7 @@ class HomeScreen extends ConsumerWidget {
                         ],
                         title: 'Discussions',
                         subtitle: 'Vos échanges, vos photos, vos vocaux',
-                        onTap: () => context.push('/conversations'),
+                        onTap: () => context.go('/conversations'),
                       ),
                       _DashboardTile(
                         icon: Icons.mail_outline_rounded,
@@ -126,7 +142,7 @@ class HomeScreen extends ConsumerWidget {
                             ? '$pendingCount en attente de votre réponse'
                             : 'Aucune invitation en attente',
                         badge: pendingCount > 0 ? '$pendingCount' : null,
-                        onTap: () => context.push('/invitations'),
+                        onTap: () => context.go('/invitations'),
                       ),
                       _DashboardTile(
                         icon: Icons.notifications_outlined,
@@ -139,7 +155,7 @@ class HomeScreen extends ConsumerWidget {
                             ? '$unreadNotifs nouveauté${unreadNotifs > 1 ? 's' : ''}'
                             : 'Tout est à jour',
                         badge: unreadNotifs > 0 ? '$unreadNotifs' : null,
-                        onTap: () => context.push('/notifications'),
+                        onTap: () => context.go('/notifications'),
                       ),
                       _DashboardTile(
                         icon: Icons.person_outline_rounded,
@@ -149,7 +165,7 @@ class HomeScreen extends ConsumerWidget {
                         ],
                         title: 'Mon profil',
                         subtitle: 'Votre nom, votre adresse, vos réglages',
-                        onTap: () => context.push('/profile'),
+                        onTap: () => context.go('/profile'),
                       ),
                     ];
 
@@ -525,24 +541,29 @@ class _HeroIconButton extends StatelessWidget {
           Positioned(
             top: -2,
             right: -2,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-              constraints: const BoxConstraints(minWidth: 18),
-              decoration: BoxDecoration(
-                color: AppColors.terracotta,
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(
-                  color: AppColors.greenDeep,
-                  width: 1.5,
+            // Le badge est purement décoratif : sans IgnorePointer, cette
+            // pastille au-dessus de l'IconButton avalerait les taps dans
+            // son petit coin.
+            child: IgnorePointer(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                constraints: const BoxConstraints(minWidth: 18),
+                decoration: BoxDecoration(
+                  color: AppColors.terracotta,
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(
+                    color: AppColors.greenDeep,
+                    width: 1.5,
+                  ),
                 ),
-              ),
-              child: Text(
-                badgeCount > 9 ? '9+' : '$badgeCount',
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 9,
-                  fontWeight: FontWeight.w700,
+                child: Text(
+                  badgeCount > 9 ? '9+' : '$badgeCount',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 9,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),

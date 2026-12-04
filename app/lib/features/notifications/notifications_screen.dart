@@ -63,6 +63,18 @@ final unreadNotificationsCountProvider =
 
 /// Centre de notifications : par défaut seules les non lues sont
 /// affichées ; un filtre donne accès à l'historique complet.
+///
+/// Route : `/notifications` (branche 4 du shell de navigation).
+///
+/// Modèle : la table `notifications` (créée côté Supabase, remplie par
+/// des triggers — ex. nouveau message). Une notification est « lue »
+/// quand `read_at` est renseigné ; `payload.conversation_id` permet
+/// d'ouvrir directement le chat concerné.
+///
+/// ⚠️ Ce fichier interroge Supabase DIRECTEMENT (pas de repository
+/// dédié comme family/messaging) : c'est un choix assumé car les
+/// requêtes sont simples. `unreadNotificationsCountProvider` est
+/// aussi utilisé par AppShell pour le badge de la barre du bas.
 class NotificationsScreen extends ConsumerStatefulWidget {
   const NotificationsScreen({super.key});
 

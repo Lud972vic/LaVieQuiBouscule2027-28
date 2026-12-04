@@ -4,12 +4,17 @@ import 'package:material_ui/material_ui.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
+import '../../ui/lively_icon.dart';
 import '../../ui/particles.dart';
 
 /// Coquille commune aux écrans de connexion et d'inscription.
 ///
 /// Sur grand écran, un panneau éditorial sombre accompagne le formulaire.
 /// Sur mobile, l'essentiel reste visible sans surcharge.
+///
+/// Les écrans login/signup passent leur contenu (champs + bouton) en
+/// `child`, et les textes d'introduction via `eyebrow`/`title`/`subtitle`.
+/// Ne pas dupliquer cette mise en page dans les écrans : tout passe par ici.
 class AuthShell extends StatelessWidget {
   const AuthShell({
     super.key,
@@ -86,7 +91,15 @@ class AuthShell extends StatelessWidget {
                     const FadeSlideIn(
                       child: Align(
                         alignment: Alignment.centerLeft,
-                        child: BrandWordmark(markSize: 38, showTagline: true),
+                        child: Floating(
+                          amplitude: 4,
+                          child: Breathing(
+                            child: BrandWordmark(
+                              markSize: 38,
+                              showTagline: true,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                     const SizedBox(height: 30),
@@ -203,7 +216,11 @@ class _FormContent extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.lock_outline_rounded, size: 14, color: colors.outline),
+            LivelyIcon(
+              icon: Icons.lock_outline_rounded,
+              size: 14,
+              color: colors.outline,
+            ),
             const SizedBox(width: 6),
             Flexible(
               child: Text(
@@ -275,10 +292,15 @@ class _BrandPanel extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const FadeSlideIn(
-                      child: BrandWordmark(
-                        onDark: true,
-                        markSize: 44,
-                        showTagline: true,
+                      child: Floating(
+                        amplitude: 5,
+                        child: Breathing(
+                          child: BrandWordmark(
+                            onDark: true,
+                            markSize: 44,
+                            showTagline: true,
+                          ),
+                        ),
                       ),
                     ),
                     const Spacer(),
@@ -402,10 +424,11 @@ class _Feature extends StatelessWidget {
             borderRadius: BorderRadius.circular(13),
             border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
           ),
-          child: Icon(
-            icon,
-            size: 20,
-            color: AppColors.terracottaSoft,
+          child: Breathing(
+            minScale: 0.92,
+            maxScale: 1.08,
+            duration: const Duration(milliseconds: 2600),
+            child: Icon(icon, size: 20, color: AppColors.terracottaSoft),
           ),
         ),
         const SizedBox(width: 14),

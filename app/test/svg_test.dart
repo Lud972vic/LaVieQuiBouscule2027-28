@@ -1,6 +1,14 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_test/flutter_test.dart';
+/// Vérifie que les illustrations SVG du projet se chargent sans erreur.
+///
+/// Pourquoi ce test existe : les écrans référencent les SVG par leur nom
+/// de fichier (`SvgPicture.asset('assets/illustrations/...')`). Si un
+/// fichier est renommé ou retiré de `pubspec.yaml`, l'app planterait au
+/// runtime — ce test le détecte avant.
+library;
+
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('SVG illustrations se chargent', (tester) async {

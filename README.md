@@ -26,8 +26,10 @@ données.
 
 ## État du projet
 
-Phase de pré-lancement : documentation et vitrine en place, application en Phase 1
-(fondations : architecture, design system, authentification, base de données, sécurité).
+Phase de pré-lancement : documentation et vitrine en place. L'application couvre les
+fondations (authentification, profils), les familles (cercles, invitations, rôles),
+la communication (messagerie, médias, messages vocaux, notifications) et les
+**documents familiaux** en texte riche, partageables dans le chat du cercle.
 
 Les décisions structurantes sont enregistrées dans `Docs/MD/DECISIONS.md.md` — toute
 proposition n'est pas une décision tant qu'elle n'y est pas validée.

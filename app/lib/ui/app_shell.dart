@@ -1,3 +1,18 @@
+/// Coquille de navigation de l'application (barre du bas + rail desktop).
+///
+/// C'est le widget qui entoure les 5 écrans principaux (Accueil, Cercles,
+/// Discussions, Notifications, Profil). Le routeur ([StatefulShellRoute])
+/// garde chaque onglet « vivant » : quand tu changes d'onglet puis reviens,
+/// la page est là où tu l'avais laissée (scroll conservé, etc.).
+///
+/// Deux présentations selon la largeur de l'écran :
+/// - mobile (< 1000 px) : `NavigationBar` en bas de l'écran ;
+/// - desktop (≥ 1000 px) : rail latéral `_DesktopRail` de 244 px.
+///
+/// Les badges de messages/notifications non lus sont alimentés par
+/// [navUnreadMessagesProvider] et `unreadNotificationsCountProvider`.
+library;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +21,7 @@ import '../features/messaging/messaging_repository.dart';
 import '../features/notifications/notifications_screen.dart';
 import '../theme/app_theme.dart';
 import 'brand.dart';
+import 'lively_icon.dart';
 
 /// Total des messages non lus, tous salons confondus.
 final navUnreadMessagesProvider = FutureProvider.autoDispose<int>((ref) async {
@@ -164,30 +180,36 @@ class _NavIcon extends StatelessWidget {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        Icon(icon, size: 23),
+        LivelyIcon(icon: icon, size: 23),
         if (count > 0)
           Positioned(
             top: -5,
             right: -8,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
-              constraints: const BoxConstraints(minWidth: 17),
-              decoration: BoxDecoration(
-                color: AppColors.terracotta,
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(
-                  color: Theme.of(context).colorScheme.surfaceContainerLowest,
-                  width: 1.5,
+            // Badge décoratif : ne pas bloquer le tap de la destination.
+            child: IgnorePointer(
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 5,
+                  vertical: 1.5,
                 ),
-              ),
-              child: Text(
-                count > 9 ? '9+' : '$count',
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 9,
-                  fontWeight: FontWeight.w700,
-                  height: 1.2,
+                constraints: const BoxConstraints(minWidth: 17),
+                decoration: BoxDecoration(
+                  color: AppColors.terracotta,
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(
+                    color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                    width: 1.5,
+                  ),
+                ),
+                child: Text(
+                  count > 9 ? '9+' : '$count',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 9,
+                    fontWeight: FontWeight.w700,
+                    height: 1.2,
+                  ),
                 ),
               ),
             ),

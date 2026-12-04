@@ -1,3 +1,14 @@
+/// Fond animé de particules (points en dérive reliés par de fins traits).
+///
+/// Utilisé par [AppBackground] (brand.dart) pour donner du relief aux
+/// écrans. C'est un `CustomPaint` : le dessin est fait « à la main » dans
+/// [_ParticlesPainter], les particules bougent dans [_Particle.step].
+///
+/// Performance : le nombre de particules (`count`) et la distance de
+/// liaison (`maxDistance`) influent sur le coût de calcul (les liens sont
+/// testés par paires, donc en O(n²)). Garder `count` raisonnable (~30-50).
+library;
+
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';

@@ -10,6 +10,20 @@ import '../auth/auth_controller.dart';
 import '../family/family_repository.dart';
 
 /// Profil : identité et nom affiché (éditable, RLS = propriétaire seul).
+///
+/// Route : `/profile` (branche 5 du shell de navigation).
+///
+/// Fonctionnalités :
+/// - éditer le nom affiché (`display_name` dans `profiles`, via
+///   `FamilyRepository.updateDisplayName`) ;
+/// - photo de profil : choix caméra/galerie, upload dans le bucket
+///   `avatars` puis URL publique enregistrée (`_editAvatar` →
+///   `uploadAvatar` + `updateAvatarUrl` dans family_repository.dart) ;
+/// - se déconnecter (`AuthController.signOut` → le routeur renvoie
+///   automatiquement vers /login).
+///
+/// ⚠️ `_initialName` sert à détecter si le nom a été modifié (`dirty`)
+/// pour n'activer le bouton « Enregistrer » que si nécessaire.
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
 
@@ -62,8 +76,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     setState(() => _saving = true);
     try {
       await ref.read(familyRepositoryProvider).updateDisplayName(name);
-      ref.invalidate(displayNameProvider);
       if (!mounted) return;
+      ref.invalidate(displayNameProvider);
       setState(() {
         _displayName = name;
         _initialName = name;
@@ -94,6 +108,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   };
 
   /// Propose de prendre ou importer une photo, ou de la retirer.
+  /// Flux : bottom sheet (choix source) → ImagePicker → upload Storage
+  /// → mise à jour de `avatar_url` en base → invalidation du provider
+  /// pour que le nouvel avatar apparaisse partout (chat, cercles…).
   Future<void> _editAvatar() async {
     if (_avatarBusy) return;
     final action = await showModalBottomSheet<String>(
@@ -195,8 +212,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           .read(familyRepositoryProvider)
           .uploadAvatar(bytes: bytes, extension: ext, mimeType: mime);
       await ref.read(familyRepositoryProvider).updateAvatarUrl(url);
-      ref.invalidate(profileAvatarUrlProvider);
       if (!mounted) return;
+      ref.invalidate(profileAvatarUrlProvider);
       setState(() => _avatarUrl = url);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Photo de profil mise à jour.')),
@@ -219,8 +236,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     setState(() => _avatarBusy = true);
     try {
       await ref.read(familyRepositoryProvider).updateAvatarUrl(null);
-      ref.invalidate(profileAvatarUrlProvider);
       if (!mounted) return;
+      ref.invalidate(profileAvatarUrlProvider);
       setState(() => _avatarUrl = null);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Photo de profil supprimée.')),

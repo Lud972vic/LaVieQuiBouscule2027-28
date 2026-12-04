@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../core/providers.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/signup_screen.dart';
+import '../features/documents/document_editor_screen.dart';
+import '../features/documents/documents_screen.dart';
 import '../features/family/circle_detail_screen.dart';
 import '../features/family/circles_screen.dart';
 import '../features/family/invitations_screen.dart';
@@ -77,6 +79,19 @@ final routerProvider = Provider<GoRouter>(
                   path: '/circles/:circleId',
                   builder: (context, state) => CircleDetailScreen(
                     circleId: state.pathParameters['circleId']!,
+                  ),
+                ),
+                GoRoute(
+                  path: '/circles/:circleId/documents',
+                  builder: (context, state) => CircleDocumentsScreen(
+                    circleId: state.pathParameters['circleId']!,
+                  ),
+                ),
+                GoRoute(
+                  path: '/circles/:circleId/documents/:documentId',
+                  builder: (context, state) => DocumentEditorScreen(
+                    circleId: state.pathParameters['circleId']!,
+                    documentId: state.pathParameters['documentId']!,
                   ),
                 ),
                 GoRoute(

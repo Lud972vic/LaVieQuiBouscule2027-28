@@ -14,7 +14,19 @@ final conversationsProvider =
 
 enum _ConversationFilter { all, circles, direct, media }
 
-/// Liste des discussions : salons de cercles et échanges privés.
+/// Écran « Discussions » : liste de toutes les conversations.
+///
+/// Route : `/conversations` (branche 3 du shell de navigation).
+///
+/// Affiche les salons de cercle ET les échanges privés (kind = 'circle'
+/// ou 'direct'), avec recherche texte et filtres (voir [_ConversationFilter]).
+/// Chaque tuile montre le dernier message, son auteur et le nombre de
+/// non-lus ; taper dessus ouvre `/chat/:id` (chat_screen.dart).
+///
+/// Les données viennent de `conversationsProvider` →
+/// `MessagingRepository.fetchConversations()` (RPC `my_conversations`).
+/// Le même provider alimente le badge « non lus » de la barre du bas
+/// (voir `navUnreadMessagesProvider` dans app_shell.dart).
 class ConversationsScreen extends ConsumerStatefulWidget {
   const ConversationsScreen({super.key});
 
@@ -206,7 +218,9 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                                   ? 'Voir mes cercles'
                                   : null,
                               onAction: noConversation
-                                  ? () => context.push('/circles')
+                                  // Branche du shell : `go` évite d'empiler
+                                  // une seconde coquille de navigation.
+                                  ? () => context.go('/circles')
                                   : null,
                             ),
                           );

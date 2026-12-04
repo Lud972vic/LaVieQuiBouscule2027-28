@@ -12,6 +12,15 @@ final pendingInvitationsProvider =
 );
 
 /// Invitations reçues : accepter (rejoint le cercle) ou refuser.
+///
+/// Route : `/invitations` (branche « Cercles » du shell de navigation).
+///
+/// Flux d'une invitation : un owner/admin invite par e-mail
+/// ([FamilyRepository.inviteToCircle]) → une ligne dans `invitations`
+/// avec un `token` → cet écran liste les tokens valides de l'utilisateur
+/// (via la RPC `my_pending_invitations`, car la RLS masque le cercle
+/// à l'invité) → accepter appelle `accept_invitation` qui l'ajoute
+/// au cercle et renvoie son id pour naviguer dessus.
 class InvitationsScreen extends ConsumerStatefulWidget {
   const InvitationsScreen({super.key});
 
@@ -20,6 +29,8 @@ class InvitationsScreen extends ConsumerStatefulWidget {
 }
 
 class _InvitationsScreenState extends ConsumerState<InvitationsScreen> {
+  /// Token de l'invitation en cours de traitement : bloque les autres
+  /// boutons pour éviter les doubles clics pendant l'appel réseau.
   String? _busyToken;
 
   Future<void> _respond(
@@ -62,7 +73,7 @@ class _InvitationsScreenState extends ConsumerState<InvitationsScreen> {
       appBar: AppBar(
         leading: const Padding(
           padding: EdgeInsets.only(left: 8),
-          child: SoftBackButton(),
+          child: SoftBackButton(fallbackLocation: '/circles'),
         ),
         leadingWidth: 64,
       ),

@@ -1,7 +1,7 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.24
-**Date :** 1er décembre 2026
+**Version :** 0.25
+**Date :** 4 décembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
 
@@ -56,6 +56,8 @@
 | D-37 | Conservation des legs : jusqu'à libération, plancher 5 ans, financée par les revenus | Validée |
 | D-38 | Kit de continuité : parts chez les deux contacts de confiance, libération automatique après fermeture (90 j + document) | Validée |
 | D-39 | Fonds de dotation supprimé ; conservation financée par les revenus d'exploitation | Validée |
+| D-40 | Documents familiaux texte riche (Quill, Delta JSONB, rattachés au cercle) | Validée |
+| D-41 | Partage d'un document dans le chat de son cercle via une carte liée (document vivant, pas une copie) | Validée |
 
 ---
 
@@ -932,6 +934,34 @@ Les dépenses de conservation des messages différés (stockage, procédures de 
 **Justification :** simplicité ; les messages scellés coûtent peu ; le kit couvre le risque de disparition.
 
 **Alternatives étudiées :** compte séquestre simple ; assurance ; conservation prépayée à vie.
+
+**Statut :** validée.
+
+---
+
+## D-40 — Documents familiaux texte riche
+
+**Contexte :** besoin d'un espace d'écriture au sein des cercles (recettes, récits, histoire de famille).
+
+**Décision :** les documents sont **rattachés à un cercle** et **tout membre peut créer, modifier et supprimer**. L'éditeur est **flutter_quill** (texte riche), le contenu est stocké en **JSON Delta** dans une colonne `jsonb` de la table `documents`. L'accès se fait depuis la page détail du cercle.
+
+**Justification :** simplicité (pas de rôles éditeur/lecteur à gérer) ; flutter_quill est natif Flutter, contrairement à CKEditor (JS, nécessite webview) ; le Delta JSON est compact et interopérable.
+
+**Alternatives étudiées :** CKEditor via webview ; documents par utilisateur ; rôles owner/admin uniquement pour l'écriture.
+
+**Statut :** validée.
+
+---
+
+## D-41 — Partage des documents dans le chat du cercle
+
+**Contexte :** les documents familiaux (D-40) vivaient uniquement dans l'espace Documents du cercle ; les membres doivent pouvoir les signaler dans la conversation sans dupliquer le contenu ni créer une version obsolète.
+
+**Décision :** un document peut être partagé dans le **chat de son cercle** via une **carte** (titre + accès). Le message stocke une **référence** (`document_id`) vers le document, pas une copie : le titre et le contenu restent synchronisés, et le document reste modifiable. Le partage est possible depuis l'éditeur et la liste des documents. Le partage dans une conversation privée ou dans le chat d'un autre cercle est interdit en base. Supprimer le document supprime les cartes associées.
+
+**Justification :** évite les doublons et les versions obsolètes ; le chat devient un point d'entrée vers les écrits du cercle sans mélanger stockage fichier et texte riche.
+
+**Alternatives étudiées :** exporter le document en fichier (HTML/PDF) et l'envoyer comme média ; publier automatiquement chaque création/modification ; dupliquer le Delta dans le message.
 
 **Statut :** validée.
 

@@ -73,6 +73,20 @@ class PendingInvitation {
 }
 
 /// Accès aux données « familles » : cercles, membres, invitations, profil.
+///
+/// C'est la couche « données » du module famille : les écrans ne parlent
+/// JAMAIS directement à Supabase, ils passent par [FamilyRepository].
+/// Chaque méthode = une requête (ou une RPC) vers la base.
+///
+/// ⚠️ Points sensibles :
+/// - `_uid` suppose qu'un utilisateur est connecté (`!`) — à n'appeler
+///   que depuis des écrans derrière la garde d'auth du routeur.
+/// - La sécurité réelle est assurée par les policies RLS en base :
+///   si une requête renvoie vide ou échoue, regarde les policies SQL
+///   avant de soupçonner ce fichier.
+/// - Certaines opérations passent par des RPC (`create_circle`,
+///   `my_pending_invitations`, `accept_invitation`, `decline_invitation`)
+///   car la RLS rendrait la même chose impossible en requêtes directes.
 class FamilyRepository {
   FamilyRepository(this._client);
 
@@ -274,6 +288,7 @@ class FamilyRepository {
   }
 }
 
+/// Provider global du repository (un seul exemplaire pour toute l'app).
 final familyRepositoryProvider = Provider<FamilyRepository>(
   (ref) => FamilyRepository(ref.watch(supabaseClientProvider)),
 );

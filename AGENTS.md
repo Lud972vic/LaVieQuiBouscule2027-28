@@ -1,0 +1,138 @@
+# AGENTS.md — « La vie qui bouscule »
+
+> Guide de reprise pour travailler sur ce projet. Écrit pour un débutant :
+> lis-le en entier la première fois, puis reviens-y quand quelque chose
+> ne fonctionne pas.
+
+## C'est quoi ce projet ?
+
+Application familiale (vision : transmettre les souvenirs, pas les perdre).
+Actuellement en **fin de Phase 3** : fondations — authentification, cercles
+familiaux, messagerie, notifications, profil — plus les **documents familiaux**
+(texte riche Quill, partageables dans le chat du cercle, D-40/D-41). Les
+fonctionnalités « messages différés » et la partie commerciale (Premium
+10 €/mois) ne sont pas encore codées.
+
+La documentation officielle est dans `Docs/` (vision, cahier des charges,
+décisions validées dans `Docs/MD/DECISIONS.md.md`). **Toute décision
+structurante doit y être enregistrée avant d'être implémentée.**
+
+## Stack technique
+
+| Couche | Outil | Rôle |
+|---|---|---|
+| UI | Flutter + `material_ui`, `cupertino_ui` | Les écrans |
+| État | Riverpod 3 (`flutter_riverpod`) | Providers = sources de vérité réactives |
+| Navigation | `go_router` | Routes + garde d'authentification |
+| Backend | Supabase (local via CLI) | Postgres, Auth, Storage, RPC, RLS |
+| Thème | `flex_color_scheme` + `google_fonts` | `app/lib/theme/app_theme.dart` |
+| Illustrations | SVG dans `app/assets/illustrations/` | `flutter_svg` |
+
+## Structure du dépôt
+
+```
+LaVieQuiBouscule/
+├── app/                  ← L'application Flutter (tout le code Dart est ici)
+│   ├── lib/
+│   │   ├── main.dart              Point d'entrée : init Supabase + runApp
+│   │   ├── config/app_config.dart Identifiants Supabase (local dev)
+│   │   ├── core/providers.dart    Providers globaux (client, session, user)
+│   │   ├── router/app_router.dart Routes + redirection login ↔ app
+│   │   ├── theme/app_theme.dart   Couleurs et thème clair/sombre
+│   │   ├── ui/                    Composants réutilisables (brand, motion…)
+│   │   └── features/              Un dossier par écran/module :
+│   │       ├── auth/        login, signup, auth_controller
+│   │       ├── family/      cercles, membres, invitations, repository
+│   │       ├── messaging/   conversations, chat, repository
+│   │       ├── documents/   textes riches du cercle (Quill, D-40/D-41)
+│   │       ├── notifications/      notifications (requêtes directes !)
+│   │       ├── profile/     profil + photo
+│   │       └── home/        tableau de bord (agrège les providers)
+│   └── test/                flutter test
+├── supabase/
+│   ├── config.jsonc         Config locale Supabase
+│   └── migrations/          Schéma SQL : tables, RLS, triggers, RPC, storage
+├── landing/                Vitrine Astro (GitHub Pages)
+└── Docs/                   Documentation officielle du projet
+```
+
+## Commandes utiles
+
+```bash
+# Depuis app/
+flutter pub get        # après avoir modifié pubspec.yaml
+flutter run            # lancer l'app (web : flutter run -d chrome)
+flutter analyze        # vérif statique — doit passer sans erreur
+flutter test           # tests (SVG, boutons, icônes, traductions Quill)
+
+# Depuis la racine — backend local Supabase
+supabase start         # démarre Postgres/Auth/Storage en local
+supabase db reset      # ⚠️ EFFACE TOUTES les données locales
+supabase migration new <nom>   # nouvelle migration SQL
+```
+
+**Important** : l'app pointe vers `http://127.0.0.1:54321` (Supabase local).
+Si l'app ne charge rien, vérifie d'abord que `supabase start` tourne.
+
+## Architecture : comment l'information circule
+
+```
+Écran (features/*/xxx_screen.dart)
+   │  ref.watch(provider) / ref.read(provider.notifier).action()
+   ▼
+Provider Riverpod (xxxProvider)
+   │  appelle…
+   ▼
+Repository (family_repository.dart, messaging_repository.dart,
+documents_repository.dart)
+   │  requêtes Supabase : .from() ou .rpc()
+   ▼
+Postgres + RLS (supabase/migrations/*.sql)
+```
+
+Règles à respecter :
+
+- **Les écrans ne font JAMAIS de requête Supabase directe**, sauf
+  `notifications_screen.dart` (choix assumé, requêtes simples).
+  Nouvelle donnée → créer/étendre un repository.
+- **La sécurité est en base, pas dans le code** : les policies RLS et les
+  fonctions RPC dans `supabase/migrations/` décident ce qu'un utilisateur
+  peut voir/faire. Si une requête renvoie vide, regarde les policies SQL.
+- **Le routeur (`app_router.dart`) est fragile** : ne jamais le recréer.
+  La redirection login ↔ app passe par `refreshListenable` + `redirect`.
+- **Providers `autoDispose`** : ils se recalculent quand plus personne
+  ne les écoute. `ref.invalidate(provider)` = « recharge cette donnée ».
+
+## Points sensibles (ne pas modifier à l'aveugle)
+
+| Quoi | Où | Pourquoi |
+|---|---|---|
+| `display_name` envoyé à l'inscription | `auth_controller.dart` | Lu par le trigger SQL `handle_new_user` — renommer des deux côtés |
+| Liste inversée du chat | `chat_screen.dart` (`reverse: true`) | Offset 0 = bas ; la pagination « messages anciens » en dépend |
+| `AppConfig.supabaseUrl/Key` | `config/app_config.dart` | Clés locales de dev ; prod = variables d'environnement, jamais `service_role` |
+| RPC au lieu de requêtes directes | repositories | `create_circle`, `my_pending_invitations`, `get_or_create_*` existent car la RLS bloquerait l'équivalent direct |
+| URLs signées médias | `messaging_repository._mapMessage` | Bucket `media` privé, URLs valable 1 h |
+| `mounted` après chaque `await` | tous les écrans | Sans lui, `setState` sur un widget détruit = crash |
+| Codecs audio du vocal | `chat_screen._encoderCandidates` | webm/mp4/wav selon le navigateur — ne pas retirer les fallbacks |
+| Délégués Quill + locale `fr` | `main.dart` | Sans `FlutterQuillLocalizations.delegate`, l'éditeur de documents plante au premier rendu |
+| JSON Delta des documents | `documents_repository.dart`, `document_editor_screen.dart` | Stocké en JSONB `{"ops": [...]}` ; `Document.fromJson` attend la **liste** `ops`, pas la map |
+| Partage document → chat | migration `20261208000000_document_chat.sql` | Le message ne stocke qu'un `document_id` ; le trigger refuse un partage hors du cercle ou en privé — ne pas le contourner |
+
+## Commentaire du code
+
+Le projet est commenté pour un relecteur débutant. En modifiant un fichier :
+
+- conserve les commentaires existants, actualise-les si le code change ;
+- ajoute un commentaire quand un choix technique n'est pas évident
+  (le « pourquoi », pas le « quoi ») ;
+- signale les parties sensibles avec `⚠️` ;
+- chaque fichier a un bloc `///` en tête : mets-le à jour si tu changes
+  le rôle du fichier.
+
+## En cas de problème
+
+1. `flutter analyze` dans `app/` — corrige ce qu'il signale.
+2. L'app affiche une page blanche ou rien → `supabase start` tourne ?
+3. Erreur de permission/RLS → lire la migration SQL concernée dans
+   `supabase/migrations/`.
+4. Logs utiles : `debugPrint` déjà présents dans les `catch` des écrans.

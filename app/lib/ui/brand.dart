@@ -1,4 +1,17 @@
+/// Bibliothèque de composants visuels réutilisables (« design system »).
+///
+/// Tout ce qui concerne l'apparence de l'app et réutilisé par plusieurs
+/// écrans se trouve ici : fond de page avec halos et particules, logo
+/// [BrandMark], cartes [SurfaceCard], badges [StatusPill], avatars, états
+/// vides [EmptyState] / erreurs [ErrorState], etc.
+///
+/// Règle d'or : ne pas dupliquer ces styles dans les écrans. Si un écran
+/// a besoin d'une carte ou d'un avatar, importer ce fichier et utiliser le
+/// widget correspondant — tout le projet reste visuellement cohérent.
+library;
+
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
@@ -690,10 +703,15 @@ class EmptyState extends StatelessWidget {
           ),
           if (actionLabel != null && onAction != null) ...[
             const SizedBox(height: 24),
-            FilledButton.icon(
-              onPressed: onAction,
-              icon: const Icon(Icons.add_rounded),
-              label: Text(actionLabel!),
+            // Pleine largeur explicite : le thème ne force plus la largeur
+            // (app_theme.dart), sinon ce bouton se réduirait à son texte.
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: onAction,
+                icon: const Icon(Icons.add_rounded),
+                label: Text(actionLabel!),
+              ),
             ),
           ],
         ],
@@ -740,10 +758,13 @@ class ErrorState extends StatelessWidget {
           ),
           if (onRetry != null) ...[
             const SizedBox(height: 18),
-            OutlinedButton.icon(
-              onPressed: onRetry,
-              icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Réessayer'),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: onRetry,
+                icon: const Icon(Icons.refresh_rounded),
+                label: const Text('Réessayer'),
+              ),
             ),
           ],
         ],
@@ -823,14 +844,27 @@ class SheetHandle extends StatelessWidget {
 }
 
 /// Bouton de retour discret sur fond clair.
+///
+/// Sur un écran empilé (détail, chat…), il dépile normalement. Sur la
+/// racine d'un onglet du shell, il n'y a rien à dépiler : sans repli, le
+/// bouton semblerait cassé. On renvoie alors vers [fallbackLocation].
 class SoftBackButton extends StatelessWidget {
-  const SoftBackButton({super.key});
+  const SoftBackButton({super.key, this.fallbackLocation = '/'});
+
+  final String fallbackLocation;
 
   @override
   Widget build(BuildContext context) {
     return IconButton(
       tooltip: 'Retour',
-      onPressed: () => Navigator.of(context).maybePop(),
+      onPressed: () {
+        final navigator = Navigator.of(context);
+        if (navigator.canPop()) {
+          navigator.pop();
+        } else {
+          context.go(fallbackLocation);
+        }
+      },
       icon: const Icon(Icons.arrow_back_rounded),
       style: IconButton.styleFrom(
         backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,

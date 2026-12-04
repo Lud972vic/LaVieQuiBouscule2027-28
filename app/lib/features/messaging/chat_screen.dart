@@ -1,5 +1,31 @@
+/// Écran de discussion (chat) — le plus gros fichier du projet (~3900 lignes).
+///
+/// Route : `/chat/:conversationId` (plein écran, hors de la coque de
+/// navigation — voir app_router.dart).
+///
+/// Architecture interne :
+/// - `_ChatScreenState` : toute la logique (envoi, pièce jointe, vocal,
+///   recherche, pagination, réactions, édition, suppression) ;
+/// - les widgets `_ChatHeader`, `_Bubble`, `_ComposerIconButton`,
+///   `_AudioPlayerTile`, `_VideoPlayerTile`… sont purement visuels ;
+/// - les données viennent de [MessagingRepository] (messaging_repository.dart) :
+///   ce fichier ne fait AUCUNE requête Supabase directement.
+///
+/// ⚠️ Points sensibles :
+/// - La liste est « inversée » (`reverse: true`) : l'offset 0 = le bas
+///   (messages récents), défiler vers le haut charge l'historique
+///   (`_loadOlderMessages`, pagination par date `before:`).
+/// - L'enregistrement vocal choisit un codec selon le navigateur
+///   (`_encoderCandidates`) : ne pas supprimer les fallbacks webm/mp4/wav.
+/// - Après chaque envoi on fait `ref.invalidate(chatMessagesProvider)` pour
+///   recharger le fil — c'est volontaire (pas de realtime branché ici).
+/// - Le scroll vers le bas se fait en `addPostFrameCallback` : animer le
+///   scroll pendant le build crasherait.
+library;
+
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
@@ -8,14 +34,17 @@ import 'package:file_saver/file_saver.dart';
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:record/record.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
+import '../../ui/lively_icon.dart';
 import 'messaging_repository.dart';
 
 final chatMessagesProvider = FutureProvider.autoDispose
@@ -23,6 +52,15 @@ final chatMessagesProvider = FutureProvider.autoDispose
       (ref, conversationId) =>
           ref.watch(messagingRepositoryProvider).fetchMessages(conversationId),
     );
+
+/// Aperçu court d'un message pour les bandeaux de réponse et la feuille
+/// d'actions (un message média ou document n'a pas forcément de corps).
+String _messagePreview(ChatMessage message) {
+  if (message.body?.trim().isNotEmpty == true) return message.body!;
+  if (message.document != null) return 'Document joint';
+  if (message.media != null) return 'Média joint';
+  return 'Message';
+}
 
 /// Fil de discussion : bulles, réponses, pièces jointes médias.
 class ChatScreen extends ConsumerStatefulWidget {
@@ -84,11 +122,19 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
-    // Marque la conversation comme lue à l'ouverture.
-    Future.microtask(
-      () =>
-          ref.read(messagingRepositoryProvider).markRead(widget.conversationId),
-    );
+    // Marque la conversation comme lue à l'ouverture. Le `microtask` évite
+    // de toucher au `ref` pendant la construction du widget ; le garde
+    // `mounted` couvre le cas d'un écran quitté immédiatement.
+    Future.microtask(() async {
+      if (!mounted) return;
+      try {
+        await ref
+            .read(messagingRepositoryProvider)
+            .markRead(widget.conversationId);
+      } catch (e) {
+        debugPrint('Marquage de la conversation comme lue impossible : $e');
+      }
+    });
   }
 
   @override
@@ -110,8 +156,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final position = _scrollController.position;
     // Liste inversée : le bas de la conversation correspond à l'offset 0.
     final atBottom = position.pixels <= 140;
-    if (atBottom == !_showJumpButton) {
-      setState(() => _showJumpButton = !atBottom);
+    // Ne reconstruit que si l'état change vraiment : sinon chaque
+    // notification de scroll relançait un setState au repos, ce qui
+    // rendait le défilement saccadé.
+    final shouldShowJump = !atBottom;
+    if (_showJumpButton != shouldShowJump) {
+      setState(() => _showJumpButton = shouldShowJump);
     }
     // Près du haut du fil (vieux messages) : charge la page suivante.
     final nearTop = position.pixels >= position.maxScrollExtent - 320;
@@ -433,6 +483,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     );
   }
 
+  /// Envoie le texte du composeur, éventuellement en réponse à [_replyTo].
+  /// Après succès : le champ est vidé, la citation annulée, le fil
+  /// rechargé (`invalidate`) et on revient en bas de conversation.
   Future<void> _send() async {
     final body = _controller.text.trim();
     if (body.isEmpty || _sending) return;
@@ -445,6 +498,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             body: body,
             replyToId: _replyTo?.id,
           );
+      if (!mounted) return;
       _controller.clear();
       setState(() => _replyTo = null);
       ref.invalidate(chatMessagesProvider(widget.conversationId));
@@ -460,6 +514,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     }
   }
 
+  /// Ouvre le sélecteur de fichiers, demande une éventuelle légende,
+  /// puis envoie le média via `MessagingRepository.sendMedia`
+  /// (upload Storage + insert `media_assets` + insert `messages`).
   Future<void> _attach() async {
     final files = await FilePicker.pickFiles(
       type: FileType.custom,
@@ -510,6 +567,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             kind: kind,
             caption: caption.isEmpty ? null : caption,
           );
+      if (!mounted) return;
       ref.invalidate(chatMessagesProvider(widget.conversationId));
       _scrollToBottom();
     } catch (_) {
@@ -604,6 +662,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
   // ---------- Message vocal ----------
 
+  /// Démarre ou arrête l'enregistrement vocal (un appui = toggle).
+  /// Gère : permission micro, choix du codec supporté par le navigateur,
+  /// et le timer d'affichage de la durée. Le fichier part ensuite dans
+  /// `_stopAndSendRecording` (uploadé comme un média 'audio').
   Future<void> _toggleRecording() async {
     if (_recording) {
       await _stopAndSendRecording();
@@ -645,6 +707,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         ),
         path: 'voice-message',
       );
+      // Si l'écran a été quitté pendant le démarrage, ne pas toucher au
+      // State (le recorder a déjà été libéré dans dispose()).
+      if (!mounted) return;
       _recordSeconds = 0;
       setState(() => _recording = true);
       _recordTimer = Timer.periodic(const Duration(seconds: 1), (_) {
@@ -708,6 +773,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             kind: 'audio',
             caption: caption.isEmpty ? null : caption,
           );
+      if (!mounted) return;
       ref.invalidate(chatMessagesProvider(widget.conversationId));
       _scrollToBottom();
     } catch (_) {
@@ -886,9 +952,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                     color: colors.onPrimary,
                                   ),
                                 )
-                              : const Icon(
-                                  Icons.arrow_upward_rounded,
+                              : LivelyIcon(
+                                  icon: Icons.arrow_upward_rounded,
                                   size: 21,
+                                  color: colors.onPrimary,
                                 ),
                         ),
                       )
@@ -1015,6 +1082,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       await ref
           .read(messagingRepositoryProvider)
           .toggleReaction(message.id, emoji);
+      if (!mounted) return;
       ref.invalidate(chatMessagesProvider(widget.conversationId));
     } catch (_) {
       if (mounted) {
@@ -1065,6 +1133,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       await ref
           .read(messagingRepositoryProvider)
           .editMessage(message.id, result);
+      if (!mounted) return;
       ref.invalidate(chatMessagesProvider(widget.conversationId));
     } catch (_) {
       if (mounted) {
@@ -1081,9 +1150,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       showDragHandle: true,
       builder: (sheetContext) {
         final colors = Theme.of(sheetContext).colorScheme;
-        final preview = message.body?.trim().isNotEmpty == true
-            ? message.body!
-            : (message.media != null ? 'Média joint' : 'Message');
+        final preview = _messagePreview(message);
         final time =
             '${message.createdAt.toLocal().hour.toString().padLeft(2, '0')}:'
             '${message.createdAt.toLocal().minute.toString().padLeft(2, '0')}';
@@ -1239,18 +1306,21 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   },
                 ),
                 if (message.isMine) ...[
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                  // Un document partagé n'a pas de texte à éditer : on masque
+                  // « Modifier » pour ne pas ajouter un corps à la carte.
+                  if (message.kind != 'document')
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      leading: const Icon(Icons.edit_outlined),
+                      title: const Text('Modifier'),
+                      onTap: () {
+                        Navigator.pop(sheetContext);
+                        _editMessage(message);
+                      },
                     ),
-                    leading: const Icon(Icons.edit_outlined),
-                    title: const Text('Modifier'),
-                    onTap: () {
-                      Navigator.pop(sheetContext);
-                      _editMessage(message);
-                    },
-                  ),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     shape: RoundedRectangleBorder(
@@ -1270,6 +1340,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         await ref
                             .read(messagingRepositoryProvider)
                             .deleteMessage(message);
+                        if (!mounted) return;
                         ref.invalidate(
                           chatMessagesProvider(widget.conversationId),
                         );
@@ -1622,20 +1693,26 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                 Positioned(
                                   right: 18,
                                   bottom: 14,
-                                  child: AnimatedScale(
-                                    scale: _showJumpButton ? 1 : 0.85,
-                                    duration: appMotion(
-                                      context,
-                                      const Duration(milliseconds: 180),
-                                    ),
-                                    child: AnimatedOpacity(
-                                      opacity: _showJumpButton ? 1 : 0,
+                                  // Sans ce garde, le bouton invisible (opacité 0)
+                                  // resterait cliquable et avalerait les gestes
+                                  // dans le coin bas-droit de la liste.
+                                  child: IgnorePointer(
+                                    ignoring: !_showJumpButton,
+                                    child: AnimatedScale(
+                                      scale: _showJumpButton ? 1 : 0.85,
                                       duration: appMotion(
                                         context,
                                         const Duration(milliseconds: 180),
                                       ),
-                                      child: _JumpToLatest(
-                                        onTap: () => _scrollToBottom(),
+                                      child: AnimatedOpacity(
+                                        opacity: _showJumpButton ? 1 : 0,
+                                        duration: appMotion(
+                                          context,
+                                          const Duration(milliseconds: 180),
+                                        ),
+                                        child: _JumpToLatest(
+                                          onTap: () => _scrollToBottom(),
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -1809,7 +1886,8 @@ class _ChatHeader extends StatelessWidget {
                 )
               : Row(
                   children: [
-                    const SoftBackButton(),
+                    // Lien direct : le chat plein écran revient aux discussions.
+                    const SoftBackButton(fallbackLocation: '/conversations'),
                     const SizedBox(width: 8),
                     _ConversationAvatar(
                       name: title,
@@ -1939,7 +2017,7 @@ class _HeaderIconButton extends StatelessWidget {
     return IconButton(
       tooltip: tooltip,
       onPressed: onPressed,
-      icon: Icon(icon, size: 20),
+      icon: LivelyIcon(icon: icon, size: 20),
       style: IconButton.styleFrom(
         backgroundColor: colors.surfaceContainerLowest,
         foregroundColor: colors.onSurface,
@@ -2427,11 +2505,15 @@ class _Bubble extends StatelessWidget {
     final time =
         '${message.createdAt.toLocal().hour.toString().padLeft(2, '0')}:'
         '${message.createdAt.toLocal().minute.toString().padLeft(2, '0')}';
-    // Les médias affichent aussi la date pour situer l'élément dans le temps.
-    final stamp = message.media != null ? _dateTimeLabel(message.createdAt) : time;
-    // Les bulles « à moi » contenant un média utilisent un vert clair
-    // bien distinct du vert profond des bulles texte.
-    final lightMediaBubble = isMine && message.media != null;
+    // Les médias et les documents affichent aussi la date pour situer
+    // l'élément dans le temps.
+    final stamp = (message.media != null || message.document != null)
+        ? _dateTimeLabel(message.createdAt)
+        : time;
+    // Les bulles « à moi » contenant une pièce jointe utilisent un vert
+    // clair bien distinct du vert profond des bulles texte.
+    final lightMediaBubble =
+        isMine && (message.media != null || message.document != null);
     final textColor = isMine && !lightMediaBubble
         ? AppColors.ivoryStrong
         : colors.onSurface;
@@ -2573,9 +2655,21 @@ class _Bubble extends StatelessWidget {
                 media: message.media!,
                 onDownload: () => onMediaDownload(message.media!),
               ),
+            if (message.document != null)
+              _DocumentMessageCard(
+                document: message.document!,
+                onOpen: () => context.push(
+                  '/circles/${message.document!.circleId}/documents/'
+                  '${message.document!.id}',
+                ),
+              ),
             if (message.body != null && message.body!.isNotEmpty)
               Padding(
-                padding: EdgeInsets.only(top: message.media != null ? 7 : 0),
+                padding: EdgeInsets.only(
+                  top: message.media != null || message.document != null
+                      ? 7
+                      : 0,
+                ),
                 child: Text(
                   message.body!,
                   style: TextStyle(
@@ -2865,9 +2959,7 @@ class _ReplyPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final preview = message.body?.trim().isNotEmpty == true
-        ? message.body!
-        : (message.media != null ? 'Média joint' : 'Message');
+    final preview = _messagePreview(message);
 
     return Center(
       child: ConstrainedBox(
@@ -2956,7 +3048,7 @@ class _ComposerIconButton extends StatelessWidget {
     return IconButton(
       tooltip: tooltip,
       onPressed: onPressed,
-      icon: Icon(icon, size: 20),
+      icon: LivelyIcon(icon: icon, size: 20),
       style: IconButton.styleFrom(
         backgroundColor: colors.surfaceContainerLow,
         foregroundColor: colors.onSurfaceVariant,
@@ -3030,21 +3122,45 @@ class _MediaContent extends StatelessWidget {
   }
 
   Widget _image(BuildContext context) {
-    return _AdaptiveImage(
-      url: media.signedUrl,
-      maxWidth: 300,
-      maxHeight: 340,
-      onTap: () => _openZoom(context),
-      placeholder: Container(
-        width: 230,
-        height: 150,
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(10),
+    return Stack(
+      children: [
+        _AdaptiveImage(
+          url: media.signedUrl,
+          maxWidth: 300,
+          maxHeight: 340,
+          onTap: () => _openZoom(context),
+          placeholder: Container(
+            width: 230,
+            height: 150,
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.surfaceContainerHigh,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: const Center(child: CircularProgressIndicator()),
+          ),
+          errorWidget: _fileTile(context),
         ),
-        child: const Center(child: CircularProgressIndicator()),
-      ),
-      errorWidget: _fileTile(context),
+        Positioned(
+          top: 8,
+          right: 8,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _MediaOverlayButton(
+                tooltip: 'Agrandir la photo',
+                icon: Icons.zoom_in_rounded,
+                onTap: () => _openZoom(context),
+              ),
+              const SizedBox(width: 6),
+              _MediaOverlayButton(
+                tooltip: 'Télécharger la photo',
+                icon: Icons.download_rounded,
+                onTap: onDownload,
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
@@ -3065,7 +3181,7 @@ class _MediaContent extends StatelessWidget {
               child: Row(
                 children: [
                   IconButton.filledTonal(
-                    tooltip: 'Télécharger',
+                    tooltip: 'Télécharger la photo',
                     icon: const Icon(Icons.download),
                     onPressed: () {
                       onDownload();
@@ -3074,7 +3190,7 @@ class _MediaContent extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   IconButton.filledTonal(
-                    tooltip: 'Fermer',
+                    tooltip: 'Fermer la photo',
                     icon: const Icon(Icons.close),
                     onPressed: () => Navigator.pop(context),
                   ),
@@ -3113,13 +3229,362 @@ class _MediaContent extends StatelessWidget {
             ),
           ),
           IconButton(
-            tooltip: 'Télécharger',
+            tooltip: 'Agrandir le document',
+            icon: const Icon(Icons.zoom_in_rounded, size: 18),
+            color: Theme.of(context).colorScheme.primary,
+            visualDensity: VisualDensity.compact,
+            onPressed: () => _openFileDialog(context),
+          ),
+          IconButton(
+            tooltip: 'Télécharger le document',
             icon: const Icon(Icons.download, size: 18),
             color: Theme.of(context).colorScheme.primary,
             visualDensity: VisualDensity.compact,
             onPressed: onDownload,
           ),
         ],
+      ),
+    );
+  }
+
+  /// Modale « document » : aperçu quand c'est possible (image, texte),
+  /// sinon fiche descriptive — avec ouverture navigateur et téléchargement.
+  void _openFileDialog(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => Dialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560, maxHeight: 640),
+          child: _DocumentViewer(
+            media: media,
+            onDownload: () {
+              Navigator.pop(dialogContext);
+              onDownload();
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Carte d'un document familial partagé dans le chat (décision D-41).
+///
+/// Le titre est celui du document au moment du chargement : la carte
+/// référence la ligne `documents`, donc un renommage ou une modification du
+/// contenu se reflète au prochain rafraîchissement. Taper ouvre l'éditeur.
+class _DocumentMessageCard extends StatelessWidget {
+  const _DocumentMessageCard({required this.document, required this.onOpen});
+
+  final MessageDocument document;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Material(
+      color: colors.surfaceContainerHigh,
+      borderRadius: BorderRadius.circular(10),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onOpen,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.description_outlined,
+                size: 20,
+                color: colors.primary,
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      document.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: colors.onSurface,
+                      ),
+                    ),
+                    Text(
+                      'Document du cercle · toucher pour ouvrir',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(
+                Icons.open_in_new_rounded,
+                size: 16,
+                color: colors.primary,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Contenu de la modale document : en-tête (nom + actions en haut à
+/// droite, comme les autres médias), corps avec aperçu ou fiche.
+class _DocumentViewer extends StatefulWidget {
+  const _DocumentViewer({required this.media, required this.onDownload});
+
+  final MessageMedia media;
+  final VoidCallback onDownload;
+
+  @override
+  State<_DocumentViewer> createState() => _DocumentViewerState();
+}
+
+class _DocumentViewerState extends State<_DocumentViewer> {
+  String? _textPreview;
+  bool _loadingText = false;
+  bool _textFailed = false;
+
+  bool get _isImage => widget.media.kind == 'image';
+  bool get _isText {
+    final mime = widget.media.mimeType.toLowerCase();
+    final name = widget.media.fileName.toLowerCase();
+    return mime.startsWith('text/') ||
+        mime == 'application/json' ||
+        name.endsWith('.txt') ||
+        name.endsWith('.md') ||
+        name.endsWith('.csv') ||
+        name.endsWith('.json');
+  }
+
+  IconData get _icon => switch (widget.media.kind) {
+    'video' => Icons.videocam_outlined,
+    'audio' => Icons.audio_file_outlined,
+    'image' => Icons.image_outlined,
+    _ => Icons.insert_drive_file_outlined,
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    if (_isText) _loadText();
+  }
+
+  Future<void> _loadText() async {
+    setState(() {
+      _loadingText = true;
+      _textFailed = false;
+    });
+    try {
+      final response = await http.get(Uri.parse(widget.media.signedUrl));
+      if (response.statusCode == 200) {
+        // Coupe les très longs fichiers pour rester fluide.
+        var body = utf8.decode(response.bodyBytes, allowMalformed: true);
+        if (body.length > 20000) body = '${body.substring(0, 20000)}\n…';
+        if (mounted) setState(() => _textPreview = body);
+      } else {
+        if (mounted) setState(() => _textFailed = true);
+      }
+    } catch (_) {
+      if (mounted) setState(() => _textFailed = true);
+    } finally {
+      if (mounted) setState(() => _loadingText = false);
+    }
+  }
+
+  Future<void> _openExternal() async {
+    try {
+      await launchUrl(
+        Uri.parse(widget.media.signedUrl),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      if (mounted) widget.onDownload();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // En-tête : nom du fichier à gauche, actions à droite.
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 10, 8, 6),
+          child: Row(
+            children: [
+              Icon(_icon, size: 22, color: colors.primary),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  widget.media.fileName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+              ),
+              IconButton(
+                tooltip: 'Télécharger le document',
+                icon: const Icon(Icons.download_rounded),
+                onPressed: widget.onDownload,
+              ),
+              IconButton(
+                tooltip: 'Fermer',
+                icon: const Icon(Icons.close_rounded),
+                onPressed: () => Navigator.pop(context),
+              ),
+            ],
+          ),
+        ),
+        const Divider(height: 1),
+        // Corps : aperçu ou fiche. `Flexible` est sûr ici car la modale
+        // fournit une hauteur maximale bornée ; il évite le débordement
+        // sur les petits écrans (sinon la modale dépasse et affiche
+        // des rayures jaunes au lieu de rester lisible).
+        Flexible(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 430),
+            child: _isImage
+                ? InteractiveViewer(
+                    maxScale: 6,
+                    child: Center(
+                      child: Image.network(
+                        widget.media.signedUrl,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                  )
+                : _isText
+                    ? _buildTextPreview(colors)
+                    : _buildFallback(colors),
+          ),
+        ),
+        // Pied : ouvrir dans le navigateur.
+        if (!_isImage)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    widget.media.mimeType,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+                FilledButton.tonalIcon(
+                  onPressed: _openExternal,
+                  style: FilledButton.styleFrom(
+                    // Bouton compact dans une Row : hauteur fixée, largeur
+                    // libre (le thème ne force plus le pleine largeur).
+                    minimumSize: const Size(0, 40),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                  ),
+                  icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                  label: const Text('Ouvrir'),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildTextPreview(ColorScheme colors) {
+    if (_loadingText) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (_textFailed || _textPreview == null) {
+      return Center(
+        child: Text(
+          'Aperçu indisponible — ouvrez le fichier pour le lire.',
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
+        ),
+      );
+    }
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Align(
+        alignment: Alignment.topLeft,
+        child: Text(
+          _textPreview!,
+          style: const TextStyle(fontSize: 13, height: 1.5),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFallback(ColorScheme colors) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(_icon, size: 56, color: colors.primary.withValues(alpha: 0.7)),
+            const SizedBox(height: 14),
+            Text(
+              'Aucun aperçu pour ce type de fichier.',
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Utilisez « Ouvrir » pour le consulter dans votre navigateur.',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: colors.onSurfaceVariant.withValues(alpha: 0.7),
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Bouton circulaire semi-transparent posé sur un média (zoom, plein écran).
+class _MediaOverlayButton extends StatelessWidget {
+  const _MediaOverlayButton({
+    required this.tooltip,
+    required this.icon,
+    required this.onTap,
+  });
+
+  final String tooltip;
+  final IconData icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.black54,
+      shape: const CircleBorder(),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Icon(icon, size: 18, color: Colors.white),
+        ),
       ),
     );
   }
@@ -3340,7 +3805,7 @@ class _AudioPlayerTileState extends State<_AudioPlayerTile> {
                 ),
               ),
               IconButton(
-                tooltip: 'Télécharger',
+                tooltip: 'Télécharger l’audio',
                 icon: const Icon(Icons.download, size: 18),
                 color: Theme.of(context).colorScheme.primary,
                 visualDensity: VisualDensity.compact,
@@ -3390,7 +3855,7 @@ class _AudioPlayerTileState extends State<_AudioPlayerTile> {
             ),
           ),
           IconButton(
-            tooltip: 'Télécharger',
+            tooltip: 'Télécharger l’audio',
             icon: const Icon(Icons.download, size: 18),
             color: Theme.of(context).colorScheme.primary,
             visualDensity: VisualDensity.compact,
@@ -3436,6 +3901,10 @@ class _VideoPlayerTileState extends State<_VideoPlayerTile> {
           _controller = controller;
           _ready = true;
         });
+      } else {
+        // L'écran a été quitté pendant l'initialisation : libérer le
+        // contrôleur local, sinon la vidéo continue en arrière-plan.
+        controller.dispose();
       }
     } catch (_) {
       if (mounted) setState(() => _failed = true);
@@ -3454,6 +3923,22 @@ class _VideoPlayerTileState extends State<_VideoPlayerTile> {
     setState(() {
       controller.value.isPlaying ? controller.pause() : controller.play();
     });
+  }
+
+  /// Ouvre la vidéo dans une modale plein écran (son propre contrôleur,
+  /// indépendant du lecteur intégré à la bulle).
+  void _openFullscreen(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => Dialog.fullscreen(
+        backgroundColor: Colors.black,
+        child: _FullscreenVideoPlayer(
+          url: widget.media.signedUrl,
+          fileName: widget.media.fileName,
+          onDownload: widget.onDownload,
+        ),
+      ),
+    );
   }
 
   @override
@@ -3501,10 +3986,24 @@ class _VideoPlayerTileState extends State<_VideoPlayerTile> {
           Positioned(
             top: 4,
             right: 4,
-            child: IconButton(
-              tooltip: 'Télécharger',
-              icon: const Icon(Icons.download, size: 18, color: Colors.white),
-              onPressed: widget.onDownload,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  tooltip: 'Lire la vidéo en plein écran',
+                  icon: const Icon(
+                    Icons.fullscreen_rounded,
+                    size: 18,
+                    color: Colors.white,
+                  ),
+                  onPressed: () => _openFullscreen(context),
+                ),
+                IconButton(
+                  tooltip: 'Télécharger la vidéo',
+                  icon: const Icon(Icons.download, size: 18, color: Colors.white),
+                  onPressed: widget.onDownload,
+                ),
+              ],
             ),
           ),
         ],
@@ -3537,7 +4036,7 @@ class _VideoPlayerTileState extends State<_VideoPlayerTile> {
             ),
           ),
           IconButton(
-            tooltip: 'Télécharger',
+            tooltip: 'Télécharger la vidéo',
             icon: const Icon(Icons.download, size: 18),
             color: Theme.of(context).colorScheme.primary,
             visualDensity: VisualDensity.compact,
@@ -3545,6 +4044,148 @@ class _VideoPlayerTileState extends State<_VideoPlayerTile> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Lecteur vidéo dédié à la modale plein écran : contrôleur propre,
+/// fermeture avec retour au chat, téléchargement possible.
+class _FullscreenVideoPlayer extends StatefulWidget {
+  const _FullscreenVideoPlayer({
+    required this.url,
+    required this.fileName,
+    required this.onDownload,
+  });
+
+  final String url;
+  final String fileName;
+  final VoidCallback onDownload;
+
+  @override
+  State<_FullscreenVideoPlayer> createState() =>
+      _FullscreenVideoPlayerState();
+}
+
+class _FullscreenVideoPlayerState extends State<_FullscreenVideoPlayer> {
+  VideoPlayerController? _controller;
+  bool _ready = false;
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _init();
+  }
+
+  Future<void> _init() async {
+    try {
+      final controller = VideoPlayerController.networkUrl(Uri.parse(widget.url));
+      await controller.initialize();
+      controller.setLooping(false);
+      await controller.play();
+      if (mounted) {
+        setState(() {
+          _controller = controller;
+          _ready = true;
+        });
+      } else {
+        // L'écran a été quitté pendant l'initialisation : libérer le
+        // contrôleur local, sinon la vidéo continue en arrière-plan.
+        controller.dispose();
+      }
+    } catch (_) {
+      if (mounted) setState(() => _failed = true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  void _toggle() {
+    final controller = _controller;
+    if (controller == null) return;
+    setState(() {
+      controller.value.isPlaying ? controller.pause() : controller.play();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = _controller;
+    return Stack(
+      children: [
+        Center(
+          child: _failed
+              ? const Icon(Icons.broken_image_outlined,
+                  color: Colors.white54, size: 64)
+              : !_ready || controller == null
+                  ? const CircularProgressIndicator()
+                  : AspectRatio(
+                      aspectRatio: controller.value.aspectRatio,
+                      child: VideoPlayer(controller),
+                    ),
+        ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      widget.fileName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: Colors.white70),
+                    ),
+                  ),
+                  IconButton.filledTonal(
+                    tooltip: 'Télécharger la vidéo',
+                    icon: const Icon(Icons.download),
+                    onPressed: () {
+                      widget.onDownload();
+                      Navigator.pop(context);
+                    },
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton.filledTonal(
+                    tooltip: 'Fermer la vidéo',
+                    icon: const Icon(Icons.close),
+                    onPressed: () => Navigator.pop(context),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        if (_ready && controller != null)
+          Positioned(
+            bottom: 24,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: IconButton.filled(
+                iconSize: 40,
+                style: IconButton.styleFrom(
+                  backgroundColor: Colors.black54,
+                  foregroundColor: Colors.white,
+                ),
+                icon: Icon(
+                  controller.value.isPlaying
+                      ? Icons.pause_rounded
+                      : Icons.play_arrow_rounded,
+                ),
+                onPressed: _toggle,
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

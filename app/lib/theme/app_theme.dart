@@ -1,3 +1,22 @@
+/// Fichier de thème de l'application « La vie qui bouscule ».
+///
+/// Contient deux classes :
+/// - [AppColors] : la palette de couleurs de la marque (ivoire, vert profond,
+///   terracotta). Utiliser ces constantes plutôt que des `Color(...)` en dur
+///   dans les écrans, pour garder un rendu cohérent.
+/// - [AppTheme] : fabrique les thèmes clair et sombre (`light()` et `dark()`),
+///   utilisés dans main.dart via `MaterialApp.router(theme: ..., darkTheme: ...)`.
+///
+/// Comment ça marche : le projet s'appuie sur le package `flex_color_scheme`
+/// pour générer une base de thème, puis `_decorate` écrase les styles de
+/// chaque composant Material (boutons, cartes, champs de texte...) pour
+/// correspondre à l'identité visuelle.
+///
+/// ⚠️ Partie sensible : les couleurs sont en dur ici. Si tu changes la marque,
+/// il faut modifier [AppColors] ET vérifier le contraste des paires
+/// `primary`/`onPrimary`, `secondary`/`onSecondary` (lisibilité).
+library;
+
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -221,7 +240,13 @@ class AppTheme {
           foregroundColor: scheme.onPrimary,
           disabledBackgroundColor: scheme.surfaceContainerHigh,
           disabledForegroundColor: scheme.onSurfaceVariant,
-          minimumSize: const Size.fromHeight(54),
+          // ⚠️ Hauteur seulement : `Size.fromHeight(54)` vaut
+          // `Size(double.infinity, 54)` et force une largeur infinie.
+          // Dans une Row, une AppBar ou les actions d'un dialogue (largeur
+          // non bornée), cela provoque « RenderBox was not laid out » et le
+          // bouton disparaît. Pour un bouton pleine largeur, l'écran doit
+          // l'envelopper explicitement dans un `SizedBox(width: double.infinity)`.
+          minimumSize: const Size(0, 54),
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
           shape: RoundedRectangleBorder(
@@ -236,7 +261,9 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: scheme.onSurface,
-          minimumSize: const Size.fromHeight(52),
+          // Même précaution que pour `filledButtonTheme` : hauteur seule,
+          // jamais `Size.fromHeight` (largeur infinie).
+          minimumSize: const Size(0, 52),
           side: BorderSide(
             color: scheme.outlineVariant.withValues(alpha: 0.9),
           ),

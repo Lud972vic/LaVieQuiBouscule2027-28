@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
+import '../../ui/hover_shine.dart';
 import '../messaging/messaging_repository.dart';
 import 'circles_screen.dart';
 import 'family_repository.dart';
@@ -28,7 +29,17 @@ final circleMembersProvider =
       ref.watch(familyRepositoryProvider).fetchCircleMembers(circleId),
 );
 
-/// Détail d'un cercle : membres et invitation (owner/admin).
+/// Écran de détail d'un cercle : membres, invitation, renommage, suppression.
+///
+/// Route : `/circles/:circleId` (paramètre d'URL → `widget.circleId`).
+///
+/// Logique de permissions : le rôle de l'utilisateur courant est lu dans
+/// la liste des membres (`isSelf` + `role`). Trois niveaux :
+/// - `owner` : tout + suppression du cercle ;
+/// - `admin` : renommer + inviter ;
+/// - `member`/`guest` : lecture seule.
+/// L'UI cache les actions, mais la vraie sécurité reste les policies RLS
+/// en base : ne jamais se fier uniquement à `canManage`/`canInvite`.
 class CircleDetailScreen extends ConsumerStatefulWidget {
   const CircleDetailScreen({super.key, required this.circleId});
 
@@ -39,6 +50,8 @@ class CircleDetailScreen extends ConsumerStatefulWidget {
 }
 
 class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
+  // Contrôleur du champ e-mail d'invitation : vit dans le State car il
+  // survit aux rebuilds du formulaire (sinon le texte serait effacé).
   final _emailController = TextEditingController();
   String _inviteRole = 'member';
   bool _inviting = false;
@@ -109,6 +122,7 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
             circleId: widget.circleId,
             name: name,
           );
+      if (!mounted) return;
       ref.invalidate(circleNameProvider(widget.circleId));
       ref.invalidate(myCirclesProvider);
     } catch (e) {
@@ -155,9 +169,10 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
       await ref
           .read(familyRepositoryProvider)
           .deleteCircle(widget.circleId);
+      if (!mounted) return;
       ref.invalidate(myCirclesProvider);
       ref.invalidate(circleConversationsProvider);
-      if (mounted) context.go('/circles');
+      context.go('/circles');
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -214,7 +229,8 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
       appBar: AppBar(
         leading: const Padding(
           padding: EdgeInsets.only(left: 8),
-          child: SoftBackButton(),
+          // Lien direct (web) : revenir à la liste des cercles, pas à l'accueil.
+          child: SoftBackButton(fallbackLocation: '/circles'),
         ),
         leadingWidth: 64,
         actions: [
@@ -363,6 +379,15 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
                       child: _ConversationCard(
                         members: sorted,
                         onOpen: _openChat,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 80),
+                      child: _DocumentsCard(
+                        onOpen: () => context.push(
+                          '/circles/${widget.circleId}/documents',
+                        ),
                       ),
                     ),
                     const SizedBox(height: 26),
@@ -529,17 +554,80 @@ class _ConversationCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18),
-          FilledButton.icon(
-            onPressed: onOpen,
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.ivoryStrong,
-              foregroundColor: AppColors.green,
-              minimumSize: const Size(0, 48),
+          HoverShine(
+            borderRadius: 20,
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: onOpen,
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.ivoryStrong,
+                  foregroundColor: AppColors.green,
+                  minimumSize: const Size(0, 48),
+                ),
+                icon: const Icon(Icons.forum_outlined, size: 19),
+                label: const Text('Ouvrir la discussion'),
+              ),
             ),
-            icon: const Icon(Icons.forum_outlined, size: 19),
-            label: const Text('Ouvrir la discussion'),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Carte d'accès aux documents familiaux du cercle (textes riches Quill).
+class _DocumentsCard extends StatelessWidget {
+  const _DocumentsCard({required this.onOpen});
+
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return PressableScale(
+      onTap: onOpen,
+      child: SurfaceCard(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+        child: Row(
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: colors.primaryContainer.withValues(alpha: 0.55),
+                borderRadius: BorderRadius.circular(13),
+              ),
+              child: Icon(
+                Icons.auto_stories_outlined,
+                size: 21,
+                color: colors.primary,
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Documents du cercle',
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Recettes, récits et histoires partagées',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right_rounded, color: colors.outline),
+          ],
+        ),
       ),
     );
   }

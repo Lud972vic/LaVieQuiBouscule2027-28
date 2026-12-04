@@ -4,10 +4,20 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../ui/app_motion.dart';
+import '../../ui/hover_shine.dart';
+import '../../ui/lively_icon.dart';
 import 'auth_controller.dart';
 import 'auth_shell.dart';
 
 /// Écran d'inscription — le trigger handle_new_user crée le profil.
+///
+/// Deux états gérés par `_accountCreated` :
+/// - `false` : le formulaire (prénom, email, mot de passe) ;
+/// - `true`  : l'écran de confirmation « vérifiez votre boîte mail ».
+///
+/// ⚠️ La validation « 8 caractères minimum » est faite ICI côté client
+/// pour l'UX, mais la vraie règle de sécurité est côté Supabase (config
+/// Auth). Ne compte pas sur ce check pour la sécurité.
 class SignupScreen extends ConsumerStatefulWidget {
   const SignupScreen({super.key});
 
@@ -16,6 +26,7 @@ class SignupScreen extends ConsumerStatefulWidget {
 }
 
 class _SignupScreenState extends ConsumerState<SignupScreen> {
+  // Même règle que login_screen : libérer controllers et FocusNode dans dispose().
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -86,7 +97,10 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
               ),
             )
           : TextButton(
-              onPressed: () => context.pop(),
+              // `go` et non `pop` : l'écran peut être ouvert directement par
+              // URL (web) sans page précédente ; `pop` ferait alors échouer
+              // le bouton « Déjà un compte ? ».
+              onPressed: () => context.go('/login'),
               child: const Text('Déjà un compte ? Se connecter'),
             ),
       child: AnimatedSwitcher(
@@ -120,7 +134,10 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       decoration: const InputDecoration(
                         labelText: 'Votre prénom',
                         hintText: 'Camille',
-                        prefixIcon: Icon(Icons.person_outline_rounded),
+                        prefixIcon: LivelyIcon(
+                          icon: Icons.person_outline_rounded,
+                          size: 20,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -134,7 +151,10 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       decoration: const InputDecoration(
                         labelText: 'Adresse e-mail',
                         hintText: 'prenom@exemple.fr',
-                        prefixIcon: Icon(Icons.mail_outline_rounded),
+                        prefixIcon: LivelyIcon(
+                          icon: Icons.mail_outline_rounded,
+                          size: 20,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -148,14 +168,18 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       decoration: InputDecoration(
                         labelText: 'Mot de passe',
                         helperText: '8 caractères minimum',
-                        prefixIcon: const Icon(Icons.lock_outline_rounded),
+                        prefixIcon: const LivelyIcon(
+                          icon: Icons.lock_outline_rounded,
+                          size: 20,
+                        ),
                         suffixIcon: IconButton(
                           tooltip:
                               _obscure ? 'Afficher le mot de passe' : 'Masquer',
-                          icon: Icon(
-                            _obscure
+                          icon: LivelyIcon(
+                            icon: _obscure
                                 ? Icons.visibility_outlined
                                 : Icons.visibility_off_outlined,
+                            size: 20,
                           ),
                           onPressed: () =>
                               setState(() => _obscure = !_obscure),
@@ -176,29 +200,43 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                             ),
                     ),
                     const SizedBox(height: 22),
-                    FilledButton(
-                      onPressed: _loading ? null : _submit,
-                      child: AnimatedSwitcher(
-                        duration: appMotion(
-                          context,
-                          const Duration(milliseconds: 180),
+                    HoverShine(
+                      // Pleine largeur explicite (voir login_screen.dart).
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: FilledButton(
+                          onPressed: _loading ? null : _submit,
+                          child: AnimatedSwitcher(
+                            duration: appMotion(
+                              context,
+                              const Duration(milliseconds: 180),
+                            ),
+                            child: _loading
+                                ? const SizedBox(
+                                    key: ValueKey('loading'),
+                                    height: 20,
+                                    width: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : Row(
+                                    key: const ValueKey('label'),
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      const Text('Créer mon compte'),
+                                      const SizedBox(width: 8),
+                                      LivelyIcon(
+                                        icon: Icons.arrow_forward_rounded,
+                                        size: 18,
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.onPrimary,
+                                      ),
+                                    ],
+                                  ),
+                          ),
                         ),
-                        child: _loading
-                            ? const SizedBox(
-                                key: ValueKey('loading'),
-                                height: 20,
-                                width: 20,
-                                child: CircularProgressIndicator(strokeWidth: 2),
-                              )
-                            : const Row(
-                                key: ValueKey('label'),
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text('Créer mon compte'),
-                                  SizedBox(width: 8),
-                                  Icon(Icons.arrow_forward_rounded, size: 18),
-                                ],
-                              ),
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -227,24 +265,26 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Center(
-          child: Container(
-            width: 76,
-            height: 76,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  colors.secondaryContainer,
-                  colors.secondary.withValues(alpha: 0.45),
-                ],
+          child: Breathing(
+            child: Container(
+              width: 76,
+              height: 76,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    colors.secondaryContainer,
+                    colors.secondary.withValues(alpha: 0.45),
+                  ],
+                ),
+                shape: BoxShape.circle,
               ),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              Icons.mark_email_read_outlined,
-              size: 34,
-              color: colors.onSecondaryContainer,
+              child: Icon(
+                Icons.mark_email_read_outlined,
+                size: 34,
+                color: colors.onSecondaryContainer,
+              ),
             ),
           ),
         ),

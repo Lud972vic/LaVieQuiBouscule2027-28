@@ -1,5 +1,23 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.29 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `supabase/migrations/20261207000000_documents.sql`, `supabase/migrations/20261208000000_document_chat.sql`, `app/lib/features/documents/`, `app/lib/features/messaging/`, `app/lib/features/family/circle_detail_screen.dart`, `app/lib/main.dart`, `app/lib/router/app_router.dart`, `app/lib/ui/`, `app/lib/theme/`, `app/pubspec.yaml`, `app/test/`
+**Modification :** module Documents familiaux (texte riche) + partage dans le chat du cercle (D-40, D-41) + finitions visuelles et respect de « réduire les animations ».
+**Contenu :**
+- D-40 et D-41 enregistrées (registre v0.25) : documents rattachés au cercle, créés et modifiés par tout membre ; partage dans le chat par **référence vivante** (pas une copie).
+- Migration 007 : table `documents` (titre, contenu JSONB au format Delta de Quill, `created_by`/`updated_by`, `updated_at` automatique), index par cercle, RLS complète (lecture, création, modification et suppression réservées aux membres).
+- Migration 008 : type de message `document` (`document_id` + contrainte `messages_content_check`), trigger `validate_document_message` (refus d'un partage hors du cercle ou en conversation privée), RPC `share_document_in_circle_chat`, notification « A partagé un document », suppression en cascade des cartes quand le document est supprimé.
+- Application : écran « Documents du cercle » (liste, création, partage), éditeur Quill (titre, barre d'outils, enregistrement, modification, suppression, sauvegarde avant partage), carte document cliquable dans le chat, accès depuis le détail du cercle, routes `/circles/:circleId/documents` et `/circles/:circleId/documents/:documentId`.
+- Localisation : application forcée en français + délégués `FlutterQuillLocalizations`, Material, Widgets et Cupertino. Sans le délégué Quill, l'éditeur plantait au premier rendu (« FlutterQuillLocalizations instance is required »).
+- Refonte UI : `app_motion.dart` (durées et effets désactivés si « réduire les animations »), `LivelyIcon` (survol/appui), `HoverShine` (CTA), navigation persistante `AppShell`, en-têtes et thèmes harmonisés, boutons retour avec `fallbackLocation` pour les liens directs web.
+- Tests : `button_layout_test` (boutons bornés en hauteur et dans un dialogue), `lively_icon_test` (le tap atteint bien le bouton parent), `quill_localization_test` (traductions Quill), `svg_test` mis à jour.
+- Vérifications : `flutter analyze` sans erreur, `flutter test` 8/8, flux backend complet rejoué sur la stack locale — membre vs non-membre, création/modification/suppression, partage dans le chat, refus en conversation privée, cascade de la carte.
+**Statut :** module Documents terminé et vérifié en local ; reste le test UI par le propriétaire.
+**Prochaine étape :** test UI (création, édition, partage), puis backlog modération des cercles (quitter/retirer un membre) ou Phase 4 (souvenirs).
+
+---
+
 ## Version 0.28 — 2 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `app/lib/theme/app_theme.dart`, `app/lib/main.dart`, `app/lib/features/messaging/`, `app/lib/features/home/`, `app/lib/features/auth/`, `app/pubspec.yaml`, `theme.txt`
