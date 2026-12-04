@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.42 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `supabase/migrations/20261215000000_trusted_contacts_acceptance.sql`, `app/lib/features/transmission/`, `app/lib/features/profile/profile_screen.dart`
+**Modification :** démarrage de la Phase 7 — contacts de confiance.
+**Contenu :**
+- D-49 : deux contacts de confiance (parts A/B), désignation par nom + e-mail, acceptation explicite.
+- Migration : `status`/`accepted_at` sur `trusted_contacts`, RPC `designate_trusted_contact` et `respond_trusted_contact`, notification au contact et au propriétaire.
+- Profil : carte « Contacts de confiance » avec les deux parts, statut (en attente/accepté/refusé), remplacement et retrait.
+- Le contact rattaché à un compte voit l'invitation dans son profil et peut accepter ou refuser ; les contacts externes restent en attente.
+- Vérifications : `flutter analyze` OK, `flutter test` 13/13, build web, désignation testée via API (part A → Camille, statut en attente).
+**Statut :** socle des contacts de confiance livré.
+**Prochaine étape :** messages différés (« Mes mots pour demain »), puis kit de continuité.
+
+---
+
 ## Version 0.41 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `app/lib/features/memories/circle_export_service.dart`

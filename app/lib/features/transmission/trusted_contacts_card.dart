@@ -1,0 +1,452 @@
+/// Carte « Contacts de confiance » du profil (Phase 7, D-49).
+///
+/// Deux parts A/B. Le contact rattaché à un compte reçoit une invitation
+/// à accepter ou refuser ; les contacts externes restent « en attente ».
+library;
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+import '../../ui/brand.dart';
+import 'trusted_contacts_repository.dart';
+
+class TrustedContactsCard extends ConsumerStatefulWidget {
+  const TrustedContactsCard({super.key});
+
+  @override
+  ConsumerState<TrustedContactsCard> createState() =>
+      _TrustedContactsCardState();
+}
+
+class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
+  String? _busyId;
+
+  Future<void> _designate(String slot, TrustedContactInfo? existing) async {
+    final name = TextEditingController(text: existing?.displayName);
+    final email = TextEditingController(text: existing?.email);
+    final relationship = TextEditingController(text: existing?.relationship);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: const Icon(Icons.health_and_safety_outlined, size: 34),
+        title: Text(existing == null ? 'Désigner un contact' : 'Remplacer'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Part ${slot.toUpperCase()} du kit de continuité. '
+              'La personne devra accepter cette désignation.',
+              style: Theme.of(dialogContext).textTheme.bodySmall?.copyWith(
+                color: Theme.of(dialogContext).colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 14),
+            TextField(
+              controller: name,
+              autofocus: true,
+              textCapitalization: TextCapitalization.words,
+              decoration: const InputDecoration(
+                labelText: 'Nom du contact',
+                prefixIcon: Icon(Icons.person_outline_rounded),
+              ),
+            ),
+            const SizedBox(height: 10),
+            TextField(
+              controller: email,
+              keyboardType: TextInputType.emailAddress,
+              decoration: const InputDecoration(
+                labelText: 'E-mail',
+                prefixIcon: Icon(Icons.mail_outline_rounded),
+              ),
+            ),
+            const SizedBox(height: 10),
+            TextField(
+              controller: relationship,
+              decoration: const InputDecoration(
+                labelText: 'Lien (facultatif)',
+                hintText: 'Ex. sœur, ami de toujours',
+                prefixIcon: Icon(Icons.link_rounded),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Désigner'),
+          ),
+        ],
+      ),
+    );
+    final draft = (
+      name: name.text.trim(),
+      email: email.text.trim(),
+      relationship: relationship.text.trim(),
+    );
+    name.dispose();
+    email.dispose();
+    relationship.dispose();
+    if (confirmed != true || draft.name.isEmpty || !draft.email.contains('@')) {
+      return;
+    }
+
+    setState(() => _busyId = slot);
+    try {
+      await ref.read(trustedContactsRepositoryProvider).designate(
+            slot: slot,
+            name: draft.name,
+            email: draft.email,
+            relationship: draft.relationship.isEmpty
+                ? null
+                : draft.relationship,
+          );
+      if (!mounted) return;
+      ref.invalidate(myTrustedContactsProvider);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Contact de confiance désigné.')),
+      );
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              error is PostgrestException
+                  ? error.message
+                  : 'Désignation impossible.',
+            ),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busyId = null);
+    }
+  }
+
+  Future<void> _remove(TrustedContactInfo contact) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Retirer ce contact ?'),
+        content: Text(
+          '« ${contact.displayName} » ne détiendra plus la part '
+          '${contact.slot.toUpperCase()} du kit.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+            ),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Retirer'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    try {
+      await ref.read(trustedContactsRepositoryProvider).remove(contact.id);
+      ref.invalidate(myTrustedContactsProvider);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Retrait impossible.')),
+        );
+      }
+    }
+  }
+
+  Future<void> _respond(TrustedContactInfo invitation, bool accept) async {
+    setState(() => _busyId = invitation.id);
+    try {
+      await ref
+          .read(trustedContactsRepositoryProvider)
+          .respond(invitation.id, accept: accept);
+      if (!mounted) return;
+      ref.invalidate(trustedContactInvitationsProvider);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            accept
+                ? 'Vous êtes désormais contact de confiance.'
+                : 'Désignation refusée.',
+          ),
+        ),
+      );
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Réponse impossible.')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busyId = null);
+    }
+  }
+
+  String _statusLabel(String status) => switch (status) {
+        'accepted' => 'Accepté',
+        'declined' => 'Refusé',
+        _ => 'En attente',
+      };
+
+  PillTone _statusTone(String status) => switch (status) {
+        'accepted' => PillTone.success,
+        'declined' => PillTone.accent,
+        _ => PillTone.neutral,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final contacts = ref.watch(myTrustedContactsProvider);
+    final invitations = ref.watch(trustedContactInvitationsProvider);
+    final colors = Theme.of(context).colorScheme;
+    final list = contacts.value ?? const <TrustedContactInfo>[];
+    final pending = invitations.value ?? const <TrustedContactInfo>[];
+    TrustedContactInfo? slot(String value) {
+      for (final contact in list) {
+        if (contact.slot == value) return contact;
+      }
+      return null;
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final invitation in pending) ...[
+          SurfaceCard(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.health_and_safety_outlined,
+                      color: colors.primary,
+                    ),
+                    const SizedBox(width: 9),
+                    Expanded(
+                      child: Text(
+                        'Contact de confiance',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '${invitation.ownerName ?? 'Un proche'} vous désigne comme '
+                  'contact de confiance (part ${invitation.slot.toUpperCase()}).',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: FilledButton(
+                        onPressed: _busyId == null
+                            ? () => _respond(invitation, true)
+                            : null,
+                        child: const Text('Accepter'),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: _busyId == null
+                            ? () => _respond(invitation, false)
+                            : null,
+                        child: const Text('Refuser'),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
+        SurfaceCard(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 42,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      color: colors.primaryContainer.withValues(alpha: 0.6),
+                      borderRadius: BorderRadius.circular(13),
+                    ),
+                    child: Icon(
+                      Icons.health_and_safety_outlined,
+                      size: 21,
+                      color: colors.primary,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Contacts de confiance',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        Text(
+                          'Deux parts du kit de continuité (A et B).',
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: colors.onSurfaceVariant),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(
+                'Ces personnes pourront être sollicitées pour ouvrir le kit '
+                'de continuité. Elles doivent accepter leur désignation.',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: colors.onSurfaceVariant,
+                  height: 1.45,
+                ),
+              ),
+              const SizedBox(height: 12),
+              for (final value in const ['a', 'b']) ...[
+                _ContactSlot(
+                  slot: value,
+                  contact: slot(value),
+                  busy: _busyId == value,
+                  statusLabel: _statusLabel,
+                  statusTone: _statusTone,
+                  onDesignate: () => _designate(value, slot(value)),
+                  onRemove: slot(value) == null
+                      ? null
+                      : () => _remove(slot(value)!),
+                ),
+                if (value == 'a') const SizedBox(height: 8),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ContactSlot extends StatelessWidget {
+  const _ContactSlot({
+    required this.slot,
+    required this.contact,
+    required this.busy,
+    required this.statusLabel,
+    required this.statusTone,
+    required this.onDesignate,
+    required this.onRemove,
+  });
+
+  final String slot;
+  final TrustedContactInfo? contact;
+  final bool busy;
+  final String Function(String) statusLabel;
+  final PillTone Function(String) statusTone;
+  final VoidCallback onDesignate;
+  final VoidCallback? onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: colors.outlineVariant.withValues(alpha: 0.5),
+        ),
+      ),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 17,
+            backgroundColor: colors.primaryContainer,
+            foregroundColor: colors.onPrimaryContainer,
+            child: Text(slot.toUpperCase()),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: contact == null
+                ? Text(
+                    'Part ${slot.toUpperCase()} — personne désignée',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        contact!.displayName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                      Text(
+                        contact!.email ?? '',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+          ),
+          if (contact != null)
+            StatusPill(
+              label: statusLabel(contact!.status),
+              tone: statusTone(contact!.status),
+            ),
+          IconButton(
+            tooltip: contact == null ? 'Désigner' : 'Remplacer',
+            onPressed: busy ? null : onDesignate,
+            icon: busy
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Icon(
+                    contact == null
+                        ? Icons.add_rounded
+                        : Icons.edit_outlined,
+                    size: 20,
+                  ),
+          ),
+          if (contact != null)
+            IconButton(
+              tooltip: 'Retirer',
+              onPressed: onRemove,
+              icon: Icon(
+                Icons.delete_outline_rounded,
+                size: 19,
+                color: colors.error,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

@@ -47,6 +47,7 @@ LaVieQuiBouscule/
 │   │       ├── documents/   textes riches du cercle (Quill, D-40/D-41)
 │   │       ├── memories/    albums photo/vidéo + Notre histoire (Phase 4)
 │   │       ├── demo/        mode démonstration local (créer / purger)
+│   │       ├── transmission/ contacts de confiance, messages différés (Phase 7)
 │   │       ├── notifications/      notifications (requêtes directes !)
 │   │       ├── profile/     profil + photo
 │   │       └── home/        tableau de bord (agrège les providers)
@@ -133,6 +134,7 @@ Règles à respecter :
 | Favoris/commentaires souvenirs | migration `20261213000000_memory_social.sql` | Un favori par `(memory_id, user_id)` ; un commentaire n'est supprimable que par son auteur |
 | Favoris/commentaires albums | migration `20261214000000_album_social.sql` | Un favori par `(album_id, user_id)` ; mêmes règles de suppression des commentaires |
 | Export complet du cercle | `circle_export_service.dart` | Construit le ZIP côté client (médias via URL signées) ; inclut le chat en `chat/chat.html` ; peut être long et volumineux |
+| Contacts de confiance | migration `20261215000000_trusted_contacts_acceptance.sql` | Deux parts A/B ; désignation/acceptation via RPC ; un contact rattaché à un compte doit accepter |
 
 ## Commentaire du code
 

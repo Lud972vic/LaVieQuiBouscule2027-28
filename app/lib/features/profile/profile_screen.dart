@@ -8,6 +8,7 @@ import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../auth/auth_controller.dart';
 import '../family/family_repository.dart';
+import '../transmission/trusted_contacts_card.dart';
 
 /// Profil : identité et nom affiché (éditable, RLS = propriétaire seul).
 ///
@@ -462,6 +463,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     FadeSlideIn(
                       delay: const Duration(milliseconds: 240),
                       child: _PrivacyCard(),
+                    ),
+                    const SizedBox(height: 26),
+                    const FadeSlideIn(
+                      delay: Duration(milliseconds: 260),
+                      child: TrustedContactsCard(),
                     ),
                     const SizedBox(height: 28),
                     FadeSlideIn(

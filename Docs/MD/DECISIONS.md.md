@@ -1,6 +1,6 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.30
+**Version :** 0.31
 **Date :** 4 décembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
@@ -65,6 +65,7 @@
 | D-46 | Souvenirs de cercle : albums photo/vidéo, « Notre histoire » datée, stockage visible et export ZIP | Validée |
 | D-47 | Favoris et commentaires sur les souvenirs de « Notre histoire » | Validée |
 | D-48 | Favoris et commentaires sur les albums photo/vidéo | Validée |
+| D-49 | Contacts de confiance : désignation par e-mail, acceptation explicite, deux parts A/B | Validée |
 
 ---
 
@@ -1071,6 +1072,20 @@ Un membre du cercle peut consulter les albums, les souvenirs et leurs médias. L
 **Justification :** cohérence avec les souvenirs de « Notre histoire » et le chat ; les échanges restent attachés au contenu concerné.
 
 **Alternatives étudiées :** commentaires par média (plus lourd) ; réactions emoji ; commentaires uniquement dans le chat.
+
+**Statut :** validée.
+
+---
+
+## D-49 — Contacts de confiance : désignation et acceptation
+
+**Contexte :** la transmission repose sur deux contacts de confiance qui détiennent chacun une part du kit (D-01, D-38). Il manquait le parcours pour les désigner et pour qu'ils acceptent.
+
+**Décision :** chaque utilisateur peut désigner **deux contacts de confiance**, parts **A** et **B**, par nom et e-mail. Si l'e-mail correspond à un compte existant, le contact est rattaché à ce compte et reçoit une notification ; sinon il reste un contact externe (nom + e-mail). La désignation est **en attente** tant que le contact n'a pas accepté ; il peut accepter ou refuser. Une part ne peut être détenue que par une personne à la fois ; désigner un nouveau contact remplace l'ancien sur la même part. Le propriétaire peut retirer un contact.
+
+**Justification :** rendre le consentement explicite et éviter qu'une personne soit désignée sans le savoir, tout en permettant les contacts externes qui n'ont pas encore de compte.
+
+**Alternatives étudiées :** désignation sans acceptation ; contacts limités aux comptes existants ; plus de deux contacts.
 
 **Statut :** validée.
 
