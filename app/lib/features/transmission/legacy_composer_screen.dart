@@ -1,0 +1,273 @@
+/// Composeur « Mes mots pour demain ».
+///
+/// Route : `/transmission/mots/nouveau`. Le texte est chiffré localement
+/// avant l'enregistrement ; les métadonnées (date, mode, destinataires)
+/// restent lisibles pour organiser la transmission.
+library;
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../ui/brand.dart';
+import 'legacy_messages_repository.dart';
+
+class LegacyComposerScreen extends ConsumerStatefulWidget {
+  const LegacyComposerScreen({super.key});
+
+  @override
+  ConsumerState<LegacyComposerScreen> createState() =>
+      _LegacyComposerScreenState();
+}
+
+class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
+  final _titleController = TextEditingController();
+  final _textController = TextEditingController();
+  DateTime _date = DateTime.now().add(const Duration(days: 30));
+  String _mode = 'scheduled';
+  final _selected = <String>{};
+  bool _saving = false;
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _textController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pickDate() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _date.isAfter(now) ? _date : now.add(const Duration(days: 1)),
+      firstDate: now.add(const Duration(days: 1)),
+      lastDate: DateTime(now.year + 50),
+    );
+    if (picked != null && mounted) setState(() => _date = picked);
+  }
+
+  Future<void> _save() async {
+    final title = _titleController.text.trim();
+    final text = _textController.text.trim();
+    if (title.isEmpty || text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Ajoutez un titre et un message.')),
+      );
+      return;
+    }
+    if (_selected.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Choisissez au moins un destinataire.')),
+      );
+      return;
+    }
+    setState(() => _saving = true);
+    try {
+      final envelope = await ref.read(legacyCryptoProvider).encrypt(text);
+      await ref.read(legacyMessagesRepositoryProvider).create(
+            title: title,
+            contentEnvelope: envelope,
+            deliveryMode: _mode,
+            deliveryDate: _date,
+            recipientIds: _selected.toList(),
+          );
+      if (!mounted) return;
+      ref.invalidate(myLegacyMessagesProvider);
+      Navigator.pop(context, true);
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Enregistrement impossible : $error')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final options = ref.watch(legacyRecipientOptionsProvider);
+    final colors = Theme.of(context).colorScheme;
+
+    return Scaffold(
+      appBar: AppBar(
+        leading: const Padding(
+          padding: EdgeInsets.only(left: 8),
+          child: SoftBackButton(fallbackLocation: '/transmission/mots'),
+        ),
+        leadingWidth: 64,
+        title: const Text('Nouveau message'),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: FilledButton.icon(
+              onPressed: _saving ? null : _save,
+              icon: _saving
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.lock_rounded, size: 18),
+              label: Text(_saving ? 'Scellement…' : 'Sceller'),
+            ),
+          ),
+        ],
+      ),
+      body: AppBackground(
+        child: SafeArea(
+          top: false,
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+            children: [
+              PageIntro(
+                eyebrow: 'Transmission',
+                title: 'Un mot\npour demain',
+                subtitle:
+                    'Il sera remis à la date choisie, ou après votre décès. '
+                    'Le texte est chiffré sur cet appareil.',
+              ),
+              const SizedBox(height: 16),
+              SurfaceCard(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    Icon(Icons.lock_outline_rounded, color: colors.primary),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'La clé de chiffrement reste sur cet appareil. '
+                        'Sur un autre appareil, le message ne pourra pas être '
+                        'relu.',
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                          height: 1.45,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              TextField(
+                controller: _titleController,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: const InputDecoration(
+                  labelText: 'Titre du message',
+                  hintText: 'Ex. Pour le jour de ton mariage',
+                  prefixIcon: Icon(Icons.title_rounded),
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _textController,
+                minLines: 8,
+                maxLines: 20,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: const InputDecoration(
+                  labelText: 'Votre message',
+                  alignLabelWithHint: true,
+                  hintText: 'Écrivez ce que vous voulez transmettre…',
+                ),
+              ),
+              const SizedBox(height: 16),
+              SurfaceCard(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Quand le remettre ?',
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                    const SizedBox(height: 10),
+                    SegmentedButton<String>(
+                      segments: const [
+                        ButtonSegment(
+                          value: 'scheduled',
+                          label: Text('À une date'),
+                          icon: Icon(Icons.event_outlined, size: 18),
+                        ),
+                        ButtonSegment(
+                          value: 'on_death',
+                          label: Text('Au décès'),
+                          icon: Icon(Icons.spa_outlined, size: 18),
+                        ),
+                      ],
+                      selected: {_mode},
+                      onSelectionChanged: (value) =>
+                          setState(() => _mode = value.first),
+                    ),
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      onPressed: _pickDate,
+                      icon: const Icon(Icons.event_outlined, size: 18),
+                      label: Text(
+                        'Date : ${_date.day.toString().padLeft(2, '0')}/'
+                        '${_date.month.toString().padLeft(2, '0')}/'
+                        '${_date.year}',
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      _mode == 'on_death'
+                          ? 'La date sert de garde-fou : le message pourra '
+                              'aussi être remis après un décès documenté.'
+                          : 'Le message sera remis à cette date.',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Destinataires',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const SizedBox(height: 8),
+              options.when(
+                loading: () => const Padding(
+                  padding: EdgeInsets.all(12),
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+                error: (_, _) => Text(
+                  'Impossible de charger les membres des cercles.',
+                  style: TextStyle(color: colors.error),
+                ),
+                data: (list) {
+                  if (list.isEmpty) {
+                    return Text(
+                      'Aucun membre disponible. Invitez d’abord des proches '
+                      'dans un cercle.',
+                      style: TextStyle(color: colors.onSurfaceVariant),
+                    );
+                  }
+                  return Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final option in list)
+                        FilterChip(
+                          label: Text('${option.name} · ${option.circleName}'),
+                          selected: _selected.contains(option.userId),
+                          onSelected: (selected) => setState(() {
+                            if (selected) {
+                              _selected.add(option.userId);
+                            } else {
+                              _selected.remove(option.userId);
+                            }
+                          }),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,5 +1,21 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.44 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `AGENTS.md`, `app/pubspec.yaml`, `app/lib/features/transmission/`, `app/lib/router/app_router.dart`, `app/lib/features/profile/profile_screen.dart`
+**Modification :** démarrage de « Mes mots pour demain » — messages différés chiffrés.
+**Contenu :**
+- Composeur : titre, message, date de remise, mode « à une date » / « au décès », sélection des destinataires parmi les membres des cercles.
+- Chiffrement **AES-GCM sur l'appareil** : le texte est chiffré avant stockage dans `content_envelope` ; la clé reste dans le stockage local et n'est jamais envoyée au serveur.
+- Liste des messages : statut, date, mode, destinataires, aperçu déchiffré localement, annulation.
+- Profil : carte « Mes mots pour demain » avec accès à la liste.
+- Routes : `/transmission/mots` et `/transmission/mots/nouveau`.
+- Vérifications : `flutter analyze` OK, `flutter test` 13/13, build web, flux RLS brouillon → destinataires → scellé testé via API.
+**Statut :** écriture et conservation chiffrée livrées ; la libération automatique reste à implémenter.
+**Prochaine étape :** moteur de libération (date fixe, au décès, grâce 14 j) et kit de continuité.
+
+---
+
 ## Version 0.43 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `AGENTS.md`, `app/lib/features/search/`, `app/lib/router/app_router.dart`, `app/lib/features/home/home_screen.dart`

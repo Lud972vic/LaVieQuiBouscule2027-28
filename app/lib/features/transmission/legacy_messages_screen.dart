@@ -1,0 +1,369 @@
+/// Liste « Mes mots pour demain » et accès au composeur.
+///
+/// Route : `/transmission/mots`. Le contenu est déchiffré localement pour
+/// l'aperçu ; sans la clé de cet appareil, il reste illisible.
+library;
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../ui/app_motion.dart';
+import '../../ui/brand.dart';
+import 'legacy_messages_repository.dart';
+
+class LegacyMessagesScreen extends ConsumerWidget {
+  const LegacyMessagesScreen({super.key});
+
+  String _modeLabel(String mode) =>
+      mode == 'on_death' ? 'Au décès' : 'À une date';
+
+  String _statusLabel(String status) => switch (status) {
+        'sealed' => 'Scellé',
+        'scheduled' => 'Programmé',
+        'released' => 'Libéré',
+        'cancelled' => 'Annulé',
+        'disputed' => 'Contesté',
+        _ => 'Brouillon',
+      };
+
+  PillTone _statusTone(String status) => switch (status) {
+        'released' => PillTone.success,
+        'cancelled' => PillTone.accent,
+        _ => PillTone.neutral,
+      };
+
+  String _date(DateTime date) =>
+      '${date.day.toString().padLeft(2, '0')}/'
+      '${date.month.toString().padLeft(2, '0')}/${date.year}';
+
+  Future<void> _open(
+    BuildContext context,
+    WidgetRef ref,
+    LegacyMessageInfo message,
+  ) async {
+    final envelope = message.contentEnvelope;
+    String? text;
+    if (envelope != null) {
+      text = await ref.read(legacyCryptoProvider).decrypt(envelope);
+    }
+    if (!context.mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(message.title),
+        content: SizedBox(
+          width: 460,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${_modeLabel(message.deliveryMode)} · '
+                  '${_date(message.deliveryDate)}',
+                  style: Theme.of(dialogContext).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(dialogContext).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'Destinataires : ${message.recipients.join(', ')}',
+                  style: Theme.of(dialogContext).textTheme.bodySmall,
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  text ??
+                      'Contenu chiffré — la clé de cet appareil est absente. '
+                          'Ce message ne peut pas être lu ici.',
+                  style: Theme.of(dialogContext).textTheme.bodyMedium?.copyWith(
+                    height: 1.55,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Fermer'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _cancel(
+    BuildContext context,
+    WidgetRef ref,
+    LegacyMessageInfo message,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Annuler ce message ?'),
+        content: const Text(
+          'Le message ne sera pas remis. Cette action est définitive.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Non'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+            ),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Annuler le message'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    try {
+      await ref.read(legacyMessagesRepositoryProvider).cancel(message.id);
+      ref.invalidate(myLegacyMessagesProvider);
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Annulation impossible.')),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final messages = ref.watch(myLegacyMessagesProvider);
+
+    return Scaffold(
+      appBar: AppBar(
+        leading: const Padding(
+          padding: EdgeInsets.only(left: 8),
+          child: SoftBackButton(fallbackLocation: '/profile'),
+        ),
+        leadingWidth: 64,
+        title: const Text('Mes mots pour demain'),
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => context.push('/transmission/mots/nouveau'),
+        icon: const Icon(Icons.edit_note_rounded),
+        label: const Text('Écrire'),
+      ),
+      body: AppBackground(
+        child: SafeArea(
+          top: false,
+          child: RefreshIndicator(
+            onRefresh: () async => ref.invalidate(myLegacyMessagesProvider),
+            child: messages.when(
+              loading: () => const Padding(
+                padding: EdgeInsets.all(20),
+                child: SkeletonList(count: 3, padding: EdgeInsets.zero),
+              ),
+              error: (_, _) => Padding(
+                padding: const EdgeInsets.all(20),
+                child: ErrorState(
+                  message: 'Impossible de charger vos messages.',
+                  onRetry: () => ref.invalidate(myLegacyMessagesProvider),
+                ),
+              ),
+              data: (list) {
+                if (list.isEmpty) {
+                  return ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.all(20),
+                    children: [
+                      PageIntro(
+                        eyebrow: 'Transmission',
+                        title: 'Des mots\npour plus tard',
+                        subtitle:
+                            'Écrivez aujourd’hui un message qui sera remis à '
+                            'une date choisie, ou après votre décès.',
+                      ),
+                      const SizedBox(height: 24),
+                      EmptyState(
+                        icon: Icons.mark_email_unread_outlined,
+                        title: 'Aucun message pour l’instant',
+                        message:
+                            'Votre premier message sera chiffré sur cet '
+                            'appareil avant d’être conservé.',
+                        actionLabel: 'Écrire un message',
+                        onAction: () =>
+                            context.push('/transmission/mots/nouveau'),
+                      ),
+                    ],
+                  );
+                }
+                return ListView.separated(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 110),
+                  itemCount: list.length + 1,
+                  separatorBuilder: (_, _) => const SizedBox(height: 10),
+                  itemBuilder: (context, index) {
+                    if (index == 0) {
+                      return PageIntro(
+                        eyebrow: 'Transmission',
+                        title: 'Mes mots\npour demain',
+                        subtitle:
+                            '${list.length} message'
+                            '${list.length > 1 ? 's' : ''} conservé'
+                            '${list.length > 1 ? 's' : ''} et chiffré'
+                            '${list.length > 1 ? 's' : ''} sur cet appareil.',
+                      );
+                    }
+                    final message = list[index - 1];
+                    return FadeSlideIn(
+                      delay: Duration(milliseconds: 30 * index),
+                      child: PressableScale(
+                        onTap: () => _open(context, ref, message),
+                        child: SurfaceCard(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Icon(
+                                    Icons.lock_outline_rounded,
+                                    size: 19,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .primary,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      message.title,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium,
+                                    ),
+                                  ),
+                                  StatusPill(
+                                    label: _statusLabel(message.status),
+                                    tone: _statusTone(message.status),
+                                  ),
+                                  PopupMenuButton<String>(
+                                    tooltip: 'Actions',
+                                    icon: const Icon(
+                                      Icons.more_horiz_rounded,
+                                      size: 20,
+                                    ),
+                                    onSelected: (value) {
+                                      if (value == 'cancel') {
+                                        _cancel(context, ref, message);
+                                      }
+                                    },
+                                    itemBuilder: (_) => const [
+                                      PopupMenuItem(
+                                        value: 'cancel',
+                                        child: Text('Annuler le message'),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                '${_modeLabel(message.deliveryMode)} · '
+                                '${_date(message.deliveryDate)}',
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSurfaceVariant,
+                                    ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                message.recipients.isEmpty
+                                    ? 'Aucun destinataire'
+                                    : 'Pour ${message.recipients.join(', ')}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSurfaceVariant,
+                                    ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Carte d'accès depuis le profil.
+class LegacyMessagesCard extends StatelessWidget {
+  const LegacyMessagesCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return SurfaceCard(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: colors.secondaryContainer,
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: Icon(
+                  Icons.mark_email_unread_outlined,
+                  color: colors.onSecondaryContainer,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Mes mots pour demain',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    Text(
+                      'Messages remis à une date choisie ou après votre décès',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.tonalIcon(
+              onPressed: () => context.push('/transmission/mots'),
+              icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+              label: const Text('Ouvrir mes messages'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
