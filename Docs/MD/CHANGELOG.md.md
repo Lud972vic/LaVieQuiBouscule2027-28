@@ -1,5 +1,22 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.34 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `app/lib/features/memories/story_screen.dart`, `app/lib/features/memories/album_detail_screen.dart`
+**Modification :** « Notre histoire » passe en timeline visuelle.
+**Contenu :**
+- Timeline verticale : ligne dégradée terracotta → sauge, point par souvenir, années en grands caractères.
+- Filtre par année (chips « Toutes » + années disponibles).
+- Sur grand écran, les cartes alternent gauche/droite autour de la ligne ; sur mobile, une seule colonne.
+- Animations d'entrée décalées, aperçu photo, auteur, et **modale de lecture complète** au clic.
+- Suppression toujours accessible via le menu de la carte.
+- Correctif de compilation sur l'export ZIP (encodeur non nul).
+- Vérifications : `flutter analyze` OK, `flutter test` 13/13, build web.
+**Statut :** livré.
+**Prochaine étape :** commentaires/favoris/recherche dans les albums, export complet du cercle.
+
+---
+
 ## Version 0.33 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `README.md`, `supabase/migrations/20261212000000_albums_memories.sql`, `supabase/seed.sql`, `app/lib/features/memories/`, `app/lib/router/app_router.dart`, `app/lib/features/family/circle_detail_screen.dart`, `app/pubspec.yaml`

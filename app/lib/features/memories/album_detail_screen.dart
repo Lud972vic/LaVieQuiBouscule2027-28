@@ -124,7 +124,6 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
       final bytes = utf8.encode(json);
       archive.addFile(ArchiveFile('album.json', bytes.length, bytes));
       final zip = ZipEncoder().encode(archive);
-      if (zip == null) throw StateError('ZIP vide');
       await FileSaver.instance.saveFile(
         name: widget.title.replaceAll(RegExp(r'[^\w\-]+'), '_'),
         bytes: Uint8List.fromList(zip),

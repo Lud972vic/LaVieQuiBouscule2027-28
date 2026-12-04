@@ -10,6 +10,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import 'memories_repository.dart';
@@ -24,6 +25,8 @@ class StoryScreen extends ConsumerStatefulWidget {
 }
 
 class _StoryScreenState extends ConsumerState<StoryScreen> {
+  int? _yearFilter;
+
   Future<void> _addMemory() async {
     final draft = await showDialog<_MemoryDraft>(
       context: context,
@@ -95,6 +98,13 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
     }
   }
 
+  void _openMemory(MemoryInfo memory) {
+    showDialog<void>(
+      context: context,
+      builder: (_) => _MemoryDetailDialog(memory: memory),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final memories = ref.watch(memoriesProvider(widget.circleId));
@@ -161,6 +171,30 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                   );
                 }
 
+                final years = list
+                    .map((m) => (m.memoryDate ?? m.createdAt).year)
+                    .toSet()
+                    .toList()
+                  ..sort((a, b) => b.compareTo(a));
+                final filtered = _yearFilter == null
+                    ? list
+                    : list
+                        .where(
+                          (m) =>
+                              (m.memoryDate ?? m.createdAt).year ==
+                              _yearFilter,
+                        )
+                        .toList();
+                final groups = <int, List<MemoryInfo>>{};
+                for (final memory in filtered) {
+                  final year = (memory.memoryDate ?? memory.createdAt).year;
+                  groups.putIfAbsent(year, () => []).add(memory);
+                }
+                final groupYears = groups.keys.toList()
+                  ..sort((a, b) => b.compareTo(a));
+                final wide = MediaQuery.sizeOf(context).width >= 720;
+                var entryIndex = 0;
+
                 return ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 110),
@@ -172,16 +206,59 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                           '${list.length} souvenir${list.length > 1 ? 's' : ''} '
                           'partagé${list.length > 1 ? 's' : ''} par le cercle.',
                     ),
-                    const SizedBox(height: 20),
-                    for (var i = 0; i < list.length; i++) ...[
-                      FadeSlideIn(
-                        delay: Duration(milliseconds: 40 * i),
-                        child: _MemoryCard(
-                          memory: list[i],
-                          onDelete: () => _delete(list[i]),
-                        ),
+                    const SizedBox(height: 14),
+                    SizedBox(
+                      height: 40,
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(right: 6),
+                            child: ChoiceChip(
+                              label: const Text('Toutes'),
+                              selected: _yearFilter == null,
+                              onSelected: (_) =>
+                                  setState(() => _yearFilter = null),
+                            ),
+                          ),
+                          for (final year in years)
+                            Padding(
+                              padding: const EdgeInsets.only(right: 6),
+                              child: ChoiceChip(
+                                label: Text('$year'),
+                                selected: _yearFilter == year,
+                                onSelected: (_) =>
+                                    setState(() => _yearFilter = year),
+                              ),
+                            ),
+                        ],
                       ),
-                      const SizedBox(height: 12),
+                    ),
+                    const SizedBox(height: 18),
+                    if (filtered.isEmpty)
+                      EmptyState(
+                        icon: Icons.event_outlined,
+                        title: 'Aucun souvenir pour $_yearFilter',
+                        message:
+                            'Choisissez une autre année ou ajoutez un souvenir.',
+                      ),
+                    for (final year in groupYears) ...[
+                      _TimelineYearHeader(
+                        year: year,
+                        count: groups[year]!.length,
+                      ),
+                      const SizedBox(height: 6),
+                      for (final memory in groups[year]!) ...[
+                        _TimelineEntry(
+                          memory: memory,
+                          wide: wide,
+                          alignRight: entryIndex.isEven,
+                          delay: Duration(milliseconds: 40 * (entryIndex++)),
+                          onTap: () => _openMemory(memory),
+                          onDelete: () => _delete(memory),
+                        ),
+                      ],
+                      const SizedBox(height: 10),
                     ],
                   ],
                 );
@@ -194,10 +271,160 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
   }
 }
 
-class _MemoryCard extends StatelessWidget {
-  const _MemoryCard({required this.memory, required this.onDelete});
+class _TimelineYearHeader extends StatelessWidget {
+  const _TimelineYearHeader({required this.year, required this.count});
+
+  final int year;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: 10, bottom: 6),
+      child: Row(
+        children: [
+          Text(
+            '$year',
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+              color: colors.primary,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Container(
+              height: 1,
+              color: colors.outlineVariant.withValues(alpha: 0.6),
+            ),
+          ),
+          const SizedBox(width: 10),
+          StatusPill(label: '$count', tone: PillTone.neutral),
+        ],
+      ),
+    );
+  }
+}
+
+/// Une entrée de la timeline : ligne verticale, point et carte.
+class _TimelineEntry extends StatelessWidget {
+  const _TimelineEntry({
+    required this.memory,
+    required this.wide,
+    required this.alignRight,
+    required this.delay,
+    required this.onTap,
+    required this.onDelete,
+  });
 
   final MemoryInfo memory;
+  final bool wide;
+  final bool alignRight;
+  final Duration delay;
+  final VoidCallback onTap;
+  final VoidCallback onDelete;
+
+  Widget _line() {
+    return Container(
+      width: 2,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            AppColors.terracotta.withValues(alpha: 0.5),
+            AppColors.sage,
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _dot() {
+    return Container(
+      width: 14,
+      height: 14,
+      decoration: BoxDecoration(
+        color: AppColors.terracotta,
+        shape: BoxShape.circle,
+        border: Border.all(color: AppColors.ivoryStrong, width: 3),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.terracotta.withValues(alpha: 0.3),
+            blurRadius: 8,
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final card = Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: FadeSlideIn(
+        delay: delay,
+        offset: Offset(alignRight ? 0.03 : -0.03, 0.02),
+        child: _TimelineCard(
+          memory: memory,
+          onTap: onTap,
+          onDelete: onDelete,
+        ),
+      ),
+    );
+
+    if (!wide) {
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              width: 30,
+              child: Column(
+                children: [
+                  const SizedBox(height: 5),
+                  _dot(),
+                  Expanded(child: _line()),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(child: card),
+          ],
+        ),
+      );
+    }
+
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: alignRight ? const SizedBox.shrink() : card),
+          SizedBox(
+            width: 44,
+            child: Column(
+              children: [
+                const SizedBox(height: 5),
+                _dot(),
+                Expanded(child: _line()),
+              ],
+            ),
+          ),
+          Expanded(child: alignRight ? card : const SizedBox.shrink()),
+        ],
+      ),
+    );
+  }
+}
+
+class _TimelineCard extends StatelessWidget {
+  const _TimelineCard({
+    required this.memory,
+    required this.onTap,
+    required this.onDelete,
+  });
+
+  final MemoryInfo memory;
+  final VoidCallback onTap;
   final VoidCallback onDelete;
 
   String get _dateLabel {
@@ -209,83 +436,206 @@ class _MemoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return SurfaceCard(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              StatusPill(
-                label: _dateLabel,
-                icon: Icons.event_outlined,
-                tone: PillTone.accent,
-              ),
-              const Spacer(),
-              PopupMenuButton<String>(
-                tooltip: 'Actions du souvenir',
-                icon: const Icon(Icons.more_horiz_rounded),
-                onSelected: (value) {
-                  if (value == 'delete') onDelete();
-                },
-                itemBuilder: (_) => const [
-                  PopupMenuItem(
-                    value: 'delete',
-                    child: Row(
-                      children: [
-                        Icon(Icons.delete_outline_rounded, size: 19),
-                        SizedBox(width: 10),
-                        Text('Supprimer'),
-                      ],
+    final media = memory.media;
+
+    return PressableScale(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(22),
+      child: SurfaceCard(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                StatusPill(
+                  label: _dateLabel,
+                  icon: Icons.event_outlined,
+                  tone: PillTone.accent,
+                ),
+                const Spacer(),
+                PopupMenuButton<String>(
+                  tooltip: 'Actions du souvenir',
+                  icon: const Icon(Icons.more_horiz_rounded, size: 20),
+                  onSelected: (value) {
+                    if (value == 'delete') onDelete();
+                  },
+                  itemBuilder: (_) => const [
+                    PopupMenuItem(
+                      value: 'delete',
+                      child: Row(
+                        children: [
+                          Icon(Icons.delete_outline_rounded, size: 19),
+                          SizedBox(width: 10),
+                          Text('Supprimer'),
+                        ],
+                      ),
                     ),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              memory.title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            if (memory.story != null) ...[
+              const SizedBox(height: 5),
+              Text(
+                memory.story!,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: colors.onSurfaceVariant,
+                  height: 1.5,
+                ),
+              ),
+            ],
+            if (media != null) ...[
+              const SizedBox(height: 10),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: media.isImage && media.signedUrl.isNotEmpty
+                    ? Image.network(
+                        media.signedUrl,
+                        height: 150,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                      )
+                    : Container(
+                        height: 84,
+                        width: double.infinity,
+                        color: colors.surfaceContainerHigh,
+                        child: const Icon(Icons.videocam_outlined, size: 36),
+                      ),
+              ),
+            ],
+            if (media?.ownerName != null) ...[
+              const SizedBox(height: 6),
+              Text(
+                'Ajouté par ${media!.ownerName}',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: colors.outline,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Lecture complète d'un souvenir dans une modale.
+class _MemoryDetailDialog extends StatelessWidget {
+  const _MemoryDetailDialog({required this.memory});
+
+  final MemoryInfo memory;
+
+  String get _dateLabel {
+    final date = memory.memoryDate ?? memory.createdAt;
+    return '${date.day.toString().padLeft(2, '0')}/'
+        '${date.month.toString().padLeft(2, '0')}/${date.year}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final media = memory.media;
+    final height = MediaQuery.sizeOf(context).height * 0.8;
+
+    return Dialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 32),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 640),
+        child: SizedBox(
+          height: height,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 12, 6, 8),
+                child: Row(
+                  children: [
+                    StatusPill(
+                      label: _dateLabel,
+                      icon: Icons.event_outlined,
+                      tone: PillTone.accent,
+                    ),
+                    const Spacer(),
+                    IconButton(
+                      tooltip: 'Fermer',
+                      icon: const Icon(Icons.close_rounded),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                  ],
+                ),
+              ),
+              Divider(height: 1, color: colors.outlineVariant),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        memory.title,
+                        style: Theme.of(context).textTheme.headlineSmall,
+                      ),
+                      if (memory.story != null) ...[
+                        const SizedBox(height: 12),
+                        Text(
+                          memory.story!,
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                color: colors.onSurfaceVariant,
+                                height: 1.65,
+                              ),
+                        ),
+                      ],
+                      if (media != null) ...[
+                        const SizedBox(height: 16),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(14),
+                          child: media.isImage && media.signedUrl.isNotEmpty
+                              ? Image.network(
+                                  media.signedUrl,
+                                  width: double.infinity,
+                                  fit: BoxFit.contain,
+                                  errorBuilder: (_, _, _) =>
+                                      const SizedBox.shrink(),
+                                )
+                              : Container(
+                                  height: 140,
+                                  color: colors.surfaceContainerHigh,
+                                  child: const Center(
+                                    child: Icon(
+                                      Icons.videocam_outlined,
+                                      size: 44,
+                                    ),
+                                  ),
+                                ),
+                        ),
+                      ],
+                      if (media?.ownerName != null) ...[
+                        const SizedBox(height: 12),
+                        Text(
+                          'Ajouté par ${media!.ownerName}',
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: colors.outline),
+                        ),
+                      ],
+                    ],
                   ),
-                ],
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(memory.title, style: Theme.of(context).textTheme.titleLarge),
-          if (memory.story != null) ...[
-            const SizedBox(height: 6),
-            Text(
-              memory.story!,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: colors.onSurfaceVariant,
-                height: 1.55,
-              ),
-            ),
-          ],
-          if (memory.media != null) ...[
-            const SizedBox(height: 12),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(14),
-              child: memory.media!.isImage
-                  ? Image.network(
-                      memory.media!.signedUrl,
-                      height: 190,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                    )
-                  : Container(
-                      height: 120,
-                      color: colors.surfaceContainerHigh,
-                      child: const Center(
-                        child: Icon(Icons.videocam_outlined, size: 42),
-                      ),
-                    ),
-            ),
-          ],
-          if (memory.media?.ownerName != null) ...[
-            const SizedBox(height: 8),
-            Text(
-              'Ajouté par ${memory.media!.ownerName}',
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: colors.outline,
-              ),
-            ),
-          ],
-        ],
+        ),
       ),
     );
   }
