@@ -33,3 +33,7 @@ la communication (messagerie, médias, messages vocaux, notifications) et les
 
 Les décisions structurantes sont enregistrées dans `Docs/MD/DECISIONS.md.md` — toute
 proposition n'est pas une décision tant qu'elle n'y est pas validée.
+
+En développement local, l'accueil propose **« Créer la démo »** et **« Purger »** :
+5 familles de test avec invités, messages, photos, vidéos, documents et notifications.
+Ces outils ne sont jamais exposés en production (garde-fou localhost dans `supabase/seed.sql`).

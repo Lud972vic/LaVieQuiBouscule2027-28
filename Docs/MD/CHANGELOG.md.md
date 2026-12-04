@@ -1,5 +1,21 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.31 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `supabase/seed.sql`, `app/assets/demo/`, `app/lib/features/demo/`, `app/lib/features/messaging/`, `app/lib/features/documents/`, `app/lib/features/home/home_screen.dart`, `app/pubspec.yaml`
+**Modification :** mode démonstration local (5 familles, invités, contenus, notifications) avec purge, correction de l'aperçu des documents du chat et fluidification de l'entrée dans une discussion.
+**Contenu :**
+- **Mode démo** : boutons « Créer la démo » et « Purger » dans l'accueil (section « Outils de test », visible uniquement en local). La démo génère 5 familles complètes (rôles owner/admin/member/guest), 11 profils de démonstration, 46 messages (texte, photos, vidéos, documents partagés), 10 documents, des réactions, 2 invitations en attente, 2 discussions privées et 8 notifications.
+- Les médias fournis ont été allégés et intégrés dans `app/assets/demo/` (10 photos redimensionnées, 2 vidéos, 10 textes). Ils sont envoyés dans le bucket privé `media` au moment de la démo.
+- Les fonctions `demo_seed` / `demo_purge` vivent dans `supabase/seed.sql` (local uniquement, jamais une migration de production) et refusent de s'exécuter si l'hôte n'est pas localhost. « Purger » supprime les familles de démo, les médias Storage, les conversations privées et les notifications associées, sans toucher aux cercles personnels.
+- **Correctif** : la carte d'un document partagé dans le chat ouvre désormais un **aperçu en modale** (chargement + erreur explicites) au lieu de quitter la discussion.
+- **Performance** : les URL signées des médias sont demandées en une seule requête (au lieu d'une par média), les réponses citées et réactions sont chargées en parallèle, les animations d'entrée par message sont retirées et chaque bulle est isolée dans un `RepaintBoundary` — l'entrée dans une discussion est nettement plus fluide.
+- Vérifications : `flutter analyze` sans erreur, `flutter test` 13/13, build web, démo créée et purgée en conditions réelles dans le navigateur (familles, médias, documents, réactions, notifications), flux SQL validé.
+**Statut :** fonctionnalités livrées et vérifiées en local.
+**Prochaine étape :** test utilisateur du mode démo, puis Phase 4 (souvenirs/albums).
+
+---
+
 ## Version 0.30 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `supabase/migrations/20261209000000_circle_moderation.sql`, `app/lib/features/family/`, `app/lib/features/messaging/`, `app/lib/features/documents/`, `app/test/documents_test.dart`

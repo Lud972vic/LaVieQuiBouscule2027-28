@@ -46,6 +46,7 @@ import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../../ui/lively_icon.dart';
 import '../documents/document_composer_dialog.dart';
+import '../documents/document_preview_dialog.dart';
 import 'messaging_repository.dart';
 
 final chatMessagesProvider = FutureProvider.autoDispose
@@ -1814,14 +1815,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                       children: [
                                         if (firstOfDay)
                                           _DateDivider(date: message.createdAt),
-                                        FadeSlideIn(
+                                        // Pas d'animation d'entrée par
+                                        // message : à l'ouverture d'un fil,
+                                        // 40 animations simultanées
+                                        // provoquaient des saccades.
+                                        // `RepaintBoundary` isole chaque
+                                        // bulle pour un défilement fluide.
+                                        RepaintBoundary(
                                           key: ValueKey(
                                             'message-${message.id}',
                                           ),
-                                          duration: const Duration(
-                                            milliseconds: 340,
-                                          ),
-                                          offset: const Offset(0, 0.02),
                                           child: _Bubble(
                                             message: message,
                                             firstInGroup: firstInGroup,
@@ -2902,13 +2905,7 @@ class _Bubble extends StatelessWidget {
                 onDownload: () => onMediaDownload(message.media!),
               ),
             if (message.document != null)
-              _DocumentMessageCard(
-                document: message.document!,
-                onOpen: () => context.push(
-                  '/circles/${message.document!.circleId}/documents/'
-                  '${message.document!.id}',
-                ),
-              ),
+              _DocumentMessageCard(document: message.document!),
             if (message.body != null && message.body!.isNotEmpty)
               Padding(
                 padding: EdgeInsets.only(
@@ -3567,22 +3564,22 @@ class _MediaContent extends StatelessWidget {
 ///
 /// Le titre est celui du document au moment du chargement : la carte
 /// référence la ligne `documents`, donc un renommage ou une modification du
-/// contenu se reflète au prochain rafraîchissement. Taper ouvre l'éditeur.
-class _DocumentMessageCard extends StatelessWidget {
-  const _DocumentMessageCard({required this.document, required this.onOpen});
+/// contenu se reflète au prochain rafraîchissement. Taper ouvre l'aperçu
+/// en modale, sans quitter la discussion.
+class _DocumentMessageCard extends ConsumerWidget {
+  const _DocumentMessageCard({required this.document});
 
   final MessageDocument document;
-  final VoidCallback onOpen;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
     return Material(
       color: colors.surfaceContainerLow,
       borderRadius: BorderRadius.circular(12),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: onOpen,
+        onTap: () => showDocumentPreviewById(context, document.id),
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
@@ -3616,7 +3613,7 @@ class _DocumentMessageCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Document du cercle · toucher pour ouvrir',
+                      'Document du cercle · toucher pour prévisualiser',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(

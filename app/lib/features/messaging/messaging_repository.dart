@@ -22,6 +22,7 @@ library;
 
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -328,78 +329,119 @@ class MessagingRepository {
 
   /// Transforme des lignes brutes en messages affichables :
   /// réponses citées, réactions agrégées et URL signées des médias.
+  ///
+  /// ⚠️ Performance : les trois requêtes (réponses, réactions, URL signées)
+  /// partent EN PARALLÈLE. Avant, chaque média attendait son URL signée
+  /// l'une après l'autre, ce qui provoquait une entrée dans le chat lente
+  /// et saccadée dès qu'une conversation contenait plusieurs médias.
   Future<List<ChatMessage>> _mapRows(
     List<Map<String, dynamic>> rows,
   ) async {
-    // Réponses citées : on récupère leur corps/auteur en une requête.
     final replyIds = rows
         .map((r) => r['reply_to_id'] as String?)
         .whereType<String>()
         .toSet()
         .toList();
-    final replies = <String, Map<String, dynamic>>{};
-    if (replyIds.isNotEmpty) {
-      final replyRows = await _client
-          .from('messages')
-          .select(
-            'id, body, kind, profiles!messages_author_id_fkey(display_name)',
-          )
-          .inFilter('id', replyIds);
-      for (final r in replyRows) {
-        replies[r['id'] as String] = r;
-      }
-    }
+    final messageIds = rows.map((r) => r['id'] as String).toList();
+    final mediaPaths = rows
+        .map((r) => r['media'] as Map<String, dynamic>?)
+        .whereType<Map<String, dynamic>>()
+        .map((m) => m['storage_path'] as String)
+        .toSet()
+        .toList();
+
+    // Réponses citées : une requête.
+    final repliesFuture = replyIds.isEmpty
+        ? Future.value(<Map<String, dynamic>>[])
+        : _client
+              .from('messages')
+              .select(
+                'id, body, kind, '
+                'profiles!messages_author_id_fkey(display_name)',
+              )
+              .inFilter('id', replyIds)
+              .then((value) => (value as List).cast<Map<String, dynamic>>());
 
     // Réactions : une requête pour tous les messages du fil.
-    final messageIds = rows.map((r) => r['id'] as String).toList();
-    final reactionsByMessage = <String, List<MessageReaction>>{};
-    if (messageIds.isNotEmpty) {
-      final reactionRows = await _client
-          .from('message_reactions')
-          .select('message_id, emoji, user_id')
-          .inFilter('message_id', messageIds);
-      final grouped = <String, Map<String, Map<String, dynamic>>>{};
-      for (final r in reactionRows) {
-        final mid = r['message_id'] as String;
-        final emoji = r['emoji'] as String;
-        grouped
-            .putIfAbsent(mid, () => {})
-            .putIfAbsent(emoji, () => {'count': 0, 'mine': false});
-        final g = grouped[mid]![emoji]!;
-        g['count'] = (g['count'] as int) + 1;
-        if (r['user_id'] == _uid) g['mine'] = true;
-      }
-      grouped.forEach((mid, emojis) {
-        reactionsByMessage[mid] = emojis.entries
-            .map(
-              (e) => MessageReaction(
-                emoji: e.key,
-                count: e.value['count'] as int,
-                mine: e.value['mine'] as bool,
-              ),
-            )
-            .toList();
-      });
+    final reactionsFuture = messageIds.isEmpty
+        ? Future.value(<Map<String, dynamic>>[])
+        : _client
+              .from('message_reactions')
+              .select('message_id, emoji, user_id')
+              .inFilter('message_id', messageIds)
+              .then((value) => (value as List).cast<Map<String, dynamic>>());
+
+    // Médias : UNE requête d'URL signées pour toute la page.
+    final signedUrlsFuture = mediaPaths.isEmpty
+        ? Future.value(<String, String>{})
+        : _client.storage
+              .from('media')
+              .createSignedUrlsResult(mediaPaths, 3600)
+              .then((results) {
+                final signed = <String, String>{};
+                for (final result in results) {
+                  if (result is SignedUrlSuccess) {
+                    signed[result.path] = result.signedUrl;
+                  }
+                }
+                return signed;
+              })
+              .catchError((Object error) {
+                debugPrint('Signed URLs batch failed: $error');
+                return <String, String>{};
+              });
+
+    final replyRows = await repliesFuture;
+    final reactionRows = await reactionsFuture;
+    final signedByPath = await signedUrlsFuture;
+
+    final replies = <String, Map<String, dynamic>>{};
+    for (final r in replyRows) {
+      replies[r['id'] as String] = r;
     }
 
-    final messages = <ChatMessage>[];
-    for (final row in rows) {
-      messages.add(
-        await _mapMessage(
-          row,
-          replies,
-          reactionsByMessage[row['id'] as String] ?? const [],
-        ),
-      );
+    final grouped = <String, Map<String, Map<String, dynamic>>>{};
+    for (final r in reactionRows) {
+      final mid = r['message_id'] as String;
+      final emoji = r['emoji'] as String;
+      grouped
+          .putIfAbsent(mid, () => {})
+          .putIfAbsent(emoji, () => {'count': 0, 'mine': false});
+      final g = grouped[mid]![emoji]!;
+      g['count'] = (g['count'] as int) + 1;
+      if (r['user_id'] == _uid) g['mine'] = true;
     }
-    return messages;
+    final reactionsByMessage = <String, List<MessageReaction>>{};
+    grouped.forEach((mid, emojis) {
+      reactionsByMessage[mid] = emojis.entries
+          .map(
+            (e) => MessageReaction(
+              emoji: e.key,
+              count: e.value['count'] as int,
+              mine: e.value['mine'] as bool,
+            ),
+          )
+          .toList();
+    });
+
+    return rows
+        .map(
+          (row) => _mapMessage(
+            row,
+            replies,
+            reactionsByMessage[row['id'] as String] ?? const [],
+            signedByPath,
+          ),
+        )
+        .toList();
   }
 
-  Future<ChatMessage> _mapMessage(
+  ChatMessage _mapMessage(
     Map<String, dynamic> row,
     Map<String, Map<String, dynamic>> replies,
     List<MessageReaction> reactions,
-  ) async {
+    Map<String, String> signedByPath,
+  ) {
     final authorId = row['author_id'] as String;
     final profile = row['profiles'] as Map<String, dynamic>?;
     final mediaRow = row['media'] as Map<String, dynamic>?;
@@ -407,17 +449,16 @@ class MessagingRepository {
 
     MessageMedia? media;
     if (mediaRow != null) {
-      // URL signée de courte durée pour lire le fichier privé.
-      final signed = await _client.storage
-          .from('media')
-          .createSignedUrl(mediaRow['storage_path'] as String, 3600);
+      final path = mediaRow['storage_path'] as String;
+      // URL signée de courte durée pour lire le fichier privé. Si la
+      // signature a échoué, la tuile média affichera un repli téléchargeable.
       media = MessageMedia(
         id: mediaRow['id'] as String,
         kind: mediaRow['kind'] as String,
         mimeType: mediaRow['mime_type'] as String,
         fileName: mediaRow['file_name'] as String? ?? 'fichier',
-        signedUrl: signed,
-        storagePath: mediaRow['storage_path'] as String,
+        signedUrl: signedByPath[path] ?? '',
+        storagePath: path,
       );
     }
 

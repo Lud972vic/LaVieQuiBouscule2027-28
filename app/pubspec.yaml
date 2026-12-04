@@ -82,6 +82,8 @@ flutter:
 
   assets:
     - assets/illustrations/
+    # Jeu de données de démonstration (photos, vidéos, textes).
+    - assets/demo/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

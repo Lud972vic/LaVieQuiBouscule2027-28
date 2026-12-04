@@ -7,6 +7,7 @@ import '../../core/providers.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
+import '../demo/demo_tools_card.dart';
 import '../family/family_repository.dart';
 import '../family/invitations_screen.dart';
 import '../notifications/notifications_screen.dart';
@@ -202,7 +203,12 @@ class HomeScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 22),
                 FadeSlideIn(
-                  delay: const Duration(milliseconds: 440),
+                  delay: const Duration(milliseconds: 460),
+                  child: const DemoToolsCard(),
+                ),
+                const SizedBox(height: 18),
+                FadeSlideIn(
+                  delay: const Duration(milliseconds: 480),
                   child: const _PrivacyNote(),
                 ),
               ],

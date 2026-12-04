@@ -1,6 +1,6 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.26
+**Version :** 0.27
 **Date :** 4 décembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
@@ -61,6 +61,7 @@
 | D-42 | Modération des cercles : quitter un cercle (hors propriétaire) et retirer un membre (owner/admin) | Validée |
 | D-43 | Une seule réaction par utilisateur et par message ; une nouvelle réaction remplace la précédente | Validée |
 | D-44 | Création d'un document depuis le chat et aperçu en modale depuis la liste des cercles | Validée |
+| D-45 | Mode démonstration local (5 familles, invités, médias, notifications) et purge, réservé à localhost | Validée |
 
 ---
 
@@ -1007,6 +1008,20 @@ Les dépenses de conservation des messages différés (stockage, procédures de 
 **Justification :** réduit la friction (écrire sans quitter la conversation) et rend les écrits du cercle visibles dès la liste.
 
 **Alternatives étudiées :** rediriger vers l'écran Documents puis revenir ; afficher le contenu complet dans la carte du cercle.
+
+**Statut :** validée.
+
+---
+
+## D-45 — Mode démonstration local
+
+**Contexte :** tester l'application avec des données réalistes (plusieurs familles, invités, messages, médias, documents, notifications) demandait de créer manuellement des comptes et des contenus.
+
+**Décision :** deux boutons locaux, **« Créer la démo »** et **« Purger »**, accessibles depuis l'accueil lorsque l'application pointe vers Supabase local. La démo crée 5 familles complètes (rôles owner/admin/member/guest), 11 profils de démonstration, des messages texte/média/document, des réactions, 2 invitations en attente, des discussions privées et 8 notifications. Les médias fournis par le propriétaire sont allégés et intégrés à l'application. Les fonctions `demo_seed` / `demo_purge` sont définies dans `supabase/seed.sql` (chargé uniquement par `supabase db reset`, jamais en production) et **refusent toute exécution hors localhost**. « Purger » ne supprime que les cercles créés par le profil « Démo Bot », les médias du dossier `{uid}/demo/`, les conversations privées avec les profils de démonstration et les notifications associées : les données personnelles de l'utilisateur restent intactes.
+
+**Justification :** permettre une évaluation rapide de l'expérience complète sans polluer les données réelles ni exposer un outil dangereux en production.
+
+**Alternatives étudiées :** script SQL manuel ; jeu de données de test statique ; Edge Function avec clé `service_role` (écartée : complexité et risque de fuite de clé).
 
 **Statut :** validée.
 

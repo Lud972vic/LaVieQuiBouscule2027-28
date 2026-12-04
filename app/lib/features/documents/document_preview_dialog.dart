@@ -1,28 +1,102 @@
 /// Aperçu en lecture seule d'un document familial, dans une modale.
 ///
-/// Utilisé depuis la liste des cercles (D-44) : chaque cercle affiche ses
-/// documents récents et un appui ouvre cet aperçu sans quitter la page.
+/// Utilisé depuis la liste des cercles et depuis les cartes du chat (D-44).
 /// Le bouton « Ouvrir dans l'éditeur » bascule vers l'écran complet.
 library;
 
 import 'package:flutter_quill/flutter_quill.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'documents_repository.dart';
 
-/// Ouvre la modale d'aperçu d'un [document].
+/// Ouvre la modale d'aperçu d'un [document] déjà chargé.
 Future<void> showDocumentPreview(
   BuildContext context,
   FamilyDocument document,
 ) {
+  return _showPreviewDialog(context, _DocumentPreview(document: document));
+}
+
+/// Ouvre l'aperçu d'un document à partir de son identifiant.
+///
+/// Utilisé par les cartes du chat : le message ne porte que l'id, le titre
+/// et le cercle. On charge le contenu à la demande, avec un état de
+/// chargement et une erreur lisible dans la modale.
+Future<void> showDocumentPreviewById(
+  BuildContext context,
+  String documentId,
+) {
+  return _showPreviewDialog(
+    context,
+    Consumer(
+      builder: (context, ref, _) {
+        final document = ref.watch(familyDocumentProvider(documentId));
+        return document.when(
+          loading: () => const SizedBox(
+            height: 280,
+            child: Center(child: CircularProgressIndicator()),
+          ),
+          error: (_, _) => const _PreviewError(
+            message: 'Impossible de charger ce document.',
+          ),
+          data: (value) => _DocumentPreview(document: value),
+        );
+      },
+    ),
+  );
+}
+
+Future<void> _showPreviewDialog(BuildContext context, Widget child) {
   return showDialog<void>(
     context: context,
     builder: (_) => Dialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 32),
-      child: _DocumentPreview(document: document),
+      child: child,
     ),
   );
+}
+
+/// Message d'erreur compact affiché dans la modale.
+class _PreviewError extends StatelessWidget {
+  const _PreviewError({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 420),
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.description_outlined,
+              size: 44,
+              color: colors.error,
+            ),
+            const SizedBox(height: 12),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
+            ),
+            const SizedBox(height: 16),
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Fermer'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _DocumentPreview extends StatefulWidget {

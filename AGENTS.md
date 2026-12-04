@@ -45,12 +45,15 @@ LaVieQuiBouscule/
 │   │       ├── family/      cercles, membres, invitations, repository
 │   │       ├── messaging/   conversations, chat, repository
 │   │       ├── documents/   textes riches du cercle (Quill, D-40/D-41)
+│   │       ├── demo/        mode démonstration local (créer / purger)
 │   │       ├── notifications/      notifications (requêtes directes !)
 │   │       ├── profile/     profil + photo
 │   │       └── home/        tableau de bord (agrège les providers)
-│   └── test/                flutter test
+│   ├── test/                flutter test
+│   └── assets/demo/         photos, vidéos et textes du mode démo
 ├── supabase/
 │   ├── config.jsonc         Config locale Supabase
+│   ├── seed.sql             Outils de démo (local uniquement)
 │   └── migrations/          Schéma SQL : tables, RLS, triggers, RPC, storage
 ├── landing/                Vitrine Astro (GitHub Pages)
 └── Docs/                   Documentation officielle du projet
@@ -68,7 +71,7 @@ flutter test           # tests (SVG, boutons, icônes, traductions Quill)
 # Depuis la racine — backend local Supabase
 supabase start         # démarre Postgres/Auth/Storage en local
 supabase migration up  # applique les migrations en attente SANS effacer les données
-supabase db reset      # ⚠️ EFFACE TOUTES les données locales
+supabase db reset      # ⚠️ EFFACE TOUTES les données locales ET charge seed.sql (démo)
 supabase migration new <nom>   # nouvelle migration SQL
 ```
 
@@ -120,6 +123,8 @@ Règles à respecter :
 | Partage document → chat | migration `20261208000000_document_chat.sql` | Le message ne stocke qu'un `document_id` ; le trigger refuse un partage hors du cercle ou en privé — ne pas le contourner |
 | Une réaction par utilisateur | migrations `20261209000000_circle_moderation.sql` et `20261210000000_reaction_rpc.sql` | Clé primaire `(message_id, user_id)` ; `toggleReaction` appelle la RPC `set_message_reaction` (remplacement atomique) |
 | Modération des cercles | RPC `leave_circle`, `remove_circle_member` | Règles en base (owner/admin, pas le propriétaire, pas un admin par un admin) ; le retrait coupe aussi l'accès au salon via trigger |
+| Mode démo | `supabase/seed.sql`, `features/demo/` | **Local uniquement** : fonctions `demo_seed`/`demo_purge` avec garde-fou localhost ; ne jamais les déplacer dans `migrations/` |
+| Médias de démo | `assets/demo/`, dossier Storage `{uid}/demo/` | « Purger » supprime les lignes ET les fichiers ; ne pas changer le préfixe sans mettre à jour la purge |
 
 ## Commentaire du code
 
