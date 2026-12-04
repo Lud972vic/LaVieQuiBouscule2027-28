@@ -101,7 +101,14 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
   void _openMemory(MemoryInfo memory) {
     showDialog<void>(
       context: context,
-      builder: (_) => _MemoryDetailDialog(memory: memory),
+      builder: (dialogContext) => _MemoryDetailDialog(
+        memory: memory,
+        onFavorite: () => _toggleFavorite(memory),
+        onComments: () {
+          Navigator.pop(dialogContext);
+          _openComments(memory);
+        },
+      ),
     );
   }
 
@@ -569,6 +576,7 @@ class _TimelineCard extends StatelessWidget {
                       ? Icons.favorite_rounded
                       : Icons.favorite_border_rounded,
                   label: memory.favoriteCount,
+                  text: 'J’aime',
                   active: memory.isFavorite,
                   activeColor: colors.error,
                   tooltip: memory.isFavorite
@@ -580,6 +588,7 @@ class _TimelineCard extends StatelessWidget {
                 _SocialButton(
                   icon: Icons.chat_bubble_outline_rounded,
                   label: memory.commentCount,
+                  text: 'Commenter',
                   tooltip: 'Commentaires',
                   onTap: onComments,
                 ),
@@ -597,6 +606,7 @@ class _SocialButton extends StatelessWidget {
   const _SocialButton({
     required this.icon,
     required this.label,
+    required this.text,
     required this.onTap,
     required this.tooltip,
     this.active = false,
@@ -605,6 +615,7 @@ class _SocialButton extends StatelessWidget {
 
   final IconData icon;
   final int label;
+  final String text;
   final VoidCallback onTap;
   final String tooltip;
   final bool active;
@@ -620,7 +631,7 @@ class _SocialButton extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(999),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           decoration: BoxDecoration(
             color: active
                 ? tone.withValues(alpha: 0.12)
@@ -630,18 +641,16 @@ class _SocialButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 17, color: tone),
-              if (label > 0) ...[
-                const SizedBox(width: 4),
-                Text(
-                  '$label',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: tone,
-                  ),
+              Icon(icon, size: 16, color: tone),
+              const SizedBox(width: 5),
+              Text(
+                label > 0 ? '$text · $label' : text,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: tone,
                 ),
-              ],
+              ),
             ],
           ),
         ),
@@ -652,9 +661,15 @@ class _SocialButton extends StatelessWidget {
 
 /// Lecture complète d'un souvenir dans une modale.
 class _MemoryDetailDialog extends StatelessWidget {
-  const _MemoryDetailDialog({required this.memory});
+  const _MemoryDetailDialog({
+    required this.memory,
+    required this.onFavorite,
+    required this.onComments,
+  });
 
   final MemoryInfo memory;
+  final VoidCallback onFavorite;
+  final VoidCallback onComments;
 
   String get _dateLabel {
     final date = memory.memoryDate ?? memory.createdAt;
@@ -751,6 +766,41 @@ class _MemoryDetailDialog extends StatelessWidget {
                       ],
                     ],
                   ),
+                ),
+              ),
+              Divider(height: 1, color: colors.outlineVariant),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 6, 12, 8),
+                child: Row(
+                  children: [
+                    TextButton.icon(
+                      onPressed: onFavorite,
+                      icon: Icon(
+                        memory.isFavorite
+                            ? Icons.favorite_rounded
+                            : Icons.favorite_border_rounded,
+                        size: 18,
+                      ),
+                      label: Text(
+                        memory.isFavorite
+                            ? 'Retirer des favoris'
+                            : 'J’aime',
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    TextButton.icon(
+                      onPressed: onComments,
+                      icon: const Icon(
+                        Icons.chat_bubble_outline_rounded,
+                        size: 18,
+                      ),
+                      label: Text(
+                        memory.commentCount > 0
+                            ? 'Commenter · ${memory.commentCount}'
+                            : 'Commenter',
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],

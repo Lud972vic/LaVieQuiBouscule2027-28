@@ -7,7 +7,8 @@
 **Contenu :**
 - D-47 : chaque membre peut marquer un souvenir comme **favori** (un seul par personne) et le **commenter**.
 - Migration : `memory_favorites` (clé primaire souvenir + utilisateur) et `memory_comments`, RLS cercle, suppression d'un commentaire par son auteur.
-- Timeline : compteurs favoris/commentaires sur chaque carte, bouton cœur, bouton commentaires.
+- Timeline : compteurs favoris/commentaires sur chaque carte, bouton cœur et bouton commentaires, avec libellés visibles **« J’aime »** et **« Commenter »**.
+- Les actions favori/commentaire sont aussi disponibles dans la modale de lecture d’un souvenir.
 - Feuille de commentaires : liste des messages, auteur, date, suppression de ses propres commentaires, champ d'envoi.
 - Mode démo : chaque souvenir reçoit un favori et un commentaire.
 - Vérifications : `flutter analyze` OK, `flutter test` 13/13, seed/purge validés.
