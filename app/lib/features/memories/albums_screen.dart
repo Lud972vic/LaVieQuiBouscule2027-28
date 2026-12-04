@@ -145,8 +145,9 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
         icon: const Icon(Icons.archive_outlined, size: 34),
         title: const Text('Exporter les souvenirs ?'),
         content: const Text(
-          'Tous les albums, photos, vidéos, souvenirs et documents du cercle '
-          'seront réunis dans une archive ZIP. Cela peut prendre du temps.',
+          'Tous les albums, photos, vidéos, souvenirs, documents et la '
+          'discussion du cercle seront réunis dans une archive ZIP '
+          '(transcript HTML pour le chat). Cela peut prendre du temps.',
         ),
         actions: [
           TextButton(
@@ -189,7 +190,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
           content: Text(
             'Export terminé : ${result.files} fichiers, '
             '${result.albums} albums, ${result.memories} souvenirs, '
-            '${result.documents} documents.',
+            '${result.documents} documents, ${result.messages} messages.',
           ),
         ),
       );

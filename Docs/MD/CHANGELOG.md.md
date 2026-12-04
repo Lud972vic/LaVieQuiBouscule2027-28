@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.40 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `AGENTS.md`, `app/lib/features/memories/circle_export_service.dart`, `app/lib/features/memories/albums_screen.dart`, `app/lib/features/messaging/messaging_repository.dart`
+**Modification :** la discussion du cercle est incluse dans l'export, en HTML.
+**Contenu :**
+- Transcript **`chat/chat.html`** : messages groupés par date, auteur, heure, texte, médias et réactions, avec une mise en page lisible aux couleurs de la marque.
+- Médias du chat copiés dans `chat/media/` et référencés dans le HTML ; les documents partagés renvoient vers `documents/`.
+- `MessagingRepository.fetchAllMessages` remonte tout l'historique par pages de 100.
+- Le manifeste `souvenirs.json` inclut désormais le nombre de messages et le fichier du chat ; le message de bilan affiche les messages.
+- Vérifications : `flutter analyze` OK, `flutter test` 13/13, build web.
+**Statut :** livré.
+**Prochaine étape :** Phase 5 (IA) ou Phase 7 (transmission).
+
+---
+
 ## Version 0.39 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `app/lib/features/memories/albums_screen.dart`

@@ -189,6 +189,25 @@ class MessagingRepository {
     }).toList();
   }
 
+  /// Tous les messages d'une conversation (pour l'export du cercle).
+  /// Remonte l'historique page par page, du plus ancien au plus récent.
+  Future<List<ChatMessage>> fetchAllMessages(String conversationId) async {
+    final all = <ChatMessage>[];
+    DateTime? before;
+    while (true) {
+      final page = await fetchMessages(
+        conversationId,
+        limit: 100,
+        before: before,
+      );
+      if (page.messages.isEmpty) break;
+      all.insertAll(0, page.messages);
+      if (!page.hasMore) break;
+      before = page.messages.first.createdAt;
+    }
+    return all;
+  }
+
   /// Salon de discussion d'un cercle (créé à la demande).
   Future<String> circleConversationId(String circleId) {
     return _client
