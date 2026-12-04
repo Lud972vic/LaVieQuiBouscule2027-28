@@ -4,6 +4,7 @@
 /// l'aperçu ; si la clé n'est pas disponible, il reste illisible.
 library;
 
+import 'package:file_saver/file_saver.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -47,6 +48,9 @@ class LegacyMessagesScreen extends ConsumerWidget {
     if (envelope != null) {
       text = await ref.read(legacyCryptoProvider).decrypt(envelope);
     }
+    final attachments = await ref
+        .read(legacyMessagesRepositoryProvider)
+        .fetchAttachments(message.id);
     if (!context.mounted) return;
     await showDialog<void>(
       context: context,
@@ -79,6 +83,34 @@ class LegacyMessagesScreen extends ConsumerWidget {
                     height: 1.55,
                   ),
                 ),
+                if (attachments.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    'Pièces jointes',
+                    style: Theme.of(dialogContext).textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 4),
+                  for (final attachment in attachments)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: Icon(_attachmentIcon(attachment.kind)),
+                      title: Text(
+                        attachment.fileName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      subtitle: Text(attachment.kind),
+                      trailing: IconButton(
+                        tooltip: 'Déchiffrer et télécharger',
+                        onPressed: () => _downloadAttachment(
+                          dialogContext,
+                          ref,
+                          attachment,
+                        ),
+                        icon: const Icon(Icons.download_rounded),
+                      ),
+                    ),
+                ],
               ],
             ),
           ),
@@ -91,6 +123,59 @@ class LegacyMessagesScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  IconData _attachmentIcon(String kind) => switch (kind) {
+        'image' => Icons.image_outlined,
+        'video' => Icons.videocam_outlined,
+        'audio' => Icons.audio_file_outlined,
+        'document' => Icons.description_outlined,
+        _ => Icons.insert_drive_file_outlined,
+      };
+
+  Future<void> _downloadAttachment(
+    BuildContext context,
+    WidgetRef ref,
+    LegacyAttachment attachment,
+  ) async {
+    final repo = ref.read(legacyMessagesRepositoryProvider);
+    final cipher = await repo.downloadAttachment(attachment);
+    if (cipher == null) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Fichier introuvable.')),
+        );
+      }
+      return;
+    }
+    final clear = await ref
+        .read(legacyCryptoProvider)
+        .decryptFile(attachment.envelope, cipher);
+    if (clear == null) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Déchiffrement impossible.')),
+        );
+      }
+      return;
+    }
+    final ext = attachment.fileName.contains('.')
+        ? attachment.fileName.split('.').last
+        : 'bin';
+    await FileSaver.instance.saveFile(
+      name: attachment.fileName,
+      bytes: clear,
+      fileExtension: ext,
+      mimeType: MimeType.custom,
+      customMimeType: attachment.mimeType,
+    );
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('« ${attachment.fileName} » déchiffré et téléchargé.'),
+        ),
+      );
+    }
   }
 
   Future<void> _cancel(

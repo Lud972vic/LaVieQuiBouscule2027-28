@@ -7,6 +7,9 @@
 library;
 
 import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:http/http.dart' as http;
 
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -46,6 +49,76 @@ class LegacyCryptoService {
       'cipher': base64Encode(box.cipherText),
       'mac': base64Encode(box.mac.bytes),
     };
+  }
+
+
+
+  Future<({Map<String, dynamic> envelope, Uint8List cipherBytes})> encryptFile(
+    Uint8List bytes,
+  ) async {
+    final key = await (_keyFuture ??= _key());
+    final nonce = _xchacha.newNonce();
+    final box = await _xchacha.encrypt(bytes, secretKey: key, nonce: nonce);
+    return (
+      envelope: {
+        'v': 1,
+        'alg': 'XChaCha20-Poly1305',
+        'nonce': base64Encode(box.nonce),
+        'mac': base64Encode(box.mac.bytes),
+      },
+      cipherBytes: Uint8List.fromList(box.cipherText),
+    );
+  }
+
+  Future<Uint8List?> decryptFile(
+    Map<String, dynamic> envelope,
+    Uint8List cipherBytes,
+  ) async {
+    try {
+      final key = await (_keyFuture ??= _key());
+      final box = SecretBox(
+        cipherBytes,
+        nonce: base64Decode(envelope['nonce'] as String),
+        mac: Mac(base64Decode(envelope['mac'] as String)),
+      );
+      final clear = await _xchacha.decrypt(box, secretKey: key);
+      return Uint8List.fromList(clear);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<Map<String, dynamic>> encryptBytes(Uint8List bytes) async {
+    final key = await (_keyFuture ??= _key());
+    final nonce = _xchacha.newNonce();
+    final box = await _xchacha.encrypt(
+      bytes,
+      secretKey: key,
+      nonce: nonce,
+    );
+    return {
+      'v': 1,
+      'alg': 'XChaCha20-Poly1305',
+      'nonce': base64Encode(box.nonce),
+      'cipher': base64Encode(box.cipherText),
+      'mac': base64Encode(box.mac.bytes),
+    };
+  }
+
+  Future<Uint8List?> decryptBytes(Map<String, dynamic> envelope) async {
+    try {
+      final key = await (_keyFuture ??= _key());
+      final box = SecretBox(
+        base64Decode(envelope['cipher'] as String),
+        nonce: base64Decode(envelope['nonce'] as String),
+        mac: Mac(base64Decode(envelope['mac'] as String)),
+      );
+      final algorithm = envelope['alg'] == 'AES-GCM' ? _aesGcm : _xchacha;
+      final clear = await algorithm.decrypt(box, secretKey: key);
+      return Uint8List.fromList(clear);
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<String?> decrypt(Map<String, dynamic> envelope) async {
@@ -105,6 +178,29 @@ class LegacyMessageInfo {
   final DateTime createdAt;
   final Map<String, dynamic>? contentEnvelope;
   final List<String> recipients;
+}
+
+
+class LegacyAttachment {
+  const LegacyAttachment({
+    required this.id,
+    required this.messageId,
+    required this.fileName,
+    required this.mimeType,
+    required this.kind,
+    required this.sizeBytes,
+    required this.storagePath,
+    required this.envelope,
+  });
+
+  final String id;
+  final String messageId;
+  final String fileName;
+  final String mimeType;
+  final String kind;
+  final int sizeBytes;
+  final String storagePath;
+  final Map<String, dynamic> envelope;
 }
 
 class LegacyMessagesRepository {
@@ -178,6 +274,73 @@ class LegacyMessagesRepository {
     return options;
   }
 
+
+  Future<List<LegacyAttachment>> fetchAttachments(String messageId) async {
+    final rows = await _client
+        .from('legacy_message_attachments')
+        .select(
+          'id, message_id, file_name, mime_type, kind, size_bytes, '
+          'storage_path, envelope',
+        )
+        .eq('message_id', messageId)
+        .order('created_at');
+    return (rows as List).map((raw) {
+      final row = raw as Map<String, dynamic>;
+      return LegacyAttachment(
+        id: row['id'] as String,
+        messageId: row['message_id'] as String,
+        fileName: row['file_name'] as String,
+        mimeType: row['mime_type'] as String,
+        kind: row['kind'] as String,
+        sizeBytes: (row['size_bytes'] as num?)?.toInt() ?? 0,
+        storagePath: row['storage_path'] as String,
+        envelope: (row['envelope'] as Map).cast<String, dynamic>(),
+      );
+    }).toList();
+  }
+
+  Future<void> uploadEncryptedAttachment({
+    required String messageId,
+    required Uint8List encryptedBytes,
+    required String fileName,
+    required String mimeType,
+    required String kind,
+    required Map<String, dynamic> envelope,
+  }) async {
+    final safe = fileName.replaceAll(RegExp(r'[^\w.\-]+'), '_');
+    final path =
+        '$_uid/legacy/${DateTime.now().microsecondsSinceEpoch}-$safe.enc';
+    await _client.storage.from('legacy-media').uploadBinary(
+          path,
+          encryptedBytes,
+          fileOptions: const FileOptions(
+            contentType: 'application/octet-stream',
+          ),
+        );
+    await _client.from('legacy_message_attachments').insert({
+      'message_id': messageId,
+      'file_name': fileName,
+      'mime_type': mimeType,
+      'kind': kind,
+      'size_bytes': encryptedBytes.length,
+      'storage_path': path,
+      'envelope': envelope,
+    });
+  }
+
+  Future<Uint8List?> downloadAttachment(LegacyAttachment attachment) async {
+    try {
+      final signed = await _client.storage
+          .from('legacy-media')
+          .createSignedUrl(attachment.storagePath, 3600);
+      final response = await http.get(Uri.parse(signed));
+      if (response.statusCode != 200) return null;
+      return response.bodyBytes;
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<String> create({
     required String title,
     required Map<String, dynamic> contentEnvelope,
@@ -240,4 +403,11 @@ final legacyRecipientOptionsProvider =
     FutureProvider.autoDispose<List<LegacyRecipientOption>>(
       (ref) =>
           ref.watch(legacyMessagesRepositoryProvider).fetchRecipientOptions(),
+    );
+
+
+final legacyAttachmentsProvider = FutureProvider.autoDispose
+    .family<List<LegacyAttachment>, String>(
+      (ref, messageId) =>
+          ref.watch(legacyMessagesRepositoryProvider).fetchAttachments(messageId),
     );

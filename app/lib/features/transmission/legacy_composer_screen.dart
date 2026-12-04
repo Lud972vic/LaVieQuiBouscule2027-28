@@ -5,6 +5,9 @@
 /// restent lisibles pour organiser la transmission.
 library;
 
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -25,6 +28,7 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
   DateTime _date = DateTime.now().add(const Duration(days: 30));
   String _mode = 'scheduled';
   final _selected = <String>{};
+  final _attachments = <_PendingAttachment>[];
   bool _saving = false;
 
   @override
@@ -45,6 +49,51 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
     if (picked != null && mounted) setState(() => _date = picked);
   }
 
+  Future<void> _pickAttachment() async {
+    final files = await FilePicker.pickFiles(type: FileType.any);
+    final file = files.firstOrNull;
+    if (file == null || !mounted) return;
+    final bytes = await file.readAsBytes();
+    final ext = file.name.contains('.')
+        ? file.name.split('.').last.toLowerCase()
+        : '';
+    final kind = const ['jpg', 'jpeg', 'png', 'gif', 'webp', 'heic']
+            .contains(ext)
+        ? 'image'
+        : const ['mp4', 'mov', 'webm', 'm4v'].contains(ext)
+            ? 'video'
+            : const ['mp3', 'm4a', 'ogg', 'wav', 'aac'].contains(ext)
+                ? 'audio'
+                : const ['pdf', 'doc', 'docx', 'txt', 'md'].contains(ext)
+                    ? 'document'
+                    : 'file';
+    final mime = switch (ext) {
+      'jpg' || 'jpeg' => 'image/jpeg',
+      'png' => 'image/png',
+      'gif' => 'image/gif',
+      'webp' => 'image/webp',
+      'heic' => 'image/heic',
+      'mp4' => 'video/mp4',
+      'mov' => 'video/quicktime',
+      'webm' => 'video/webm',
+      'mp3' => 'audio/mpeg',
+      'm4a' => 'audio/mp4',
+      'ogg' => 'audio/ogg',
+      'wav' => 'audio/wav',
+      'pdf' => 'application/pdf',
+      'txt' || 'md' => 'text/plain',
+      _ => 'application/octet-stream',
+    };
+    setState(() => _attachments.add(
+          _PendingAttachment(
+            bytes: bytes,
+            name: file.name,
+            mime: mime,
+            kind: kind,
+          ),
+        ));
+  }
+
   Future<void> _save() async {
     final title = _titleController.text.trim();
     final text = _textController.text.trim();
@@ -63,13 +112,26 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
     setState(() => _saving = true);
     try {
       final envelope = await ref.read(legacyCryptoProvider).encrypt(text);
-      await ref.read(legacyMessagesRepositoryProvider).create(
-            title: title,
-            contentEnvelope: envelope,
-            deliveryMode: _mode,
-            deliveryDate: _date,
-            recipientIds: _selected.toList(),
-          );
+      final repo = ref.read(legacyMessagesRepositoryProvider);
+      final messageId = await repo.create(
+        title: title,
+        contentEnvelope: envelope,
+        deliveryMode: _mode,
+        deliveryDate: _date,
+        recipientIds: _selected.toList(),
+      );
+      final crypto = ref.read(legacyCryptoProvider);
+      for (final attachment in _attachments) {
+        final encrypted = await crypto.encryptFile(attachment.bytes);
+        await repo.uploadEncryptedAttachment(
+          messageId: messageId,
+          encryptedBytes: encrypted.cipherBytes,
+          fileName: attachment.name,
+          mimeType: attachment.mime,
+          kind: attachment.kind,
+          envelope: encrypted.envelope,
+        );
+      }
       if (!mounted) return;
       ref.invalidate(myLegacyMessagesProvider);
       Navigator.pop(context, true);
@@ -171,6 +233,31 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
                   hintText: 'Écrivez ce que vous voulez transmettre…',
                 ),
               ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: _pickAttachment,
+                icon: const Icon(Icons.attach_file_rounded, size: 18),
+                label: Text(
+                  _attachments.isEmpty
+                      ? 'Ajouter une pièce jointe'
+                      : 'Ajouter une pièce jointe (${_attachments.length})',
+                ),
+              ),
+              if (_attachments.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (var i = 0; i < _attachments.length; i++)
+                      InputChip(
+                        label: Text(_attachments[i].name),
+                        onDeleted: () =>
+                            setState(() => _attachments.removeAt(i)),
+                      ),
+                  ],
+                ),
+              ],
               const SizedBox(height: 16),
               SurfaceCard(
                 padding: const EdgeInsets.all(16),
@@ -271,4 +358,19 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
       ),
     );
   }
+}
+
+
+class _PendingAttachment {
+  const _PendingAttachment({
+    required this.bytes,
+    required this.name,
+    required this.mime,
+    required this.kind,
+  });
+
+  final Uint8List bytes;
+  final String name;
+  final String mime;
+  final String kind;
 }

@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.47 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `AGENTS.md`, `supabase/migrations/20261217000000_legacy_attachments.sql`, `app/lib/features/transmission/`
+**Modification :** pièces jointes chiffrées de « Mes mots pour demain ».
+**Contenu :**
+- Migration : table `legacy_message_attachments` + bucket privé `legacy-media`, RLS auteur.
+- Composeur : ajout d'un écrit, d'une image, d'une vidéo, d'un audio ou d'un document ; chaque fichier est chiffré en **XChaCha20-Poly1305** (nonce 24 octets) avant l'envoi.
+- Détail d'un message : liste des pièces jointes, déchiffrement local et téléchargement du fichier en clair.
+- Le texte et les pièces jointes utilisent le même service de clé Vault ; les anciens messages AES-GCM restent lisibles.
+- Vérifications : `flutter analyze` OK, `flutter test` 13/13, build web.
+**Statut :** pièces jointes livrées ; le moteur de libération reste à faire.
+**Prochaine étape :** moteur de libération (date fixe / au décès, grâce 14 j), avec e-mails locaux via **Mailpit** (`http://127.0.0.1:8025/`).
+
+---
+
 ## Version 0.46 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `app/lib/features/transmission/legacy_messages_repository.dart`
