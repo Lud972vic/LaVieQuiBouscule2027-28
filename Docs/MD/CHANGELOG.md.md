@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.39 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `app/lib/features/memories/albums_screen.dart`
+**Modification :** recherche et filtre favoris dans les albums.
+**Contenu :**
+- Champ de recherche dans l'écran Albums : filtre sur le titre et la description.
+- Filtre **« Favoris »** pour n'afficher que les albums aimés.
+- Compteur et état vide adaptés (« Aucun album trouvé » avec suggestion).
+- Vérifications : `flutter analyze` OK, `flutter test` 13/13, build web.
+**Statut :** livré.
+**Prochaine étape :** Phase 5 (IA) ou Phase 7 (transmission).
+
+---
+
 ## Version 0.38 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `AGENTS.md`, `app/lib/features/memories/circle_export_service.dart`, `app/lib/features/memories/albums_screen.dart`

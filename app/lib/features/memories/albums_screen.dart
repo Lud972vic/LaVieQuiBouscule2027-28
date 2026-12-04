@@ -16,10 +16,25 @@ import '../family/circle_detail_screen.dart' show circleNameProvider;
 import 'circle_export_service.dart';
 import 'memories_repository.dart';
 
-class AlbumsScreen extends ConsumerWidget {
+class AlbumsScreen extends ConsumerStatefulWidget {
   const AlbumsScreen({super.key, required this.circleId});
 
   final String circleId;
+
+  @override
+  ConsumerState<AlbumsScreen> createState() => _AlbumsScreenState();
+}
+
+class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
+  final _searchController = TextEditingController();
+  String _query = '';
+  bool _favoritesOnly = false;
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   Future<void> _createAlbum(BuildContext context, WidgetRef ref) async {
     final titleController = TextEditingController();
@@ -73,14 +88,14 @@ class AlbumsScreen extends ConsumerWidget {
 
     try {
       final albumId = await ref.read(memoriesRepositoryProvider).createAlbum(
-            circleId: circleId,
+            circleId: widget.circleId,
             title: created,
             description: description,
           );
       if (!context.mounted) return;
-      ref.invalidate(albumsProvider(circleId));
+      ref.invalidate(albumsProvider(widget.circleId));
       context.push(
-        '/circles/$circleId/albums/$albumId?title=${Uri.encodeComponent(created)}',
+        '/circles/${widget.circleId}/albums/$albumId?title=${Uri.encodeComponent(created)}',
       );
     } catch (_) {
       if (context.mounted) {
@@ -157,11 +172,11 @@ class AlbumsScreen extends ConsumerWidget {
 
     try {
       final circleName =
-          ref.read(circleNameProvider(circleId)).value ?? 'cercle';
+          ref.read(circleNameProvider(widget.circleId)).value ?? 'cercle';
       final result = await ref
           .read(circleExportServiceProvider)
           .export(
-            circleId: circleId,
+            circleId: widget.circleId,
             circleName: circleName,
             onProgress: (step) => progress.value = step,
           );
@@ -195,15 +210,15 @@ class AlbumsScreen extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final albums = ref.watch(albumsProvider(circleId));
-    final storage = ref.watch(circleStorageProvider(circleId));
+  Widget build(BuildContext context) {
+    final albums = ref.watch(albumsProvider(widget.circleId));
+    final storage = ref.watch(circleStorageProvider(widget.circleId));
 
     return Scaffold(
       appBar: AppBar(
         leading: Padding(
           padding: const EdgeInsets.only(left: 8),
-          child: SoftBackButton(fallbackLocation: '/circles/$circleId'),
+          child: SoftBackButton(fallbackLocation: '/circles/${widget.circleId}'),
         ),
         leadingWidth: 64,
         title: const Text('Souvenirs'),
@@ -225,8 +240,8 @@ class AlbumsScreen extends ConsumerWidget {
           top: false,
           child: RefreshIndicator(
             onRefresh: () async {
-              ref.invalidate(albumsProvider(circleId));
-              ref.invalidate(circleStorageProvider(circleId));
+              ref.invalidate(albumsProvider(widget.circleId));
+              ref.invalidate(circleStorageProvider(widget.circleId));
             },
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
@@ -245,6 +260,51 @@ class AlbumsScreen extends ConsumerWidget {
                           tone: PillTone.success,
                         )
                       : null,
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _searchController,
+                  onChanged: (value) => setState(() => _query = value),
+                  decoration: InputDecoration(
+                    hintText: 'Rechercher un album…',
+                    isDense: true,
+                    prefixIcon: const Icon(Icons.search_rounded),
+                    suffixIcon: _query.isEmpty
+                        ? null
+                        : IconButton(
+                            tooltip: 'Effacer la recherche',
+                            onPressed: () {
+                              _searchController.clear();
+                              setState(() => _query = '');
+                            },
+                            icon: const Icon(Icons.close_rounded),
+                          ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    ChoiceChip(
+                      label: const Text('Tous'),
+                      selected: !_favoritesOnly,
+                      onSelected: (_) =>
+                          setState(() => _favoritesOnly = false),
+                    ),
+                    const SizedBox(width: 6),
+                    ChoiceChip(
+                      avatar: Icon(
+                        Icons.favorite_rounded,
+                        size: 16,
+                        color: _favoritesOnly
+                            ? Theme.of(context).colorScheme.error
+                            : Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                      label: const Text('Favoris'),
+                      selected: _favoritesOnly,
+                      onSelected: (value) =>
+                          setState(() => _favoritesOnly = value),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 18),
                 _StorageCard(usage: storage.value),
@@ -295,7 +355,7 @@ class AlbumsScreen extends ConsumerWidget {
                         IconButton(
                           tooltip: 'Ouvrir Notre histoire',
                           onPressed: () =>
-                              context.push('/circles/$circleId/story'),
+                              context.push('/circles/${widget.circleId}/story'),
                           icon: const Icon(Icons.arrow_forward_rounded),
                         ),
                       ],
@@ -321,29 +381,44 @@ class AlbumsScreen extends ConsumerWidget {
                   ),
                   error: (_, _) => ErrorState(
                     message: 'Impossible de charger les albums.',
-                    onRetry: () => ref.invalidate(albumsProvider(circleId)),
+                    onRetry: () => ref.invalidate(albumsProvider(widget.circleId)),
                   ),
                   data: (list) {
-                    if (list.isEmpty) {
+                    final query = _query.trim().toLowerCase();
+                    final visible = list.where((album) {
+                      final textOk = query.isEmpty ||
+                          album.title.toLowerCase().contains(query) ||
+                          (album.description?.toLowerCase().contains(query) ??
+                              false);
+                      return textOk && (!_favoritesOnly || album.isFavorite);
+                    }).toList();
+                    if (visible.isEmpty) {
                       return EmptyState(
                         icon: Icons.photo_album_outlined,
-                        title: 'Aucun album pour l’instant',
-                        message:
-                            'Créez un album puis ajoutez les photos et vidéos '
-                            'de vos souvenirs.',
-                        actionLabel: 'Créer un album',
-                        onAction: () => _createAlbum(context, ref),
+                        title: list.isEmpty
+                            ? 'Aucun album pour l’instant'
+                            : 'Aucun album trouvé',
+                        message: list.isEmpty
+                            ? 'Créez un album puis ajoutez les photos et '
+                                'vidéos de vos souvenirs.'
+                            : 'Essayez un autre mot ou désactivez le filtre '
+                                '« Favoris ».',
+                        actionLabel:
+                            list.isEmpty ? 'Créer un album' : null,
+                        onAction: list.isEmpty
+                            ? () => _createAlbum(context, ref)
+                            : null,
                       );
                     }
                     return Column(
                       children: [
-                        for (var i = 0; i < list.length; i++) ...[
+                        for (var i = 0; i < visible.length; i++) ...[
                           FadeSlideIn(
                             delay: Duration(milliseconds: 40 * i),
                             child: PressableScale(
                               onTap: () => context.push(
-                                '/circles/$circleId/albums/${list[i].id}'
-                                '?title=${Uri.encodeComponent(list[i].title)}',
+                                '/circles/${widget.circleId}/albums/${visible[i].id}'
+                                '?title=${Uri.encodeComponent(visible[i].title)}',
                               ),
                               child: SurfaceCard(
                                 padding: const EdgeInsets.all(16),
@@ -378,7 +453,7 @@ class AlbumsScreen extends ConsumerWidget {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            list[i].title,
+                                            visible[i].title,
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                             style: Theme.of(context)
@@ -387,8 +462,8 @@ class AlbumsScreen extends ConsumerWidget {
                                           ),
                                           const SizedBox(height: 2),
                                           Text(
-                                            '${list[i].itemCount} média'
-                                            '${list[i].itemCount > 1 ? 's' : ''}',
+                                            '${visible[i].itemCount} média'
+                                            '${visible[i].itemCount > 1 ? 's' : ''}',
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .bodySmall
@@ -413,30 +488,30 @@ class AlbumsScreen extends ConsumerWidget {
                                 Row(
                                   children: [
                                     _AlbumSocialPill(
-                                      icon: list[i].isFavorite
+                                      icon: visible[i].isFavorite
                                           ? Icons.favorite_rounded
                                           : Icons.favorite_border_rounded,
                                       label: 'J’aime',
-                                      count: list[i].favoriteCount,
-                                      active: list[i].isFavorite,
+                                      count: visible[i].favoriteCount,
+                                      active: visible[i].isFavorite,
                                       activeColor: Theme.of(context)
                                           .colorScheme
                                           .error,
                                       onTap: () => _toggleFavorite(
                                         context,
                                         ref,
-                                        list[i],
+                                        visible[i],
                                       ),
                                     ),
                                     const SizedBox(width: 6),
                                     _AlbumSocialPill(
                                       icon: Icons.chat_bubble_outline_rounded,
                                       label: 'Commenter',
-                                      count: list[i].commentCount,
+                                      count: visible[i].commentCount,
                                       onTap: () => _openComments(
                                         context,
                                         ref,
-                                        list[i],
+                                        visible[i],
                                       ),
                                     ),
                                   ],
