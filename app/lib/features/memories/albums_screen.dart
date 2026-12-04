@@ -12,6 +12,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
+import '../family/circle_detail_screen.dart' show circleNameProvider;
+import 'circle_export_service.dart';
 import 'memories_repository.dart';
 
 class AlbumsScreen extends ConsumerWidget {
@@ -121,6 +123,77 @@ class AlbumsScreen extends ConsumerWidget {
     });
   }
 
+  Future<void> _exportCircle(BuildContext context, WidgetRef ref) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: const Icon(Icons.archive_outlined, size: 34),
+        title: const Text('Exporter les souvenirs ?'),
+        content: const Text(
+          'Tous les albums, photos, vidéos, souvenirs et documents du cercle '
+          'seront réunis dans une archive ZIP. Cela peut prendre du temps.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Exporter'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+
+    final progress = ValueNotifier<String>('Préparation…');
+    var dialogOpen = true;
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => _ExportProgressDialog(progress: progress),
+    ).then((_) => dialogOpen = false);
+
+    try {
+      final circleName =
+          ref.read(circleNameProvider(circleId)).value ?? 'cercle';
+      final result = await ref
+          .read(circleExportServiceProvider)
+          .export(
+            circleId: circleId,
+            circleName: circleName,
+            onProgress: (step) => progress.value = step,
+          );
+      if (!context.mounted) return;
+      if (dialogOpen) {
+        Navigator.of(context, rootNavigator: true).pop();
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Export terminé : ${result.files} fichiers, '
+            '${result.albums} albums, ${result.memories} souvenirs, '
+            '${result.documents} documents.',
+          ),
+        ),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+      if (dialogOpen) {
+        Navigator.of(context, rootNavigator: true).pop();
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Export impossible.')),
+      );
+    } finally {
+      Future<void>.delayed(
+        const Duration(milliseconds: 400),
+        progress.dispose,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final albums = ref.watch(albumsProvider(circleId));
@@ -134,6 +207,13 @@ class AlbumsScreen extends ConsumerWidget {
         ),
         leadingWidth: 64,
         title: const Text('Souvenirs'),
+        actions: [
+          IconButton(
+            tooltip: 'Exporter les souvenirs du cercle (ZIP)',
+            onPressed: () => _exportCircle(context, ref),
+            icon: const Icon(Icons.archive_outlined),
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _createAlbum(context, ref),
@@ -663,6 +743,41 @@ class _AlbumCommentsSheetState extends ConsumerState<_AlbumCommentsSheet> {
                         : const Icon(Icons.send_rounded, size: 19),
                   ),
                 ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Modale bloquante affichant l'étape d'export en cours.
+class _ExportProgressDialog extends StatelessWidget {
+  const _ExportProgressDialog({required this.progress});
+
+  final ValueNotifier<String> progress;
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      canPop: false,
+      child: AlertDialog(
+        content: Row(
+          children: [
+            const SizedBox(
+              width: 26,
+              height: 26,
+              child: CircularProgressIndicator(strokeWidth: 2.5),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: ValueListenableBuilder<String>(
+                valueListenable: progress,
+                builder: (context, value, _) => Text(
+                  value,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
               ),
             ),
           ],

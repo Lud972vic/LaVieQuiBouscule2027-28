@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.38 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `AGENTS.md`, `app/lib/features/memories/circle_export_service.dart`, `app/lib/features/memories/albums_screen.dart`
+**Modification :** export complet des souvenirs du cercle.
+**Contenu :**
+- Bouton d'export dans l'écran Albums : confirmation, puis archive ZIP contenant tous les albums, photos, vidéos, souvenirs et documents du cercle.
+- Arborescence claire : `albums/<album>/…`, `souvenirs/…`, `documents/…` + `souvenirs.json` (manifeste complet).
+- Les documents sont exportés en `.txt` et leur Delta Quill est conservé dans le manifeste.
+- Modale de progression bloquante (album par album) et message de bilan.
+- Vérifications : `flutter analyze` OK, `flutter test` 13/13, build web.
+**Statut :** livré.
+**Prochaine étape :** recherche dans les albums, puis Phase 5 (IA) ou Phase 7 (transmission).
+
+---
+
 ## Version 0.37 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `supabase/migrations/20261214000000_album_social.sql`, `supabase/seed.sql`, `app/lib/features/memories/`

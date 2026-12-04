@@ -132,6 +132,7 @@ Règles à respecter :
 | Export d'album | `album_detail_screen.dart` | ZIP construit côté client (archive + file_saver) ; les URL signées expirent en 1 h |
 | Favoris/commentaires souvenirs | migration `20261213000000_memory_social.sql` | Un favori par `(memory_id, user_id)` ; un commentaire n'est supprimable que par son auteur |
 | Favoris/commentaires albums | migration `20261214000000_album_social.sql` | Un favori par `(album_id, user_id)` ; mêmes règles de suppression des commentaires |
+| Export complet du cercle | `circle_export_service.dart` | Construit le ZIP côté client (médias via URL signées) ; peut être long et volumineux |
 
 ## Commentaire du code
 
