@@ -232,12 +232,18 @@ class _DocumentPreviewState extends State<_DocumentPreview> {
                     onPressed: () {
                       // On garde le routeur avant de fermer : après le pop,
                       // le contexte de la modale n'est plus utilisable.
+                      // La route est volontairement HORS du shell : ouvrir
+                      // une route imbriquée depuis une modale laissait un
+                      // écran vide sur certaines tailles d'écran.
                       final router = GoRouter.of(context);
                       Navigator.pop(context);
-                      router.push(
-                        '/circles/${widget.document.circleId}/documents/'
-                        '${widget.document.id}',
-                      );
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        router.push(
+                          '/document-editor/'
+                          '${widget.document.circleId}/'
+                          '${widget.document.id}',
+                        );
+                      });
                     },
                     style: FilledButton.styleFrom(
                       minimumSize: const Size(0, 42),
