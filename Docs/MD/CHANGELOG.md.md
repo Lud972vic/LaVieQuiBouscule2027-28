@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.41 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `app/lib/features/memories/circle_export_service.dart`
+**Modification :** les vidéos et audios du chat sont intégrés dans le transcript HTML.
+**Contenu :**
+- Les vidéos utilisent un lecteur `<video controls>` intégré (plus de simple lien).
+- Les fichiers audio utilisent un lecteur `<audio controls>`.
+- Les images restent affichées inline ; les autres fichiers gardent un lien de téléchargement.
+- Styles dédiés aux lecteurs vidéo/audio dans le HTML exporté.
+- Vérifications : `flutter analyze` OK, `flutter test` 13/13, build web.
+**Statut :** livré.
+**Prochaine étape :** Phase 5 (IA) ou Phase 7 (transmission).
+
+---
+
 ## Version 0.40 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `AGENTS.md`, `app/lib/features/memories/circle_export_service.dart`, `app/lib/features/memories/albums_screen.dart`, `app/lib/features/messaging/messaging_repository.dart`

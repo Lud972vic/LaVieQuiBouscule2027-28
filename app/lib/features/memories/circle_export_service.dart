@@ -227,6 +227,8 @@ article.mine time{color:#C9D8D2}
 .meta strong{font-size:13px}
 p{margin:6px 0 0;white-space:normal}
 img{display:block;max-width:100%;max-height:420px;margin-top:8px;border-radius:10px}
+video{display:block;max-width:100%;max-height:480px;margin-top:8px;border-radius:10px;background:#000}
+audio{display:block;width:100%;margin-top:8px}
 a{color:#8B422A}
 article.mine a{color:#F3D2C4}
 .doc{font-size:13px}
@@ -275,6 +277,15 @@ footer{margin-top:30px;color:#55605B;font-size:12px;text-align:center}
           if (media.kind == 'image') {
             buffer.write(
               '<img src="media/$name" alt="${_escape(media.fileName)}">',
+            );
+          } else if (media.kind == 'video') {
+            buffer.write(
+              '<video controls preload="metadata" '
+              'src="media/$name"></video>',
+            );
+          } else if (media.kind == 'audio') {
+            buffer.write(
+              '<audio controls preload="metadata" src="media/$name"></audio>',
             );
           } else {
             buffer.write(
