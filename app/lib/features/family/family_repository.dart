@@ -72,6 +72,38 @@ class PendingInvitation {
   final DateTime expiresAt;
 }
 
+/// Une invitation envoyée dans un cercle, encore en attente.
+class CircleInvitation {
+  const CircleInvitation({
+    required this.id,
+    required this.email,
+    required this.role,
+    required this.expiresAt,
+    this.lastSentAt,
+    required this.createdAt,
+  });
+
+  final String id;
+  final String email;
+  final String role;
+  final DateTime expiresAt;
+  final DateTime? lastSentAt;
+  final DateTime createdAt;
+
+  factory CircleInvitation.fromRow(Map<String, dynamic> row) {
+    return CircleInvitation(
+      id: row['id'] as String,
+      email: row['email'] as String,
+      role: row['role'] as String,
+      expiresAt: DateTime.parse(row['expires_at'] as String),
+      lastSentAt: row['last_sent_at'] == null
+          ? null
+          : DateTime.parse(row['last_sent_at'] as String),
+      createdAt: DateTime.parse(row['created_at'] as String),
+    );
+  }
+}
+
 /// Accès aux données « familles » : cercles, membres, invitations, profil.
 ///
 /// C'est la couche « données » du module famille : les écrans ne parlent
@@ -283,6 +315,29 @@ class FamilyRepository {
     });
   }
 
+  /// Invitations en attente d'un cercle (owner/admin via la RLS).
+  Future<List<CircleInvitation>> fetchCircleInvitations(String circleId) async {
+    final rows = await _client
+        .from('invitations')
+        .select('id, email, role, expires_at, last_sent_at, created_at')
+        .eq('circle_id', circleId)
+        .eq('status', 'pending')
+        .order('created_at', ascending: false);
+    return (rows as List)
+        .map((row) => CircleInvitation.fromRow(row as Map<String, dynamic>))
+        .toList();
+  }
+
+  /// Relance une invitation : prolonge l'expiration de 14 jours.
+  /// Retourne la nouvelle date d'expiration.
+  Future<DateTime> resendInvitation(String invitationId) async {
+    final expiresAt = await _client.rpc(
+      'resend_invitation',
+      params: {'p_invitation_id': invitationId},
+    );
+    return DateTime.parse(expiresAt as String);
+  }
+
   /// Invitations en attente adressées à l'utilisateur courant.
   /// Passe par la RPC : la RLS masque le cercle à l'invité.
   Future<List<PendingInvitation>> fetchPendingInvitations() async {
@@ -313,6 +368,14 @@ class FamilyRepository {
 final familyRepositoryProvider = Provider<FamilyRepository>(
   (ref) => FamilyRepository(ref.watch(supabaseClientProvider)),
 );
+
+/// Invitations en attente d'un cercle — `autoDispose` : rechargé à chaque
+/// visite et après un renvoi.
+final circleInvitationsProvider = FutureProvider.autoDispose
+    .family<List<CircleInvitation>, String>(
+      (ref, circleId) =>
+          ref.watch(familyRepositoryProvider).fetchCircleInvitations(circleId),
+    );
 
 /// Cercles de l'utilisateur courant (partagé entre l'accueil et la liste).
 final myCirclesProvider = FutureProvider.autoDispose<List<MyCircle>>(

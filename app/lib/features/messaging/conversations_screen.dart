@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/providers.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
@@ -40,8 +44,38 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
   String _query = '';
   _ConversationFilter _filter = _ConversationFilter.all;
 
+  RealtimeChannel? _channel;
+  SupabaseClient? _client;
+  Timer? _debounce;
+
+  @override
+  void initState() {
+    super.initState();
+    // La liste se met à jour quand un message arrive, sans tirer pour
+    // rafraîchir ni changer d'écran.
+    final client = ref.read(supabaseClientProvider);
+    _client = client;
+    _channel = client
+        .channel('conversations-list')
+        .onPostgresChanges(
+          event: PostgresChangeEvent.all,
+          schema: 'public',
+          table: 'messages',
+          callback: (_) {
+            _debounce?.cancel();
+            _debounce = Timer(const Duration(milliseconds: 300), () {
+              if (mounted) ref.invalidate(conversationsProvider);
+            });
+          },
+        )
+        .subscribe();
+  }
+
   @override
   void dispose() {
+    _debounce?.cancel();
+    final channel = _channel;
+    if (channel != null) _client?.removeChannel(channel);
     _searchController.dispose();
     super.dispose();
   }

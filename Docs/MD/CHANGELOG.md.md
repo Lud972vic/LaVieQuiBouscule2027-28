@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.32 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `AGENTS.md`, `supabase/migrations/20261211000000_realtime_invitations.sql`, `app/lib/features/messaging/`, `app/lib/features/family/`
+**Modification :** finitions messagerie — temps réel, discussions privées depuis les membres, invitations en attente avec renvoi.
+**Contenu :**
+- **Temps réel** : `messages`, `message_reactions` et `notifications` publiés dans Supabase Realtime (`replica identity full`). Le chat affiche les nouveaux messages/réactions sans rafraîchir, marque la conversation lue et revient en bas si on y était. La liste des discussions se met aussi à jour à l'arrivée d'un message.
+- **Messages privés 1-à-1** : bouton « Discuter en privé » sur chaque membre d'un cercle (hors soi-même), ouvre ou crée la conversation directe correspondante.
+- **Invitations en attente** : la fiche du cercle liste les invitations non acceptées (e-mail, rôle, expiration) avec un bouton **Renvoyer** qui prolonge de 14 jours (`invitations.last_sent_at`, RPC `resend_invitation`, owner/admin uniquement).
+- Vérifications : message inséré par un autre membre visible en direct sans rechargement ; `flutter analyze` OK, `flutter test` 13/13, build web.
+**Statut :** backlog messagerie terminé.
+**Prochaine étape :** Phase 4 (souvenirs/albums) ou tutoriels de prise en main.
+
+---
+
 ## Version 0.31 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `supabase/seed.sql`, `app/assets/demo/`, `app/lib/features/demo/`, `app/lib/features/messaging/`, `app/lib/features/documents/`, `app/lib/features/home/home_screen.dart`, `app/pubspec.yaml`

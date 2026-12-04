@@ -89,6 +89,31 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
     }
   }
 
+  /// Ouvre (ou crée) une discussion privée 1-à-1 avec un membre.
+  Future<void> _openDirectChat(CircleMemberInfo member) async {
+    try {
+      final convId = await ref
+          .read(messagingRepositoryProvider)
+          .directConversationId(member.userId);
+      if (!mounted) return;
+      context.push(
+        '/chat/$convId?title=${Uri.encodeComponent(member.displayName)}',
+      );
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              error is PostgrestException
+                  ? error.message
+                  : 'Discussion privée indisponible.',
+            ),
+          ),
+        );
+      }
+    }
+  }
+
   /// Renomme le cercle (owner/admin).
   Future<void> _renameCircle(String currentName) async {
     final controller = TextEditingController(text: currentName);
@@ -302,6 +327,7 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
           );
       _emailController.clear();
       if (mounted) {
+        ref.invalidate(circleInvitationsProvider(widget.circleId));
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Invitation envoyée à $email.')),
         );
@@ -525,6 +551,9 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
                                     (myRole == 'owner' ||
                                         sorted[i].role != 'admin'),
                                 onRemove: () => _removeMember(sorted[i]),
+                                onMessage: sorted[i].isSelf
+                                    ? null
+                                    : () => _openDirectChat(sorted[i]),
                               ),
                               if (i != sorted.length - 1)
                                 Padding(
@@ -565,6 +594,10 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
                           onInvite: _invite,
                         ),
                       ),
+                    ],
+                    if (canInvite) ...[
+                      const SizedBox(height: 14),
+                      _PendingInvitationsCard(circleId: widget.circleId),
                     ],
                     // Le propriétaire ne peut pas quitter : il supprime le
                     // cercle. Les autres membres peuvent partir à tout moment.
@@ -779,12 +812,14 @@ class _MemberRow extends StatelessWidget {
     required this.index,
     this.canRemove = false,
     this.onRemove,
+    this.onMessage,
   });
 
   final CircleMemberInfo member;
   final int index;
   final bool canRemove;
   final VoidCallback? onRemove;
+  final VoidCallback? onMessage;
 
   String get _role {
     return switch (member.role) {
@@ -842,6 +877,16 @@ class _MemberRow extends StatelessWidget {
               ],
             ),
           ),
+          if (!member.isSelf)
+            IconButton(
+              tooltip: 'Discuter en privé',
+              onPressed: onMessage,
+              icon: Icon(
+                Icons.forum_outlined,
+                size: 20,
+                color: colors.primary,
+              ),
+            ),
           if (canRemove)
             IconButton(
               tooltip: 'Retirer du cercle',
@@ -857,6 +902,151 @@ class _MemberRow extends StatelessWidget {
               Icons.circle,
               size: 8,
               color: colors.primary.withValues(alpha: 0.45),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Invitations envoyées mais pas encore acceptées, avec renvoi.
+class _PendingInvitationsCard extends ConsumerStatefulWidget {
+  const _PendingInvitationsCard({required this.circleId});
+
+  final String circleId;
+
+  @override
+  ConsumerState<_PendingInvitationsCard> createState() =>
+      _PendingInvitationsCardState();
+}
+
+class _PendingInvitationsCardState
+    extends ConsumerState<_PendingInvitationsCard> {
+  String? _busyId;
+
+  String _date(DateTime date) {
+    final d = date.toLocal();
+    return '${d.day.toString().padLeft(2, '0')}/'
+        '${d.month.toString().padLeft(2, '0')}/${d.year}';
+  }
+
+  String _role(String role) => switch (role) {
+        'admin' => 'Admin',
+        'guest' => 'Invité',
+        _ => 'Membre',
+      };
+
+  Future<void> _resend(CircleInvitation invitation) async {
+    if (_busyId != null) return;
+    setState(() => _busyId = invitation.id);
+    try {
+      final expiresAt = await ref
+          .read(familyRepositoryProvider)
+          .resendInvitation(invitation.id);
+      if (!mounted) return;
+      ref.invalidate(circleInvitationsProvider(widget.circleId));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Invitation relancée jusqu’au ${_date(expiresAt)}.',
+          ),
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            error is PostgrestException
+                ? error.message
+                : 'Renvoi de l’invitation impossible.',
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _busyId = null);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final invitations = ref.watch(circleInvitationsProvider(widget.circleId));
+    final list = invitations.value ?? const <CircleInvitation>[];
+    if (list.isEmpty) return const SizedBox.shrink();
+    final colors = Theme.of(context).colorScheme;
+
+    return SurfaceCard(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.mark_email_unread_outlined,
+                size: 20,
+                color: colors.primary,
+              ),
+              const SizedBox(width: 9),
+              Text(
+                'Invitations en attente',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Ces personnes n’ont pas encore rejoint le cercle. '
+            '« Renvoyer » prolonge l’invitation de 14 jours.',
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: colors.onSurfaceVariant,
+              height: 1.45,
+            ),
+          ),
+          const SizedBox(height: 8),
+          for (final invitation in list)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          invitation.email,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                        Text(
+                          '${_role(invitation.role)} · expire le '
+                          '${_date(invitation.expiresAt)}',
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: colors.onSurfaceVariant),
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Renvoyer l’invitation',
+                    onPressed: _busyId == null
+                        ? () => _resend(invitation)
+                        : null,
+                    icon: _busyId == invitation.id
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : Icon(
+                            Icons.refresh_rounded,
+                            size: 20,
+                            color: colors.primary,
+                          ),
+                  ),
+                ],
+              ),
             ),
         ],
       ),

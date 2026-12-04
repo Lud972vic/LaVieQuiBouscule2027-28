@@ -125,6 +125,8 @@ Règles à respecter :
 | Modération des cercles | RPC `leave_circle`, `remove_circle_member` | Règles en base (owner/admin, pas le propriétaire, pas un admin par un admin) ; le retrait coupe aussi l'accès au salon via trigger |
 | Mode démo | `supabase/seed.sql`, `features/demo/` | **Local uniquement** : fonctions `demo_seed`/`demo_purge` avec garde-fou localhost ; ne jamais les déplacer dans `migrations/` |
 | Médias de démo | `assets/demo/`, dossier Storage `{uid}/demo/` | « Purger » supprime les lignes ET les fichiers ; ne pas changer le préfixe sans mettre à jour la purge |
+| Temps réel | migration `20261211000000_realtime_invitations.sql` | `messages`/`message_reactions`/`notifications` doivent rester dans la publication `supabase_realtime` ; `replica identity full` pour les filtres sur update/delete |
+| Renvoi d'invitation | RPC `resend_invitation` | Owner/admin uniquement ; prolonge `expires_at` de 14 jours et renseigne `last_sent_at` |
 
 ## Commentaire du code
 

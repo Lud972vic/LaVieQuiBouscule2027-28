@@ -38,15 +38,18 @@ import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:record/record.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../core/providers.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../../ui/lively_icon.dart';
 import '../documents/document_composer_dialog.dart';
 import '../documents/document_preview_dialog.dart';
+import 'conversations_screen.dart';
 import 'messaging_repository.dart';
 
 final chatMessagesProvider = FutureProvider.autoDispose
@@ -123,6 +126,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   String _recordMimeType = 'audio/webm';
   String _recordExt = 'webm';
 
+  // Temps réel : un canal Supabase par conversation ouverte.
+  RealtimeChannel? _realtimeChannel;
+  SupabaseClient? _realtimeClient;
+  Timer? _realtimeDebounce;
+
   /// Codec à utiliser selon ce que le navigateur sait encoder
   /// (Chrome/Firefox : opus/webm ; Safari : mp4/aac ou wav).
   static const _encoderCandidates = [
@@ -148,6 +156,65 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         debugPrint('Marquage de la conversation comme lue impossible : $e');
       }
     });
+    _subscribeRealtime();
+  }
+
+  /// Écoute les nouveaux messages et réactions de cette conversation.
+  ///
+  /// Sans cela, il fallait envoyer un message ou changer d'écran pour voir
+  /// arriver ceux des autres membres.
+  void _subscribeRealtime() {
+    final client = ref.read(supabaseClientProvider);
+    _realtimeClient = client;
+    final channel = client.channel('chat:${widget.conversationId}');
+
+    channel.onPostgresChanges(
+      event: PostgresChangeEvent.all,
+      schema: 'public',
+      table: 'messages',
+      filter: PostgresChangeFilter(
+        type: PostgresChangeFilterType.eq,
+        column: 'conversation_id',
+        value: widget.conversationId,
+      ),
+      callback: (_) => _onRealtimeChange(markRead: true, scroll: true),
+    );
+    channel.onPostgresChanges(
+      event: PostgresChangeEvent.all,
+      schema: 'public',
+      table: 'message_reactions',
+      callback: (_) => _onRealtimeChange(markRead: false, scroll: false),
+    );
+    channel.subscribe();
+    _realtimeChannel = channel;
+  }
+
+  void _onRealtimeChange({
+    required bool markRead,
+    required bool scroll,
+  }) {
+    if (!mounted) return;
+    final atBottom = !_scrollController.hasClients ||
+        _scrollController.position.pixels <= 80;
+    _realtimeDebounce?.cancel();
+    _realtimeDebounce = Timer(const Duration(milliseconds: 250), () {
+      if (!mounted) return;
+      ref.invalidate(chatMessagesProvider(widget.conversationId));
+      ref.invalidate(conversationsProvider);
+      if (markRead) {
+        ref
+            .read(messagingRepositoryProvider)
+            .markRead(widget.conversationId)
+            .catchError((Object error) {
+              debugPrint('markRead (realtime) failed: $error');
+            });
+      }
+      if (scroll && atBottom) {
+        Future<void>.delayed(const Duration(milliseconds: 350), () {
+          if (mounted) _scrollToBottom();
+        });
+      }
+    });
   }
 
   @override
@@ -160,6 +227,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       ..dispose();
     _recordTimer?.cancel();
     _searchDebounce?.cancel();
+    _realtimeDebounce?.cancel();
+    final channel = _realtimeChannel;
+    if (channel != null) {
+      _realtimeClient?.removeChannel(channel);
+    }
     _recorder.dispose();
     super.dispose();
   }
