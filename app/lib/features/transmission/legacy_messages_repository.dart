@@ -381,6 +381,16 @@ class LegacyMessagesRepository {
     return id;
   }
 
+  Future<void> delete(String id) async {
+    final attachments = await fetchAttachments(id);
+    if (attachments.isNotEmpty) {
+      await _client.storage
+          .from('legacy-media')
+          .remove(attachments.map((a) => a.storagePath).toList());
+    }
+    await _client.rpc('delete_legacy_message', params: {'p_id': id});
+  }
+
   Future<void> cancel(String id) {
     return _client
         .from('legacy_messages')

@@ -178,6 +178,46 @@ class LegacyMessagesScreen extends ConsumerWidget {
     }
   }
 
+  Future<void> _delete(
+    BuildContext context,
+    WidgetRef ref,
+    LegacyMessageInfo message,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Supprimer ce message ?'),
+        content: const Text(
+          'Le message et ses pièces jointes seront définitivement supprimés.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+            ),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Supprimer'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    try {
+      await ref.read(legacyMessagesRepositoryProvider).delete(message.id);
+      ref.invalidate(myLegacyMessagesProvider);
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Suppression impossible.')),
+        );
+      }
+    }
+  }
+
   Future<void> _cancel(
     BuildContext context,
     WidgetRef ref,
@@ -340,12 +380,18 @@ class LegacyMessagesScreen extends ConsumerWidget {
                                     onSelected: (value) {
                                       if (value == 'cancel') {
                                         _cancel(context, ref, message);
+                                      } else if (value == 'delete') {
+                                        _delete(context, ref, message);
                                       }
                                     },
                                     itemBuilder: (_) => const [
                                       PopupMenuItem(
                                         value: 'cancel',
                                         child: Text('Annuler le message'),
+                                      ),
+                                      PopupMenuItem(
+                                        value: 'delete',
+                                        child: Text('Supprimer'),
                                       ),
                                     ],
                                   ),

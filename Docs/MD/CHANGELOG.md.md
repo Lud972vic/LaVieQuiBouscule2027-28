@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.48 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `supabase/migrations/20261218000000_delete_legacy_message.sql`, `app/lib/features/transmission/`
+**Modification :** suppression définitive d'un message différé.
+**Contenu :**
+- RPC `delete_legacy_message` (auteur uniquement) ; suppression en cascade des destinataires et pièces jointes.
+- Les fichiers du bucket `legacy-media` sont retirés avant l'appel.
+- Menu d'un message : « Supprimer », avec confirmation explicite.
+- Vérifications : `flutter analyze` OK, `flutter test` 13/13, build web.
+**Statut :** suppression livrée. Le document Quill en pièce jointe reste à brancher.
+**Prochaine étape :** document Quill + capture photo/vidéo/audio dans le menu de pièce jointe, puis moteur de libération.
+
+---
+
 ## Version 0.47 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `AGENTS.md`, `supabase/migrations/20261217000000_legacy_attachments.sql`, `app/lib/features/transmission/`
