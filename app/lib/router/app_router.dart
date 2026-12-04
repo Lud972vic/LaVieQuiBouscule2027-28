@@ -18,6 +18,7 @@ import '../features/messaging/chat_screen.dart';
 import '../features/messaging/conversations_screen.dart';
 import '../features/notifications/notifications_screen.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/search/global_search_screen.dart';
 import '../ui/app_shell.dart';
 
 /// Routeur de l'application avec garde d'authentification :
@@ -152,6 +153,10 @@ final routerProvider = Provider<GoRouter>(
         GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
         GoRoute(
             path: '/signup', builder: (context, state) => const SignupScreen()),
+        GoRoute(
+          path: '/search',
+          builder: (context, state) => const GlobalSearchScreen(),
+        ),
         GoRoute(
           path: '/chat/:conversationId',
           builder: (context, state) => ChatScreen(

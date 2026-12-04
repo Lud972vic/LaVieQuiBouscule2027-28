@@ -48,6 +48,7 @@ LaVieQuiBouscule/
 │   │       ├── memories/    albums photo/vidéo + Notre histoire (Phase 4)
 │   │       ├── demo/        mode démonstration local (créer / purger)
 │   │       ├── transmission/ contacts de confiance, messages différés (Phase 7)
+│   │       ├── search/       recherche globale (messages, documents, souvenirs)
 │   │       ├── notifications/      notifications (requêtes directes !)
 │   │       ├── profile/     profil + photo
 │   │       └── home/        tableau de bord (agrège les providers)

@@ -77,6 +77,7 @@ class HomeScreen extends ConsumerWidget {
                     // coquille (navbar) par-dessus la première.
                     onNotifications: () => context.go('/notifications'),
                     onProfile: () => context.go('/profile'),
+                    onSearch: () => context.push('/search'),
                   ),
                 ),
                 if (circlesAsync.hasValue && circleCount == 0) ...[
@@ -274,6 +275,7 @@ class _HeroHeader extends StatelessWidget {
     required this.unreadCount,
     required this.onNotifications,
     required this.onProfile,
+    required this.onSearch,
   });
 
   final String firstName;
@@ -285,6 +287,7 @@ class _HeroHeader extends StatelessWidget {
   final int unreadCount;
   final VoidCallback onNotifications;
   final VoidCallback onProfile;
+  final VoidCallback onSearch;
 
   @override
   Widget build(BuildContext context) {
@@ -373,6 +376,12 @@ class _HeroHeader extends StatelessWidget {
                           showTagline: true,
                         ),
                       ),
+                      _HeroIconButton(
+                        icon: Icons.search_rounded,
+                        tooltip: 'Rechercher',
+                        onTap: onSearch,
+                      ),
+                      const SizedBox(width: 8),
                       _HeroIconButton(
                         icon: Icons.notifications_outlined,
                         tooltip: 'Notifications',

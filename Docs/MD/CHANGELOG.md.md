@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.43 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `AGENTS.md`, `app/lib/features/search/`, `app/lib/router/app_router.dart`, `app/lib/features/home/home_screen.dart`
+**Modification :** recherche globale dans l'application.
+**Contenu :**
+- Écran `/search`, accessible par l'icône loupe de l'accueil.
+- Recherche dans les **messages**, **documents**, **souvenirs** et **albums** (titre, récit, description, corps des messages).
+- Résultats dédupliqués, avec type, cercle/auteur et lien direct vers le contenu.
+- RLS appliquée : seuls les contenus accessibles à l'utilisateur remontent.
+- Vérifications : `flutter analyze` OK, `flutter test` 13/13, build web.
+**Statut :** livré.
+**Prochaine étape :** messages différés (« Mes mots pour demain ») avec chiffrement, puis kit de continuité.
+
+---
+
 ## Version 0.42 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `supabase/migrations/20261215000000_trusted_contacts_acceptance.sql`, `app/lib/features/transmission/`, `app/lib/features/profile/profile_screen.dart`
