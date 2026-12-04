@@ -372,6 +372,17 @@ begin
       end loop;
     end if;
 
+    -- Un favori et un commentaire sur l'album.
+    insert into public.album_favorites (album_id, user_id)
+    values (v_album_id, v_uid)
+    on conflict do nothing;
+    insert into public.album_comments (album_id, author_id, body)
+    values (
+      v_album_id,
+      public.demo_user_id(v_circle.member_idxs[1]),
+      'Merci pour ces souvenirs, ils sont magnifiques !'
+    );
+
     -- Deux souvenirs datés dans « Notre histoire ».
     for v_i in 1..2 loop
       insert into public.memories (

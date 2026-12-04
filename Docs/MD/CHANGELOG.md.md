@@ -1,5 +1,21 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.37 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `supabase/migrations/20261214000000_album_social.sql`, `supabase/seed.sql`, `app/lib/features/memories/`
+**Modification :** favoris et commentaires sur les albums.
+**Contenu :**
+- D-48 : un favori par personne et par album, commentaires visibles par le cercle et supprimables par leur auteur.
+- Migration `album_favorites` / `album_comments` avec RLS.
+- Cartes d'album : boutons **« J’aime »** et **« Commenter »** avec compteurs.
+- Feuille de commentaires : liste, auteur, date, envoi, suppression de ses propres commentaires.
+- Mode démo : chaque album reçoit un favori et un commentaire.
+- Vérifications : `flutter analyze` OK, `flutter test` 13/13, build web, seed/purge validés.
+**Statut :** livré.
+**Prochaine étape :** export complet du cercle, recherche dans les albums, puis Phase 5 (IA) ou Phase 7 (transmission).
+
+---
+
 ## Version 0.36 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `app/lib/features/memories/story_screen.dart`

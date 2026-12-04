@@ -1,6 +1,6 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.29
+**Version :** 0.30
 **Date :** 4 décembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
@@ -64,6 +64,7 @@
 | D-45 | Mode démonstration local (5 familles, invités, médias, notifications) et purge, réservé à localhost | Validée |
 | D-46 | Souvenirs de cercle : albums photo/vidéo, « Notre histoire » datée, stockage visible et export ZIP | Validée |
 | D-47 | Favoris et commentaires sur les souvenirs de « Notre histoire » | Validée |
+| D-48 | Favoris et commentaires sur les albums photo/vidéo | Validée |
 
 ---
 
@@ -1056,6 +1057,20 @@ Un membre du cercle peut consulter les albums, les souvenirs et leurs médias. L
 **Justification :** garde l'échange au plus près du souvenir, sans polluer le chat, et donne des repères affectifs dans la timeline.
 
 **Alternatives étudiées :** réactions emoji comme dans le chat ; commentaires dans le chat uniquement ; favoris au niveau de l'album.
+
+**Statut :** validée.
+
+---
+
+## D-48 — Favoris et commentaires sur les albums
+
+**Contexte :** les albums photo/vidéo se consultent mais ne permettent pas encore de réagir ni d'échanger autour d'un souvenir commun.
+
+**Décision :** un membre du cercle peut **marquer un album comme favori** (un favori par personne et par album) et **commenter l'album**. Les commentaires sont visibles par le cercle ; seul leur auteur peut les supprimer. Les compteurs apparaissent sur la carte de l'album et dans la feuille de commentaires.
+
+**Justification :** cohérence avec les souvenirs de « Notre histoire » et le chat ; les échanges restent attachés au contenu concerné.
+
+**Alternatives étudiées :** commentaires par média (plus lourd) ; réactions emoji ; commentaires uniquement dans le chat.
 
 **Statut :** validée.
 

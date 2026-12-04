@@ -131,6 +131,7 @@ Règles à respecter :
 | Médias d'album/souvenir | migration `20261212000000_albums_memories.sql` | `can_read_media_asset` doit couvrir messages, albums ET souvenirs, sinon les URL signées échouent pour les autres membres |
 | Export d'album | `album_detail_screen.dart` | ZIP construit côté client (archive + file_saver) ; les URL signées expirent en 1 h |
 | Favoris/commentaires souvenirs | migration `20261213000000_memory_social.sql` | Un favori par `(memory_id, user_id)` ; un commentaire n'est supprimable que par son auteur |
+| Favoris/commentaires albums | migration `20261214000000_album_social.sql` | Un favori par `(album_id, user_id)` ; mêmes règles de suppression des commentaires |
 
 ## Commentaire du code
 

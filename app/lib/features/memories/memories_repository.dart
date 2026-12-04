@@ -22,6 +22,9 @@ class AlbumInfo {
     required this.description,
     required this.itemCount,
     required this.createdAt,
+    this.favoriteCount = 0,
+    this.isFavorite = false,
+    this.commentCount = 0,
   });
 
   final String id;
@@ -30,6 +33,9 @@ class AlbumInfo {
   final String? description;
   final int itemCount;
   final DateTime createdAt;
+  final int favoriteCount;
+  final bool isFavorite;
+  final int commentCount;
 
   factory AlbumInfo.fromRow(Map<String, dynamic> row) {
     final items = row['album_items'];
@@ -37,6 +43,8 @@ class AlbumInfo {
     if (items is List && items.isNotEmpty) {
       count = (items.first as Map)['count'] as int? ?? 0;
     }
+    final favorites = row['album_favorites'] as List? ?? const [];
+    final comments = row['album_comments'] as List? ?? const [];
     return AlbumInfo(
       id: row['id'] as String,
       circleId: row['circle_id'] as String,
@@ -44,6 +52,13 @@ class AlbumInfo {
       description: row['description'] as String?,
       itemCount: count,
       createdAt: DateTime.parse(row['created_at'] as String),
+      favoriteCount: favorites.length,
+      isFavorite: favorites.any(
+        (favorite) => (favorite as Map)['user_id'] == row['current_user_id'],
+      ),
+      commentCount: comments.isEmpty
+          ? 0
+          : ((comments.first as Map)['count'] as int? ?? 0),
     );
   }
 }
@@ -141,11 +156,20 @@ class MemoriesRepository {
   Future<List<AlbumInfo>> fetchAlbums(String circleId) async {
     final rows = await _client
         .from('albums')
-        .select('id, circle_id, title, description, created_at, album_items(count)')
+        .select(
+          'id, circle_id, title, description, created_at, '
+          'album_items(count), album_favorites(user_id), '
+          'album_comments(count)',
+        )
         .eq('circle_id', circleId)
         .order('created_at', ascending: false);
     return (rows as List)
-        .map((row) => AlbumInfo.fromRow(row as Map<String, dynamic>))
+        .map(
+          (row) => AlbumInfo.fromRow({
+            ...row as Map<String, dynamic>,
+            'current_user_id': _uid,
+          }),
+        )
         .toList();
   }
 
@@ -235,6 +259,67 @@ class MemoriesRepository {
         .delete()
         .eq('album_id', albumId)
         .eq('media_asset_id', mediaAssetId);
+  }
+
+  /// Ajoute ou retire mon favori sur un album (D-48).
+  Future<void> toggleAlbumFavorite(String albumId) async {
+    final existing = await _client
+        .from('album_favorites')
+        .select('album_id')
+        .eq('album_id', albumId)
+        .eq('user_id', _uid)
+        .maybeSingle();
+    if (existing != null) {
+      await _client
+          .from('album_favorites')
+          .delete()
+          .eq('album_id', albumId)
+          .eq('user_id', _uid);
+    } else {
+      await _client.from('album_favorites').insert({
+        'album_id': albumId,
+        'user_id': _uid,
+      });
+    }
+  }
+
+  /// Commentaires d'un album, du plus ancien au plus récent.
+  Future<List<MemoryComment>> fetchAlbumComments(String albumId) async {
+    final rows = await _client
+        .from('album_comments')
+        .select(
+          'id, body, created_at, author_id, '
+          'profiles!album_comments_author_id_fkey(display_name, avatar_url)',
+        )
+        .eq('album_id', albumId)
+        .order('created_at', ascending: true);
+    return (rows as List).map((raw) {
+      final row = raw as Map<String, dynamic>;
+      final profile = row['profiles'] as Map<String, dynamic>?;
+      return MemoryComment(
+        id: row['id'] as String,
+        body: row['body'] as String,
+        authorName: profile?['display_name'] as String? ?? 'Membre',
+        authorAvatarUrl: profile?['avatar_url'] as String?,
+        isMine: row['author_id'] == _uid,
+        createdAt: DateTime.parse(row['created_at'] as String),
+      );
+    }).toList();
+  }
+
+  Future<void> addAlbumComment({
+    required String albumId,
+    required String body,
+  }) async {
+    await _client.from('album_comments').insert({
+      'album_id': albumId,
+      'author_id': _uid,
+      'body': body.trim(),
+    });
+  }
+
+  Future<void> deleteAlbumComment(String commentId) async {
+    await _client.from('album_comments').delete().eq('id', commentId);
   }
 
   // ---------- Notre histoire ----------
@@ -470,6 +555,12 @@ final memoryCommentsProvider = FutureProvider.autoDispose
     .family<List<MemoryComment>, String>(
       (ref, memoryId) =>
           ref.watch(memoriesRepositoryProvider).fetchMemoryComments(memoryId),
+    );
+
+final albumCommentsProvider = FutureProvider.autoDispose
+    .family<List<MemoryComment>, String>(
+      (ref, albumId) =>
+          ref.watch(memoriesRepositoryProvider).fetchAlbumComments(albumId),
     );
 
 final circleStorageProvider = FutureProvider.autoDispose
