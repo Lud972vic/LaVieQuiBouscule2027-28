@@ -28,8 +28,9 @@ données.
 
 Phase de pré-lancement : documentation et vitrine en place. L'application couvre les
 fondations (authentification, profils), les familles (cercles, invitations, rôles),
-la communication (messagerie, médias, messages vocaux, notifications) et les
-**documents familiaux** en texte riche, partageables dans le chat du cercle.
+la communication (messagerie, médias, messages vocaux, notifications), les
+**documents familiaux** en texte riche, et les **souvenirs** (albums photo/vidéo,
+« Notre histoire » datée, stockage et export ZIP).
 
 Les décisions structurantes sont enregistrées dans `Docs/MD/DECISIONS.md.md` — toute
 proposition n'est pas une décision tant qu'elle n'y est pas validée.

@@ -249,6 +249,9 @@ declare
 
   v_media_count int;
   v_doc_count int;
+  v_album_id uuid;
+  v_albums int := 0;
+  v_memories int := 0;
 begin
   perform public.demo_assert_local();
   perform public.demo_purge();
@@ -344,6 +347,54 @@ begin
       end if;
     end loop;
     v_doc_count := coalesce(array_length(v_doc_ids, 1), 0);
+
+    -- Album de démonstration + quelques médias.
+    insert into public.albums (circle_id, title, description, created_by)
+    values (
+      v_circle_id,
+      'Souvenirs de ' || v_circle.name,
+      'Photos et vidéos partagées dans le cercle.',
+      public.demo_user_id(v_circle.member_idxs[1])
+    )
+    returning id into v_album_id;
+    v_albums := v_albums + 1;
+
+    if v_media_count > 0 then
+      for v_i in 1..least(2, v_media_count) loop
+        insert into public.album_items (album_id, media_asset_id, added_by)
+        values (
+          v_album_id,
+          v_asset_ids[1 + ((v_i + v_circle.idx) % v_media_count)],
+          v_uid
+        )
+        on conflict do nothing;
+      end loop;
+    end if;
+
+    -- Deux souvenirs datés dans « Notre histoire ».
+    for v_i in 1..2 loop
+      insert into public.memories (
+        circle_id, title, story, memory_date, media_asset_id, created_by
+      ) values (
+        v_circle_id,
+        case v_i
+          when 1 then 'Les étés chez mamie'
+          else 'Le grand repas de famille'
+        end,
+        case v_i
+          when 1 then 'Les rires, les tartes et les photos au jardin. Un souvenir que tout le monde raconte encore.'
+          else 'Tout le monde était là, autour de la grande table. On a ressorti les albums et les vieilles histoires.'
+        end,
+        current_date - ((v_circle.idx * 40 + v_i * 15) * interval '1 day'),
+        case
+          when v_media_count > 0
+            then v_asset_ids[1 + ((v_i + v_circle.idx) % v_media_count)]
+          else null
+        end,
+        v_uid
+      );
+      v_memories := v_memories + 1;
+    end loop;
 
     -- Messages : texte, un média, un document partagé, réactions.
     for v_i in 1..8 loop
@@ -525,6 +576,8 @@ begin
     'circles', v_circles_created,
     'messages', v_messages,
     'documents', v_documents,
+    'albums', v_albums,
+    'memories', v_memories,
     'media', v_media_count,
     'invitations', v_invitations,
     'notifications', v_notifications

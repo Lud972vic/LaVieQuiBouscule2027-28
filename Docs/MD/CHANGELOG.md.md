@@ -1,5 +1,23 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.33 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `README.md`, `supabase/migrations/20261212000000_albums_memories.sql`, `supabase/seed.sql`, `app/lib/features/memories/`, `app/lib/router/app_router.dart`, `app/lib/features/family/circle_detail_screen.dart`, `app/pubspec.yaml`
+**Modification :** Phase 4 — souvenirs de cercle : albums photo/vidéo, « Notre histoire », stockage et export.
+**Contenu :**
+- D-46 : albums et souvenirs rattachés au cercle, consultables et enrichis par tout membre.
+- Migration : tables `albums`, `album_items` et `memories` avec RLS ; `can_read_media_asset` étendu aux albums/souvenirs (les URL signées restent privées au cercle) ; RPC `circle_storage_usage`.
+- Écran **Albums** : liste, création, stockage utilisé (sur 250 Go), accès à « Notre histoire ».
+- Écran **Album** : grille photo/vidéo, ajout de médias (upload Storage + `media_assets`), aperçu, retrait, **export ZIP** (médias + `album.json`).
+- Écran **Notre histoire** : souvenirs datés (titre, récit, photo facultative, auteur), ajout et suppression.
+- Fiche du cercle : carte « Souvenirs du cercle » avec accès aux albums et à Notre histoire.
+- Mode démo : chaque famille reçoit un album et deux souvenirs datés.
+- Vérifications : `flutter analyze` OK, `flutter test` 13/13, build web, seed de démo (5 albums, 10 souvenirs) et purge validés.
+**Statut :** Phase 4 MVP livrée.
+**Prochaine étape :** commentaires/favoris/recherche dans les albums, export complet du cercle, puis Phase 5 (IA) ou Phase 7 (transmission).
+
+---
+
 ## Version 0.32 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `AGENTS.md`, `supabase/migrations/20261211000000_realtime_invitations.sql`, `app/lib/features/messaging/`, `app/lib/features/family/`

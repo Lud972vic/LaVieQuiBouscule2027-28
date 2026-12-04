@@ -1,6 +1,6 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.27
+**Version :** 0.28
 **Date :** 4 décembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
@@ -62,6 +62,7 @@
 | D-43 | Une seule réaction par utilisateur et par message ; une nouvelle réaction remplace la précédente | Validée |
 | D-44 | Création d'un document depuis le chat et aperçu en modale depuis la liste des cercles | Validée |
 | D-45 | Mode démonstration local (5 familles, invités, médias, notifications) et purge, réservé à localhost | Validée |
+| D-46 | Souvenirs de cercle : albums photo/vidéo, « Notre histoire » datée, stockage visible et export ZIP | Validée |
 
 ---
 
@@ -1022,6 +1023,24 @@ Les dépenses de conservation des messages différés (stockage, procédures de 
 **Justification :** permettre une évaluation rapide de l'expérience complète sans polluer les données réelles ni exposer un outil dangereux en production.
 
 **Alternatives étudiées :** script SQL manuel ; jeu de données de test statique ; Edge Function avec clé `service_role` (écartée : complexité et risque de fuite de clé).
+
+**Statut :** validée.
+
+---
+
+## D-46 — Souvenirs de cercle : albums et « Notre histoire »
+
+**Contexte :** après la messagerie et les documents, la Phase 4 doit permettre de conserver et organiser les souvenirs familiaux (photos, vidéos, récits) et de les exporter.
+
+**Décision :** les souvenirs sont **rattachés au cercle**. Deux espaces :
+- **Albums** : un album contient des photos/vidéos avec une légende ; tout membre du cercle peut créer un album et y ajouter des médias. Le stockage réutilise le bucket privé `media` et la table `media_assets`.
+- **Notre histoire** : liste chronologique de souvenirs datés (titre, récit, média facultatif, auteur).
+
+Un membre du cercle peut consulter les albums, les souvenirs et leurs médias. La fiche du cercle affiche le **stockage utilisé** (somme des médias distincts du cercle) et donne accès aux deux espaces. Un album peut être **exporté en ZIP** (médias + manifeste JSON) depuis l'application.
+
+**Justification :** réutilise l'infrastructure médias existante, reste simple à modérer et à exporter, et prépare les albums partagés prévus par le cahier des charges.
+
+**Alternatives étudiées :** albums par utilisateur (hors vision familiale) ; arborescence de dossiers ; export uniquement par lien signé (moins pratique).
 
 **Statut :** validée.
 

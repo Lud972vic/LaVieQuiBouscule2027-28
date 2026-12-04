@@ -519,6 +519,18 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
                         ),
                       ),
                     ),
+                    const SizedBox(height: 14),
+                    FadeSlideIn(
+                      delay: const Duration(milliseconds: 90),
+                      child: _MemoriesCard(
+                        onAlbums: () => context.push(
+                          '/circles/${widget.circleId}/albums',
+                        ),
+                        onStory: () => context.push(
+                          '/circles/${widget.circleId}/story',
+                        ),
+                      ),
+                    ),
                     const SizedBox(height: 26),
                     FadeSlideIn(
                       delay: const Duration(milliseconds: 110),
@@ -742,6 +754,96 @@ class _ConversationCard extends StatelessWidget {
                 label: const Text('Ouvrir la discussion'),
               ),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Carte d'accès aux souvenirs du cercle (Phase 4).
+class _MemoriesCard extends StatelessWidget {
+  const _MemoriesCard({required this.onAlbums, required this.onStory});
+
+  final VoidCallback onAlbums;
+  final VoidCallback onStory;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return SurfaceCard(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [AppColors.terracottaSoft, AppColors.terracotta],
+                  ),
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: const Icon(
+                  Icons.photo_library_outlined,
+                  size: 21,
+                  color: AppColors.ivoryStrong,
+                ),
+              ),
+              const SizedBox(width: 13),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Souvenirs du cercle',
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Text(
+                      'Albums photo/vidéo et mémoire familiale',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.tonalIcon(
+                  onPressed: onAlbums,
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(0, 44),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                  ),
+                  icon: const Icon(Icons.photo_album_outlined, size: 18),
+                  label: const Text('Albums'),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: onStory,
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 44),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                  ),
+                  icon: const Icon(Icons.auto_stories_outlined, size: 18),
+                  label: const Text('Notre histoire'),
+                ),
+              ),
+            ],
           ),
         ],
       ),

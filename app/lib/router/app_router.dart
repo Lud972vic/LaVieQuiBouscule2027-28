@@ -11,6 +11,9 @@ import '../features/family/circle_detail_screen.dart';
 import '../features/family/circles_screen.dart';
 import '../features/family/invitations_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/memories/album_detail_screen.dart';
+import '../features/memories/albums_screen.dart';
+import '../features/memories/story_screen.dart';
 import '../features/messaging/chat_screen.dart';
 import '../features/messaging/conversations_screen.dart';
 import '../features/notifications/notifications_screen.dart';
@@ -92,6 +95,26 @@ final routerProvider = Provider<GoRouter>(
                   builder: (context, state) => DocumentEditorScreen(
                     circleId: state.pathParameters['circleId']!,
                     documentId: state.pathParameters['documentId']!,
+                  ),
+                ),
+                GoRoute(
+                  path: '/circles/:circleId/albums',
+                  builder: (context, state) => AlbumsScreen(
+                    circleId: state.pathParameters['circleId']!,
+                  ),
+                ),
+                GoRoute(
+                  path: '/circles/:circleId/albums/:albumId',
+                  builder: (context, state) => AlbumDetailScreen(
+                    circleId: state.pathParameters['circleId']!,
+                    albumId: state.pathParameters['albumId']!,
+                    title: state.uri.queryParameters['title'] ?? 'Album',
+                  ),
+                ),
+                GoRoute(
+                  path: '/circles/:circleId/story',
+                  builder: (context, state) => StoryScreen(
+                    circleId: state.pathParameters['circleId']!,
                   ),
                 ),
                 GoRoute(

@@ -45,6 +45,7 @@ LaVieQuiBouscule/
 │   │       ├── family/      cercles, membres, invitations, repository
 │   │       ├── messaging/   conversations, chat, repository
 │   │       ├── documents/   textes riches du cercle (Quill, D-40/D-41)
+│   │       ├── memories/    albums photo/vidéo + Notre histoire (Phase 4)
 │   │       ├── demo/        mode démonstration local (créer / purger)
 │   │       ├── notifications/      notifications (requêtes directes !)
 │   │       ├── profile/     profil + photo
@@ -127,6 +128,8 @@ Règles à respecter :
 | Médias de démo | `assets/demo/`, dossier Storage `{uid}/demo/` | « Purger » supprime les lignes ET les fichiers ; ne pas changer le préfixe sans mettre à jour la purge |
 | Temps réel | migration `20261211000000_realtime_invitations.sql` | `messages`/`message_reactions`/`notifications` doivent rester dans la publication `supabase_realtime` ; `replica identity full` pour les filtres sur update/delete |
 | Renvoi d'invitation | RPC `resend_invitation` | Owner/admin uniquement ; prolonge `expires_at` de 14 jours et renseigne `last_sent_at` |
+| Médias d'album/souvenir | migration `20261212000000_albums_memories.sql` | `can_read_media_asset` doit couvrir messages, albums ET souvenirs, sinon les URL signées échouent pour les autres membres |
+| Export d'album | `album_detail_screen.dart` | ZIP construit côté client (archive + file_saver) ; les URL signées expirent en 1 h |
 
 ## Commentaire du code
 
