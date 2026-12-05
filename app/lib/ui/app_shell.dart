@@ -19,6 +19,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/messaging/messaging_repository.dart';
 import '../features/notifications/notifications_screen.dart';
+import '../features/tours/guided_tour.dart';
 import '../features/transmission/legacy_messages_repository.dart';
 import '../theme/app_theme.dart';
 import 'brand.dart';
@@ -84,9 +85,10 @@ const _destinations = <_Destination>[
 /// état de défilement est conservé en changeant d'onglet. Le chat et
 /// les écrans d'authentification restent hors coque, pleine hauteur.
 class AppShell extends ConsumerWidget {
-  const AppShell({super.key, required this.shell});
+  const AppShell({super.key, required this.shell, required this.path});
 
   final StatefulNavigationShell shell;
+  final String path;
 
   void _goTo(BuildContext context, int index) {
     shell.goBranch(
@@ -109,7 +111,9 @@ class AppShell extends ConsumerWidget {
         ref.watch(unreadNotificationsCountProvider).value ?? 0;
 
     if (wide) {
-      return Scaffold(
+      return GuidedTourHost(
+        path: path,
+        child: Scaffold(
         body: Row(
           children: [
             _DesktopRail(
@@ -121,10 +125,13 @@ class AppShell extends ConsumerWidget {
             Expanded(child: shell),
           ],
         ),
+      ),
       );
     }
 
-    return Scaffold(
+    return GuidedTourHost(
+      path: path,
+      child: Scaffold(
       body: shell,
       bottomNavigationBar: DecoratedBox(
         decoration: BoxDecoration(
@@ -168,6 +175,7 @@ class AppShell extends ConsumerWidget {
               ),
           ],
         ),
+      ),
       ),
     );
   }

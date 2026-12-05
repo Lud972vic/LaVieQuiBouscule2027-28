@@ -40,7 +40,8 @@ contacts de confiance, **e-mails de notification** via Mailpit en local, et
 décès** avant l'ouverture de la grâce, et **archive chiffrée** incluse dans le
 kit de continuité, avec **test annuel des parts** et **introduction guidée** au
 premier accueil. L'abonnement **Premium** est branché sur Stripe Checkout en mode
-test (15 jours offerts, puis 10 €/mois avec engagement 12 mois).
+test (15 jours offerts, puis 10 €/mois avec engagement 12 mois), avec des
+**visites guidées** automatiques ou à la demande, désactivables dans le profil.
 
 Les décisions structurantes sont enregistrées dans `Docs/MD/DECISIONS.md.md` — toute
 proposition n'est pas une décision tant qu'elle n'y est pas validée.

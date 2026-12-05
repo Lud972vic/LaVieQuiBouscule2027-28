@@ -1269,6 +1269,20 @@ Le ZIP ne contient aucun contenu en clair. Les contacts reconstituent la clé av
 
 ---
 
+## D-63 — Visites guidées natives, automatiques et à la demande
+
+**Décision :** les visites guidées sont des overlays Flutter (pas intro.js, qui est une librairie JavaScript web). Chaque page dispose d’un contenu court (3 à 5 étapes). Une visite s’affiche automatiquement à la première ouverture de la page si `profiles.tours_enabled = true`, puis la page est ajoutée à `tour_seen_pages`. Le profil propose :
+- un interrupteur **Visites automatiques** ;
+- la liste des visites pour les **rejouer à la demande**.
+
+**Justification :** l’app est Flutter multi-plateforme ; un overlay natif fonctionne sur web et mobile, sans injection JS. Le stockage côté profil évite de revoir les mêmes visites sur un autre appareil.
+
+**Limites :** les visites sont des cartes explicatives, pas un spotlight élément par élément. Le catalogue doit être maintenu quand les écrans changent.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

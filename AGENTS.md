@@ -174,6 +174,7 @@ Règles à respecter :
 | Test du kit | migration `20261225000000_continuity_kit_test.sql`, `continuity_kit_card.dart` | Les parts sont collées puis comparées à la clé courante ; ne jamais stocker les parts. `record_continuity_kit_test()` n'enregistre que la date et le compteur |
 | Onboarding | migration `20261226000000_onboarding.sql`, `onboarding_intro.dart` | Affiché une seule fois par profil ; ne doit jamais bloquer l'accueil si le chargement échoue |
 | Premium / Stripe | migrations `20261227000000_premium_stripe.sql`, `20261227001000_premium_status_fix.sql`, `20261228000000_premium_trial.sql`, `supabase/functions/` | Le webhook est la seule source de vérité. La clé publique peut être côté app ; `sk_test_…` et `whsec_…` restent dans `supabase/functions/.env` (ignoré). `stripe-webhook` doit avoir `verify_jwt = false` (signature Stripe), sinon Stripe reçoit 401. Essai 15 j via `TRIAL_DAYS`, engagement calculé à partir de `trial_end` |
+| Visites guidées | migration `20261229000000_guided_tours.sql`, `app/lib/features/tours/` | `GuidedTourHost` affiche une visite par page si `tours_enabled` et si la page n'est pas dans `tour_seen_pages`. La carte profil permet de désactiver et de rejouer. Ajouter une page = ajouter une entrée dans `TourCatalog` |
 
 ## Commentaire du code
 

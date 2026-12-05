@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.63 — 5 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-63), `supabase/migrations/20261229000000_guided_tours.sql`, `app/lib/features/tours/`, `app_shell.dart`, `app_router.dart`, `profile_screen.dart`, `app/test/guided_tour_test.dart`
+**Modification :** visites guidées natives sur toutes les pages.
+**Contenu :**
+- Catalogue de visites : accueil, cercles, discussion, albums, histoire, documents, messages reçus, transmission, Premium, profil, notifications, recherche, administration.
+- Affichage automatique à la première ouverture d'une page, une seule fois par profil (`tour_seen_pages`).
+- Carte « Visites guidées » dans le profil : interrupteur **Visites automatiques** et rejeu à la demande.
+- Overlay Flutter (pas intro.js), compatible web/mobile.
+- Tests du catalogue et des routes.
+- Vérifications : `flutter analyze` OK, `flutter test` 23/23, build web.
+**Statut :** livré. Les visites sont des cartes explicatives, pas un spotlight élément par élément.
+
+---
+
 ## Version 0.62 — 5 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-62), `supabase/migrations/20261228000000_premium_trial.sql`, `create-checkout-session`, `stripe-webhook`, `premium_repository.dart`, `premium_screen.dart`, `.env.example`
