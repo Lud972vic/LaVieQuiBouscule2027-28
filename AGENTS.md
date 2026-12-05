@@ -173,7 +173,7 @@ Règles à respecter :
 | Archive chiffrée du kit | `continuity_kit_archive.dart` | Le ZIP ne contient que `manifest.enc`, des pièces jointes `.enc` et un LISEZ-MOI. Ne jamais y mettre de contenu en clair ; les noms de fichiers doivent rester opaques |
 | Test du kit | migration `20261225000000_continuity_kit_test.sql`, `continuity_kit_card.dart` | Les parts sont collées puis comparées à la clé courante ; ne jamais stocker les parts. `record_continuity_kit_test()` n'enregistre que la date et le compteur |
 | Onboarding | migration `20261226000000_onboarding.sql`, `onboarding_intro.dart` | Affiché une seule fois par profil ; ne doit jamais bloquer l'accueil si le chargement échoue |
-| Premium / Stripe | migrations `20261227000000_premium_stripe.sql` et `20261227001000_premium_status_fix.sql`, `supabase/functions/` | Le webhook est la seule source de vérité. La clé publique peut être côté app ; `sk_test_…` et `whsec_…` restent dans `supabase/functions/.env` (ignoré). `stripe-webhook` doit avoir `verify_jwt = false` (signature Stripe), sinon Stripe reçoit 401. Ne jamais activer Premium côté client |
+| Premium / Stripe | migrations `20261227000000_premium_stripe.sql`, `20261227001000_premium_status_fix.sql`, `20261228000000_premium_trial.sql`, `supabase/functions/` | Le webhook est la seule source de vérité. La clé publique peut être côté app ; `sk_test_…` et `whsec_…` restent dans `supabase/functions/.env` (ignoré). `stripe-webhook` doit avoir `verify_jwt = false` (signature Stripe), sinon Stripe reçoit 401. Essai 15 j via `TRIAL_DAYS`, engagement calculé à partir de `trial_end` |
 
 ## Commentaire du code
 

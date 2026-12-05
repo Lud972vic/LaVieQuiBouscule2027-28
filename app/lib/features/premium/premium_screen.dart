@@ -181,7 +181,8 @@ class _OfferCard extends StatelessWidget {
             ],
           ),
           Text(
-            'Engagement 12 mois · résiliable à l’échéance',
+            '15 jours offerts, puis engagement 12 mois à partir de la fin '
+            'de l’essai.',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: colors.onSurfaceVariant,
             ),
@@ -226,6 +227,7 @@ class _ActiveCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final trial = status.status == 'trialing' && status.trialEnd != null;
     return SurfaceCard(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -236,7 +238,7 @@ class _ActiveCard extends StatelessWidget {
               Icon(Icons.workspace_premium_outlined, color: colors.primary),
               const SizedBox(width: 8),
               Text(
-                'Premium actif',
+                trial ? 'Essai Premium' : 'Premium actif',
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   color: colors.primary,
                   fontWeight: FontWeight.w700,
@@ -246,9 +248,19 @@ class _ActiveCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'Prochaine échéance : ${_date(status.currentPeriodEnd)}',
+            trial
+                ? 'Essai gratuit jusqu’au ${_date(status.trialEnd)}'
+                : 'Prochaine échéance : ${_date(status.currentPeriodEnd)}',
             style: Theme.of(context).textTheme.bodyMedium,
           ),
+          if (trial)
+            Text(
+              'Puis 10 €/mois, engagement jusqu’au '
+              '${_date(status.commitmentEnd)}',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
+            ),
           if (status.commitmentEnd != null)
             Text(
               'Engagement jusqu’au ${_date(status.commitmentEnd)}',
@@ -396,8 +408,10 @@ class PremiumCard extends ConsumerWidget {
                 ),
                 Text(
                   status?.isPremium == true
-                      ? 'Abonnement actif'
-                      : '10 €/mois · engagement 12 mois',
+                      ? status?.status == 'trialing'
+                            ? 'Essai en cours'
+                            : 'Abonnement actif'
+                      : '15 jours offerts · puis 10 €/mois',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: colors.onSurfaceVariant,
                   ),

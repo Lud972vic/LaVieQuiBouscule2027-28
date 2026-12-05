@@ -1257,6 +1257,18 @@ Le ZIP ne contient aucun contenu en clair. Les contacts reconstituent la clé av
 
 ---
 
+## D-62 — Essai de 15 jours puis engagement de 12 mois
+
+**Décision :** Checkout crée un abonnement avec `trial_period_days = 15`. La période d’essai donne accès à Premium (`status = trialing`). L’engagement de 12 mois commence à la **fin de l’essai** : `commitment_start = trial_end`, `commitment_end = trial_end + 12 mois`. La table `subscriptions` stocke `trial_end`. Le portail Stripe est configuré pour ne pas laisser annuler avant l’échéance ; une demande de résiliation anticipée devra passer par l’app.
+
+**Justification :** Stripe ne propose pas de champ « minimum 12 mois » sur un prix mensuel. Calculer l’engagement après l’essai évite de facturer ou d’enfermer pendant la période gratuite, tout en gardant une règle vérifiable en base.
+
+**Limites :** la résiliation anticipée est une règle applicative, pas une impossibilité Stripe. Il faudra une page « Résilier » qui vérifie `commitment_end` et le droit de rétractation.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

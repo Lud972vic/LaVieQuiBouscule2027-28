@@ -67,7 +67,10 @@ serve(async (req) => {
     }
 
     const months = Number(subscription.metadata?.commitment_months ?? "12");
-    const commitmentStart = subscription.created
+    // L'engagement commence à la fin de l'essai, pas à la création.
+    const commitmentStart = subscription.trial_end
+      ? new Date(subscription.trial_end * 1000)
+      : subscription.created
       ? new Date(subscription.created * 1000)
       : new Date();
     const commitmentEnd = new Date(commitmentStart);
@@ -81,6 +84,9 @@ serve(async (req) => {
         plan: "premium",
         status: subscription.status,
         price_id: subscription.items?.data?.[0]?.price?.id ?? null,
+        trial_end: subscription.trial_end
+          ? new Date(subscription.trial_end * 1000).toISOString()
+          : null,
         current_period_start: subscription.current_period_start
           ? new Date(subscription.current_period_start * 1000).toISOString()
           : null,

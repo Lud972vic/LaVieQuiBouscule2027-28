@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.62 — 5 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-62), `supabase/migrations/20261228000000_premium_trial.sql`, `create-checkout-session`, `stripe-webhook`, `premium_repository.dart`, `premium_screen.dart`, `.env.example`
+**Modification :** essai gratuit de 15 jours puis engagement de 12 mois.
+**Contenu :**
+- Checkout crée l'abonnement avec `trial_period_days = 15` (`TRIAL_DAYS`).
+- La table `subscriptions` stocke `trial_end`.
+- `commitment_start = trial_end`, `commitment_end = trial_end + 12 mois`.
+- L'écran Premium affiche « Essai gratuit jusqu'au … » puis l'engagement.
+- Le webhook reste la source de vérité.
+- Vérifications : `flutter analyze` OK, `flutter test` 20/20, build web.
+**Statut :** livré. La résiliation anticipée reste une règle applicative (portail Stripe à configurer sans annulation avant l'échéance).
+
+---
+
 ## Version 0.61 — 5 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-61), `supabase/migrations/20261227000000_premium_stripe.sql`, `20261227001000_premium_status_fix.sql`, `supabase/functions/create-checkout-session`, `stripe-webhook`, `app/lib/features/premium/`, `app_config.dart`, `app_router.dart`, `profile_screen.dart`

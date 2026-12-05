@@ -69,6 +69,7 @@ serve(async (req) => {
     }
 
     const commitmentMonths = Number(Deno.env.get("COMMITMENT_MONTHS") ?? "12");
+    const trialDays = Number(Deno.env.get("TRIAL_DAYS") ?? "15");
     const baseUrl = appUrl.replace(/\/$/, "");
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
@@ -81,9 +82,11 @@ serve(async (req) => {
       allow_promotion_codes: true,
       metadata: { user_id: user.id },
       subscription_data: {
+        ...(trialDays > 0 ? { trial_period_days: trialDays } : {}),
         metadata: {
           user_id: user.id,
           commitment_months: String(commitmentMonths),
+          trial_days: String(trialDays),
         },
       },
     });

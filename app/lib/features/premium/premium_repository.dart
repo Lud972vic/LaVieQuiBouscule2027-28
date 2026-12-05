@@ -11,6 +11,7 @@ class PremiumStatus {
     required this.isPremium,
     required this.status,
     required this.plan,
+    required this.trialEnd,
     required this.currentPeriodEnd,
     required this.commitmentEnd,
     required this.cancelAtPeriodEnd,
@@ -19,6 +20,7 @@ class PremiumStatus {
   final bool isPremium;
   final String status;
   final String plan;
+  final DateTime? trialEnd;
   final DateTime? currentPeriodEnd;
   final DateTime? commitmentEnd;
   final bool cancelAtPeriodEnd;
@@ -30,6 +32,7 @@ class PremiumStatus {
       isPremium: row['is_premium'] == true,
       status: row['status'] as String? ?? 'none',
       plan: row['plan'] as String? ?? 'free',
+      trialEnd: date(row['trial_end']),
       currentPeriodEnd: date(row['current_period_end']),
       commitmentEnd: date(row['commitment_end']),
       cancelAtPeriodEnd: row['cancel_at_period_end'] == true,
