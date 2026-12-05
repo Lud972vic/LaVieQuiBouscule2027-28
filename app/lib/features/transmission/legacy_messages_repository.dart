@@ -332,6 +332,12 @@ class LegacyMessagesRepository {
     }).toList();
   }
 
+  /// Clé courante des messages différés, pour générer les parts du kit.
+  Future<String> fetchLegacyKey() async {
+    final data = await _client.rpc('get_legacy_key');
+    return data as String;
+  }
+
   /// Dossier de décès en cours de grâce pour l'utilisateur connecté.
   Future<LegacyDeathCase?> fetchMyDeathCase() async {
     final data = await _client.rpc('my_legacy_death_case');

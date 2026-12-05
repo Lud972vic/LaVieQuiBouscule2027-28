@@ -33,9 +33,10 @@ la communication (messagerie, médias, messages vocaux, notifications), les
 « Notre histoire » datée, favoris, commentaires, stockage et export ZIP), et la
 **transmission** : contacts de confiance, messages différés chiffrés avec pièces
 jointes (photo, vidéo, audio, document Quill), libération à date fixe, libération
-au décès avec acte officiel et grâce de 14 jours, et boîte de réception des
-messages reçus. Le kit de continuité et les e-mails de notification restent à
-construire.
+au décès avec acte officiel et grâce de 14 jours, boîte de réception des
+messages reçus, et **kit de continuité 2-de-2** avec deux parts PDF remises aux
+contacts de confiance. Les e-mails de notification et la vérification officielle
+de l'acte restent à construire.
 
 Les décisions structurantes sont enregistrées dans `Docs/MD/DECISIONS.md.md` — toute
 proposition n'est pas une décision tant qu'elle n'y est pas validée.

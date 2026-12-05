@@ -1145,13 +1145,25 @@ Un membre du cercle peut consulter les albums, les souvenirs et leurs médias. L
 
 ---
 
+## D-54 — Kit de continuité 2-de-2 : deux parts PDF
+
+**Décision :** le kit de continuité est matérialisé par **deux PDF distincts**, remis au contact A et au contact B. La clé des messages différés (récupérée via `get_legacy_key`) est divisée en deux parts de 32 octets par **XOR** : la part A est aléatoire, la part B est `clé XOR part A`. Chaque PDF contient sa part, la procédure de libération (90 jours d’indisponibilité + document officiel, acte de décès + 14 jours pour les messages au décès) et les règles de sécurité. Les parts ne sont **pas stockées en clair** sur le serveur ; seule une ligne de métadonnées (`continuity_kits`, version, contacts, date) est conservée. Une régénération révoque la version précédente : les anciennes parts ne permettent plus de reconstituer la clé courante.
+
+**Justification :** le mécanisme 2-de-2 de D-38 devient utilisable sans tiers payant. XOR est simple, vérifiable et permet un outil open source minimal. Ne pas stocker les parts côté plateforme préserve le quorum.
+
+**Limites :** la remise des PDF aux contacts reste manuelle et doit se faire par un canal sûr, chaque part séparément. Le kit ne contient pas l’export chiffré des messages ; il faudra l’ajouter ou documenter l’export à conserver. La détection des 90 jours d’indisponibilité reste une procédure humaine, pas un service automatique.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.
 2. Budget juridique, DPIA et audits (D-26) — reporté.
 3. Assurance : assureur, plafonds, franchises et exclusions.
 4. Fonds de dotation : **supprimé (D-39)** — plus de statut ni de comité à créer.
-5. Kit de continuité : mécanisme D-38 validé ; restent à définir le format exact du kit, le document officiel accepté et le calendrier du test annuel.
+5. Kit de continuité : format défini par D-54 (deux parts PDF) ; restent le document officiel accepté, l'export chiffré inclus et le calendrier du test annuel.
 6. IA : capacité GPU, choix des modèles, évaluation et plan de montée en charge.
 7. Sauvegardes : fournisseur, rétention, calendrier et budget.
 8. Notifications : formulation, seuils d'escalade et gestion des SMS.

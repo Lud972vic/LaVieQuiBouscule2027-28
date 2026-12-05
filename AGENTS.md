@@ -20,11 +20,13 @@ La **Phase 7 — Transmission** est en cours :
 - libération automatique à date fixe (`pg_cron`) et boîte de réception
   des messages reçus, avec export PDF des documents ;
 - **libération au décès** : acte officiel déposé par un contact de
-  confiance, grâce de 14 jours, bouton « Je suis en vie », puis remise.
+  confiance, grâce de 14 jours, bouton « Je suis en vie », puis remise ;
+- **kit de continuité 2-de-2** : deux parts PDF dérivées de la clé par
+  XOR, remises séparément aux contacts A et B.
 
-Restent à faire : le **kit de continuité**, les e-mails via Mailpit, la
-vérification officielle de l'acte de décès, et la partie commerciale
-(Premium 10 €/mois).
+Restent à faire : les e-mails via Mailpit, la vérification officielle de
+l'acte de décès, l'export chiffré dans le kit, le test annuel du kit, et
+la partie commerciale (Premium 10 €/mois).
 
 La documentation officielle est dans `Docs/` (vision, cahier des charges,
 décisions validées dans `Docs/MD/DECISIONS.md.md`). **Toute décision
@@ -156,6 +158,7 @@ Règles à respecter :
 | Libération à date fixe | migrations `20261219000000_legacy_release.sql` et `20261219001000_legacy_cron.sql` | `pg_cron` appelle `release_due_legacy_messages()` chaque jour ; ne pas exposer `get_released_legacy_key` aux non-destinataires ; l'accès reste limité aux messages `released` |
 | Export PDF des documents différés | `quill_markdown.dart`, `quill_pdf.dart`, `legacy_document_export.dart` | Le stockage reste en Delta JSON chiffré ; la conversion `.pdf` ne se fait qu'au téléchargement. Ne pas renommer le suffixe interne `.quill.json` sans mettre à jour l'export ; `file_saver` ajoute l'extension, donc passer le nom **sans** extension |
 | Libération au décès | migration `20261220000000_legacy_death.sql`, `trusted_contacts_card.dart` | Acte officiel obligatoire dans `legacy-certificates`, grâce de 14 jours, `confirm_legacy_alive()` pour annuler, `release_death_legacy_messages()` à l'échéance. Ne jamais libérer un message `on_death` via la date fixe |
+| Kit de continuité | migration `20261221000000_continuity_kit.sql`, `continuity_kit_*` | Deux parts PDF dérivées de la clé par XOR ; **ne jamais stocker les parts** côté serveur. Une régénération révoque l'ancienne version. Les PDF doivent être remis séparément aux contacts A/B |
 
 ## Commentaire du code
 

@@ -1,5 +1,22 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.55 — 5 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-54), `supabase/migrations/20261221000000_continuity_kit.sql`, `continuity_kit_repository.dart`, `continuity_kit_pdf.dart`, `continuity_kit_card.dart`, `profile_screen.dart`, `app/test/continuity_kit_test.dart`
+**Modification :** kit de continuité 2-de-2 avec deux parts PDF.
+**Contenu :**
+- Table `continuity_kits` (version, statut, contacts A/B) et RPC `create_continuity_kit()`.
+- Génération locale de deux PDF distincts : part A pour le contact A, part B pour le contact B.
+- Les parts sont dérivées de la clé par XOR (32 octets chacune) et **ne sont pas stockées** par la plateforme.
+- Procédure incluse : 90 jours d'indisponibilité + document officiel, puis acte de décès + 14 jours pour les messages au décès.
+- Régénération : l'ancienne version est révoquée, les anciennes parts ne fonctionnent plus.
+- Carte « Kit de continuité » dans le profil, active seulement quand les deux contacts ont accepté.
+- Tests : XOR des deux parts = clé, deux PDF distincts, versions 1 révoquée / 2 active.
+- Vérifications : `flutter analyze` OK, `flutter test` 19/19, build web.
+**Statut :** livré. Le kit ne contient pas encore l'export chiffré des messages ; la remise des PDF reste manuelle et doit être séparée.
+
+---
+
 ## Version 0.54 — 5 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-53), `supabase/migrations/20261220000000_legacy_death.sql`, `20261220001000_legacy_certificates_policy_fix.sql`, `legacy_messages_repository.dart`, `legacy_messages_screen.dart`, `trusted_contacts_repository.dart`, `trusted_contacts_card.dart`, `notifications_screen.dart`
