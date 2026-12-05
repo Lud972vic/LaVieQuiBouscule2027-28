@@ -122,6 +122,10 @@ class _NotificationsScreenState
     }
     if (notification.type == 'legacy_message' && context.mounted) {
       context.push('/transmission/mots/recus');
+    } else if (notification.type == 'legacy_death_report' && context.mounted) {
+      context.push('/transmission/mots');
+    } else if (notification.type == 'legacy_alive' && context.mounted) {
+      context.push('/profile');
     } else if (notification.conversationId != null && context.mounted) {
       context.push('/chat/${notification.conversationId}');
     }

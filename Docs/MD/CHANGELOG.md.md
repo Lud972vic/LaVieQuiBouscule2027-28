@@ -1,5 +1,23 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.54 — 5 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-53), `supabase/migrations/20261220000000_legacy_death.sql`, `20261220001000_legacy_certificates_policy_fix.sql`, `legacy_messages_repository.dart`, `legacy_messages_screen.dart`, `trusted_contacts_repository.dart`, `trusted_contacts_card.dart`, `notifications_screen.dart`
+**Modification :** libération au décès avec acte officiel et grâce de 14 jours.
+**Contenu :**
+- Bucket privé `legacy-certificates` et policies de dépôt/lecture pour les contacts de confiance.
+- RPC `report_legacy_death()` : acte obligatoire, dossier `grace` par message `on_death`, notification du propriétaire.
+- RPC `confirm_legacy_alive()` : annulation de tous les dossiers en grâce, notification au contact.
+- RPC `release_death_legacy_messages()` : libération après l'échéance, notification et journalisation ; planifiée avec la libération à date fixe.
+- La libération à date fixe ignore désormais les messages `on_death`.
+- Interface : alerte « Un décès a été signalé » avec bouton « Je suis en vie » ; carte contact de confiance avec dépôt d'acte et confirmation explicite.
+- Notifications : un signalement ouvre « Mes mots pour demain », une confirmation « En vie » ouvre le profil.
+- Vérifications backend : signalement, notification, annulation, libération après grâce, accès destinataire, refus non-autorisé.
+- Vérifications : `flutter analyze` OK, `flutter test` 17/17, build web.
+**Statut :** livré. Reste le kit de continuité, les e-mails Mailpit et la vérification officielle de l'acte.
+
+---
+
 ## Version 0.53 — 5 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `app/lib/features/transmission/legacy_inbox_screen.dart`

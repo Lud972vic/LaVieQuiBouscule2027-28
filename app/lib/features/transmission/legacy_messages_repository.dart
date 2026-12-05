@@ -190,6 +190,22 @@ class LegacyMessageInfo {
 }
 
 
+class LegacyDeathCase {
+  const LegacyDeathCase({
+    required this.caseId,
+    required this.messageId,
+    required this.reportedAt,
+    required this.graceEndsAt,
+    required this.reporterName,
+  });
+
+  final String caseId;
+  final String messageId;
+  final DateTime reportedAt;
+  final DateTime graceEndsAt;
+  final String? reporterName;
+}
+
 class LegacyReceivedMessage {
   const LegacyReceivedMessage({
     required this.id,
@@ -314,6 +330,29 @@ class LegacyMessagesRepository {
         contentEnvelope: row['content_envelope'] as Map<String, dynamic>?,
       );
     }).toList();
+  }
+
+  /// Dossier de décès en cours de grâce pour l'utilisateur connecté.
+  Future<LegacyDeathCase?> fetchMyDeathCase() async {
+    final data = await _client.rpc('my_legacy_death_case');
+    if (data == null) return null;
+    final row = (data as Map).cast<String, dynamic>();
+    return LegacyDeathCase(
+      caseId: row['case_id'] as String,
+      messageId: row['message_id'] as String,
+      reportedAt: DateTime.parse(row['reported_at'] as String),
+      graceEndsAt: DateTime.parse(row['grace_ends_at'] as String),
+      reporterName: row['reporter_name'] as String?,
+    );
+  }
+
+  /// Annule tous les dossiers de décès en grâce (« Je suis en vie »).
+  Future<int> confirmAlive() async {
+    final data = await _client.rpc(
+      'confirm_legacy_alive',
+      params: {'p_owner_id': _uid},
+    );
+    return (data as num?)?.toInt() ?? 0;
   }
 
   Future<Map<String, dynamic>> fetchReceivedContent(String messageId) async {
@@ -493,6 +532,11 @@ final legacyMessagesRepositoryProvider = Provider<LegacyMessagesRepository>(
 final myLegacyMessagesProvider =
     FutureProvider.autoDispose<List<LegacyMessageInfo>>(
       (ref) => ref.watch(legacyMessagesRepositoryProvider).fetchMine(),
+    );
+
+final myLegacyDeathCaseProvider =
+    FutureProvider.autoDispose<LegacyDeathCase?>(
+      (ref) => ref.watch(legacyMessagesRepositoryProvider).fetchMyDeathCase(),
     );
 
 final receivedLegacyMessagesProvider =

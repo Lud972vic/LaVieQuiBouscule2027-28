@@ -1133,6 +1133,18 @@ Un membre du cercle peut consulter les albums, les souvenirs et leurs médias. L
 
 ---
 
+## D-53 — Libération au décès : signalement, acte et grâce de 14 jours
+
+**Décision :** un contact de confiance **accepté**, actif et autorisé à signaler un décès (`can_signal_death`) peut déposer un **acte officiel** dans le bucket privé `legacy-certificates` puis appeler `report_legacy_death()`. La fonction crée un dossier `legacy_cases` de type `death` pour chaque message `delivery_mode = 'on_death'` encore scellé, avec un statut `grace` et une échéance à **14 jours**. Le propriétaire reçoit une notification et peut annuler tous les dossiers avec `confirm_legacy_alive()` (« Je suis en vie »). À l’échéance, `release_death_legacy_messages()` libère les messages, notifie les destinataires et journalise la remise. La libération à date fixe ignore désormais les messages `on_death`.
+
+**Justification :** le décès ne peut pas être déduit d’une simple date ; il faut un acte, un délai de sécurité et un droit de démenti. Les 14 jours protègent contre un signalement erroné ou malveillant. L’accès des destinataires réutilise les RPC et RLS de D-52.
+
+**Limites :** l’acte est stocké mais n’est pas vérifié automatiquement par un tiers officiel ; une vérification humaine/juridique reste à définir. Les notifications sont pour l’instant in-app (Mailpit sera branché ensuite). Le signalement reste une responsabilité morale du contact.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

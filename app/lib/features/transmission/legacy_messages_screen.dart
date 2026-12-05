@@ -286,9 +286,59 @@ class LegacyMessagesScreen extends ConsumerWidget {
     }
   }
 
+  Future<void> _confirmAlive(BuildContext context, WidgetRef ref) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: Icon(
+          Icons.favorite_outline_rounded,
+          size: 34,
+          color: Theme.of(dialogContext).colorScheme.primary,
+        ),
+        title: const Text('Vous êtes en vie ?'),
+        content: const Text(
+          'Tous les signalements de décès en cours seront annulés. '
+          'Vos messages resteront scellés et ne seront pas libérés.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Je suis en vie'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    try {
+      await ref.read(legacyMessagesRepositoryProvider).confirmAlive();
+      ref.invalidate(myLegacyDeathCaseProvider);
+      ref.invalidate(myLegacyMessagesProvider);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Signalement annulé. Vos messages restent scellés.',
+            ),
+          ),
+        );
+      }
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Confirmation impossible.')),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final messages = ref.watch(myLegacyMessagesProvider);
+    final deathCase = ref.watch(myLegacyDeathCaseProvider).value;
 
     return Scaffold(
       appBar: AppBar(
@@ -334,6 +384,13 @@ class LegacyMessagesScreen extends ConsumerWidget {
                     physics: const AlwaysScrollableScrollPhysics(),
                     padding: const EdgeInsets.all(20),
                     children: [
+                      if (deathCase != null) ...[
+                        _DeathAlert(
+                          caseInfo: deathCase,
+                          onAlive: () => _confirmAlive(context, ref),
+                        ),
+                        const SizedBox(height: 18),
+                      ],
                       PageIntro(
                         eyebrow: 'Transmission',
                         title: 'Des mots\npour plus tard',
@@ -362,14 +419,26 @@ class LegacyMessagesScreen extends ConsumerWidget {
                   separatorBuilder: (_, _) => const SizedBox(height: 10),
                   itemBuilder: (context, index) {
                     if (index == 0) {
-                      return PageIntro(
-                        eyebrow: 'Transmission',
-                        title: 'Mes mots\npour demain',
-                        subtitle:
-                            '${list.length} message'
-                            '${list.length > 1 ? 's' : ''} conservé'
-                            '${list.length > 1 ? 's' : ''} et chiffré'
-                            '${list.length > 1 ? 's' : ''} sur vos appareils.',
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (deathCase != null) ...[
+                            _DeathAlert(
+                              caseInfo: deathCase,
+                              onAlive: () => _confirmAlive(context, ref),
+                            ),
+                            const SizedBox(height: 16),
+                          ],
+                          PageIntro(
+                            eyebrow: 'Transmission',
+                            title: 'Mes mots\npour demain',
+                            subtitle:
+                                '${list.length} message'
+                                '${list.length > 1 ? 's' : ''} conservé'
+                                '${list.length > 1 ? 's' : ''} et chiffré'
+                                '${list.length > 1 ? 's' : ''} sur vos appareils.',
+                          ),
+                        ],
                       );
                     }
                     final message = list[index - 1];
@@ -526,6 +595,76 @@ class LegacyMessagesCard extends StatelessWidget {
               onPressed: () => context.push('/transmission/mots'),
               icon: const Icon(Icons.arrow_forward_rounded, size: 18),
               label: const Text('Ouvrir mes messages'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DeathAlert extends StatelessWidget {
+  const _DeathAlert({required this.caseInfo, required this.onAlive});
+
+  final LegacyDeathCase caseInfo;
+  final VoidCallback onAlive;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final date =
+        '${caseInfo.graceEndsAt.day.toString().padLeft(2, '0')}/'
+        '${caseInfo.graceEndsAt.month.toString().padLeft(2, '0')}/'
+        '${caseInfo.graceEndsAt.year}';
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: colors.errorContainer,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: colors.error.withValues(alpha: 0.35)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.warning_amber_rounded,
+                color: colors.onErrorContainer,
+              ),
+              const SizedBox(width: 9),
+              Expanded(
+                child: Text(
+                  'Un décès a été signalé',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: colors.onErrorContainer,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Signalement de ${caseInfo.reporterName ?? 'un contact de confiance'}. '
+            'Si vous êtes en vie, confirmez-le sans attendre : vos messages '
+            'seront libérés après le $date sans réponse.',
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: colors.onErrorContainer,
+              height: 1.45,
+            ),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: onAlive,
+              style: FilledButton.styleFrom(
+                backgroundColor: colors.error,
+                foregroundColor: colors.onError,
+              ),
+              icon: const Icon(Icons.favorite_outline_rounded, size: 18),
+              label: const Text('Je suis en vie'),
             ),
           ),
         ],

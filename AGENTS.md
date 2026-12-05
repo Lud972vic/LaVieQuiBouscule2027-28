@@ -18,11 +18,13 @@ La **Phase 7 — Transmission** est en cours :
   (XChaCha20-Poly1305), photo/vidéo/audio en direct, document Quill,
   suppression définitive ;
 - libération automatique à date fixe (`pg_cron`) et boîte de réception
-  des messages reçus, avec export PDF des documents.
+  des messages reçus, avec export PDF des documents ;
+- **libération au décès** : acte officiel déposé par un contact de
+  confiance, grâce de 14 jours, bouton « Je suis en vie », puis remise.
 
-Restent à faire : la **libération au décès** (signalement, acte, grâce de
-14 jours, bouton « En vie »), le **kit de continuité**, les e-mails via
-Mailpit, et la partie commerciale (Premium 10 €/mois).
+Restent à faire : le **kit de continuité**, les e-mails via Mailpit, la
+vérification officielle de l'acte de décès, et la partie commerciale
+(Premium 10 €/mois).
 
 La documentation officielle est dans `Docs/` (vision, cahier des charges,
 décisions validées dans `Docs/MD/DECISIONS.md.md`). **Toute décision
@@ -153,6 +155,7 @@ Règles à respecter :
 | Pièces jointes différées | migration `20261217000000_legacy_attachments.sql`, `legacy_media` | Fichiers chiffrés XChaCha20 dans le bucket privé `legacy-media`, enveloppe par fichier dans `legacy_message_attachments` ; déchiffrement à la demande |
 | Libération à date fixe | migrations `20261219000000_legacy_release.sql` et `20261219001000_legacy_cron.sql` | `pg_cron` appelle `release_due_legacy_messages()` chaque jour ; ne pas exposer `get_released_legacy_key` aux non-destinataires ; l'accès reste limité aux messages `released` |
 | Export PDF des documents différés | `quill_markdown.dart`, `quill_pdf.dart`, `legacy_document_export.dart` | Le stockage reste en Delta JSON chiffré ; la conversion `.pdf` ne se fait qu'au téléchargement. Ne pas renommer le suffixe interne `.quill.json` sans mettre à jour l'export ; `file_saver` ajoute l'extension, donc passer le nom **sans** extension |
+| Libération au décès | migration `20261220000000_legacy_death.sql`, `trusted_contacts_card.dart` | Acte officiel obligatoire dans `legacy-certificates`, grâce de 14 jours, `confirm_legacy_alive()` pour annuler, `release_death_legacy_messages()` à l'échéance. Ne jamais libérer un message `on_death` via la date fixe |
 
 ## Commentaire du code
 

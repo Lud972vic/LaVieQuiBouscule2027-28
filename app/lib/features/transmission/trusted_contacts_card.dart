@@ -4,6 +4,9 @@
 /// à accepter ou refuser ; les contacts externes restent « en attente ».
 library;
 
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -164,6 +167,52 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
     }
   }
 
+  Future<void> _reportDeath(TrustedContactDesignation designation) async {
+    final certificate = await showDialog<_CertificateDraft>(
+      context: context,
+      builder: (_) => _DeathReportDialog(ownerName: designation.ownerName),
+    );
+    if (certificate == null || !mounted) return;
+
+    setState(() => _busyId = 'death-${designation.id}');
+    try {
+      final count = await ref
+          .read(trustedContactsRepositoryProvider)
+          .reportDeath(
+            ownerId: designation.ownerId,
+            certificateBytes: certificate.bytes,
+            fileName: certificate.fileName,
+            mimeType: certificate.mimeType,
+          );
+      if (!mounted) return;
+      ref.invalidate(myDesignationsProvider);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Signalement enregistré pour ${designation.ownerName}. '
+            '${designation.ownerName} a 14 jours pour confirmer qu’il/elle '
+            'est en vie. $count message${count > 1 ? 's' : ''} concerné'
+            '${count > 1 ? 's' : ''}.',
+          ),
+        ),
+      );
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              error is PostgrestException
+                  ? error.message
+                  : 'Signalement impossible.',
+            ),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busyId = null);
+    }
+  }
+
   Future<void> _respond(TrustedContactInfo invitation, bool accept) async {
     setState(() => _busyId = invitation.id);
     try {
@@ -208,6 +257,8 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
   Widget build(BuildContext context) {
     final contacts = ref.watch(myTrustedContactsProvider);
     final invitations = ref.watch(trustedContactInvitationsProvider);
+    final designations = ref.watch(myDesignationsProvider).value ??
+        const <TrustedContactDesignation>[];
     final colors = Theme.of(context).colorScheme;
     final list = contacts.value ?? const <TrustedContactInfo>[];
     final pending = invitations.value ?? const <TrustedContactInfo>[];
@@ -221,6 +272,14 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        for (final designation in designations) ...[
+          _DesignationCard(
+            designation: designation,
+            busy: _busyId == 'death-${designation.id}',
+            onReport: () => _reportDeath(designation),
+          ),
+          const SizedBox(height: 12),
+        ],
         for (final invitation in pending) ...[
           SurfaceCard(
             padding: const EdgeInsets.all(18),
@@ -447,6 +506,263 @@ class _ContactSlot extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+class _DesignationCard extends StatelessWidget {
+  const _DesignationCard({
+    required this.designation,
+    required this.busy,
+    required this.onReport,
+  });
+
+  final TrustedContactDesignation designation;
+  final bool busy;
+  final VoidCallback onReport;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return SurfaceCard(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: colors.errorContainer,
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: Icon(
+                  Icons.health_and_safety_outlined,
+                  color: colors.onErrorContainer,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Vous êtes contact de confiance',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    Text(
+                      'Pour ${designation.ownerName} · '
+                      'part ${designation.slot.toUpperCase()}',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            'En cas de décès, vous pouvez déposer un acte officiel. '
+            'La personne sera notifiée et disposera de 14 jours pour '
+            'confirmer qu’elle est en vie.',
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: colors.onSurfaceVariant,
+              height: 1.45,
+            ),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: busy ? null : onReport,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: colors.error,
+                side: BorderSide(
+                  color: colors.error.withValues(alpha: 0.35),
+                ),
+              ),
+              icon: busy
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.description_outlined, size: 18),
+              label: const Text('Signaler un décès'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CertificateDraft {
+  const _CertificateDraft({
+    required this.bytes,
+    required this.fileName,
+    required this.mimeType,
+  });
+
+  final Uint8List bytes;
+  final String fileName;
+  final String mimeType;
+}
+
+class _DeathReportDialog extends StatefulWidget {
+  const _DeathReportDialog({required this.ownerName});
+
+  final String ownerName;
+
+  @override
+  State<_DeathReportDialog> createState() => _DeathReportDialogState();
+}
+
+class _DeathReportDialogState extends State<_DeathReportDialog> {
+  _CertificateDraft? _certificate;
+  bool _certified = false;
+
+  Future<void> _pickCertificate() async {
+    try {
+      final files = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: const ['pdf', 'jpg', 'jpeg', 'png'],
+      );
+      if (files.isEmpty) return;
+      final file = files.single;
+      final bytes = await file.readAsBytes();
+      final ext = (file.extension ?? 'pdf').toLowerCase();
+      final mime = switch (ext) {
+        'pdf' => 'application/pdf',
+        'png' => 'image/png',
+        _ => 'image/jpeg',
+      };
+      if (!mounted) return;
+      setState(() {
+        _certificate = _CertificateDraft(
+          bytes: bytes,
+          fileName: file.name,
+          mimeType: mime,
+        );
+      });
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Impossible de lire ce fichier.')),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final ready = _certificate != null && _certified;
+    return AlertDialog(
+      icon: Icon(
+        Icons.health_and_safety_outlined,
+        size: 34,
+        color: colors.error,
+      ),
+      title: const Text('Signaler un décès'),
+      content: SizedBox(
+        width: 480,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: colors.errorContainer,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  'Cette action est grave. Elle concerne ${widget.ownerName} '
+                  'et ne doit être utilisée qu’en cas de décès réel. '
+                  'Un acte officiel est obligatoire.',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: colors.onErrorContainer,
+                    height: 1.45,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                'La personne sera notifiée immédiatement et disposera de '
+                '14 jours pour répondre « Je suis en vie ». Sans réponse, '
+                'ses messages « au décès » seront libérés.',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: colors.onSurfaceVariant,
+                  height: 1.45,
+                ),
+              ),
+              const SizedBox(height: 14),
+              OutlinedButton.icon(
+                onPressed: _pickCertificate,
+                icon: const Icon(Icons.upload_file_outlined, size: 18),
+                label: Text(
+                  _certificate == null
+                      ? 'Choisir l’acte officiel'
+                      : 'Remplacer l’acte',
+                ),
+              ),
+              if (_certificate != null) ...[
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.check_circle_outline_rounded,
+                      size: 18,
+                      color: colors.primary,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        _certificate!.fileName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+              const SizedBox(height: 8),
+              CheckboxListTile(
+                value: _certified,
+                onChanged: (value) =>
+                    setState(() => _certified = value ?? false),
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                title: Text(
+                  'Je certifie être informé du décès de ${widget.ownerName} '
+                  'et déposer un acte officiel.',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Annuler'),
+        ),
+        FilledButton(
+          style: FilledButton.styleFrom(backgroundColor: colors.error),
+          onPressed: ready
+              ? () => Navigator.pop(context, _certificate)
+              : null,
+          child: const Text('Signaler le décès'),
+        ),
+      ],
     );
   }
 }
