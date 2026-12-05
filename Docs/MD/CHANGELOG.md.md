@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.52 — 5 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `app/lib/features/transmission/legacy_inbox_screen.dart`, `app/lib/features/profile/profile_screen.dart`
+**Modification :** mise en avant des messages reçus.
+**Contenu :**
+- Carte « Messages reçus » remontée en haut du profil, juste après l'en-tête.
+- Grande carte illustrée (enveloppe), dégradé de couleurs, ombre et compteur.
+- Libellé « Le dernier message » et bouton pleine largeur.
+- La carte reste visible même sans message, pour rendre la destination identifiable.
+- Vérifications : `flutter analyze` OK, `flutter test` 17/17, build web.
+**Statut :** livré.
+
+---
+
 ## Version 0.51 — 5 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `app/lib/features/documents/quill_markdown.dart`, `quill_pdf.dart`, `app/lib/features/transmission/legacy_document_export.dart`, `legacy_messages_screen.dart`, `legacy_inbox_screen.dart`, `app/test/quill_markdown_test.dart`, `pubspec.yaml`

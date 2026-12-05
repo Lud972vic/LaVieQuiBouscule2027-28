@@ -8,6 +8,7 @@ library;
 
 import 'package:file_saver/file_saver.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -166,6 +167,10 @@ class LegacyInboxScreen extends ConsumerWidget {
 }
 
 /// Carte d'accès aux messages reçus depuis le profil.
+///
+/// C'est la destination finale du produit : elle est volontairement
+/// grande, illustrée et placée en haut du profil pour ne pas passer
+/// inaperçue.
 class LegacyInboxCard extends ConsumerWidget {
   const LegacyInboxCard({super.key});
 
@@ -173,55 +178,89 @@ class LegacyInboxCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
     final count = ref.watch(receivedLegacyMessagesProvider).value?.length;
-    return SurfaceCard(
-      padding: const EdgeInsets.all(18),
+    final hasMessages = count != null && count > 0;
+
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [colors.primaryContainer, colors.tertiaryContainer],
+        ),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: colors.primary.withValues(alpha: 0.18),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: colors.primary.withValues(alpha: 0.10),
+            blurRadius: 22,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.fromLTRB(20, 18, 14, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: colors.tertiaryContainer,
-                  borderRadius: BorderRadius.circular(13),
-                ),
-                child: Icon(
-                  Icons.inbox_outlined,
-                  color: colors.onTertiaryContainer,
-                ),
-              ),
-              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Messages reçus',
-                      style: Theme.of(context).textTheme.titleMedium,
+                      'LE DERNIER MESSAGE',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: colors.primary,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.1,
+                      ),
                     ),
+                    const SizedBox(height: 6),
                     Text(
-                      count == null
-                          ? 'Les mots qui vous sont destinés'
-                          : '$count message${count > 1 ? 's' : ''} reçu'
-                                '${count > 1 ? 's' : ''}',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: colors.onSurfaceVariant,
+                      'Messages reçus',
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(
+                            color: colors.onPrimaryContainer,
+                            fontWeight: FontWeight.w700,
+                          ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      hasMessages
+                          ? '$count message${count > 1 ? 's' : ''} '
+                                'vous attend${count > 1 ? 'ent' : ''}.'
+                          : 'Les mots qui vous sont confiés arriveront ici.',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: colors.onPrimaryContainer.withValues(
+                          alpha: 0.78,
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
+              const SizedBox(width: 6),
+              SvgPicture.asset(
+                'assets/illustrations/envelope_v79e.svg',
+                height: 92,
+                fit: BoxFit.contain,
+              ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
           SizedBox(
             width: double.infinity,
-            child: FilledButton.tonalIcon(
+            child: FilledButton.icon(
               onPressed: () => context.push('/transmission/mots/recus'),
-              icon: const Icon(Icons.mark_email_read_outlined, size: 18),
-              label: const Text('Ouvrir les messages reçus'),
+              icon: const Icon(Icons.mark_email_read_outlined, size: 19),
+              label: Text(
+                hasMessages
+                    ? 'Ouvrir mes messages reçus'
+                    : 'Voir mes messages reçus',
+              ),
             ),
           ),
         ],

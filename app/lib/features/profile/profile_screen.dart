@@ -333,6 +333,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         onEditAvatar: _editAvatar,
                       ),
                     ),
+                    const SizedBox(height: 18),
+                    const FadeSlideIn(
+                      delay: Duration(milliseconds: 60),
+                      child: LegacyInboxCard(),
+                    ),
                     const SizedBox(height: 26),
                     FadeSlideIn(
                       delay: const Duration(milliseconds: 70),
@@ -475,11 +480,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     const FadeSlideIn(
                       delay: Duration(milliseconds: 280),
                       child: LegacyMessagesCard(),
-                    ),
-                    const SizedBox(height: 14),
-                    const FadeSlideIn(
-                      delay: Duration(milliseconds: 300),
-                      child: LegacyInboxCard(),
                     ),
                     const SizedBox(height: 28),
                     FadeSlideIn(
