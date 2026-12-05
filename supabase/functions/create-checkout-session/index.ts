@@ -69,12 +69,14 @@ serve(async (req) => {
     }
 
     const commitmentMonths = Number(Deno.env.get("COMMITMENT_MONTHS") ?? "12");
+    const baseUrl = appUrl.replace(/\/$/, "");
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
       customer: customerId,
       line_items: [{ price: priceId, quantity: 1 }],
-      success_url: `${appUrl}/premium?success=1`,
-      cancel_url: `${appUrl}/premium?canceled=1`,
+      // Flutter web utilise le routage par fragment : /#/premium.
+      success_url: `${baseUrl}/#/premium?success=1`,
+      cancel_url: `${baseUrl}/#/premium?canceled=1`,
       client_reference_id: user.id,
       allow_promotion_codes: true,
       metadata: { user_id: user.id },
