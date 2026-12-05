@@ -1157,6 +1157,18 @@ Un membre du cercle peut consulter les albums, les souvenirs et leurs médias. L
 
 ---
 
+## D-55 — E-mails de transmission via Mailpit et `pg_net`
+
+**Décision :** les notifications in-app restent la source de vérité. Un trigger `AFTER INSERT` sur `notifications` envoie un e-mail pour les types `legacy_message`, `legacy_death_report` et `legacy_alive`, via l’API HTTP de Mailpit et l’extension `pg_net`. L’URL d’envoi et l’URL de base de l’application sont stockées dans `app_settings` (`legacy_mail_endpoint`, `app_base_url`), avec des valeurs locales par défaut ; aucun secret n’est codé dans les fonctions. L’envoi est asynchrone : une panne de Mailpit ne bloque jamais la libération ou la notification en base.
+
+**Justification :** Mailpit est l’outil local de test ; `pg_net` permet d’envoyer depuis les fonctions de libération sans Edge Function ni service supplémentaire. Le trigger évite de dupliquer les appels dans chaque RPC.
+
+**Limites :** `host.docker.internal:55324` est une adresse locale Docker Desktop ; en production, il faudra remplacer l’endpoint par un fournisseur SMTP/API et protéger l’accès. Les e-mails ne contiennent pas le contenu déchiffré : ils notifient et renvoient vers l’application.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

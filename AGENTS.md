@@ -22,11 +22,13 @@ La **Phase 7 — Transmission** est en cours :
 - **libération au décès** : acte officiel déposé par un contact de
   confiance, grâce de 14 jours, bouton « Je suis en vie », puis remise ;
 - **kit de continuité 2-de-2** : deux parts PDF dérivées de la clé par
-  XOR, remises séparément aux contacts A et B.
+  XOR, remises séparément aux contacts A et B ;
+- **e-mails de transmission** via Mailpit et `pg_net` (libération,
+  signalement de décès, confirmation « En vie »).
 
-Restent à faire : les e-mails via Mailpit, la vérification officielle de
-l'acte de décès, l'export chiffré dans le kit, le test annuel du kit, et
-la partie commerciale (Premium 10 €/mois).
+Restent à faire : la vérification officielle de l'acte de décès, l'export
+chiffré dans le kit, le test annuel du kit, et la partie commerciale
+(Premium 10 €/mois).
 
 La documentation officielle est dans `Docs/` (vision, cahier des charges,
 décisions validées dans `Docs/MD/DECISIONS.md.md`). **Toute décision
@@ -159,6 +161,7 @@ Règles à respecter :
 | Export PDF des documents différés | `quill_markdown.dart`, `quill_pdf.dart`, `legacy_document_export.dart` | Le stockage reste en Delta JSON chiffré ; la conversion `.pdf` ne se fait qu'au téléchargement. Ne pas renommer le suffixe interne `.quill.json` sans mettre à jour l'export ; `file_saver` ajoute l'extension, donc passer le nom **sans** extension |
 | Libération au décès | migration `20261220000000_legacy_death.sql`, `trusted_contacts_card.dart` | Acte officiel obligatoire dans `legacy-certificates`, grâce de 14 jours, `confirm_legacy_alive()` pour annuler, `release_death_legacy_messages()` à l'échéance. Ne jamais libérer un message `on_death` via la date fixe |
 | Kit de continuité | migration `20261221000000_continuity_kit.sql`, `continuity_kit_*` | Deux parts PDF dérivées de la clé par XOR ; **ne jamais stocker les parts** côté serveur. Une régénération révoque l'ancienne version. Les PDF doivent être remis séparément aux contacts A/B |
+| E-mails de transmission | migration `20261222000000_legacy_email.sql`, `app_settings` | Trigger sur `notifications` → `pg_net` → Mailpit. L'endpoint local est `host.docker.internal:55324` ; en production, le remplacer et protéger l'accès. Ne jamais mettre de contenu déchiffré dans l'e-mail |
 
 ## Commentaire du code
 

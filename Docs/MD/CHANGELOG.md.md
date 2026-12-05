@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.56 — 5 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-55), `supabase/migrations/20261222000000_legacy_email.sql`, `AGENTS.md`, `README.md`
+**Modification :** e-mails de transmission via Mailpit.
+**Contenu :**
+- Extension `pg_net` et table `app_settings` (`legacy_mail_endpoint`, `app_base_url`, `legacy_email_enabled`).
+- Trigger `AFTER INSERT` sur `notifications` pour `legacy_message`, `legacy_death_report` et `legacy_alive`.
+- Envoi HTTP vers Mailpit (`http://host.docker.internal:55324/api/v1/send`), sans bloquer la transaction en cas de panne.
+- Les e-mails notifient et renvoient vers l'application ; aucun contenu déchiffré n'est envoyé.
+- Test : notification de libération insérée → e-mail « TEST EMAIL » reçu dans Mailpit pour `bob@local.fr`.
+- Vérifications : `flutter analyze` OK, `flutter test` 19/19, build web.
+**Statut :** livré en local. En production, remplacer l'endpoint par un fournisseur SMTP/API.
+
+---
+
 ## Version 0.55 — 5 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-54), `supabase/migrations/20261221000000_continuity_kit.sql`, `continuity_kit_repository.dart`, `continuity_kit_pdf.dart`, `continuity_kit_card.dart`, `profile_screen.dart`, `app/test/continuity_kit_test.dart`
