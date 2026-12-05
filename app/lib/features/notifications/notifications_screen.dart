@@ -17,6 +17,7 @@ class AppNotification {
     required this.createdAt,
     required this.read,
     this.conversationId,
+    this.messageId,
   });
 
   final String id;
@@ -26,6 +27,7 @@ class AppNotification {
   final DateTime createdAt;
   final bool read;
   final String? conversationId;
+  final String? messageId;
 }
 
 final notificationsProvider =
@@ -47,6 +49,7 @@ final notificationsProvider =
       createdAt: DateTime.parse(row['created_at'] as String),
       read: row['read_at'] != null,
       conversationId: payload['conversation_id'] as String?,
+      messageId: payload['message_id'] as String?,
     );
   }).toList();
 });
@@ -117,7 +120,9 @@ class _NotificationsScreenState
       ref.invalidate(notificationsProvider);
       ref.invalidate(unreadNotificationsCountProvider);
     }
-    if (notification.conversationId != null && context.mounted) {
+    if (notification.type == 'legacy_message' && context.mounted) {
+      context.push('/transmission/mots/recus');
+    } else if (notification.conversationId != null && context.mounted) {
       context.push('/chat/${notification.conversationId}');
     }
   }

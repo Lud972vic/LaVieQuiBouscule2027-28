@@ -8,6 +8,7 @@ library;
 
 import 'package:file_saver/file_saver.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../ui/app_motion.dart';
@@ -161,6 +162,71 @@ class LegacyInboxScreen extends ConsumerWidget {
   static String _dateLabel(DateTime date) =>
       '${date.day.toString().padLeft(2, '0')}/'
       '${date.month.toString().padLeft(2, '0')}/${date.year}';
+}
+
+/// Carte d'accès aux messages reçus depuis le profil.
+class LegacyInboxCard extends ConsumerWidget {
+  const LegacyInboxCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = Theme.of(context).colorScheme;
+    final count = ref.watch(receivedLegacyMessagesProvider).value?.length;
+    return SurfaceCard(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: colors.tertiaryContainer,
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: Icon(
+                  Icons.inbox_outlined,
+                  color: colors.onTertiaryContainer,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Messages reçus',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    Text(
+                      count == null
+                          ? 'Les mots qui vous sont destinés'
+                          : '$count message${count > 1 ? 's' : ''} reçu'
+                                '${count > 1 ? 's' : ''}',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.tonalIcon(
+              onPressed: () => context.push('/transmission/mots/recus'),
+              icon: const Icon(Icons.mark_email_read_outlined, size: 18),
+              label: const Text('Ouvrir les messages reçus'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _ReceivedMessageDialog extends ConsumerStatefulWidget {

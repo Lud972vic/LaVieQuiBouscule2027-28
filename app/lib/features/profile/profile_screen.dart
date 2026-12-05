@@ -9,6 +9,7 @@ import '../../ui/brand.dart';
 import '../auth/auth_controller.dart';
 import '../family/family_repository.dart';
 import '../transmission/trusted_contacts_card.dart';
+import '../transmission/legacy_inbox_screen.dart' show LegacyInboxCard;
 import '../transmission/legacy_messages_screen.dart' show LegacyMessagesCard;
 
 /// Profil : identité et nom affiché (éditable, RLS = propriétaire seul).
@@ -474,6 +475,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     const FadeSlideIn(
                       delay: Duration(milliseconds: 280),
                       child: LegacyMessagesCard(),
+                    ),
+                    const SizedBox(height: 14),
+                    const FadeSlideIn(
+                      delay: Duration(milliseconds: 300),
+                      child: LegacyInboxCard(),
                     ),
                     const SizedBox(height: 28),
                     FadeSlideIn(
