@@ -1,5 +1,18 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.49 — 4 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `app/lib/features/transmission/legacy_media_menu.dart`, `legacy_composer_screen.dart`
+**Modification :** menu complet de pièces jointes pour « Mes mots pour demain ».
+**Contenu :**
+- Menu « Ajouter un média ou un document » : fichier, photo (caméra), vidéo (caméra), audio en direct (micro + minuterie) et document Quill.
+- Le document Quill produit un Delta JSON, chiffré comme les autres pièces jointes.
+- Chaque élément rejoint la liste des pièces jointes du message, puis est chiffré XChaCha20-Poly1305 à l'enregistrement.
+- Vérifications : `flutter analyze` OK, `flutter test` 13/13, build web.
+**Statut :** livré. Phase 7 : reste le moteur de libération et le kit de continuité.
+
+---
+
 ## Version 0.48 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `supabase/migrations/20261218000000_delete_legacy_message.sql`, `app/lib/features/transmission/`

@@ -7,11 +7,11 @@ library;
 
 import 'dart:typed_data';
 
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../ui/brand.dart';
+import 'legacy_media_menu.dart';
 import 'legacy_messages_repository.dart';
 
 class LegacyComposerScreen extends ConsumerStatefulWidget {
@@ -47,51 +47,6 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
       lastDate: DateTime(now.year + 50),
     );
     if (picked != null && mounted) setState(() => _date = picked);
-  }
-
-  Future<void> _pickAttachment() async {
-    final files = await FilePicker.pickFiles(type: FileType.any);
-    final file = files.firstOrNull;
-    if (file == null || !mounted) return;
-    final bytes = await file.readAsBytes();
-    final ext = file.name.contains('.')
-        ? file.name.split('.').last.toLowerCase()
-        : '';
-    final kind = const ['jpg', 'jpeg', 'png', 'gif', 'webp', 'heic']
-            .contains(ext)
-        ? 'image'
-        : const ['mp4', 'mov', 'webm', 'm4v'].contains(ext)
-            ? 'video'
-            : const ['mp3', 'm4a', 'ogg', 'wav', 'aac'].contains(ext)
-                ? 'audio'
-                : const ['pdf', 'doc', 'docx', 'txt', 'md'].contains(ext)
-                    ? 'document'
-                    : 'file';
-    final mime = switch (ext) {
-      'jpg' || 'jpeg' => 'image/jpeg',
-      'png' => 'image/png',
-      'gif' => 'image/gif',
-      'webp' => 'image/webp',
-      'heic' => 'image/heic',
-      'mp4' => 'video/mp4',
-      'mov' => 'video/quicktime',
-      'webm' => 'video/webm',
-      'mp3' => 'audio/mpeg',
-      'm4a' => 'audio/mp4',
-      'ogg' => 'audio/ogg',
-      'wav' => 'audio/wav',
-      'pdf' => 'application/pdf',
-      'txt' || 'md' => 'text/plain',
-      _ => 'application/octet-stream',
-    };
-    setState(() => _attachments.add(
-          _PendingAttachment(
-            bytes: bytes,
-            name: file.name,
-            mime: mime,
-            kind: kind,
-          ),
-        ));
   }
 
   Future<void> _save() async {
@@ -235,12 +190,24 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
               ),
               const SizedBox(height: 12),
               OutlinedButton.icon(
-                onPressed: _pickAttachment,
-                icon: const Icon(Icons.attach_file_rounded, size: 18),
+                onPressed: () async {
+                  final draft = await showLegacyMediaMenu(context);
+                  if (draft == null || !mounted) return;
+                  setState(() => _attachments.add(
+                        _PendingAttachment(
+                          bytes: draft.bytes,
+                          name: draft.name,
+                          mime: draft.mime,
+                          kind: draft.kind,
+                        ),
+                      ));
+                },
+                icon: const Icon(Icons.add_rounded, size: 18),
                 label: Text(
                   _attachments.isEmpty
-                      ? 'Ajouter une pièce jointe'
-                      : 'Ajouter une pièce jointe (${_attachments.length})',
+                      ? 'Ajouter un média ou un document'
+                      : 'Ajouter un média ou un document '
+                          '(${_attachments.length})',
                 ),
               ),
               if (_attachments.isNotEmpty) ...[
