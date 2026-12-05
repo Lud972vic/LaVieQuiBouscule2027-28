@@ -7,11 +7,22 @@
 ## C'est quoi ce projet ?
 
 Application familiale (vision : transmettre les souvenirs, pas les perdre).
-Actuellement en **fin de Phase 3** : fondations — authentification, cercles
-familiaux, messagerie, notifications, profil — plus les **documents familiaux**
-(texte riche Quill, partageables dans le chat du cercle, D-40/D-41). Les
-fonctionnalités « messages différés » et la partie commerciale (Premium
-10 €/mois) ne sont pas encore codées.
+Les fondations sont en place : authentification, cercles familiaux,
+messagerie, notifications, profil et documents familiaux (Quill, D-40/D-41).
+La **Phase 4 — Souvenirs** est livrée (albums, « Notre histoire », favoris,
+commentaires, recherche, export ZIP avec chat HTML).
+
+La **Phase 7 — Transmission** est en cours :
+- contacts de confiance (parts A/B, acceptation) ;
+- « Mes mots pour demain » : texte et pièces jointes chiffrés
+  (XChaCha20-Poly1305), photo/vidéo/audio en direct, document Quill,
+  suppression définitive ;
+- libération automatique à date fixe (`pg_cron`) et boîte de réception
+  des messages reçus, avec export PDF des documents.
+
+Restent à faire : la **libération au décès** (signalement, acte, grâce de
+14 jours, bouton « En vie »), le **kit de continuité**, les e-mails via
+Mailpit, et la partie commerciale (Premium 10 €/mois).
 
 La documentation officielle est dans `Docs/` (vision, cahier des charges,
 décisions validées dans `Docs/MD/DECISIONS.md.md`). **Toute décision

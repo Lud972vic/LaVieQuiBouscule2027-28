@@ -29,8 +29,12 @@ données.
 Phase de pré-lancement : documentation et vitrine en place. L'application couvre les
 fondations (authentification, profils), les familles (cercles, invitations, rôles),
 la communication (messagerie, médias, messages vocaux, notifications), les
-**documents familiaux** en texte riche, et les **souvenirs** (albums photo/vidéo,
-« Notre histoire » datée, stockage et export ZIP).
+**documents familiaux** en texte riche, les **souvenirs** (albums photo/vidéo,
+« Notre histoire » datée, favoris, commentaires, stockage et export ZIP), et la
+**transmission** : contacts de confiance, messages différés chiffrés avec pièces
+jointes (photo, vidéo, audio, document Quill), libération à date fixe et boîte de
+réception des messages reçus. La libération au décès et le kit de continuité
+restent à construire.
 
 Les décisions structurantes sont enregistrées dans `Docs/MD/DECISIONS.md.md` — toute
 proposition n'est pas une décision tant qu'elle n'y est pas validée.
