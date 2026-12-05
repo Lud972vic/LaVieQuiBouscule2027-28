@@ -51,7 +51,17 @@ class PremiumRepository {
     final response = await _client.functions.invoke(
       'create-checkout-session',
     );
-    final data = response.data;
+    return _urlFrom(response.data);
+  }
+
+  Future<String> createPortal() async {
+    final response = await _client.functions.invoke(
+      'create-portal-session',
+    );
+    return _urlFrom(response.data);
+  }
+
+  String _urlFrom(Object? data) {
     if (data is Map && data['url'] is String) {
       return data['url'] as String;
     }

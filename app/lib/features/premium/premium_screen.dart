@@ -23,9 +23,27 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
   bool _busy = false;
 
   Future<void> _checkout() async {
+    await _openStripe(
+      () => ref.read(premiumRepositoryProvider).createCheckout(),
+      'Paiement indisponible. Vérifie que les fonctions Stripe sont '
+          'servies et configurées.',
+    );
+  }
+
+  Future<void> _manage() async {
+    await _openStripe(
+      () => ref.read(premiumRepositoryProvider).createPortal(),
+      'Portail indisponible. Vérifie que la fonction Stripe est servie.',
+    );
+  }
+
+  Future<void> _openStripe(
+    Future<String> Function() create,
+    String errorMessage,
+  ) async {
     setState(() => _busy = true);
     try {
-      final url = await ref.read(premiumRepositoryProvider).createCheckout();
+      final url = await create();
       final opened = await launchUrl(
         Uri.parse(url),
         mode: LaunchMode.externalApplication,
@@ -34,12 +52,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'Paiement indisponible. Vérifie que les fonctions Stripe '
-              'sont servies et configurées.',
-            ),
-          ),
+          SnackBar(content: Text(errorMessage)),
         );
       }
     } finally {
@@ -106,7 +119,11 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                 ),
                 const SizedBox(height: 18),
                 if (value.isPremium)
-                  _ActiveCard(status: value)
+                  _ActiveCard(
+                    status: value,
+                    busy: _busy,
+                    onManage: _manage,
+                  )
                 else
                   _OfferCard(busy: _busy, onCheckout: _checkout),
                 const SizedBox(height: 18),
@@ -191,9 +208,15 @@ class _OfferCard extends StatelessWidget {
 }
 
 class _ActiveCard extends StatelessWidget {
-  const _ActiveCard({required this.status});
+  const _ActiveCard({
+    required this.status,
+    required this.busy,
+    required this.onManage,
+  });
 
   final PremiumStatus status;
+  final bool busy;
+  final VoidCallback onManage;
 
   String _date(DateTime? value) => value == null
       ? '—'
@@ -233,6 +256,21 @@ class _ActiveCard extends StatelessWidget {
                 color: colors.onSurfaceVariant,
               ),
             ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: busy ? null : onManage,
+              icon: busy
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.manage_accounts_outlined, size: 18),
+              label: const Text('Gérer mon abonnement'),
+            ),
+          ),
         ],
       ),
     );
