@@ -1,5 +1,24 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.58 — 5 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-57), `supabase/migrations/20261224000000_legacy_death_review.sql`, `legacy_admin_repository.dart`, `legacy_death_review_screen.dart`, `trusted_contacts_card.dart`, `trusted_contacts_repository.dart`, `profile_screen.dart`, `app_router.dart`, `notifications_screen.dart`
+**Modification :** revue humaine de l'acte de décès avant la grâce.
+**Contenu :**
+- Colonne `profiles.is_admin` et métadonnées d'acte (`certificate_authority`, `certificate_reference`, `certificate_issued_on`).
+- `report_legacy_death()` crée désormais des dossiers `pending` et exige l'autorité émettrice.
+- RPC `pending_legacy_deaths()` et `review_legacy_death()` réservées aux admins.
+- Validation → grâce de 14 jours + notification ; refus → dossier annulé + motif + notifications.
+- Écran `/admin/deaths` : file d'attente, ouverture de l'acte signé, validation/refus.
+- Carte « Administration » dans le profil si `is_admin`.
+- Emails ajoutés : `legacy_death_pending`, `legacy_death_rejected`, `legacy_death_reviewed`.
+- `alice@local.fr` est admin local pour tester.
+- Test backend : dépôt `pending`, file admin, validation, grâce, notifications ; refus d'accès pour un non-admin.
+- Vérifications : `flutter analyze` OK, `flutter test` 19/19, build web.
+**Statut :** livré. La vérification reste humaine ; pas de registre officiel automatique.
+
+---
+
 ## Version 0.57 — 5 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-56), `supabase/migrations/20261223000000_legacy_activity.sql`, `legacy_messages_repository.dart`, `app_shell.dart`, `notifications_screen.dart`

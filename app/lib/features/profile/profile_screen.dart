@@ -9,6 +9,7 @@ import '../../ui/brand.dart';
 import '../auth/auth_controller.dart';
 import '../family/family_repository.dart';
 import '../transmission/continuity_kit_card.dart';
+import '../transmission/legacy_death_review_screen.dart' show LegacyAdminCard;
 import '../transmission/trusted_contacts_card.dart';
 import '../transmission/legacy_inbox_screen.dart' show LegacyInboxCard;
 import '../transmission/legacy_messages_screen.dart' show LegacyMessagesCard;
@@ -483,6 +484,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       child: ContinuityKitCard(),
                     ),
                     const SizedBox(height: 14),
+                    const FadeSlideIn(
+                      delay: Duration(milliseconds: 280),
+                      child: LegacyAdminCard(),
+                    ),
                     const FadeSlideIn(
                       delay: Duration(milliseconds: 280),
                       child: LegacyMessagesCard(),

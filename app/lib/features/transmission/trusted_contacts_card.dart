@@ -183,15 +183,18 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
             certificateBytes: certificate.bytes,
             fileName: certificate.fileName,
             mimeType: certificate.mimeType,
+            authority: certificate.authority,
+            reference: certificate.reference,
+            issuedOn: certificate.issuedOn,
           );
       if (!mounted) return;
       ref.invalidate(myDesignationsProvider);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Signalement enregistré pour ${designation.ownerName}. '
-            '${designation.ownerName} a 14 jours pour confirmer qu’il/elle '
-            'est en vie. $count message${count > 1 ? 's' : ''} concerné'
+            'Acte déposé pour ${designation.ownerName}. '
+            'Il sera vérifié avant toute libération. '
+            '$count message${count > 1 ? 's' : ''} concerné'
             '${count > 1 ? 's' : ''}.',
           ),
         ),
@@ -606,11 +609,17 @@ class _CertificateDraft {
     required this.bytes,
     required this.fileName,
     required this.mimeType,
+    required this.authority,
+    required this.reference,
+    required this.issuedOn,
   });
 
   final Uint8List bytes;
   final String fileName;
   final String mimeType;
+  final String authority;
+  final String? reference;
+  final DateTime? issuedOn;
 }
 
 class _DeathReportDialog extends StatefulWidget {
@@ -623,8 +632,18 @@ class _DeathReportDialog extends StatefulWidget {
 }
 
 class _DeathReportDialogState extends State<_DeathReportDialog> {
+  final _authority = TextEditingController();
+  final _reference = TextEditingController();
   _CertificateDraft? _certificate;
+  DateTime? _issuedOn;
   bool _certified = false;
+
+  @override
+  void dispose() {
+    _authority.dispose();
+    _reference.dispose();
+    super.dispose();
+  }
 
   Future<void> _pickCertificate() async {
     try {
@@ -647,6 +666,9 @@ class _DeathReportDialogState extends State<_DeathReportDialog> {
           bytes: bytes,
           fileName: file.name,
           mimeType: mime,
+          authority: '',
+          reference: null,
+          issuedOn: null,
         );
       });
     } catch (_) {
@@ -658,10 +680,22 @@ class _DeathReportDialogState extends State<_DeathReportDialog> {
     }
   }
 
+  Future<void> _pickDate() async {
+    final picked = await showDatePicker(
+      context: context,
+      firstDate: DateTime(2000),
+      lastDate: DateTime.now(),
+      initialDate: _issuedOn ?? DateTime.now(),
+    );
+    if (picked != null && mounted) setState(() => _issuedOn = picked);
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final ready = _certificate != null && _certified;
+    final ready = _certificate != null &&
+        _certified &&
+        _authority.text.trim().length >= 2;
     return AlertDialog(
       icon: Icon(
         Icons.health_and_safety_outlined,
@@ -733,6 +767,38 @@ class _DeathReportDialogState extends State<_DeathReportDialog> {
                   ],
                 ),
               ],
+              const SizedBox(height: 10),
+              TextField(
+                controller: _authority,
+                onChanged: (_) => setState(() {}),
+                textCapitalization: TextCapitalization.words,
+                decoration: const InputDecoration(
+                  labelText: 'Autorité émettrice *',
+                  hintText: 'Mairie, hôpital, notaire…',
+                  prefixIcon: Icon(Icons.account_balance_outlined),
+                ),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _reference,
+                decoration: const InputDecoration(
+                  labelText: 'Référence de l’acte (facultatif)',
+                  prefixIcon: Icon(Icons.tag_rounded),
+                ),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: _pickDate,
+                icon: const Icon(Icons.event_outlined, size: 18),
+                label: Text(
+                  _issuedOn == null
+                      ? 'Date de l’acte (facultatif)'
+                      : 'Acte daté du '
+                            '${_issuedOn!.day.toString().padLeft(2, '0')}/'
+                            '${_issuedOn!.month.toString().padLeft(2, '0')}/'
+                            '${_issuedOn!.year}',
+                ),
+              ),
               const SizedBox(height: 8),
               CheckboxListTile(
                 value: _certified,
@@ -758,9 +824,21 @@ class _DeathReportDialogState extends State<_DeathReportDialog> {
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: colors.error),
           onPressed: ready
-              ? () => Navigator.pop(context, _certificate)
+              ? () => Navigator.pop(
+                  context,
+                  _CertificateDraft(
+                    bytes: _certificate!.bytes,
+                    fileName: _certificate!.fileName,
+                    mimeType: _certificate!.mimeType,
+                    authority: _authority.text.trim(),
+                    reference: _reference.text.trim().isEmpty
+                        ? null
+                        : _reference.text.trim(),
+                    issuedOn: _issuedOn,
+                  ),
+                )
               : null,
-          child: const Text('Signaler le décès'),
+          child: const Text('Déposer l’acte'),
         ),
       ],
     );

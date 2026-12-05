@@ -36,8 +36,9 @@ jointes (photo, vidéo, audio, document Quill), libération à date fixe, libér
 au décès avec acte officiel et grâce de 14 jours, boîte de réception des
 messages reçus, **kit de continuité 2-de-2** avec deux parts PDF remises aux
 contacts de confiance, **e-mails de notification** via Mailpit en local, et
-**vérification d'activité** à 30/60/90 jours. La vérification officielle de
-l'acte et l'export chiffré dans le kit restent à construire.
+**vérification d'activité** à 30/60/90 jours, et **revue humaine de l'acte de
+décès** avant l'ouverture de la grâce. L'export chiffré dans le kit reste à
+construire.
 
 Les décisions structurantes sont enregistrées dans `Docs/MD/DECISIONS.md.md` — toute
 proposition n'est pas une décision tant qu'elle n'y est pas validée.

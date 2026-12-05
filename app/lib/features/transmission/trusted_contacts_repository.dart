@@ -135,6 +135,9 @@ class TrustedContactsRepository {
     required Uint8List certificateBytes,
     required String fileName,
     required String mimeType,
+    required String authority,
+    String? reference,
+    DateTime? issuedOn,
   }) async {
     final safe = fileName.replaceAll(RegExp(r'[^\w.\-]+'), '_');
     final path =
@@ -148,7 +151,15 @@ class TrustedContactsRepository {
     try {
       final data = await _client.rpc(
         'report_legacy_death',
-        params: {'p_owner_id': ownerId, 'p_certificate_path': path},
+        params: {
+          'p_owner_id': ownerId,
+          'p_certificate_path': path,
+          'p_authority': authority.trim(),
+          'p_reference': reference?.trim().isEmpty == true
+              ? null
+              : reference?.trim(),
+          'p_issued_on': issuedOn?.toIso8601String().split('T').first,
+        },
       );
       return (data as num?)?.toInt() ?? 0;
     } catch (_) {

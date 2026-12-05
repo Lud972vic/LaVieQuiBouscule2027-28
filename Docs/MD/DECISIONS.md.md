@@ -1186,6 +1186,22 @@ Aucun décès n’est déduit automatiquement. Un retour d’activité remet le 
 
 ---
 
+## D-57 — Revue humaine de l’acte de décès
+
+**Décision :** un signalement de décès ne passe plus directement en grâce. Le contact dépose l’acte avec des métadonnées (autorité, référence, date) ; les dossiers sont créés en statut `pending`. Un **administrateur de la plateforme** (`profiles.is_admin`) consulte la file `pending_legacy_deaths()`, ouvre l’acte via une URL signée, puis appelle `review_legacy_death()` :
+- **validation** : les dossiers passent en `grace` pour 14 jours et le propriétaire est notifié ;
+- **refus** : les dossiers passent en `cancelled` avec un motif, le propriétaire et le contact sont notifiés.
+
+L’acte reste dans le bucket privé `legacy-certificates` ; l’accès admin est ajouté aux policies Storage et `legacy_cases`. La grâce de 14 jours ne commence qu’après validation.
+
+**Justification :** la vérification humaine évite qu’un simple dépôt ou un signalement erroné déclenche une libération. Elle matérialise la promesse de sérieux de la transmission.
+
+**Limites :** la vérification reste humaine et ne consulte pas automatiquement un registre officiel. L’admin local doit être désigné explicitement ; en production, il faudra un rôle d’administration protégé, une journalisation d’audit et une procédure de recours.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

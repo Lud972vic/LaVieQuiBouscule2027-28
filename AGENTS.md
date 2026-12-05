@@ -25,10 +25,11 @@ La **Phase 7 — Transmission** est en cours :
   XOR, remises séparément aux contacts A et B ;
 - **e-mails de transmission** via Mailpit et `pg_net` (libération,
   signalement de décès, confirmation « En vie ») ;
-- **vérification d'activité** à 30/60/90 jours, sans conclusion de décès.
+- **vérification d'activité** à 30/60/90 jours, sans conclusion de décès ;
+- **revue humaine de l'acte de décès** avant l'ouverture de la grâce.
 
-Restent à faire : la vérification officielle de l'acte de décès, l'export
-chiffré dans le kit, le test annuel du kit, et la partie commerciale
+Restent à faire : l'export chiffré dans le kit, le test annuel du kit, la
+journalisation d'audit de l'administration, et la partie commerciale
 (Premium 10 €/mois).
 
 La documentation officielle est dans `Docs/` (vision, cahier des charges,
@@ -164,6 +165,7 @@ Règles à respecter :
 | Kit de continuité | migration `20261221000000_continuity_kit.sql`, `continuity_kit_*` | Deux parts PDF dérivées de la clé par XOR ; **ne jamais stocker les parts** côté serveur. Une régénération révoque l'ancienne version. Les PDF doivent être remis séparément aux contacts A/B |
 | E-mails de transmission | migration `20261222000000_legacy_email.sql`, `app_settings` | Trigger sur `notifications` → `pg_net` → Mailpit. L'endpoint local est `host.docker.internal:55324` ; en production, le remplacer et protéger l'accès. Ne jamais mettre de contenu déchiffré dans l'e-mail |
 | Vérification d'activité | migration `20261223000000_legacy_activity.sql`, `app_shell.dart` | `touch_legacy_activity()` remet `last_stage` à 0 à chaque ouverture ; ne jamais déduire un décès des rappels 30/60/90. Le 90 prévient seulement les contacts |
+| Revue de l'acte de décès | migration `20261224000000_legacy_death_review.sql`, `legacy_death_review_screen.dart` | Le signalement crée des dossiers `pending` ; seule la validation admin ouvre la grâce de 14 j. `is_admin` est un rôle sensible : ne pas l'attribuer à un propriétaire qui pourrait traiter son propre dossier en production |
 
 ## Commentaire du code
 
