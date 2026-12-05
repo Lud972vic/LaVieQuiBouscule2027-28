@@ -81,7 +81,10 @@ begin
     insert into auth.users (
       id, instance_id, aud, role, email, encrypted_password,
       email_confirmed_at, raw_app_meta_data, raw_user_meta_data,
-      created_at, updated_at, is_sso_user, is_anonymous
+      created_at, updated_at, is_sso_user, is_anonymous,
+      confirmation_token, recovery_token, email_change_token_new,
+      email_change, email_change_token_current, phone_change,
+      phone_change_token, reauthentication_token
     ) values (
       public.demo_user_id(v_user.idx),
       '00000000-0000-0000-0000-000000000000',
@@ -95,13 +98,30 @@ begin
       now(),
       now(),
       false,
-      false
+      false,
+      '', '', '', '', '', '', '', ''
     )
     on conflict (id) do nothing;
 
     insert into public.profiles (id, display_name)
     values (public.demo_user_id(v_user.idx), v_user.display_name)
     on conflict (id) do update set display_name = excluded.display_name;
+
+    insert into auth.identities (
+      provider_id, user_id, identity_data, provider,
+      last_sign_in_at, created_at, updated_at
+    ) values (
+      public.demo_user_id(v_user.idx)::text,
+      public.demo_user_id(v_user.idx),
+      jsonb_build_object(
+        'sub', public.demo_user_id(v_user.idx)::text,
+        'email', v_user.email,
+        'email_verified', true,
+        'phone_verified', false
+      ),
+      'email', now(), now(), now()
+    )
+    on conflict do nothing;
   end loop;
 end;
 $$;
