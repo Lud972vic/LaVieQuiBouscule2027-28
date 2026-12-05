@@ -27,14 +27,17 @@ La **Phase 7 — Transmission** est en cours :
   signalement de décès, confirmation « En vie ») ;
 - **vérification d'activité** à 30/60/90 jours, sans conclusion de décès ;
 - **revue humaine de l'acte de décès** avant l'ouverture de la grâce ;
-- **test annuel du kit** (vérification des parts A/B) et **onboarding**
-  en trois écrans ;
-- **Premium** : Stripe Checkout (10 €/mois, engagement 12 mois) et webhook
-  d'activation, en mode test.
+- **test annuel du kit** (vérification des parts A/B), **onboarding**
+  en trois écrans et **visites guidées** par page ;
+- **Premium** : Stripe Checkout en mode test, **15 jours offerts puis
+  10 €/mois avec engagement 12 mois**, webhook d'activation et portail
+  de gestion.
 
-Restent à faire : la journalisation d'audit de l'administration, le
-portail de gestion Stripe et la vérification des droits Premium sur les
-écritures.
+Restent à faire : la journalisation d'audit de l'administration, la
+configuration du portail Stripe sans annulation anticipée, la page
+« Résilier » après les 12 mois, la vérification des droits Premium sur
+les écritures, et la validation juridique des CGV/du droit de
+rétractation.
 
 La documentation officielle est dans `Docs/` (vision, cahier des charges,
 décisions validées dans `Docs/MD/DECISIONS.md.md`). **Toute décision
@@ -105,6 +108,28 @@ supabase migration new <nom>   # nouvelle migration SQL
 Les ports 5432x sont réservés par Hyper-V sur cette machine ; la config locale
 utilise donc la plage 5532x (API 55321, base 55322, Studio 55323, Mailpit 55324).
 Si l'app ne charge rien, vérifie d'abord que `supabase start` tourne.
+
+### Reprise rapide (état au 5 décembre 2026)
+
+```bash
+# 1. Backend + app
+supabase start
+cd app && flutter run -d chrome
+
+# 2. Stripe (deux terminaux séparés)
+supabase functions serve --env-file supabase/functions/.env
+stripe listen --forward-to http://127.0.0.1:55321/functions/v1/stripe-webhook \
+  --events checkout.session.completed,customer.subscription.created,customer.subscription.updated,customer.subscription.deleted,invoice.payment_failed
+```
+
+- Les secrets Stripe sont dans `supabase/functions/.env` (ignoré par Git) :
+  `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET`,
+  `APP_URL`, `COMMITMENT_MONTHS=12`, `TRIAL_DAYS=15`.
+- `stripe-webhook` a `verify_jwt = false` : la signature `whsec_…` protège la
+  fonction ; sans cela Stripe reçoit 401.
+- `alice@local.fr` est admin local pour la revue des actes.
+- Le portail Stripe doit être configuré sans annulation avant l'échéance des
+  12 mois ; la page « Résilier » reste à construire.
 
 ## Architecture : comment l'information circule
 

@@ -1,5 +1,17 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.64 — 5 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `AGENTS.md`, `README.md`
+**Modification :** point de reprise et état du projet.
+**Contenu :**
+- Phase 7 et Premium documentés avec l'essai de 15 jours, l'engagement 12 mois, les visites guidées et le kit.
+- Procédure de reprise rapide : Supabase, Flutter, fonctions Stripe et `stripe listen`.
+- Prochaines étapes : audit admin, portail Stripe sans annulation anticipée, page « Résilier », droits Premium sur les écritures, validation juridique.
+**Statut :** pause de développement.
+
+---
+
 ## Version 0.63 — 5 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-63), `supabase/migrations/20261229000000_guided_tours.sql`, `app/lib/features/tours/`, `app_shell.dart`, `app_router.dart`, `profile_screen.dart`, `app/test/guided_tour_test.dart`
