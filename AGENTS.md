@@ -78,7 +78,9 @@ supabase db reset      # ⚠️ EFFACE TOUTES les données locales ET charge see
 supabase migration new <nom>   # nouvelle migration SQL
 ```
 
-**Important** : l'app pointe vers `http://127.0.0.1:54321` (Supabase local).
+**Important** : l'app pointe vers `http://127.0.0.1:55321` (Supabase local).
+Les ports 5432x sont réservés par Hyper-V sur cette machine ; la config locale
+utilise donc la plage 5532x (API 55321, base 55322, Studio 55323, Mailpit 55324).
 Si l'app ne charge rien, vérifie d'abord que `supabase start` tourne.
 
 ## Architecture : comment l'information circule
@@ -138,6 +140,7 @@ Règles à respecter :
 | Contacts de confiance | migration `20261215000000_trusted_contacts_acceptance.sql` | Deux parts A/B ; désignation/acceptation via RPC ; un contact rattaché à un compte doit accepter |
 | Messages différés | `legacy_messages_repository.dart`, `legacy_messages_screen.dart` | Contenu **XChaCha20-Poly1305** (nonce 24 octets) dans `content_envelope` ; clé Vault via `get_legacy_key` (plateforme, **pas E2E**) ; AES-GCM encore accepté en lecture ; INSERT brouillon puis UPDATE scellé (RLS) |
 | Pièces jointes différées | migration `20261217000000_legacy_attachments.sql`, `legacy_media` | Fichiers chiffrés XChaCha20 dans le bucket privé `legacy-media`, enveloppe par fichier dans `legacy_message_attachments` ; déchiffrement à la demande |
+| Libération à date fixe | migrations `20261219000000_legacy_release.sql` et `20261219001000_legacy_cron.sql` | `pg_cron` appelle `release_due_legacy_messages()` chaque jour ; ne pas exposer `get_released_legacy_key` aux non-destinataires ; l'accès reste limité aux messages `released` |
 
 ## Commentaire du code
 

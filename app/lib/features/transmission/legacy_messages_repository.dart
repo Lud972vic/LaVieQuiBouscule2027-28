@@ -1,9 +1,10 @@
 /// « Mes mots pour demain » — messages différés (Phase 7, D-36).
 ///
-/// Le contenu est chiffré **sur l'appareil** (AES-GCM) avant d'être stocké
-/// dans `content_envelope`. La clé reste dans le stockage local et n'est
-/// jamais envoyée au serveur. Si l'appareil est perdu, le contenu ne peut
-/// plus être lu : c'est le prix de la confidentialité.
+/// Le contenu est chiffré **sur l'appareil** (XChaCha20-Poly1305) avant
+/// d'être stocké dans `content_envelope`. La clé est gérée par la plateforme
+/// via Supabase Vault : elle est récupérable sur un autre appareil, mais
+/// **la plateforme peut techniquement déchiffrer** (D-50, pas d'E2E).
+/// Les anciens messages AES-GCM restent lisibles.
 library;
 
 import 'dart:convert';
@@ -72,10 +73,13 @@ class LegacyCryptoService {
 
   Future<Uint8List?> decryptFile(
     Map<String, dynamic> envelope,
-    Uint8List cipherBytes,
-  ) async {
+    Uint8List cipherBytes, {
+    String? keyBase64,
+  }) async {
     try {
-      final key = await (_keyFuture ??= _key());
+      final key = keyBase64 != null
+          ? SecretKeyData(base64Decode(keyBase64))
+          : await (_keyFuture ??= _key());
       final box = SecretBox(
         cipherBytes,
         nonce: base64Decode(envelope['nonce'] as String),
@@ -121,9 +125,14 @@ class LegacyCryptoService {
     }
   }
 
-  Future<String?> decrypt(Map<String, dynamic> envelope) async {
+  Future<String?> decrypt(
+    Map<String, dynamic> envelope, {
+    String? keyBase64,
+  }) async {
     try {
-      final key = await (_keyFuture ??= _key());
+      final key = keyBase64 != null
+          ? SecretKeyData(base64Decode(keyBase64))
+          : await (_keyFuture ??= _key());
       final box = SecretBox(
         base64Decode(envelope['cipher'] as String),
         nonce: base64Decode(envelope['nonce'] as String),
@@ -180,6 +189,42 @@ class LegacyMessageInfo {
   final List<String> recipients;
 }
 
+
+class LegacyReceivedMessage {
+  const LegacyReceivedMessage({
+    required this.id,
+    required this.title,
+    required this.authorName,
+    required this.deliveryDate,
+    required this.createdAt,
+    required this.contentEnvelope,
+  });
+
+  final String id;
+  final String title;
+  final String authorName;
+  final DateTime deliveryDate;
+  final DateTime createdAt;
+  final Map<String, dynamic>? contentEnvelope;
+}
+
+class LegacyReceivedAttachment {
+  const LegacyReceivedAttachment({
+    required this.id,
+    required this.fileName,
+    required this.mimeType,
+    required this.kind,
+    required this.storagePath,
+    required this.envelope,
+  });
+
+  final String id;
+  final String fileName;
+  final String mimeType;
+  final String kind;
+  final String storagePath;
+  final Map<String, dynamic> envelope;
+}
 
 class LegacyAttachment {
   const LegacyAttachment({
@@ -244,6 +289,47 @@ class LegacyMessagesRepository {
         recipients: recipients,
       );
     }).toList();
+  }
+
+  /// Messages libérés dont l'utilisateur est destinataire.
+  Future<List<LegacyReceivedMessage>> fetchReceived() async {
+    final rows = await _client
+        .from('legacy_messages')
+        .select(
+          'id, title, delivery_date, created_at, content_envelope, '
+          'profiles(display_name), legacy_recipients!inner(user_id)',
+        )
+        .eq('legacy_recipients.user_id', _uid)
+        .eq('status', 'released')
+        .order('delivery_date', ascending: false);
+    return (rows as List).map((raw) {
+      final row = raw as Map<String, dynamic>;
+      final profile = row['profiles'] as Map<String, dynamic>?;
+      return LegacyReceivedMessage(
+        id: row['id'] as String,
+        title: row['title'] as String? ?? 'Sans titre',
+        authorName: profile?['display_name'] as String? ?? 'Un proche',
+        deliveryDate: DateTime.parse(row['delivery_date'] as String),
+        createdAt: DateTime.parse(row['created_at'] as String),
+        contentEnvelope: row['content_envelope'] as Map<String, dynamic>?,
+      );
+    }).toList();
+  }
+
+  Future<Map<String, dynamic>> fetchReceivedContent(String messageId) async {
+    final data = await _client.rpc(
+      'get_released_legacy_message',
+      params: {'p_id': messageId},
+    );
+    return (data as Map).cast<String, dynamic>();
+  }
+
+  Future<String?> fetchReceivedKey(String messageId) async {
+    final data = await _client.rpc(
+      'get_released_legacy_key',
+      params: {'p_id': messageId},
+    );
+    return data as String?;
   }
 
   /// Membres des cercles de l'utilisateur, pour choisir les destinataires.
@@ -407,6 +493,11 @@ final legacyMessagesRepositoryProvider = Provider<LegacyMessagesRepository>(
 final myLegacyMessagesProvider =
     FutureProvider.autoDispose<List<LegacyMessageInfo>>(
       (ref) => ref.watch(legacyMessagesRepositoryProvider).fetchMine(),
+    );
+
+final receivedLegacyMessagesProvider =
+    FutureProvider.autoDispose<List<LegacyReceivedMessage>>(
+      (ref) => ref.watch(legacyMessagesRepositoryProvider).fetchReceived(),
     );
 
 final legacyRecipientOptionsProvider =

@@ -1,5 +1,22 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.50 — 5 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `supabase/migrations/20261219000000_legacy_release.sql`, `20261219001000_legacy_cron.sql`, `app/lib/features/transmission/legacy_inbox_screen.dart`, `legacy_messages_repository.dart`, `app_router.dart`
+**Modification :** moteur de libération à date fixe et boîte de réception des messages reçus.
+**Contenu :**
+- RPC `release_due_legacy_messages()` : libère les messages échus, crée le dossier de livraison, notifie les destinataires et journalise la remise.
+- Planification quotidienne via `pg_cron` (03:15).
+- RPC `get_released_legacy_message()` et `get_released_legacy_key()` réservées aux destinataires d'un message libéré.
+- RLS : message, pièces jointes et objets `legacy-media` accessibles aux destinataires après libération.
+- Écran « Messages reçus » : liste, lecture du texte déchiffré, téléchargement des pièces jointes.
+- Ports locaux décalés en 5532x (5432x réservés par Hyper-V) ; API sur `http://127.0.0.1:55321`.
+- Vérifications : libération testée en base (statut, notification, accès destinataire, refus non-destinataire), `flutter analyze` OK, `flutter test` 13/13, build web.
+**Statut :** livré. Reste la libération au décès (grâce 14 jours) et le kit de continuité.
+**Prochaine étape :** signalement du décès par un contact de confiance, acte, bouton « En vie », puis remise après grâce.
+
+---
+
 ## Version 0.49 — 4 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `app/lib/features/transmission/legacy_media_menu.dart`, `legacy_composer_screen.dart`

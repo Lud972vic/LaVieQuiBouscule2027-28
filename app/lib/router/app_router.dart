@@ -20,6 +20,7 @@ import '../features/notifications/notifications_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/search/global_search_screen.dart';
 import '../features/transmission/legacy_composer_screen.dart';
+import '../features/transmission/legacy_inbox_screen.dart';
 import '../features/transmission/legacy_messages_screen.dart';
 import '../ui/app_shell.dart';
 
@@ -166,6 +167,10 @@ final routerProvider = Provider<GoRouter>(
         GoRoute(
           path: '/transmission/mots/nouveau',
           builder: (context, state) => const LegacyComposerScreen(),
+        ),
+        GoRoute(
+          path: '/transmission/mots/recus',
+          builder: (context, state) => const LegacyInboxScreen(),
         ),
         GoRoute(
           path: '/chat/:conversationId',

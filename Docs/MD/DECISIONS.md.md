@@ -1121,6 +1121,18 @@ Un membre du cercle peut consulter les albums, les souvenirs et leurs médias. L
 
 ---
 
+## D-52 — Moteur de libération à date fixe
+
+**Décision :** les messages scellés dont `delivery_date` est atteinte sont libérés par `release_due_legacy_messages()`, exécutée chaque jour par `pg_cron` (03:15). La fonction passe le message en `released`, crée le dossier `legacy_cases` de type `scheduled`, marque les destinataires `notified`, écrit `legacy_delivery_logs` et crée une notification. Les destinataires peuvent alors lire le message via `get_released_legacy_message()` et récupérer la clé de l'auteur via `get_released_legacy_key()` ; les policies RLS ouvrent le message, ses pièces jointes et les objets `legacy-media` uniquement aux destinataires d'un message réellement libéré.
+
+**Justification :** la libération doit être automatique et vérifiable en base, sans dépendre de l'ouverture de l'application. L'accès à la clé est limité au couple (message libéré, destinataire), ce qui reste cohérent avec D-50 (clé plateforme, pas E2E).
+
+**Limites :** la libération au décès (signalement, acte, grâce de 14 jours, bouton « En vie ») n'est pas encore implémentée ; elle fera l'objet d'une décision dédiée.
+
+**Statut :** validée et implémentée pour la date fixe.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

@@ -7,7 +7,7 @@
 class AppConfig {
   AppConfig._();
 
-  static const supabaseUrl = 'http://127.0.0.1:54321';
+  static const supabaseUrl = 'http://127.0.0.1:55321';
   static const supabasePublishableKey =
       'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH';
 }

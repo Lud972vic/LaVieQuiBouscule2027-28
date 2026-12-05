@@ -270,6 +270,13 @@ class LegacyMessagesScreen extends ConsumerWidget {
         ),
         leadingWidth: 64,
         title: const Text('Mes mots pour demain'),
+        actions: [
+          IconButton(
+            tooltip: 'Messages reçus',
+            onPressed: () => context.push('/transmission/mots/recus'),
+            icon: const Icon(Icons.inbox_outlined),
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push('/transmission/mots/nouveau'),
