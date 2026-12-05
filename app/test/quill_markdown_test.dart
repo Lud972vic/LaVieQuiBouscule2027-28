@@ -90,6 +90,40 @@ void main() {
     expect(utf8.decode(exported.bytes), 'Bonjour');
   });
 
+  test('un document Quill est exporté en PDF', () async {
+    final bytes = Uint8List.fromList(
+      utf8.encode(
+        jsonEncode({
+          'ops': [
+            {'insert': 'Bonjour'},
+            {
+              'insert': '\n',
+              'attributes': {'header': 1},
+            },
+            {'insert': 'Un '},
+            {
+              'insert': 'mot',
+              'attributes': {'bold': true},
+            },
+            {'insert': '\n'},
+          ],
+        }),
+      ),
+    );
+
+    final exported = await LegacyDocumentExport.toPdf(
+      bytes: bytes,
+      fileName: 'ma lettre.quill.json',
+      kind: 'document',
+    );
+
+    expect(exported, isNotNull);
+    expect(exported!.fileName, 'ma lettre.pdf');
+    expect(exported.mimeType, 'application/pdf');
+    expect(exported.bytes.length, greaterThan(4));
+    expect(utf8.decode(exported.bytes.sublist(0, 4)), '%PDF');
+  });
+
   test('un fichier non Quill reste inchangé', () {
     final exported = LegacyDocumentExport.toMarkdown(
       bytes: Uint8List.fromList(utf8.encode('hello')),

@@ -141,7 +141,7 @@ Règles à respecter :
 | Messages différés | `legacy_messages_repository.dart`, `legacy_messages_screen.dart` | Contenu **XChaCha20-Poly1305** (nonce 24 octets) dans `content_envelope` ; clé Vault via `get_legacy_key` (plateforme, **pas E2E**) ; AES-GCM encore accepté en lecture ; INSERT brouillon puis UPDATE scellé (RLS) |
 | Pièces jointes différées | migration `20261217000000_legacy_attachments.sql`, `legacy_media` | Fichiers chiffrés XChaCha20 dans le bucket privé `legacy-media`, enveloppe par fichier dans `legacy_message_attachments` ; déchiffrement à la demande |
 | Libération à date fixe | migrations `20261219000000_legacy_release.sql` et `20261219001000_legacy_cron.sql` | `pg_cron` appelle `release_due_legacy_messages()` chaque jour ; ne pas exposer `get_released_legacy_key` aux non-destinataires ; l'accès reste limité aux messages `released` |
-| Export Markdown des documents différés | `quill_markdown.dart`, `legacy_document_export.dart` | Le stockage reste en Delta JSON chiffré ; la conversion `.md` ne se fait qu'au téléchargement. Ne pas renommer le suffixe interne `.quill.json` sans mettre à jour l'export |
+| Export PDF des documents différés | `quill_markdown.dart`, `quill_pdf.dart`, `legacy_document_export.dart` | Le stockage reste en Delta JSON chiffré ; la conversion `.pdf` ne se fait qu'au téléchargement. Ne pas renommer le suffixe interne `.quill.json` sans mettre à jour l'export ; `file_saver` ajoute l'extension, donc passer le nom **sans** extension |
 
 ## Commentaire du code
 

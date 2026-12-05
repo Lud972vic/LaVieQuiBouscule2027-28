@@ -341,19 +341,32 @@ class _ReceivedMessageDialogState
     var bytes = clear;
     var fileName = attachment.fileName;
     var mimeType = attachment.mimeType;
-    final markdown = LegacyDocumentExport.toMarkdown(
+    final pdf = await LegacyDocumentExport.toPdf(
       bytes: clear,
       fileName: attachment.fileName,
       kind: attachment.kind,
     );
-    if (markdown != null) {
-      bytes = markdown.bytes;
-      fileName = markdown.fileName;
-      mimeType = markdown.mimeType;
+    if (pdf != null) {
+      bytes = pdf.bytes;
+      fileName = pdf.fileName;
+      mimeType = pdf.mimeType;
+    } else {
+      final markdown = LegacyDocumentExport.toMarkdown(
+        bytes: clear,
+        fileName: attachment.fileName,
+        kind: attachment.kind,
+      );
+      if (markdown != null) {
+        bytes = markdown.bytes;
+        fileName = markdown.fileName;
+        mimeType = markdown.mimeType;
+      }
     }
-    final ext = fileName.contains('.') ? fileName.split('.').last : 'bin';
+    final dot = fileName.lastIndexOf('.');
+    final base = dot > 0 ? fileName.substring(0, dot) : fileName;
+    final ext = dot > 0 ? fileName.substring(dot + 1) : 'bin';
     await FileSaver.instance.saveFile(
-      name: fileName,
+      name: base,
       bytes: bytes,
       fileExtension: ext,
       mimeType: MimeType.custom,

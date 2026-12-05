@@ -58,9 +58,11 @@ dependencies:
   cupertino_ui: ^1.1.7
   image_picker: ^1.2.4
   url_launcher: ^6.3.3
-  # Chiffrement des messages différés (AES-GCM), clé gérée par la plateforme.
+  # Chiffrement des messages différés (XChaCha20-Poly1305), clé gérée par la plateforme.
   cryptography: ^2.7.0
   flutter_quill: ^11.6.0
+  # Export PDF des documents Quill.
+  pdf: ^3.13.1
 
 dev_dependencies:
   flutter_test:
