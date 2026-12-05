@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
+import 'legacy_document_export.dart';
 import 'legacy_messages_repository.dart';
 
 class LegacyMessagesScreen extends ConsumerWidget {
@@ -95,7 +96,10 @@ class LegacyMessagesScreen extends ConsumerWidget {
                       contentPadding: EdgeInsets.zero,
                       leading: Icon(_attachmentIcon(attachment.kind)),
                       title: Text(
-                        attachment.fileName,
+                        LegacyDocumentExport.displayName(
+                          attachment.kind,
+                          attachment.fileName,
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -159,20 +163,31 @@ class LegacyMessagesScreen extends ConsumerWidget {
       }
       return;
     }
-    final ext = attachment.fileName.contains('.')
-        ? attachment.fileName.split('.').last
-        : 'bin';
-    await FileSaver.instance.saveFile(
-      name: attachment.fileName,
+    var bytes = clear;
+    var fileName = attachment.fileName;
+    var mimeType = attachment.mimeType;
+    final markdown = LegacyDocumentExport.toMarkdown(
       bytes: clear,
+      fileName: attachment.fileName,
+      kind: attachment.kind,
+    );
+    if (markdown != null) {
+      bytes = markdown.bytes;
+      fileName = markdown.fileName;
+      mimeType = markdown.mimeType;
+    }
+    final ext = fileName.contains('.') ? fileName.split('.').last : 'bin';
+    await FileSaver.instance.saveFile(
+      name: fileName,
+      bytes: bytes,
       fileExtension: ext,
       mimeType: MimeType.custom,
-      customMimeType: attachment.mimeType,
+      customMimeType: mimeType,
     );
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('« ${attachment.fileName} » déchiffré et téléchargé.'),
+          content: Text('« $fileName » déchiffré et téléchargé.'),
         ),
       );
     }

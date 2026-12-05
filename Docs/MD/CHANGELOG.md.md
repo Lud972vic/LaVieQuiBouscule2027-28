@@ -1,5 +1,21 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.51 — 5 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `app/lib/features/documents/quill_markdown.dart`, `app/lib/features/transmission/legacy_document_export.dart`, `legacy_messages_screen.dart`, `legacy_inbox_screen.dart`, `app/test/quill_markdown_test.dart`
+**Modification :** export des documents Quill en Markdown.
+**Contenu :**
+- Les pièces jointes `.quill.json` sont converties en `.md` au téléchargement.
+- Mise en forme conservée : titres, gras, italique, barré, souligné, listes, citations, liens, blocs de code et images.
+- Le fichier interne reste en Delta JSON chiffré pour l'édition et l'aperçu.
+- Le nom affiché dans l'interface devient `.md`.
+- Tests : conversion Delta → Markdown, export `.md`, fichier non Quill inchangé.
+- Vérifications : `flutter analyze` OK, `flutter test` 16/16, build web.
+**Statut :** livré.
+**Prochaine étape :** libération au décès et kit de continuité.
+
+---
+
 ## Version 0.50 — 5 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `supabase/migrations/20261219000000_legacy_release.sql`, `20261219001000_legacy_cron.sql`, `app/lib/features/transmission/legacy_inbox_screen.dart`, `legacy_messages_repository.dart`, `app_router.dart`
