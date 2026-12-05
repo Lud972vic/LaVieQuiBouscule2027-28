@@ -1,5 +1,21 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.59 — 5 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-58), `continuity_kit_archive.dart`, `continuity_kit_card.dart`, `continuity_kit_repository.dart`, `continuity_kit_pdf.dart`, `legacy_messages_repository.dart`
+**Modification :** archive chiffrée incluse dans le kit de continuité.
+**Contenu :**
+- Génération de `kit-donnees-chiffrees-vN.zip` en plus des deux PDF.
+- `manifest.enc` : titres, dates, destinataires, enveloppes et métadonnées, chiffrés XChaCha20-Poly1305 avec la clé des messages.
+- `pieces-jointes/<id>.enc` : pièces jointes déjà chiffrées, noms opaques.
+- `LISEZ-MOI.txt` : procédure sans contenu sensible.
+- La clé se reconstitue avec les parts A+B ; l’archive seule reste illisible.
+- Le PDF de chaque part mentionne l’archive et la procédure.
+- Vérifications : `flutter analyze` OK, `flutter test` 19/19, build web.
+**Statut :** livré. La génération peut être longue avec de grosses vidéos.
+
+---
+
 ## Version 0.58 — 5 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-57), `supabase/migrations/20261224000000_legacy_death_review.sql`, `legacy_admin_repository.dart`, `legacy_death_review_screen.dart`, `trusted_contacts_card.dart`, `trusted_contacts_repository.dart`, `profile_screen.dart`, `app_router.dart`, `notifications_screen.dart`

@@ -108,8 +108,9 @@ Future<Uint8List> buildContinuityKitPdf({
           'retrouver la clé de 32 octets. Encodez-la en Base64.',
         ),
         _paragraph(
-          '4. Utilisez cette clé avec l’export chiffré des messages pour '
-          'déchiffrer les contenus.',
+          '4. Ouvrez l’archive kit-donnees-chiffrees-v$version.zip, '
+          'déchiffrez manifest.enc avec cette clé, puis les fichiers '
+          'pieces-jointes/*.enc avec les enveloppes du manifeste.',
         ),
         _paragraph(
           '5. Pour les messages « au décès », un acte de décès est exigé, '

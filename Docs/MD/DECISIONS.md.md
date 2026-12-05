@@ -1202,6 +1202,23 @@ L’acte reste dans le bucket privé `legacy-certificates` ; l’accès admin es
 
 ---
 
+## D-58 — Archive chiffrée incluse dans le kit de continuité
+
+**Décision :** la génération du kit produit aussi `kit-donnees-chiffrees-vN.zip`, contenant :
+- `manifest.enc` : manifeste JSON chiffré en XChaCha20-Poly1305 avec la clé des messages (titres, dates, destinataires, enveloppes de contenu, métadonnées des pièces jointes) ;
+- `pieces-jointes/<id>.enc` : les pièces jointes déjà chiffrées, avec un nom opaque ;
+- `LISEZ-MOI.txt` : mode d’emploi sans contenu sensible.
+
+Le ZIP ne contient aucun contenu en clair. Les contacts reconstituent la clé avec les deux parts A/B, déchiffrent le manifeste puis les pièces jointes. L’archive peut être remise à l’un ou l’autre contact ; sans les deux parts, elle reste illisible. Une régénération produit une nouvelle archive liée à la nouvelle version.
+
+**Justification :** sans données, les parts ne permettent pas de transmettre les messages si la plateforme disparaît. L’archive donne un support concret au 2-de-2, tout en gardant les métadonnées et les contenus chiffrés.
+
+**Limites :** la génération peut être longue et volumineuse avec de grosses vidéos ; elle télécharge les pièces jointes une par une. Le ZIP n’est pas lui-même chiffré en tant que conteneur : seuls le manifeste et les fichiers le sont. Un outil open source de déchiffrement reste à publier.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

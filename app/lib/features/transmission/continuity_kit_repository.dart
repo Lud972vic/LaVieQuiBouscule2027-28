@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/providers.dart';
+import 'continuity_kit_archive.dart';
 import 'continuity_kit_pdf.dart';
 
 class ContinuityKitInfo {
@@ -150,3 +151,8 @@ final activeContinuityKitProvider =
 final continuityKitServiceProvider = Provider<ContinuityKitService>(
   (ref) => const ContinuityKitService(),
 );
+
+final continuityKitArchiveServiceProvider =
+    Provider<ContinuityKitArchiveService>(
+      (ref) => const ContinuityKitArchiveService(),
+    );

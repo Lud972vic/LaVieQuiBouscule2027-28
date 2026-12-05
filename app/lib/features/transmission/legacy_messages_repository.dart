@@ -109,9 +109,35 @@ class LegacyCryptoService {
     };
   }
 
-  Future<Uint8List?> decryptBytes(Map<String, dynamic> envelope) async {
+  /// Chiffre des octets avec une clé explicite (kit de continuité).
+  Future<Map<String, dynamic>> encryptBytesWithKey(
+    Uint8List bytes,
+    String keyBase64,
+  ) async {
+    final key = SecretKeyData(base64Decode(keyBase64));
+    final nonce = _xchacha.newNonce();
+    final box = await _xchacha.encrypt(
+      bytes,
+      secretKey: key,
+      nonce: nonce,
+    );
+    return {
+      'v': 1,
+      'alg': 'XChaCha20-Poly1305',
+      'nonce': base64Encode(box.nonce),
+      'cipher': base64Encode(box.cipherText),
+      'mac': base64Encode(box.mac.bytes),
+    };
+  }
+
+  Future<Uint8List?> decryptBytes(
+    Map<String, dynamic> envelope, {
+    String? keyBase64,
+  }) async {
     try {
-      final key = await (_keyFuture ??= _key());
+      final key = keyBase64 != null
+          ? SecretKeyData(base64Decode(keyBase64))
+          : await (_keyFuture ??= _key());
       final box = SecretBox(
         base64Decode(envelope['cipher'] as String),
         nonce: base64Decode(envelope['nonce'] as String),

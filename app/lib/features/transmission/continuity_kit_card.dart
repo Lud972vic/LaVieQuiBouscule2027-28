@@ -50,9 +50,10 @@ class _ContinuityKitCardState extends ConsumerState<ContinuityKitCard> {
         icon: const Icon(Icons.inventory_2_outlined, size: 34),
         title: const Text('Générer le kit de continuité ?'),
         content: Text(
-          'Deux PDF vont être téléchargés. Remettez la part A à '
-          '${contactA.displayName} et la part B à ${contactB.displayName}, '
-          'séparément. Les anciennes parts seront révoquées.',
+          'Deux PDF et une archive chiffrée vont être téléchargés. '
+          'Remettez la part A à ${contactA.displayName} et la part B à '
+          '${contactB.displayName}, séparément. L’archive peut être confiée '
+          'à l’un ou l’autre. Les anciennes parts seront révoquées.',
         ),
         actions: [
           TextButton(
@@ -86,6 +87,16 @@ class _ContinuityKitCardState extends ConsumerState<ContinuityKitCard> {
             version: info.version,
             createdAt: info.createdAt,
           );
+      final archive = await ref
+          .read(continuityKitArchiveServiceProvider)
+          .build(
+            repository: ref.read(legacyMessagesRepositoryProvider),
+            crypto: ref.read(legacyCryptoProvider),
+            keyBase64: key,
+            ownerName: ownerName,
+            version: info.version,
+            createdAt: info.createdAt,
+          );
 
       await FileSaver.instance.saveFile(
         name: 'kit-continuite-part-a-v${info.version}',
@@ -101,14 +112,21 @@ class _ContinuityKitCardState extends ConsumerState<ContinuityKitCard> {
         mimeType: MimeType.custom,
         customMimeType: 'application/pdf',
       );
+      await FileSaver.instance.saveFile(
+        name: 'kit-donnees-chiffrees-v${info.version}',
+        bytes: archive,
+        fileExtension: 'zip',
+        mimeType: MimeType.custom,
+        customMimeType: 'application/zip',
+      );
 
       ref.invalidate(activeContinuityKitProvider);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Kit version ${info.version} généré. Remettez chaque part '
-              'séparément et conservez-la hors ligne.',
+              'Kit version ${info.version} généré : 2 parts PDF + archive '
+              'chiffrée. Remettez chaque part séparément.',
             ),
           ),
         );
@@ -190,9 +208,9 @@ class _ContinuityKitCardState extends ConsumerState<ContinuityKitCard> {
           ),
           const SizedBox(height: 10),
           Text(
-            'Le kit contient deux PDF : chaque contact reçoit une part. '
-            'Les deux parts sont nécessaires pour reconstituer la clé. '
-            'La plateforme ne les conserve pas.',
+            'Le kit contient deux PDF de parts et une archive chiffrée des '
+            'messages. Les deux parts sont nécessaires pour reconstituer la '
+            'clé ; la plateforme ne les conserve pas.',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: colors.onSurfaceVariant,
               height: 1.45,
