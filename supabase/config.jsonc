@@ -465,6 +465,13 @@
     // },
   },
 
+  // Le webhook Stripe n'a pas de JWT Supabase : la signature Stripe le protège.
+  "functions": {
+    "stripe-webhook": {
+      "verify_jwt": false
+    }
+  },
+
   "analytics": {
     "enabled": true,
     "port": 55327,
