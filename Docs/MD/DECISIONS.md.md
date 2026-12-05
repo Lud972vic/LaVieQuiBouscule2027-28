@@ -1243,6 +1243,20 @@ Le ZIP ne contient aucun contenu en clair. Les contacts reconstituent la clé av
 
 ---
 
+## D-61 — Premium via Stripe Checkout et webhook
+
+**Décision :** l’abonnement Premium (10 €/mois, engagement 12 mois) passe par **Stripe Checkout** en mode test. L’application appelle une Edge Function `create-checkout-session` ; celle-ci crée ou récupère le client Stripe, ouvre une session avec le `price_…` configuré et renvoie l’URL. Une seconde Edge Function `stripe-webhook` vérifie la signature, puis alimente la table `subscriptions` (`active`, `past_due`, `canceled`, périodes, engagement). Le statut est lu côté app par `my_premium_status()`.
+
+**Sécurité :** la clé publique `pk_test_…` peut vivre côté client ; la clé secrète `sk_test_…`, le `price_…` et le `whsec_…` restent dans les secrets Supabase / un fichier local non versionné. Le webhook est la seule source de vérité pour activer Premium.
+
+**Engagement 12 mois :** Stripe ne porte pas nativement un minimum de 12 mois sur un prix mensuel ; `commitment_start` et `commitment_end` sont stockés en base et le portail client sera configuré pour ne pas permettre une résiliation anticipée. Une résiliation à l’échéance reste possible.
+
+**Limites :** pas encore de portail de gestion ni de facturation TVA ; le mode test ne débite aucune carte. La vérification des droits Premium sur les écritures sera branchée dans une étape dédiée.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

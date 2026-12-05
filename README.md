@@ -39,7 +39,8 @@ contacts de confiance, **e-mails de notification** via Mailpit en local, et
 **vérification d'activité** à 30/60/90 jours, et **revue humaine de l'acte de
 décès** avant l'ouverture de la grâce, et **archive chiffrée** incluse dans le
 kit de continuité, avec **test annuel des parts** et **introduction guidée** au
-premier accueil.
+premier accueil. L'abonnement **Premium** est branché sur Stripe Checkout en mode
+test (10 €/mois, engagement 12 mois).
 
 Les décisions structurantes sont enregistrées dans `Docs/MD/DECISIONS.md.md` — toute
 proposition n'est pas une décision tant qu'elle n'y est pas validée.

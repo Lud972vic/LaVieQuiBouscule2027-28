@@ -8,6 +8,7 @@ import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../auth/auth_controller.dart';
 import '../family/family_repository.dart';
+import '../premium/premium_screen.dart' show PremiumCard;
 import '../transmission/continuity_kit_card.dart';
 import '../transmission/legacy_death_review_screen.dart' show LegacyAdminCard;
 import '../transmission/trusted_contacts_card.dart';
@@ -491,6 +492,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     const FadeSlideIn(
                       delay: Duration(milliseconds: 280),
                       child: LegacyMessagesCard(),
+                    ),
+                    const SizedBox(height: 14),
+                    const FadeSlideIn(
+                      delay: Duration(milliseconds: 285),
+                      child: PremiumCard(),
                     ),
                     const SizedBox(height: 28),
                     FadeSlideIn(

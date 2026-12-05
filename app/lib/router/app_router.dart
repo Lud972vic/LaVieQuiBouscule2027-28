@@ -17,6 +17,7 @@ import '../features/memories/story_screen.dart';
 import '../features/messaging/chat_screen.dart';
 import '../features/messaging/conversations_screen.dart';
 import '../features/notifications/notifications_screen.dart';
+import '../features/premium/premium_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/search/global_search_screen.dart';
 import '../features/transmission/legacy_composer_screen.dart';
@@ -176,6 +177,10 @@ final routerProvider = Provider<GoRouter>(
         GoRoute(
           path: '/admin/deaths',
           builder: (context, state) => const LegacyDeathReviewScreen(),
+        ),
+        GoRoute(
+          path: '/premium',
+          builder: (context, state) => const PremiumScreen(),
         ),
         GoRoute(
           path: '/chat/:conversationId',

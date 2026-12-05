@@ -28,10 +28,13 @@ La **Phase 7 — Transmission** est en cours :
 - **vérification d'activité** à 30/60/90 jours, sans conclusion de décès ;
 - **revue humaine de l'acte de décès** avant l'ouverture de la grâce ;
 - **test annuel du kit** (vérification des parts A/B) et **onboarding**
-  en trois écrans.
+  en trois écrans ;
+- **Premium** : Stripe Checkout (10 €/mois, engagement 12 mois) et webhook
+  d'activation, en mode test.
 
-Restent à faire : la journalisation d'audit de l'administration et la
-partie commerciale (Premium 10 €/mois).
+Restent à faire : la journalisation d'audit de l'administration, le
+portail de gestion Stripe et la vérification des droits Premium sur les
+écritures.
 
 La documentation officielle est dans `Docs/` (vision, cahier des charges,
 décisions validées dans `Docs/MD/DECISIONS.md.md`). **Toute décision
@@ -170,6 +173,7 @@ Règles à respecter :
 | Archive chiffrée du kit | `continuity_kit_archive.dart` | Le ZIP ne contient que `manifest.enc`, des pièces jointes `.enc` et un LISEZ-MOI. Ne jamais y mettre de contenu en clair ; les noms de fichiers doivent rester opaques |
 | Test du kit | migration `20261225000000_continuity_kit_test.sql`, `continuity_kit_card.dart` | Les parts sont collées puis comparées à la clé courante ; ne jamais stocker les parts. `record_continuity_kit_test()` n'enregistre que la date et le compteur |
 | Onboarding | migration `20261226000000_onboarding.sql`, `onboarding_intro.dart` | Affiché une seule fois par profil ; ne doit jamais bloquer l'accueil si le chargement échoue |
+| Premium / Stripe | migrations `20261227000000_premium_stripe.sql` et `20261227001000_premium_status_fix.sql`, `supabase/functions/` | Le webhook est la seule source de vérité. La clé publique peut être côté app ; `sk_test_…` et `whsec_…` restent dans `supabase/functions/.env` (ignoré). Ne jamais activer Premium côté client |
 
 ## Commentaire du code
 

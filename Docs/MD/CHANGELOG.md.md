@@ -1,5 +1,22 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.61 — 5 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-61), `supabase/migrations/20261227000000_premium_stripe.sql`, `20261227001000_premium_status_fix.sql`, `supabase/functions/create-checkout-session`, `stripe-webhook`, `app/lib/features/premium/`, `app_config.dart`, `app_router.dart`, `profile_screen.dart`
+**Modification :** abonnement Premium via Stripe Checkout et webhook.
+**Contenu :**
+- Tables `stripe_customers` et `subscriptions` ; RPC `my_premium_status()`.
+- Edge Function `create-checkout-session` (client Stripe, session 10 €/mois, engagement 12 mois).
+- Edge Function `stripe-webhook` (signature, activation, mise à jour, annulation, échec de paiement).
+- Écran `/premium` : offre, avantages, statut actif, CTA Checkout, retours succès/annulation.
+- Carte Premium dans le profil.
+- Clé publique de test dans `AppConfig` ; secrets dans `supabase/functions/.env` ignoré par Git.
+- Correction `is_premium = false` sans abonnement.
+- Vérifications : RPC statut gratuit testé, `flutter analyze` OK, `flutter test` 20/20, build web.
+**Statut :** code livré. Pour tester le paiement, renseigner `STRIPE_SECRET_KEY` et `STRIPE_WEBHOOK_SECRET`, puis servir les fonctions.
+
+---
+
 ## Version 0.60 — 5 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-59, D-60), `supabase/migrations/20261225000000_continuity_kit_test.sql`, `20261226000000_onboarding.sql`, `continuity_kit_*`, `onboarding_*`, `home_screen.dart`, `pdf_text.dart`, `quill_pdf.dart`
