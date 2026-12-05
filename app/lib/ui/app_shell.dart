@@ -19,6 +19,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/messaging/messaging_repository.dart';
 import '../features/notifications/notifications_screen.dart';
+import '../features/transmission/legacy_messages_repository.dart';
 import '../theme/app_theme.dart';
 import 'brand.dart';
 import 'lively_icon.dart';
@@ -97,6 +98,9 @@ class AppShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Une ouverture de l'application vaut signal d'activité : les rappels
+    // 30/60/90 jours repartent de zéro (D-56).
+    ref.watch(legacyActivityTouchProvider);
     final wide = MediaQuery.sizeOf(context).width >= 1000;
     final index = shell.currentIndex;
     final unreadMessages =

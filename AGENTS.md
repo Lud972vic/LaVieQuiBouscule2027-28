@@ -24,7 +24,8 @@ La **Phase 7 — Transmission** est en cours :
 - **kit de continuité 2-de-2** : deux parts PDF dérivées de la clé par
   XOR, remises séparément aux contacts A et B ;
 - **e-mails de transmission** via Mailpit et `pg_net` (libération,
-  signalement de décès, confirmation « En vie »).
+  signalement de décès, confirmation « En vie ») ;
+- **vérification d'activité** à 30/60/90 jours, sans conclusion de décès.
 
 Restent à faire : la vérification officielle de l'acte de décès, l'export
 chiffré dans le kit, le test annuel du kit, et la partie commerciale
@@ -162,6 +163,7 @@ Règles à respecter :
 | Libération au décès | migration `20261220000000_legacy_death.sql`, `trusted_contacts_card.dart` | Acte officiel obligatoire dans `legacy-certificates`, grâce de 14 jours, `confirm_legacy_alive()` pour annuler, `release_death_legacy_messages()` à l'échéance. Ne jamais libérer un message `on_death` via la date fixe |
 | Kit de continuité | migration `20261221000000_continuity_kit.sql`, `continuity_kit_*` | Deux parts PDF dérivées de la clé par XOR ; **ne jamais stocker les parts** côté serveur. Une régénération révoque l'ancienne version. Les PDF doivent être remis séparément aux contacts A/B |
 | E-mails de transmission | migration `20261222000000_legacy_email.sql`, `app_settings` | Trigger sur `notifications` → `pg_net` → Mailpit. L'endpoint local est `host.docker.internal:55324` ; en production, le remplacer et protéger l'accès. Ne jamais mettre de contenu déchiffré dans l'e-mail |
+| Vérification d'activité | migration `20261223000000_legacy_activity.sql`, `app_shell.dart` | `touch_legacy_activity()` remet `last_stage` à 0 à chaque ouverture ; ne jamais déduire un décès des rappels 30/60/90. Le 90 prévient seulement les contacts |
 
 ## Commentaire du code
 

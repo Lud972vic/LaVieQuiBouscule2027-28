@@ -1,5 +1,22 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.57 — 5 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-56), `supabase/migrations/20261223000000_legacy_activity.sql`, `legacy_messages_repository.dart`, `app_shell.dart`, `notifications_screen.dart`
+**Modification :** vérification d'activité à 30 / 60 / 90 jours.
+**Contenu :**
+- Table `legacy_activity` et RPC `touch_legacy_activity()` appelée à l'ouverture de l'application.
+- RPC `check_legacy_activity()` : rappel à 30 j, second rappel à 60 j, prise de nouvelles auprès des contacts acceptés à 90 j.
+- Aucun décès n'est déduit ; un retour d'activité remet le compteur à zéro.
+- E-mails ajoutés aux types D-55 (`legacy_activity_30/60`, `legacy_contact_check`).
+- Job quotidien `pg_cron` enrichi.
+- Notifications routées vers « Mes mots pour demain » ou le profil.
+- Test backend : les trois paliers déclenchent les bonnes notifications et les e-mails Mailpit.
+- Vérifications : `flutter analyze` OK, `flutter test` 19/19, build web.
+**Statut :** livré.
+
+---
+
 ## Version 0.56 — 5 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-55), `supabase/migrations/20261222000000_legacy_email.sql`, `AGENTS.md`, `README.md`

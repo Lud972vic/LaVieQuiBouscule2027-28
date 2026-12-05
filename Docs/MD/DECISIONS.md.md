@@ -1169,6 +1169,23 @@ Un membre du cercle peut consulter les albums, les souvenirs et leurs médias. L
 
 ---
 
+## D-56 — Vérification d’activité à 30 / 60 / 90 jours
+
+**Décision :** l’activité de l’auteur est suivie dans `legacy_activity` et mise à jour par `touch_legacy_activity()` à l’ouverture de l’application. Un job quotidien `check_legacy_activity()` envoie :
+- à **30 jours** sans activité : un rappel neutre au propriétaire ;
+- à **60 jours** : un second rappel ;
+- à **90 jours** : un message aux **contacts de confiance acceptés** pour prendre des nouvelles.
+
+Aucun décès n’est déduit automatiquement. Un retour d’activité remet le compteur à zéro. Les e-mails suivent D-55.
+
+**Justification :** D-02 prévoit une vérification progressive sans conclusion automatique. Le suivi explicite évite de confondre une simple absence avec un décès, et le 90 jours prépare le kit de continuité sans l’activer.
+
+**Limites :** l’activité est celle de l’application, pas une preuve de vie ; les seuils sont fixes pour l’instant (modifiables plus tard). Les notifications restent in-app + e-mail local.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

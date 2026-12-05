@@ -126,6 +126,13 @@ class _NotificationsScreenState
       context.push('/transmission/mots');
     } else if (notification.type == 'legacy_alive' && context.mounted) {
       context.push('/profile');
+    } else if ((notification.type == 'legacy_activity_30' ||
+            notification.type == 'legacy_activity_60') &&
+        context.mounted) {
+      context.push('/transmission/mots');
+    } else if (notification.type == 'legacy_contact_check' &&
+        context.mounted) {
+      context.push('/profile');
     } else if (notification.conversationId != null && context.mounted) {
       context.push('/chat/${notification.conversationId}');
     }

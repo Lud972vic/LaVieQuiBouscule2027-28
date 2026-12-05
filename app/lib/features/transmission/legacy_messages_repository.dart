@@ -332,6 +332,11 @@ class LegacyMessagesRepository {
     }).toList();
   }
 
+  /// Marque l'utilisateur comme actif (remise à zéro des rappels 30/60/90).
+  Future<void> touchActivity() async {
+    await _client.rpc('touch_legacy_activity');
+  }
+
   /// Clé courante des messages différés, pour générer les parts du kit.
   Future<String> fetchLegacyKey() async {
     final data = await _client.rpc('get_legacy_key');
@@ -539,6 +544,10 @@ final myLegacyMessagesProvider =
     FutureProvider.autoDispose<List<LegacyMessageInfo>>(
       (ref) => ref.watch(legacyMessagesRepositoryProvider).fetchMine(),
     );
+
+final legacyActivityTouchProvider = FutureProvider.autoDispose<void>(
+  (ref) => ref.watch(legacyMessagesRepositoryProvider).touchActivity(),
+);
 
 final myLegacyDeathCaseProvider =
     FutureProvider.autoDispose<LegacyDeathCase?>(
