@@ -12,6 +12,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import 'legacy_document_export.dart';
@@ -25,7 +26,11 @@ class LegacyInboxScreen extends ConsumerWidget {
     final messages = ref.watch(receivedLegacyMessagesProvider);
 
     return Scaffold(
+      backgroundColor: AppColors.ivory,
       appBar: AppBar(
+        backgroundColor: AppColors.ivory,
+        foregroundColor: AppColors.green,
+        surfaceTintColor: Colors.transparent,
         leading: const Padding(
           padding: EdgeInsets.only(left: 8),
           child: SoftBackButton(fallbackLocation: '/transmission/mots'),
@@ -33,10 +38,12 @@ class LegacyInboxScreen extends ConsumerWidget {
         leadingWidth: 64,
         title: const Text('Messages reçus'),
       ),
-      body: AppBackground(
+      body: _InboxBackground(
         child: SafeArea(
           top: false,
           child: RefreshIndicator(
+            color: AppColors.terracottaInk,
+            backgroundColor: AppColors.ivoryStrong,
             onRefresh: () async =>
                 ref.invalidate(receivedLegacyMessagesProvider),
             child: messages.when(
@@ -56,23 +63,11 @@ class LegacyInboxScreen extends ConsumerWidget {
                 if (list.isEmpty) {
                   return ListView(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
                     children: const [
-                      PageIntro(
-                        eyebrow: 'Transmission',
-                        title: 'Des mots\nqui vous attendent',
-                        subtitle:
-                            'Les messages qui vous sont destinés apparaîtront '
-                            'ici le jour de leur libération.',
-                      ),
-                      SizedBox(height: 24),
-                      EmptyState(
-                        icon: Icons.inbox_outlined,
-                        title: 'Aucun message reçu',
-                        message:
-                            'Rien pour l’instant. Vous serez notifié dès qu’un '
-                            'message vous sera remis.',
-                      ),
+                      _InboxHero(count: 0),
+                      SizedBox(height: 16),
+                      _EmptyInbox(),
                     ],
                   );
                 }
@@ -80,17 +75,10 @@ class LegacyInboxScreen extends ConsumerWidget {
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
                   itemCount: list.length + 1,
-                  separatorBuilder: (_, _) => const SizedBox(height: 10),
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
                   itemBuilder: (context, index) {
                     if (index == 0) {
-                      return PageIntro(
-                        eyebrow: 'Transmission',
-                        title: 'Messages\nreçus',
-                        subtitle:
-                            '${list.length} message'
-                            '${list.length > 1 ? 's' : ''} libéré'
-                            '${list.length > 1 ? 's' : ''} pour vous.',
-                      );
+                      return _InboxHero(count: list.length);
                     }
                     final message = list[index - 1];
                     return FadeSlideIn(
@@ -101,54 +89,7 @@ class LegacyInboxScreen extends ConsumerWidget {
                           builder: (_) =>
                               _ReceivedMessageDialog(message: message),
                         ),
-                        child: SurfaceCard(
-                          padding: const EdgeInsets.all(16),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 42,
-                                height: 42,
-                                decoration: BoxDecoration(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .secondaryContainer,
-                                  borderRadius: BorderRadius.circular(13),
-                                ),
-                                child: Icon(
-                                  Icons.mark_email_read_outlined,
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onSecondaryContainer,
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      message.title,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleMedium,
-                                    ),
-                                    Text(
-                                      'De ${message.authorName} · '
-                                      '${_dateLabel(message.deliveryDate)}',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const Icon(Icons.chevron_right_rounded),
-                            ],
-                          ),
-                        ),
+                        child: _ReceivedMessageCard(message: message),
                       ),
                     );
                   },
@@ -164,6 +105,290 @@ class LegacyInboxScreen extends ConsumerWidget {
   static String _dateLabel(DateTime date) =>
       '${date.day.toString().padLeft(2, '0')}/'
       '${date.month.toString().padLeft(2, '0')}/${date.year}';
+}
+
+class _InboxBackground extends StatelessWidget {
+  const _InboxBackground({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [AppColors.ivoryStrong, AppColors.ivory, AppColors.sand],
+        ),
+      ),
+      child: ClipRect(
+        child: Stack(
+          children: [
+            const Positioned(
+              top: -90,
+              right: -70,
+              child: _SoftOrb(size: 230, color: AppColors.terracottaSoft),
+            ),
+            const Positioned(
+              bottom: -120,
+              left: -80,
+              child: _SoftOrb(size: 280, color: AppColors.sage),
+            ),
+            child,
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SoftOrb extends StatelessWidget {
+  const _SoftOrb({required this.size, required this.color});
+
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [color.withValues(alpha: 0.55), color.withValues(alpha: 0)],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _InboxHero extends StatelessWidget {
+  const _InboxHero({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final hasMessages = count > 0;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 18, 12, 18),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [AppColors.ivoryStrong, AppColors.sage],
+        ),
+        borderRadius: BorderRadius.circular(26),
+        border: Border.all(
+          color: AppColors.terracotta.withValues(alpha: 0.28),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.green.withValues(alpha: 0.10),
+            blurRadius: 24,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'TRANSMISSION',
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: AppColors.terracottaInk,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1.2,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Des mots\npour vous',
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    color: AppColors.green,
+                    height: 0.95,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  hasMessages
+                      ? '$count message${count > 1 ? 's' : ''} '
+                            'vous attend${count > 1 ? 'ent' : ''}.'
+                      : 'Les mots qui vous sont confiés arriveront ici.',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: AppColors.muted,
+                  ),
+                ),
+                if (hasMessages) ...[
+                  const SizedBox(height: 10),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 11,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.terracottaSoft,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      '$count à découvrir',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: AppColors.terracottaInk,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(width: 4),
+          SvgPicture.asset(
+            'assets/illustrations/mailbox_j5kg.svg',
+            height: 116,
+            fit: BoxFit.contain,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ReceivedMessageCard extends StatelessWidget {
+  const _ReceivedMessageCard({required this.message});
+
+  final LegacyReceivedMessage message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.ivoryStrong,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: AppColors.terracotta.withValues(alpha: 0.24),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.green.withValues(alpha: 0.07),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(
+              color: AppColors.terracottaSoft.withValues(alpha: 0.65),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: const Icon(
+              Icons.mark_email_read_outlined,
+              color: AppColors.terracottaInk,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  message.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: AppColors.green,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  'De ${message.authorName} · '
+                  '${LegacyInboxScreen._dateLabel(message.deliveryDate)}',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppColors.muted,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            width: 32,
+            height: 32,
+            decoration: const BoxDecoration(
+              color: AppColors.sage,
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.chevron_right_rounded,
+              size: 20,
+              color: AppColors.green,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EmptyInbox extends StatelessWidget {
+  const _EmptyInbox();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(24, 26, 24, 24),
+      decoration: BoxDecoration(
+        color: AppColors.ivoryStrong,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: AppColors.terracotta.withValues(alpha: 0.20),
+        ),
+      ),
+      child: Column(
+        children: [
+          SvgPicture.asset(
+            'assets/illustrations/envelope_v79e.svg',
+            height: 140,
+            fit: BoxFit.contain,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'Aucun message pour l’instant',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              color: AppColors.green,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'C’est calme pour le moment. Les mots qui vous sont destinés '
+            'apparaîtront ici le jour de leur libération, comme une lettre '
+            'qui arrive enfin.',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: AppColors.muted,
+              height: 1.45,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 /// Carte d'accès aux messages reçus depuis le profil.

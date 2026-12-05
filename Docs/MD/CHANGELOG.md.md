@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.53 — 5 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `app/lib/features/transmission/legacy_inbox_screen.dart`
+**Modification :** écran « Messages reçus » plus clair et plus chaleureux.
+**Contenu :**
+- Fond ivoire/sable avec halos terracotta et sauge, au lieu du fond sombre du thème.
+- En-tête illustré (boîte aux lettres) « Des mots pour vous ».
+- Cartes de messages crème, accents terracotta, textes vert profond.
+- État vide illustré (enveloppe) avec un message plus chaleureux.
+- Vérifications : `flutter analyze` OK, `flutter test` 17/17, build web.
+**Statut :** livré.
+
+---
+
 ## Version 0.52 — 5 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `app/lib/features/transmission/legacy_inbox_screen.dart`, `app/lib/features/profile/profile_screen.dart`
