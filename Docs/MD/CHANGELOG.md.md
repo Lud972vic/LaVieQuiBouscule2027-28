@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.60 — 5 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-59, D-60), `supabase/migrations/20261225000000_continuity_kit_test.sql`, `20261226000000_onboarding.sql`, `continuity_kit_*`, `onboarding_*`, `home_screen.dart`, `pdf_text.dart`, `quill_pdf.dart`
+**Modification :** test annuel du kit et introduction de bienvenue.
+**Contenu :**
+- Test du kit : collage des codes A/B, vérification XOR contre la clé courante, enregistrement de `last_tested_at` et `test_count`.
+- Bouton « Tester le kit » et affichage du dernier test dans la carte.
+- Onboarding en 3 écrans (cercles, souvenirs, transmission), passable, affiché une seule fois via `profiles.onboarding_completed_at`.
+- Normalisation ASCII des textes PDF pour éviter les glyphes manquants (apostrophes courbes, puces, tirets).
+- Vérifications : test backend du compteur, `flutter analyze` OK, `flutter test` 20/20, build web.
+**Statut :** livré. L'onboarding n'est pas encore rejouable depuis le profil.
+
+---
+
 ## Version 0.59 — 5 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-58), `continuity_kit_archive.dart`, `continuity_kit_card.dart`, `continuity_kit_repository.dart`, `continuity_kit_pdf.dart`, `legacy_messages_repository.dart`

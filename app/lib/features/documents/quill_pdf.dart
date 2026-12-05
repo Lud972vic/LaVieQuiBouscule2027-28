@@ -13,6 +13,7 @@ import 'dart:typed_data';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import 'pdf_text.dart';
 import 'quill_markdown.dart';
 
 /// Convertit un Delta JSON en PDF. Retourne `null` si le JSON est invalide.
@@ -71,7 +72,7 @@ List<pw.Widget> _buildBlocks(String markdown) {
           color: PdfColors.grey100,
           padding: const pw.EdgeInsets.all(8),
           child: pw.Text(
-            code.join('\n'),
+            pdfSafe(code.join('\n')),
             style: pw.TextStyle(font: pw.Font.courier(), fontSize: 9),
           ),
         ),
@@ -182,7 +183,7 @@ pw.Widget _rich(String text, pw.TextStyle style) {
   return pw.RichText(
     text: pw.TextSpan(
       style: style,
-      children: _inlineSpans(text),
+      children: _inlineSpans(pdfSafe(text)),
     ),
   );
 }

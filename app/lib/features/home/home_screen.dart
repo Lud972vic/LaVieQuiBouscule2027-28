@@ -11,6 +11,7 @@ import '../demo/demo_tools_card.dart';
 import '../family/family_repository.dart';
 import '../family/invitations_screen.dart';
 import '../notifications/notifications_screen.dart';
+import '../onboarding/onboarding_intro.dart';
 
 /// Écran d'accueil : tableau de bord chaleureux de la famille.
 ///
@@ -52,7 +53,8 @@ class HomeScreen extends ConsumerWidget {
     final firstName = _firstName(displayName, user?.email);
     final now = DateTime.now();
 
-    return Scaffold(
+    return OnboardingGate(
+      child: Scaffold(
       body: AppBackground(
         child: SafeArea(
           bottom: false,
@@ -216,6 +218,7 @@ class HomeScreen extends ConsumerWidget {
             ),
           ),
         ),
+      ),
       ),
     );
   }

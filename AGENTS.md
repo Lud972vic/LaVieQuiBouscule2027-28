@@ -26,10 +26,12 @@ La **Phase 7 — Transmission** est en cours :
 - **e-mails de transmission** via Mailpit et `pg_net` (libération,
   signalement de décès, confirmation « En vie ») ;
 - **vérification d'activité** à 30/60/90 jours, sans conclusion de décès ;
-- **revue humaine de l'acte de décès** avant l'ouverture de la grâce.
+- **revue humaine de l'acte de décès** avant l'ouverture de la grâce ;
+- **test annuel du kit** (vérification des parts A/B) et **onboarding**
+  en trois écrans.
 
-Restent à faire : le test annuel du kit, la journalisation d'audit de
-l'administration, et la partie commerciale (Premium 10 €/mois).
+Restent à faire : la journalisation d'audit de l'administration et la
+partie commerciale (Premium 10 €/mois).
 
 La documentation officielle est dans `Docs/` (vision, cahier des charges,
 décisions validées dans `Docs/MD/DECISIONS.md.md`). **Toute décision
@@ -166,6 +168,8 @@ Règles à respecter :
 | Vérification d'activité | migration `20261223000000_legacy_activity.sql`, `app_shell.dart` | `touch_legacy_activity()` remet `last_stage` à 0 à chaque ouverture ; ne jamais déduire un décès des rappels 30/60/90. Le 90 prévient seulement les contacts |
 | Revue de l'acte de décès | migration `20261224000000_legacy_death_review.sql`, `legacy_death_review_screen.dart` | Le signalement crée des dossiers `pending` ; seule la validation admin ouvre la grâce de 14 j. `is_admin` est un rôle sensible : ne pas l'attribuer à un propriétaire qui pourrait traiter son propre dossier en production |
 | Archive chiffrée du kit | `continuity_kit_archive.dart` | Le ZIP ne contient que `manifest.enc`, des pièces jointes `.enc` et un LISEZ-MOI. Ne jamais y mettre de contenu en clair ; les noms de fichiers doivent rester opaques |
+| Test du kit | migration `20261225000000_continuity_kit_test.sql`, `continuity_kit_card.dart` | Les parts sont collées puis comparées à la clé courante ; ne jamais stocker les parts. `record_continuity_kit_test()` n'enregistre que la date et le compteur |
+| Onboarding | migration `20261226000000_onboarding.sql`, `onboarding_intro.dart` | Affiché une seule fois par profil ; ne doit jamais bloquer l'accueil si le chargement échoue |
 
 ## Commentaire du code
 

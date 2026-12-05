@@ -31,6 +31,36 @@ void main() {
     expect(draft.shareA, isNot(draft.shareB));
   });
 
+  test('le test du kit accepte les bonnes parts et refuse une altération',
+      () async {
+    final key = base64Encode(List<int>.generate(32, (i) => i * 2));
+    final draft = await const ContinuityKitService().generate(
+      ownerName: 'Alice',
+      contactAName: 'Bob',
+      contactBName: 'Camille',
+      keyBase64: key,
+      version: 1,
+      createdAt: DateTime(2026, 12, 5),
+    );
+
+    expect(
+      const ContinuityKitService().verifyShares(
+        shareA: draft.shareA,
+        shareB: draft.shareB,
+        keyBase64: key,
+      ),
+      isTrue,
+    );
+    expect(
+      const ContinuityKitService().verifyShares(
+        shareA: draft.shareA,
+        shareB: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=',
+        keyBase64: key,
+      ),
+      isFalse,
+    );
+  });
+
   test('le kit produit deux PDF distincts', () async {
     final draft = await const ContinuityKitService().generate(
       ownerName: 'Alice',

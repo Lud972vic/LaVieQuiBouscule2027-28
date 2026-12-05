@@ -10,6 +10,8 @@ import 'dart:typed_data';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../documents/pdf_text.dart';
+
 Future<Uint8List> buildContinuityKitPdf({
   required String ownerName,
   required String contactName,
@@ -20,7 +22,7 @@ Future<Uint8List> buildContinuityKitPdf({
   required DateTime createdAt,
 }) async {
   final document = pw.Document(
-    title: 'Kit de continuité — part $partLabel',
+    title: 'Kit de continuité - part $partLabel',
     author: 'La vie qui bouscule',
     creator: 'La vie qui bouscule',
   );
@@ -46,7 +48,7 @@ Future<Uint8List> buildContinuityKitPdf({
         ),
         pw.SizedBox(height: 4),
         pw.Text(
-          'Part $partLabel — $ownerName',
+          'Part $partLabel - ${pdfSafe(ownerName)}',
           style: const pw.TextStyle(fontSize: 14, color: PdfColors.grey700),
         ),
         pw.Text(
@@ -62,9 +64,10 @@ Future<Uint8List> buildContinuityKitPdf({
             borderRadius: pw.BorderRadius.circular(6),
           ),
           child: pw.Text(
-            'Document confidentiel. Cette part est destinée à $contactName. '
+            'Document confidentiel. Cette part est destinée à '
+            '${pdfSafe(contactName)}. '
             'Elle ne permet pas, seule, de lire les messages. '
-            'Ne la transmettez jamais avec l’autre part dans le même message.',
+            "Ne la transmettez jamais avec l'autre part dans le même message.",
             style: const pw.TextStyle(fontSize: 10, height: 1.4),
           ),
         ),
@@ -85,8 +88,8 @@ Future<Uint8List> buildContinuityKitPdf({
         ),
         pw.SizedBox(height: 6),
         pw.Text(
-          'Part $partLabel sur 2. L’autre part est détenue par '
-          '$otherContactName.',
+          "Part $partLabel sur 2. L'autre part est détenue par "
+          '${pdfSafe(otherContactName)}.',
           style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700),
         ),
         pw.SizedBox(height: 22),
@@ -96,8 +99,8 @@ Future<Uint8List> buildContinuityKitPdf({
         ),
         pw.SizedBox(height: 6),
         _paragraph(
-          '1. Après 90 jours d’indisponibilité de la plateforme et '
-          'présentation d’un document officiel (jugement de liquidation, '
+          "1. Après 90 jours d'indisponibilité de la plateforme et "
+          "présentation d'un document officiel (jugement de liquidation, "
           'dissolution ou attestation équivalente), réunissez les deux parts.',
         ),
         _paragraph(
@@ -108,7 +111,7 @@ Future<Uint8List> buildContinuityKitPdf({
           'retrouver la clé de 32 octets. Encodez-la en Base64.',
         ),
         _paragraph(
-          '4. Ouvrez l’archive kit-donnees-chiffrees-v$version.zip, '
+          "4. Ouvrez l'archive kit-donnees-chiffrees-v$version.zip, "
           'déchiffrez manifest.enc avec cette clé, puis les fichiers '
           'pieces-jointes/*.enc avec les enveloppes du manifeste.',
         ),
@@ -134,7 +137,7 @@ Future<Uint8List> buildContinuityKitPdf({
         pw.SizedBox(height: 24),
         pw.Divider(),
         pw.Text(
-          'La vie qui bouscule — transmettre les souvenirs, pas les perdre.',
+          'La vie qui bouscule - transmettre les souvenirs, pas les perdre.',
           style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey600),
         ),
       ],
@@ -159,7 +162,7 @@ pw.Widget _bullet(String text) {
       children: [
         pw.SizedBox(
           width: 12,
-          child: pw.Text('•', style: const pw.TextStyle(fontSize: 10)),
+          child: pw.Text('-', style: const pw.TextStyle(fontSize: 10)),
         ),
         pw.Expanded(
           child: pw.Text(

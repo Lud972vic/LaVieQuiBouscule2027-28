@@ -1219,6 +1219,30 @@ Le ZIP ne contient aucun contenu en clair. Les contacts reconstituent la clé av
 
 ---
 
+## D-59 — Test annuel du kit de continuité
+
+**Décision :** le propriétaire peut tester son kit en collant les deux codes Base64 présents dans les PDF A et B. L’application combine les parts par XOR et compare le résultat à la clé courante (`get_legacy_key`). En cas de succès, la RPC `record_continuity_kit_test()` enregistre `last_tested_at` et incrémente `test_count` sur le kit actif. En cas d’échec, rien n’est enregistré et l’utilisateur est invité à régénérer et redistribuer les parts.
+
+**Justification :** D-38 prévoit un test annuel avec des données fictives. Le test réel des parts vérifie que les contacts détiennent bien des parts valides et que la procédure de combinaison fonctionne, sans stocker les parts côté plateforme.
+
+**Limites :** le test est manuel (copier-coller des codes), pas encore planifié automatiquement chaque année. Il ne teste pas le déchiffrement de l’archive complète, seulement la reconstitution de la clé.
+
+**Statut :** validée et implémentée.
+
+---
+
+## D-60 — Introduction (onboarding) une seule fois
+
+**Décision :** une introduction de trois écrans (cercles, souvenirs, transmission) est affichée au premier accueil de chaque utilisateur. Elle est **passable** et son achèvement est stocké dans `profiles.onboarding_completed_at` via `complete_onboarding()`, donc elle ne réapparaît pas sur un autre appareil. Elle ne bloque jamais l’accueil si le chargement échoue.
+
+**Justification :** le produit a plusieurs modules ; une introduction courte aide à comprendre la promesse sans ajouter de friction. Le stockage côté profil évite les drapeaux locaux perdus au changement d’appareil.
+
+**Limites :** pas encore de bouton « revoir l’introduction » ni de visite guidée élément par élément (intro.js). Les textes sont statiques.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

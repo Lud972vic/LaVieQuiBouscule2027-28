@@ -148,6 +148,130 @@ class _ContinuityKitCardState extends ConsumerState<ContinuityKitCard> {
     }
   }
 
+  Future<void> _testKit(ContinuityKitInfo kit) async {
+    final shareA = TextEditingController();
+    final shareB = TextEditingController();
+    final shares = await showDialog<({String a, String b})>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) {
+          final ready =
+              shareA.text.trim().isNotEmpty && shareB.text.trim().isNotEmpty;
+          return AlertDialog(
+            icon: const Icon(Icons.verified_outlined, size: 34),
+            title: const Text('Tester le kit'),
+            content: SizedBox(
+              width: 480,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Collez les codes Base64 présents dans les PDF A et B. '
+                      'Le test vérifie qu’ils reconstituent la clé actuelle, '
+                      'sans envoyer les parts au serveur.',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: shareA,
+                      onChanged: (_) => setDialogState(() {}),
+                      maxLines: 2,
+                      decoration: const InputDecoration(
+                        labelText: 'Code de la part A',
+                        prefixIcon: Icon(Icons.looks_one_outlined),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: shareB,
+                      onChanged: (_) => setDialogState(() {}),
+                      maxLines: 2,
+                      decoration: const InputDecoration(
+                        labelText: 'Code de la part B',
+                        prefixIcon: Icon(Icons.looks_two_outlined),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: const Text('Annuler'),
+              ),
+              FilledButton(
+                onPressed: ready
+                    ? () => Navigator.pop(
+                          dialogContext,
+                          (
+                            a: shareA.text.trim(),
+                            b: shareB.text.trim(),
+                          ),
+                        )
+                    : null,
+                child: const Text('Tester'),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    final a = shares?.a;
+    final b = shares?.b;
+    shareA.dispose();
+    shareB.dispose();
+    if (a == null || b == null || !mounted) return;
+
+    setState(() => _busy = true);
+    try {
+      final key = await ref
+          .read(legacyMessagesRepositoryProvider)
+          .fetchLegacyKey();
+      final valid = ref.read(continuityKitServiceProvider).verifyShares(
+            shareA: a,
+            shareB: b,
+            keyBase64: key,
+          );
+      if (!valid) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Les deux parts ne correspondent pas à la clé actuelle. '
+                'Régénérez le kit et redistribuez les nouvelles parts.',
+              ),
+            ),
+          );
+        }
+        return;
+      }
+      final result = await ref
+          .read(continuityKitRepositoryProvider)
+          .recordTest(kit.id);
+      ref.invalidate(activeContinuityKitProvider);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Kit validé. Test n°${result.testCount} enregistré.',
+            ),
+          ),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Test du kit impossible.')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -162,6 +286,11 @@ class _ContinuityKitCardState extends ConsumerState<ContinuityKitCard> {
         : '${kit.createdAt.day.toString().padLeft(2, '0')}/'
               '${kit.createdAt.month.toString().padLeft(2, '0')}/'
               '${kit.createdAt.year}';
+    final lastTest = kit?.lastTestedAt == null
+        ? null
+        : '${kit!.lastTestedAt!.day.toString().padLeft(2, '0')}/'
+              '${kit.lastTestedAt!.month.toString().padLeft(2, '0')}/'
+              '${kit.lastTestedAt!.year}';
 
     return SurfaceCard(
       padding: const EdgeInsets.all(18),
@@ -194,7 +323,8 @@ class _ContinuityKitCardState extends ConsumerState<ContinuityKitCard> {
                     Text(
                       kit == null
                           ? 'Deux parts à remettre aux contacts A et B'
-                          : 'Version ${kit.version} active · générée le $date',
+                          : 'Version ${kit.version} active · générée le $date'
+                                '${lastTest == null ? '' : ' · testée le $lastTest'}',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
@@ -234,6 +364,17 @@ class _ContinuityKitCardState extends ConsumerState<ContinuityKitCard> {
             ),
           ],
           const SizedBox(height: 12),
+          if (kit != null) ...[
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: !ready || _busy ? null : () => _testKit(kit),
+                icon: const Icon(Icons.verified_outlined, size: 18),
+                label: const Text('Tester le kit'),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
           SizedBox(
             width: double.infinity,
             child: FilledButton.icon(
