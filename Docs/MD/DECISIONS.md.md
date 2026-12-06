@@ -1295,6 +1295,20 @@ Le ZIP ne contient aucun contenu en clair. Les contacts reconstituent la clé av
 
 ---
 
+## D-65 — Droits Premium sur les écritures
+
+**Décision :** un trigger `enforce_premium_write()` est attaché aux tables de contenu (`circles`, `invitations`, `messages`, `media_assets`, `documents`, `albums`, `album_items`, `album_comments`, `album_favorites`, `memories`, `memory_comments`, `memory_favorites`, `message_reactions`, `legacy_messages`, `legacy_message_attachments`, `legacy_recipients`, `trusted_contacts` en insertion, `continuity_kits`). Il refuse les INSERT/UPDATE si l’utilisateur authentifié n’a pas un abonnement `active` ou `trialing` valide. Les triggers sont contournés pour `service_role`, les seeds sans `auth.uid()` et la démo locale (`app.bypass_premium`).
+
+La lecture, le profil, l’acceptation d’une invitation et la sortie d’un cercle restent accessibles aux comptes gratuits. Les RPC `create_circle`, `designate_trusted_contact`, `create_continuity_kit` et les partages de documents passent par ces triggers.
+
+**Justification :** le modèle « gratuit = lire, Premium = contribuer » doit être appliqué côté base, pas seulement dans l’UI. Un trigger transversal évite de réécrire toutes les policies et couvre aussi les RPC `security definer`.
+
+**Limites :** les messages d’erreur bruts doivent être traduits en upsell dans l’UI ; les suppressions restent autorisées pour permettre le nettoyage. Une politique plus fine (par cercle, par rôle) pourra remplacer le trigger global.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

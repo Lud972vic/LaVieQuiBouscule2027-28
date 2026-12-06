@@ -30,14 +30,13 @@ La **Phase 7 — Transmission** est en cours :
 - **test annuel du kit** (vérification des parts A/B), **onboarding**
   en trois écrans et **visites guidées** par page ;
 - **Premium** : Stripe Checkout en mode test, **15 jours offerts puis
-  10 €/mois avec engagement 12 mois**, webhook d'activation et portail
-  de gestion.
+  10 €/mois avec engagement 12 mois**, webhook d'activation, portail
+  sans annulation libre, résiliation encadrée et **écritures réservées
+  aux comptes Premium** (trigger serveur + upsell).
 
-Restent à faire : la journalisation d'audit de l'administration, la
-configuration du portail Stripe sans annulation anticipée, la page
-« Résilier » après les 12 mois, la vérification des droits Premium sur
-les écritures, et la validation juridique des CGV/du droit de
-rétractation.
+Restent à faire : la journalisation d'audit de l'administration, les
+upsells dédiés aux réactions/favoris, les e-mails de production (hors
+Mailpit) et la validation juridique des CGV/du droit de rétractation.
 
 La documentation officielle est dans `Docs/` (vision, cahier des charges,
 décisions validées dans `Docs/MD/DECISIONS.md.md`). **Toute décision
@@ -201,6 +200,7 @@ Règles à respecter :
 | Premium / Stripe | migrations `20261227000000_premium_stripe.sql`, `20261227001000_premium_status_fix.sql`, `20261228000000_premium_trial.sql`, `supabase/functions/` | Le webhook est la seule source de vérité. La clé publique peut être côté app ; `sk_test_…` et `whsec_…` restent dans `supabase/functions/.env` (ignoré). `stripe-webhook` doit avoir `verify_jwt = false` (signature Stripe), sinon Stripe reçoit 401. Essai 15 j via `TRIAL_DAYS`, engagement calculé à partir de `trial_end` |
 | Visites guidées | migration `20261229000000_guided_tours.sql`, `app/lib/features/tours/` | `GuidedTourHost` affiche une visite par page si `tours_enabled` et si la page n'est pas dans `tour_seen_pages`. La carte profil permet de désactiver et de rejouer. Ajouter une page = ajouter une entrée dans `TourCatalog` |
 | Résiliation Premium | `supabase/functions/cancel-subscription`, `premium_screen.dart` | Autorisée pendant l'essai ou après `commitment_end` ; refus 403 avant. Ne pas se fier au portail Stripe seul : la règle est dans l'Edge Function |
+| Droits Premium | migration `20261230000000_premium_write_gate.sql`, `premium_gate.dart` | Trigger `enforce_premium_write()` sur les tables de contenu. Gratuit = lecture/profil/invitation. Toute nouvelle table d'écriture doit être ajoutée au trigger. La démo locale utilise `app.bypass_premium` |
 
 ## Commentaire du code
 

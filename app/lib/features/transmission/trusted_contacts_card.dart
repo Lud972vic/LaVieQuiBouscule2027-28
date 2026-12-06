@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../ui/brand.dart';
+import '../premium/premium_gate.dart';
 import 'trusted_contacts_repository.dart';
 
 class TrustedContactsCard extends ConsumerStatefulWidget {
@@ -26,6 +27,8 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
   String? _busyId;
 
   Future<void> _designate(String slot, TrustedContactInfo? existing) async {
+    if (!await ensurePremium(context, ref)) return;
+    if (!mounted) return;
     final name = TextEditingController(text: existing?.displayName);
     final email = TextEditingController(text: existing?.email);
     final relationship = TextEditingController(text: existing?.relationship);

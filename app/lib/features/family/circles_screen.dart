@@ -12,6 +12,7 @@ import '../documents/document_composer_dialog.dart';
 import '../documents/document_preview_dialog.dart';
 import '../documents/documents_repository.dart';
 import '../messaging/messaging_repository.dart';
+import '../premium/premium_gate.dart';
 import 'family_repository.dart';
 
 /// Discussions de cercle indexées par circle_id : permet d'afficher
@@ -44,6 +45,8 @@ class CirclesScreen extends ConsumerWidget {
   const CirclesScreen({super.key});
 
   Future<void> _createCircle(BuildContext context, WidgetRef ref) async {
+    if (!await ensurePremium(context, ref)) return;
+    if (!context.mounted) return;
     final controller = TextEditingController();
     final name = await showDialog<String>(
       context: context,

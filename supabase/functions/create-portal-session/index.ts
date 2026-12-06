@@ -56,9 +56,11 @@ serve(async (req) => {
 
     const stripe = new Stripe(stripeKey);
     const baseUrl = appUrl.replace(/\/$/, "");
+    const configuration = Deno.env.get("STRIPE_PORTAL_CONFIGURATION_ID");
     const session = await stripe.billingPortal.sessions.create({
       customer: mapping.customer_id,
       return_url: `${baseUrl}/#/premium`,
+      ...(configuration ? { configuration } : {}),
     });
 
     return json({ url: session.url });

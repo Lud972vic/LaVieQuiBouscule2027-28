@@ -49,6 +49,8 @@ L'application couvre :
 - **Premium** : Stripe Checkout en mode test, 15 jours offerts puis
   10 €/mois avec engagement 12 mois. La résiliation est possible pendant
   l'essai ou après les 12 mois ; elle est refusée avant l'échéance.
+  Le gratuit reste en lecture seule ; les écritures de contenu sont
+  réservées à Premium, avec upsell dans l'application.
 
 Les décisions structurantes sont enregistrées dans `Docs/MD/DECISIONS.md.md` — toute
 proposition n'est pas une décision tant qu'elle n'y est pas validée.

@@ -12,6 +12,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../ui/brand.dart';
 import '../family/family_repository.dart';
+import '../premium/premium_gate.dart';
 import 'continuity_kit_repository.dart';
 import 'legacy_messages_repository.dart';
 import 'trusted_contacts_repository.dart';
@@ -44,6 +45,8 @@ class _ContinuityKitCardState extends ConsumerState<ContinuityKitCard> {
     TrustedContactInfo contactA,
     TrustedContactInfo contactB,
   ) async {
+    if (!await ensurePremium(context, ref)) return;
+    if (!mounted) return;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(

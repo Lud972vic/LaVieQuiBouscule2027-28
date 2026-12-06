@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../ui/brand.dart';
+import '../premium/premium_gate.dart';
 import 'legacy_media_menu.dart';
 import 'legacy_messages_repository.dart';
 
@@ -50,6 +51,8 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
   }
 
   Future<void> _save() async {
+    if (!await ensurePremium(context, ref)) return;
+    if (!mounted) return;
     final title = _titleController.text.trim();
     final text = _textController.text.trim();
     if (title.isEmpty || text.isEmpty) {

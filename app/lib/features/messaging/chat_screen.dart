@@ -49,6 +49,7 @@ import '../../ui/brand.dart';
 import '../../ui/lively_icon.dart';
 import '../documents/document_composer_dialog.dart';
 import '../documents/document_preview_dialog.dart';
+import '../premium/premium_gate.dart';
 import 'conversations_screen.dart';
 import 'messaging_repository.dart';
 
@@ -603,6 +604,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   Future<void> _send() async {
     final body = _controller.text.trim();
     if (body.isEmpty || _sending) return;
+    if (!await ensurePremium(context, ref)) return;
     setState(() => _sending = true);
     try {
       await ref
@@ -684,6 +686,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
   /// Crée un document dans le cercle et le partage dans le chat (D-44).
   Future<void> _createDocument(String circleId) async {
+    if (!await ensurePremium(context, ref)) return;
+    if (!mounted) return;
     final created = await showDocumentComposer(
       context,
       ref,
@@ -703,6 +707,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   /// puis envoie le média via `MessagingRepository.sendMedia`
   /// (upload Storage + insert `media_assets` + insert `messages`).
   Future<void> _attach() async {
+    if (!await ensurePremium(context, ref)) return;
     final files = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: const [
@@ -944,6 +949,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     // Légende optionnelle, comme pour les fichiers joints.
     final caption = await _askCaption('Message vocal', 'audio', bytes);
     if (caption == null || !mounted) return;
+    if (!await ensurePremium(context, ref)) return;
 
     final name = 'vocal-${DateTime.now().millisecondsSinceEpoch}.$_recordExt';
     setState(() => _sending = true);

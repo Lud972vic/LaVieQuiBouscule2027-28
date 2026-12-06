@@ -13,6 +13,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
+import '../premium/premium_gate.dart';
 import 'memories_repository.dart';
 
 class StoryScreen extends ConsumerStatefulWidget {
@@ -37,6 +38,8 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
   }
 
   Future<void> _addMemory() async {
+    if (!await ensurePremium(context, ref)) return;
+    if (!mounted) return;
     final draft = await showDialog<_MemoryDraft>(
       context: context,
       builder: (_) => const _MemoryDialog(),

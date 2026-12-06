@@ -1,5 +1,21 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.66 — 6 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-65), `supabase/migrations/20261230000000_premium_write_gate.sql`, `supabase/seed.sql`, `supabase/functions/create-portal-session`, `app/lib/features/premium/premium_gate.dart`, écrans de création
+**Modification :** portail Stripe sans annulation libre et droits Premium sur les écritures.
+**Contenu :**
+- Configuration Stripe `bpc_…` avec `subscription_cancel.enabled = false`, utilisée par `create-portal-session`.
+- Fonction `is_premium()` et trigger `enforce_premium_write()` sur les tables de contenu.
+- Gratuit : lecture, profil, acceptation d'invitation, sortie de cercle. Premium : création/modification de contenu et transmission.
+- Upsell « Premium requis » sur la création de cercle, l'envoi de message/média, les documents, albums, souvenirs, messages différés, contacts et kit.
+- Démo locale exemptée via `app.bypass_premium`.
+- Tests : Alice (gratuite) bloquée sur cercle et message ; Bob (Premium) autorisé.
+- Vérifications : `flutter analyze` OK, `flutter test` 23/23, build web.
+**Statut :** livré. Les suppressions restent autorisées pour le nettoyage ; les réactions/favoris ont la règle serveur mais pas encore d'upsell dédié.
+
+---
+
 ## Version 0.65 — 6 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-64), `supabase/functions/cancel-subscription`, `premium_repository.dart`, `premium_screen.dart`

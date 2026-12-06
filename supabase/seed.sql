@@ -275,6 +275,8 @@ declare
   v_memories int := 0;
 begin
   perform public.demo_assert_local();
+  -- La démo locale peut créer du contenu même pour un compte gratuit.
+  perform set_config('app.bypass_premium', 'on', true);
   perform public.demo_purge();
   perform public.demo_ensure_users();
 
@@ -614,6 +616,8 @@ begin
         )
       )
     );
+
+  perform set_config('app.bypass_premium', 'off', true);
 
   return jsonb_build_object(
     'circles', v_circles_created,

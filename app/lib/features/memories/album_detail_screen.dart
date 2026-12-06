@@ -15,6 +15,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
+import '../premium/premium_gate.dart';
 import 'memories_repository.dart';
 
 class AlbumDetailScreen extends ConsumerStatefulWidget {
@@ -38,6 +39,8 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
 
   Future<void> _addMedia() async {
     if (_busy) return;
+    if (!await ensurePremium(context, ref)) return;
+    if (!mounted) return;
     final files = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: const [

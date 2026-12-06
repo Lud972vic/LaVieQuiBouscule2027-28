@@ -13,6 +13,7 @@ import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../family/circle_detail_screen.dart' show circleNameProvider;
+import '../premium/premium_gate.dart';
 import 'circle_export_service.dart';
 import 'memories_repository.dart';
 
@@ -37,6 +38,8 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
   }
 
   Future<void> _createAlbum(BuildContext context, WidgetRef ref) async {
+    if (!await ensurePremium(context, ref)) return;
+    if (!context.mounted) return;
     final titleController = TextEditingController();
     final descriptionController = TextEditingController();
     final created = await showDialog<String>(
