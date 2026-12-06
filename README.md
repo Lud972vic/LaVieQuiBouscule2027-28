@@ -50,7 +50,8 @@ L'application couvre :
   10 €/mois avec engagement 12 mois. La résiliation est possible pendant
   l'essai ou après les 12 mois ; elle est refusée avant l'échéance.
   Le gratuit reste en lecture seule ; les écritures de contenu sont
-  réservées à Premium, avec upsell dans l'application.
+  réservées à Premium, avec upsell dans l'application, quota de 250 Go
+  appliqué côté base et rappel annuel du kit.
 - **Exploitation** : journal d'audit des décisions et consultations d'actes,
   export CSV, séparation admin/propriétaire,
   e-mails Mailpit en local / Resend en production (clé dans Vault), et

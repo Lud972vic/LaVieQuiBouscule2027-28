@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.71 — 6 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-72), `supabase/migrations/20261235000000_storage_quota.sql`, `20261236000000_kit_test_reminder.sql`, `premium_read_only_banner.dart`, `home_screen.dart`, `albums_screen.dart`, `story_screen.dart`
+**Modification :** upsells commentaires, bandeau lecture seule, quota 250 Go et rappel annuel du kit.
+**Contenu :**
+- Upsell Premium sur l'envoi d'un commentaire d'album ou de souvenir.
+- Bandeau « Lecture seule » sur l'accueil pour les comptes gratuits.
+- Trigger `enforce_storage_quota()` : 250 GiB pour les médias + pièces jointes différées.
+- Job `check_continuity_kit_tests()` : rappel annuel, au plus tous les 30 jours.
+- Test backend : quota dépassé refusé ; rappel de kit créé puis nettoyé.
+- Vérifications : `flutter analyze` OK, `flutter test` 23/23, build web.
+**Statut :** livré.
+
+---
+
 ## Version 0.70 — 6 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-71), `app/lib/features/tours/guided_tour.dart`, `home_screen.dart`, `profile_screen.dart`, `chat_screen.dart`, `premium_screen.dart`, `albums_screen.dart`, `story_screen.dart`, `legacy_messages_screen.dart`

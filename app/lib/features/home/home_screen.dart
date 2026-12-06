@@ -12,6 +12,7 @@ import '../family/family_repository.dart';
 import '../family/invitations_screen.dart';
 import '../notifications/notifications_screen.dart';
 import '../onboarding/onboarding_intro.dart';
+import '../premium/premium_read_only_banner.dart';
 import '../tours/guided_tour.dart';
 
 /// Écran d'accueil : tableau de bord chaleureux de la famille.
@@ -86,6 +87,8 @@ class HomeScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
+                const SizedBox(height: 14),
+                const PremiumReadOnlyBanner(),
                 if (circlesAsync.hasValue && circleCount == 0) ...[
                   const SizedBox(height: 18),
                   FadeSlideIn(

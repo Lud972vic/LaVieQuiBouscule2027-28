@@ -623,6 +623,8 @@ class _AlbumCommentsSheetState extends ConsumerState<_AlbumCommentsSheet> {
   Future<void> _send() async {
     final body = _controller.text.trim();
     if (body.isEmpty || _sending) return;
+    if (!await ensurePremium(context, ref)) return;
+    if (!mounted) return;
     setState(() => _sending = true);
     try {
       await ref.read(memoriesRepositoryProvider).addAlbumComment(

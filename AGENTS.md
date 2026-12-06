@@ -223,6 +223,8 @@ Règles à respecter :
 | Délivrabilité Resend | migration `20261233000000_email_monitoring.sql`, `resend-webhook`, `legacy_email_monitor_screen.dart` | Webhook Svix (`RESEND_WEBHOOK_SECRET`, `verify_jwt = false`) → `email_delivery_events`. Écran `/admin/emails`. Ne pas exposer les événements aux non-admins |
 | Audit des actes | `log_legacy_certificate_view()`, `legacy_death_review_screen.dart` | Toute ouverture d'acte depuis la file admin écrit `legacy_certificate.view`. La consultation directe Storage n'est pas couverte |
 | Auto-review admin | migration `20261234000000_admin_self_review_guard.sql` | Un admin ne peut pas passer son propre dossier de `pending` à `grace/cancelled`. Prévoir un second admin en local pour tester |
+| Quota Premium | migration `20261235000000_storage_quota.sql` | 250 GiB sur `media_assets` + `legacy_message_attachments`. Le trigger compte les octets de l'utilisateur ; les exports ne sont pas comptés |
+| Rappel kit | migration `20261236000000_kit_test_reminder.sql` | `check_continuity_kit_tests()` notifie un kit actif non testé depuis un an, au plus tous les 30 jours |
 | Export audit | `legacy_audit_screen.dart`, `admin_audit_logs()` | Export CSV des 500 dernières entrées. La rétention/archivage long terme reste à définir |
 
 ## Commentaire du code

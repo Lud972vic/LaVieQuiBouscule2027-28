@@ -1383,6 +1383,18 @@ Les ancres sont posées sur les éléments clés : accueil (en-tête, recherche,
 
 ---
 
+## D-72 — Quota 250 Go et rappel annuel du kit
+
+**Décision :** le quota Premium de 250 Go est appliqué côté base par `enforce_storage_quota()` sur `media_assets` et `legacy_message_attachments` : la somme des médias de l’utilisateur et des pièces jointes de ses messages différés ne peut dépasser `premium_storage_bytes` (250 GiB). Un job quotidien `check_continuity_kit_tests()` notifie le propriétaire si le kit actif n’a pas été testé depuis un an, avec un rappel au plus tous les 30 jours.
+
+**Justification :** le quota ne doit pas être un simple texte marketing ; il est vérifié au moment de l’upload. Le test annuel du kit devient une obligation opérationnelle suivie, pas seulement une case dans la procédure.
+
+**Limites :** le quota additionne les médias et les pièces jointes différées ; les exports ZIP et les fichiers hors `media_assets` ne sont pas comptés. Le rappel est in-app + e-mail, pas encore une tâche annuelle planifiée par utilisateur.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.
