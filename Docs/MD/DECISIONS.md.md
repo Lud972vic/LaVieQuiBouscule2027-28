@@ -1407,6 +1407,18 @@ Les ancres sont posées sur les éléments clés : accueil (en-tête, recherche,
 
 ---
 
+## D-74 — MFA admin obligatoire pour les décisions
+
+**Décision :** l’écran `/admin/security` permet d’enrôler un facteur TOTP Supabase. Le trigger `guard_self_death_review` exige `aal2` pour toute transition `pending → grace/cancelled` : sans MFA, la validation/refus d’un acte est bloquée. La lecture de la file et du journal reste accessible, mais aucune décision ne peut être prise.
+
+**Justification :** une décision de libération est l’action la plus sensible du produit. Le TOTP réduit le risque de session admin volée.
+
+**Limites :** les autres RPC admin (lecture audit/e-mails) ne sont pas encore en `aal2` ; les codes de secours et la procédure de perte de téléphone restent à finaliser. En local, il faut enrôler Alice avant de tester une validation.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

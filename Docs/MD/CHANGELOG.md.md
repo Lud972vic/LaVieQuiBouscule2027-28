@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.73 — 6 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-74), `supabase/migrations/20261240000000_admin_mfa_guard.sql`, `app/lib/features/admin/admin_security_screen.dart`, `profile_screen.dart`, `app_router.dart`, `scripts/backup-local.ps1`, `Docs/OPS/RUNBOOKS.md`
+**Modification :** MFA admin, sauvegarde locale automatisable et activation LM Studio.
+**Contenu :**
+- Écran `/admin/security` : enrôlement TOTP, QR code, code de vérification.
+- Trigger `guard_self_death_review` : `aal2` obligatoire pour valider/refuser un acte.
+- Script `scripts/backup-local.ps1` : dump Postgres + Storage, ZIP, rétention 7 jours.
+- Runbooks mis à jour (MFA, sauvegardes, LM Studio).
+- LM Studio activé avec `qwen/qwen4-35b-a3b` en local.
+- Vérifications : `flutter analyze` OK, `flutter test` 23/23, build web.
+**Statut :** livré. MFA à enrôler avant la prochaine validation d'acte ; sauvegarde à planifier via Task Scheduler.
+
+---
+
 ## Version 0.72 — 6 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-73), `supabase/migrations/20261237000000_ai_local.sql`, `20261238000000_ai_lmstudio.sql`, `20261239000000_email_alerts.sql`, `supabase/functions/ai-*`, `app/lib/features/ai/`, `profile_screen.dart`, `app_router.dart`, `Docs/OPS/RUNBOOKS.md`
