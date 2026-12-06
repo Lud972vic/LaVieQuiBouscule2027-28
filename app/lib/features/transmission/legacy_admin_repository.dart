@@ -139,10 +139,10 @@ class LegacyAdminRepository {
     return (data as num?)?.toInt() ?? 0;
   }
 
-  Future<List<LegacyAuditEntry>> fetchAuditLogs() async {
+  Future<List<LegacyAuditEntry>> fetchAuditLogs({int limit = 100}) async {
     final data = await _client.rpc(
       'admin_audit_logs',
-      params: {'p_limit': 100},
+      params: {'p_limit': limit},
     );
     final list = data is List ? data : const [];
     return list.map((raw) {

@@ -222,6 +222,8 @@ Règles à respecter :
 | E-mails de production | migration `20261232000000_email_production.sql`, `app_settings` | `legacy_email_provider` = `mailpit` ou `resend`. La clé Resend est dans Vault (`resend_api_key`), jamais dans `app_settings`. Vérifier le domaine avant bascule |
 | Délivrabilité Resend | migration `20261233000000_email_monitoring.sql`, `resend-webhook`, `legacy_email_monitor_screen.dart` | Webhook Svix (`RESEND_WEBHOOK_SECRET`, `verify_jwt = false`) → `email_delivery_events`. Écran `/admin/emails`. Ne pas exposer les événements aux non-admins |
 | Audit des actes | `log_legacy_certificate_view()`, `legacy_death_review_screen.dart` | Toute ouverture d'acte depuis la file admin écrit `legacy_certificate.view`. La consultation directe Storage n'est pas couverte |
+| Auto-review admin | migration `20261234000000_admin_self_review_guard.sql` | Un admin ne peut pas passer son propre dossier de `pending` à `grace/cancelled`. Prévoir un second admin en local pour tester |
+| Export audit | `legacy_audit_screen.dart`, `admin_audit_logs()` | Export CSV des 500 dernières entrées. La rétention/archivage long terme reste à définir |
 
 ## Commentaire du code
 

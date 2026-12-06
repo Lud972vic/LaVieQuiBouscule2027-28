@@ -1,5 +1,18 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.69 — 6 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-70), `supabase/migrations/20261234000000_admin_self_review_guard.sql`, `legacy_audit_screen.dart`, `legacy_admin_repository.dart`
+**Modification :** séparation admin/propriétaire et export du journal d'audit.
+**Contenu :**
+- Trigger `guard_self_death_review` : un admin ne peut pas valider/refuser son propre dossier.
+- Export CSV des 500 dernières entrées d'audit depuis `/admin/audit`.
+- Test backend : auto-validation d'Alice refusée avec le message dédié.
+- Vérifications : `flutter analyze` OK, `flutter test` 23/23, build web.
+**Statut :** livré. La file admin reste visible ; la décision doit être prise par un autre admin.
+
+---
+
 ## Version 0.68 — 6 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-68, D-69), `supabase/migrations/20261233000000_email_monitoring.sql`, `supabase/functions/resend-webhook`, `legacy_admin_repository.dart`, `legacy_email_monitor_screen.dart`, `legacy_death_review_screen.dart`, `legacy_audit_screen.dart`, `app_router.dart`

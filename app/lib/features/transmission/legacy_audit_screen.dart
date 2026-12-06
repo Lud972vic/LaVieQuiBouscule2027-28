@@ -3,6 +3,10 @@
 /// Route : `/admin/audit`. Réservé aux profils `is_admin`.
 library;
 
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:file_saver/file_saver.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -35,6 +39,46 @@ class LegacyAuditScreen extends ConsumerWidget {
       '${value.hour.toString().padLeft(2, '0')}:'
       '${value.minute.toString().padLeft(2, '0')}';
 
+  Future<void> _export(BuildContext context, WidgetRef ref) async {
+    try {
+      final logs = await ref
+          .read(legacyAdminRepositoryProvider)
+          .fetchAuditLogs(limit: 500);
+      String cell(Object? value) =>
+          '"${(value ?? '').toString().replaceAll('"', '""')}"';
+      final rows = <String>[
+        'date;acteur;action;type;entite;details',
+        for (final entry in logs)
+          [
+            cell(entry.createdAt.toIso8601String()),
+            cell(entry.actorName ?? ''),
+            cell(entry.action),
+            cell(entry.entityType),
+            cell(entry.entityId ?? ''),
+            cell(jsonEncode(entry.metadata)),
+          ].join(';'),
+      ];
+      await FileSaver.instance.saveFile(
+        name: 'journal-audit-${DateTime.now().toIso8601String().split('T').first}',
+        bytes: Uint8List.fromList(utf8.encode(rows.join('\n'))),
+        fileExtension: 'csv',
+        mimeType: MimeType.custom,
+        customMimeType: 'text/csv',
+      );
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Journal exporté en CSV.')),
+        );
+      }
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Export impossible.')),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final logs = ref.watch(adminAuditLogsProvider);
@@ -47,6 +91,13 @@ class LegacyAuditScreen extends ConsumerWidget {
         ),
         leadingWidth: 64,
         title: const Text('Journal d’audit'),
+        actions: [
+          IconButton(
+            tooltip: 'Exporter en CSV',
+            onPressed: () => _export(context, ref),
+            icon: const Icon(Icons.download_rounded),
+          ),
+        ],
       ),
       body: AppBackground(
         child: SafeArea(

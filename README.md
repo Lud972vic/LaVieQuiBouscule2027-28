@@ -52,6 +52,7 @@ L'application couvre :
   Le gratuit reste en lecture seule ; les écritures de contenu sont
   réservées à Premium, avec upsell dans l'application.
 - **Exploitation** : journal d'audit des décisions et consultations d'actes,
+  export CSV, séparation admin/propriétaire,
   e-mails Mailpit en local / Resend en production (clé dans Vault), et
   surveillance de la délivrabilité Resend (livrés, rebonds, plaintes).
 

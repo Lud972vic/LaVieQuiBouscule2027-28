@@ -1357,6 +1357,18 @@ La lecture, le profil, l’acceptation d’une invitation et la sortie d’un ce
 
 ---
 
+## D-70 — Un admin ne traite pas son propre décès
+
+**Décision :** un trigger `guard_self_death_review` sur `legacy_cases` refuse toute transition `pending → grace/cancelled` lorsque l’auteur des messages est l’admin connecté. La file peut afficher le dossier, mais la décision doit être prise par un autre administrateur.
+
+**Justification :** empêche un propriétaire admin de valider son propre faux décès. La séparation des rôles est une exigence de sécurité, pas une commodité.
+
+**Limites :** en local, Alice est admin et propriétaire de ses messages ; elle ne peut donc pas tester la validation sur son propre dossier. Il faut un second admin (par exemple `demo.bot`) pour ce cas.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.
