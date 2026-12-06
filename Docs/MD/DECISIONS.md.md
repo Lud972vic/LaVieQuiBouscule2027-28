@@ -1369,6 +1369,20 @@ La lecture, le profil, l’acceptation d’une invitation et la sortie d’un ce
 
 ---
 
+## D-71 — Tutoriel dynamique avec spotlight
+
+**Décision :** les visites guidées ne sont plus des cartes centrées statiques. `DynamicTourOverlay` affiche un scrim percé autour de l’élément réel (`TourAnchor` + `GlobalKey`), une bordure terracotta, et une carte qui se place au-dessus ou en dessous. Les étapes avancent avec « Suivant/Précédent » ; si un élément n’est pas présent (route secondaire, widget conditionnel), la carte se centre.
+
+Les ancres sont posées sur les éléments clés : accueil (en-tête, recherche, démo), profil (en-tête, messages reçus, contacts, kit), chat (composeur), Premium (offre/gestion), albums, histoire et « Mes mots pour demain » (boutons de création).
+
+**Justification :** un tutoriel qui montre l’élément réel est plus utile qu’une carte générique. Le fallback garantit qu’aucune page ne casse si un élément change.
+
+**Limites :** le tutoriel ne déclenche pas encore l’action à la place de l’utilisateur ; il guide le clic. Toutes les pages n’ont pas encore d’ancre sur chaque contrôle.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

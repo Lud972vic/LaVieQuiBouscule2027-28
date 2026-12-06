@@ -12,6 +12,7 @@ import '../family/family_repository.dart';
 import '../family/invitations_screen.dart';
 import '../notifications/notifications_screen.dart';
 import '../onboarding/onboarding_intro.dart';
+import '../tours/guided_tour.dart';
 
 /// Écran d'accueil : tableau de bord chaleureux de la famille.
 ///
@@ -66,7 +67,9 @@ class HomeScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(18, 14, 18, 34),
               children: [
                 FadeSlideIn(
-                  child: _HeroHeader(
+                  child: TourAnchor(
+                    id: 'home_header',
+                    child: _HeroHeader(
                     firstName: firstName,
                     avatarUrl: avatarUrl,
                     dateLabel: _frenchDate(now),
@@ -80,6 +83,7 @@ class HomeScreen extends ConsumerWidget {
                     onNotifications: () => context.go('/notifications'),
                     onProfile: () => context.go('/profile'),
                     onSearch: () => context.push('/search'),
+                    ),
                   ),
                 ),
                 if (circlesAsync.hasValue && circleCount == 0) ...[
@@ -207,7 +211,10 @@ class HomeScreen extends ConsumerWidget {
                 const SizedBox(height: 22),
                 FadeSlideIn(
                   delay: const Duration(milliseconds: 460),
-                  child: const DemoToolsCard(),
+                  child: const TourAnchor(
+                    id: 'home_demo',
+                    child: DemoToolsCard(),
+                  ),
                 ),
                 const SizedBox(height: 18),
                 FadeSlideIn(
@@ -379,10 +386,13 @@ class _HeroHeader extends StatelessWidget {
                           showTagline: true,
                         ),
                       ),
-                      _HeroIconButton(
+                      TourAnchor(
+                        id: 'home_search',
+                        child: _HeroIconButton(
                         icon: Icons.search_rounded,
                         tooltip: 'Rechercher',
                         onTap: onSearch,
+                        ),
                       ),
                       const SizedBox(width: 8),
                       _HeroIconButton(

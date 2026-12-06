@@ -9,6 +9,7 @@ import '../../ui/brand.dart';
 import '../auth/auth_controller.dart';
 import '../family/family_repository.dart';
 import '../premium/premium_screen.dart' show PremiumCard;
+import '../tours/guided_tour.dart';
 import '../tours/tours_card.dart';
 import '../transmission/continuity_kit_card.dart';
 import '../transmission/legacy_death_review_screen.dart' show LegacyAdminCard;
@@ -329,18 +330,24 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),
                   children: [
                     FadeSlideIn(
-                      child: _ProfileHero(
+                      child: TourAnchor(
+                        id: 'profile_header',
+                        child: _ProfileHero(
                         name: avatarName,
                         email: user?.email ?? '',
                         avatarUrl: _avatarUrl,
                         avatarBusy: _avatarBusy,
                         onEditAvatar: _editAvatar,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 18),
                     const FadeSlideIn(
                       delay: Duration(milliseconds: 60),
-                      child: LegacyInboxCard(),
+                      child: TourAnchor(
+                        id: 'profile_inbox',
+                        child: LegacyInboxCard(),
+                      ),
                     ),
                     const SizedBox(height: 26),
                     FadeSlideIn(
@@ -478,12 +485,18 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     const SizedBox(height: 26),
                     const FadeSlideIn(
                       delay: Duration(milliseconds: 260),
-                      child: TrustedContactsCard(),
+                      child: TourAnchor(
+                        id: 'profile_contacts',
+                        child: TrustedContactsCard(),
+                      ),
                     ),
                     const SizedBox(height: 14),
                     const FadeSlideIn(
                       delay: Duration(milliseconds: 270),
-                      child: ContinuityKitCard(),
+                      child: TourAnchor(
+                        id: 'profile_kit',
+                        child: ContinuityKitCard(),
+                      ),
                     ),
                     const SizedBox(height: 14),
                     const FadeSlideIn(

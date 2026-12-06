@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.70 — 6 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-71), `app/lib/features/tours/guided_tour.dart`, `home_screen.dart`, `profile_screen.dart`, `chat_screen.dart`, `premium_screen.dart`, `albums_screen.dart`, `story_screen.dart`, `legacy_messages_screen.dart`
+**Modification :** tutoriel dynamique avec spotlight.
+**Contenu :**
+- Scrim percé autour de l'élément réel, bordure terracotta et carte positionnée au-dessus/en dessous.
+- `TourAnchor` + `TourTargets` pour les éléments clés.
+- Ancres : accueil, profil, chat, Premium, albums, histoire, messages différés.
+- Fallback carte centrée si l'élément n'est pas présent.
+- Boutons Précédent/Suivant/Terminer, progression.
+- Vérifications : `flutter analyze` OK, `flutter test` 23/23, build web.
+**Statut :** livré. Le tutoriel guide le clic mais ne déclenche pas l'action à la place de l'utilisateur.
+
+---
+
 ## Version 0.69 — 6 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-70), `supabase/migrations/20261234000000_admin_self_review_guard.sql`, `legacy_audit_screen.dart`, `legacy_admin_repository.dart`

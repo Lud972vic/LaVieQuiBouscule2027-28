@@ -11,10 +11,37 @@ import '../../theme/app_theme.dart';
 import 'tour_repository.dart';
 
 class TourStep {
-  const TourStep({required this.title, required this.text});
+  const TourStep({required this.title, required this.text, this.targetId});
 
   final String title;
   final String text;
+  final String? targetId;
+}
+
+/// Registre des éléments réels à mettre en lumière.
+class TourTargets {
+  TourTargets._();
+
+  static final _keys = <String, GlobalKey>{};
+
+  static GlobalKey keyFor(String id) =>
+      _keys.putIfAbsent(id, () => GlobalKey(debugLabel: 'tour-$id'));
+
+  static BuildContext? contextFor(String? id) =>
+      id == null ? null : _keys[id]?.currentContext;
+}
+
+/// Enveloppe un widget pour que la visite puisse le spotlight.
+class TourAnchor extends StatelessWidget {
+  const TourAnchor({super.key, required this.id, required this.child});
+
+  final String id;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return KeyedSubtree(key: TourTargets.keyFor(id), child: child);
+  }
 }
 
 class TourPage {
@@ -45,16 +72,19 @@ class TourCatalog {
       steps: const [
         TourStep(
           title: 'Votre point de départ',
+          targetId: 'home_header',
           text: 'L’accueil rassemble vos cercles, les invitations en attente '
               'et les notifications non lues.',
         ),
         TourStep(
           title: 'Tout est à portée',
+          targetId: 'home_search',
           text: 'Utilisez la loupe pour chercher un message, un document ou '
               'un souvenir dans tous vos cercles.',
         ),
         TourStep(
           title: 'Les outils de test',
+          targetId: 'home_demo',
           text: 'En local, la carte « Outils de test » crée ou purge une '
               'démonstration complète.',
         ),
@@ -73,16 +103,19 @@ class TourCatalog {
       steps: const [
         TourStep(
           title: 'Un cercle par famille',
+          targetId: 'circles_create',
           text: 'Chaque cercle est un espace privé : les membres voient les '
               'messages, souvenirs et documents du cercle.',
         ),
         TourStep(
           title: 'Invitez vos proches',
+          targetId: 'circles_list',
           text: 'Le propriétaire et les admins peuvent inviter, renommer ou '
               'modérer les membres.',
         ),
         TourStep(
           title: 'Tout le cercle au même endroit',
+          targetId: 'circles_list',
           text: 'Ouvrez un cercle pour retrouver la discussion, les souvenirs, '
               'les documents et les exports.',
         ),
@@ -96,16 +129,19 @@ class TourCatalog {
       steps: const [
         TourStep(
           title: 'La conversation du cercle',
+          targetId: 'chat_composer',
           text: 'Envoyez un message, une photo, une vidéo, un audio ou un '
               'fichier. Les médias restent privés au cercle.',
         ),
         TourStep(
           title: 'Réagir et répondre',
+          targetId: 'chat_composer',
           text: 'Une seule réaction par personne et par message : choisir un '
               'autre emoji remplace le précédent.',
         ),
         TourStep(
           title: 'Écrire un document',
+          targetId: 'chat_composer',
           text: 'Le bouton « Écrire un document » ouvre l’éditeur riche Quill '
               'et partage une référence vivante dans le chat.',
         ),
@@ -119,15 +155,18 @@ class TourCatalog {
       steps: const [
         TourStep(
           title: 'Les albums du cercle',
+          targetId: 'albums_create',
           text: 'Regroupez les photos et vidéos par moment, voyage ou saison.',
         ),
         TourStep(
           title: 'Favoris et commentaires',
+          targetId: 'albums_list',
           text: 'Aimez un album et laissez un commentaire : les proches voient '
               'le compteur et la discussion.',
         ),
         TourStep(
           title: 'Export',
+          targetId: 'albums_export',
           text: 'L’icône archive exporte les souvenirs du cercle, les documents '
               'et le chat en HTML dans un ZIP.',
         ),
@@ -141,16 +180,19 @@ class TourCatalog {
       steps: const [
         TourStep(
           title: 'Une timeline familiale',
+          targetId: 'story_timeline',
           text: 'Les souvenirs datés se déroulent par année, avec une ligne '
               'visuelle et des cartes alternées.',
         ),
         TourStep(
           title: 'Filtrer et chercher',
+          targetId: 'story_filters',
           text: 'Filtrez par année, par favoris ou par mot dans le titre et '
               'le récit.',
         ),
         TourStep(
           title: 'Faire vivre un souvenir',
+          targetId: 'story_timeline',
           text: 'Aimez, commentez et ouvrez un souvenir en modale pour lire '
               'le récit complet.',
         ),
@@ -209,16 +251,19 @@ class TourCatalog {
       steps: const [
         TourStep(
           title: 'Écrire aujourd’hui',
+          targetId: 'legacy_write',
           text: 'Rédigez un message qui sera remis à une date choisie ou '
               'après votre décès.',
         ),
         TourStep(
           title: 'Chiffré et complet',
+          targetId: 'legacy_list',
           text: 'Texte, photo, vidéo, audio et document Quill sont chiffrés '
               'avant stockage.',
         ),
         TourStep(
           title: 'Le kit de continuité',
+          targetId: 'legacy_list',
           text: 'Le profil permet de générer deux parts PDF et une archive '
               'chiffrée pour vos contacts de confiance.',
         ),
@@ -232,15 +277,18 @@ class TourCatalog {
       steps: const [
         TourStep(
           title: '15 jours offerts',
+          targetId: 'premium_cta',
           text: 'L’essai donne accès à Premium sans débit. Il se termine au '
               'bout de 15 jours.',
         ),
         TourStep(
           title: 'Puis 10 €/mois',
+          targetId: 'premium_cta',
           text: 'L’engagement de 12 mois commence à la fin de l’essai.',
         ),
         TourStep(
           title: 'Gérer son abonnement',
+          targetId: 'premium_manage',
           text: 'Le portail Stripe permet de mettre à jour le moyen de '
               'paiement et de gérer l’abonnement.',
         ),
@@ -254,15 +302,18 @@ class TourCatalog {
       steps: const [
         TourStep(
           title: 'Votre espace personnel',
+          targetId: 'profile_header',
           text: 'Modifiez votre nom, votre photo et votre adresse de connexion.',
         ),
         TourStep(
           title: 'Messages reçus',
+          targetId: 'profile_inbox',
           text: 'La grande carte en haut mène aux messages qui vous ont été '
               'confiés.',
         ),
         TourStep(
           title: 'Transmission et kit',
+          targetId: 'profile_contacts',
           text: 'Contacts de confiance, kit de continuité et Premium sont '
               'regroupés ici.',
         ),
@@ -337,148 +388,258 @@ Future<void> showGuidedTour(BuildContext context, TourPage page) {
     context: context,
     barrierDismissible: true,
     barrierLabel: 'Visite guidée',
-    barrierColor: Colors.black.withValues(alpha: 0.55),
-    transitionDuration: const Duration(milliseconds: 220),
-    pageBuilder: (_, _, _) => GuidedTourDialog(page: page),
-    transitionBuilder: (context, animation, _, child) {
-      final curved = CurvedAnimation(
-        parent: animation,
-        curve: Curves.easeOutCubic,
-      );
-      return FadeTransition(
-        opacity: curved,
-        child: ScaleTransition(
-          scale: Tween<double>(begin: 0.96, end: 1).animate(curved),
-          child: child,
-        ),
-      );
-    },
+    barrierColor: Colors.transparent,
+    transitionDuration: const Duration(milliseconds: 180),
+    pageBuilder: (_, _, _) => DynamicTourOverlay(page: page),
   );
 }
 
-class GuidedTourDialog extends StatefulWidget {
-  const GuidedTourDialog({super.key, required this.page});
+/// Tutoriel dynamique : le scrim perce un trou autour de l'élément réel
+/// et la carte se déplace d'étape en étape.
+class DynamicTourOverlay extends StatefulWidget {
+  const DynamicTourOverlay({super.key, required this.page});
 
   final TourPage page;
 
   @override
-  State<GuidedTourDialog> createState() => _GuidedTourDialogState();
+  State<DynamicTourOverlay> createState() => _DynamicTourOverlayState();
 }
 
-class _GuidedTourDialogState extends State<GuidedTourDialog> {
+class _DynamicTourOverlayState extends State<DynamicTourOverlay> {
   int _step = 0;
+
+  Rect? _targetRect() {
+    final targetContext = TourTargets.contextFor(
+      widget.page.steps[_step].targetId,
+    );
+    final box = targetContext?.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return null;
+    return box.localToGlobal(Offset.zero) & box.size;
+  }
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final rect = _targetRect();
     final step = widget.page.steps[_step];
     final last = _step == widget.page.steps.length - 1;
-    return Dialog(
-      backgroundColor: AppColors.ivoryStrong,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 460),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 16, 24, 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    'VISITE GUIDÉE',
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AppColors.terracottaInk,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.2,
-                    ),
-                  ),
-                  const Spacer(),
-                  TextButton(
-                    onPressed: () => Navigator.pop(context),
-                    child: const Text('Passer'),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: AppColors.sage,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Icon(widget.page.icon, color: AppColors.green),
-              ),
-              const SizedBox(height: 14),
-              Text(
-                step.title,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: AppColors.green,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                step.text,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.muted,
-                  height: 1.45,
-                ),
-              ),
-              const SizedBox(height: 18),
-              Row(
-                children: [
-                  for (var i = 0; i < widget.page.steps.length; i++)
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 180),
-                      margin: const EdgeInsets.only(right: 4),
-                      width: i == _step ? 18 : 6,
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: i == _step
-                            ? AppColors.terracottaInk
-                            : AppColors.sand,
-                        borderRadius: BorderRadius.circular(99),
-                      ),
-                    ),
-                  const Spacer(),
-                  Text(
-                    '${_step + 1}/${widget.page.steps.length}',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.muted,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 14),
-              Row(
-                children: [
-                  if (_step > 0)
-                    OutlinedButton(
-                      onPressed: () => setState(() => _step--),
-                      child: const Text('Précédent'),
-                    ),
-                  const Spacer(),
-                  FilledButton(
-                    onPressed: () {
-                      if (last) {
-                        Navigator.pop(context);
-                      } else {
-                        setState(() => _step++);
-                      }
-                    },
-                    child: Text(last ? 'Terminer' : 'Suivant'),
-                  ),
-                ],
-              ),
-            ],
+    final width = size.width < 420 ? size.width - 28 : 380.0;
+    final below = rect == null || rect.bottom + 250 < size.height;
+    final rawTop = rect == null
+        ? (size.height - 250) / 2
+        : below
+        ? rect.bottom + 14
+        : rect.top - 230;
+    final top = rawTop.clamp(16.0, size.height - 250);
+    final left = rect == null
+        ? (size.width - width) / 2
+        : (rect.center.dx - width / 2).clamp(16.0, size.width - width - 16);
+
+    return Material(
+      color: Colors.transparent,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: CustomPaint(
+              painter: _SpotlightPainter(rect),
+            ),
           ),
-        ),
+          Positioned(
+            left: left,
+            top: top,
+            width: width,
+            child: _TourCard(
+              page: widget.page,
+              step: step,
+              index: _step,
+              last: last,
+              onNext: () {
+                if (last) {
+                  Navigator.pop(context);
+                } else {
+                  setState(() => _step++);
+                }
+              },
+              onPrevious: _step == 0
+                  ? null
+                  : () => setState(() => _step--),
+            ),
+          ),
+        ],
       ),
     );
   }
+}
+
+class _TourCard extends StatelessWidget {
+  const _TourCard({
+    required this.page,
+    required this.step,
+    required this.index,
+    required this.last,
+    required this.onNext,
+    required this.onPrevious,
+  });
+
+  final TourPage page;
+  final TourStep step;
+  final int index;
+  final bool last;
+  final VoidCallback onNext;
+  final VoidCallback? onPrevious;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 12, 18, 16),
+      decoration: BoxDecoration(
+        color: AppColors.ivoryStrong,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: AppColors.terracotta.withValues(alpha: 0.3)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.22),
+            blurRadius: 26,
+            offset: const Offset(0, 12),
+          ),
+        ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(
+                'VISITE GUIDÉE',
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: AppColors.terracottaInk,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.2,
+                ),
+              ),
+              const Spacer(),
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Passer'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: AppColors.sage,
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: Icon(page.icon, size: 20, color: AppColors.green),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  step.title,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: AppColors.green,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            step.text,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: AppColors.muted,
+              height: 1.45,
+            ),
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              for (var i = 0; i < page.steps.length; i++)
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 160),
+                  margin: const EdgeInsets.only(right: 4),
+                  width: i == index ? 16 : 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: i == index
+                        ? AppColors.terracottaInk
+                        : AppColors.sand,
+                    borderRadius: BorderRadius.circular(99),
+                  ),
+                ),
+              const Spacer(),
+              Text(
+                '${index + 1}/${page.steps.length}',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: AppColors.muted,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              if (onPrevious != null)
+                TextButton(
+                  onPressed: onPrevious,
+                  child: const Text('Précédent'),
+                ),
+              const Spacer(),
+              FilledButton(
+                onPressed: onNext,
+                child: Text(last ? 'Terminer' : 'Suivant'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SpotlightPainter extends CustomPainter {
+  const _SpotlightPainter(this.hole);
+
+  final Rect? hole;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final outer = Path()..addRect(Offset.zero & size);
+    Path path = outer;
+    if (hole != null) {
+      final inner = Path()
+        ..addRRect(
+          RRect.fromRectAndRadius(
+            hole!.inflate(8),
+            const Radius.circular(16),
+          ),
+        );
+      path = Path.combine(PathOperation.difference, outer, inner);
+    }
+    canvas.drawPath(
+      path,
+      Paint()..color = Colors.black.withValues(alpha: 0.62),
+    );
+    if (hole != null) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(hole!.inflate(8), const Radius.circular(16)),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5
+          ..color = AppColors.terracottaSoft,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _SpotlightPainter oldDelegate) =>
+      oldDelegate.hole != hole;
 }
 
 class GuidedTourHost extends ConsumerStatefulWidget {

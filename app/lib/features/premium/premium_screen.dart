@@ -11,6 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../ui/brand.dart';
 import 'premium_repository.dart';
+import '../tours/guided_tour.dart';
 
 class PremiumScreen extends ConsumerStatefulWidget {
   const PremiumScreen({super.key});
@@ -186,14 +187,20 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                 ),
                 const SizedBox(height: 18),
                 if (value.isPremium)
-                  _ActiveCard(
+                  TourAnchor(
+                    id: 'premium_manage',
+                    child: _ActiveCard(
                     status: value,
                     busy: _busy,
                     onManage: _manage,
                     onCancel: () => _cancel(value),
+                    ),
                   )
                 else
-                  _OfferCard(busy: _busy, onCheckout: _checkout),
+                  TourAnchor(
+                    id: 'premium_cta',
+                    child: _OfferCard(busy: _busy, onCheckout: _checkout),
+                  ),
                 const SizedBox(height: 18),
                 const _BenefitsCard(),
                 const SizedBox(height: 14),

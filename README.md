@@ -44,8 +44,8 @@ L'application couvre :
 - les **e-mails de notification** via Mailpit en local ;
 - la **vérification d'activité** à 30/60/90 jours et la **revue humaine**
   de l'acte de décès ;
-- l'**onboarding** et les **visites guidées** automatiques ou à la demande,
-  désactivables dans le profil ;
+- l'**onboarding** et les **visites guidées dynamiques** (spotlight sur les
+  éléments réels), automatiques ou à la demande, désactivables dans le profil ;
 - **Premium** : Stripe Checkout en mode test, 15 jours offerts puis
   10 €/mois avec engagement 12 mois. La résiliation est possible pendant
   l'essai ou après les 12 mois ; elle est refusée avant l'échéance.

@@ -14,6 +14,7 @@ import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../premium/premium_gate.dart';
+import '../tours/guided_tour.dart';
 import 'memories_repository.dart';
 
 class StoryScreen extends ConsumerStatefulWidget {
@@ -167,10 +168,13 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
         leadingWidth: 64,
         title: const Text('Notre histoire'),
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: TourAnchor(
+        id: 'story_add',
+        child: FloatingActionButton.extended(
         onPressed: _addMemory,
         icon: const Icon(Icons.add_rounded),
         label: const Text('Ajouter un souvenir'),
+        ),
       ),
       body: AppBackground(
         child: SafeArea(

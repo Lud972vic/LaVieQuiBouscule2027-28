@@ -50,6 +50,7 @@ import '../../ui/lively_icon.dart';
 import '../documents/document_composer_dialog.dart';
 import '../documents/document_preview_dialog.dart';
 import '../premium/premium_gate.dart';
+import '../tours/guided_tour.dart';
 import 'conversations_screen.dart';
 import 'messaging_repository.dart';
 
@@ -1979,7 +1980,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       ),
                       child: _recording
                           ? _buildRecordingBar()
-                          : _buildComposer(),
+                          : TourAnchor(
+                              id: 'chat_composer',
+                              child: _buildComposer(),
+                            ),
                     ),
                   ),
                 ),

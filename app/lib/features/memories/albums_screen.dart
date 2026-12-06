@@ -14,6 +14,7 @@ import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../family/circle_detail_screen.dart' show circleNameProvider;
 import '../premium/premium_gate.dart';
+import '../tours/guided_tour.dart';
 import 'circle_export_service.dart';
 import 'memories_repository.dart';
 
@@ -236,10 +237,13 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: TourAnchor(
+        id: 'albums_create',
+        child: FloatingActionButton.extended(
         onPressed: () => _createAlbum(context, ref),
         icon: const Icon(Icons.add_photo_alternate_outlined),
         label: const Text('Nouvel album'),
+        ),
       ),
       body: AppBackground(
         child: SafeArea(

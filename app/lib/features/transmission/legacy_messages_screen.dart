@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import 'legacy_document_export.dart';
+import '../tours/guided_tour.dart';
 import 'legacy_messages_repository.dart';
 
 class LegacyMessagesScreen extends ConsumerWidget {
@@ -356,10 +357,13 @@ class LegacyMessagesScreen extends ConsumerWidget {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: TourAnchor(
+        id: 'legacy_write',
+        child: FloatingActionButton.extended(
         onPressed: () => context.push('/transmission/mots/nouveau'),
         icon: const Icon(Icons.edit_note_rounded),
         label: const Text('Écrire'),
+        ),
       ),
       body: AppBackground(
         child: SafeArea(
