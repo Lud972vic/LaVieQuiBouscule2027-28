@@ -37,3 +37,6 @@ yarn-error.log*
 
 # Fichiers locaux
 *.local
+
+# Sauvegardes locales générées par scripts/backup-local.ps1
+backups/

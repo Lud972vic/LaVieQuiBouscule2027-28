@@ -19,7 +19,7 @@ $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
 $work = Join-Path $OutDir $stamp
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 
-Write-Host "→ Dump Postgres"
+Write-Host "> Dump Postgres"
 supabase db dump -f (Join-Path $work "database.sql")
 
 $storage = docker ps --format "{{.Names}}" |
@@ -27,9 +27,9 @@ $storage = docker ps --format "{{.Names}}" |
   Select-Object -First 1
 
 if ($storage) {
-  Write-Host "→ Copie Storage ($storage)"
+  Write-Host "> Copie Storage ($storage)"
   try {
-    docker cp "${storage}:/var/lib/storage" (Join-Path $work "storage")
+    docker cp "${storage}:/mnt" (Join-Path $work "storage")
   } catch {
     Write-Warning "Copie Storage impossible : $_"
   }
@@ -45,4 +45,4 @@ Get-ChildItem $OutDir -Filter "*.zip" |
   Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-$KeepDays) } |
   Remove-Item -Force
 
-Write-Host "✓ Sauvegarde : $zip"
+Write-Host "OK Sauvegarde : $zip"
