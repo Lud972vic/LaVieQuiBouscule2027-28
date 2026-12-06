@@ -47,7 +47,8 @@ L'application couvre :
 - l'**onboarding** et les **visites guidées** automatiques ou à la demande,
   désactivables dans le profil ;
 - **Premium** : Stripe Checkout en mode test, 15 jours offerts puis
-  10 €/mois avec engagement 12 mois.
+  10 €/mois avec engagement 12 mois. La résiliation est possible pendant
+  l'essai ou après les 12 mois ; elle est refusée avant l'échéance.
 
 Les décisions structurantes sont enregistrées dans `Docs/MD/DECISIONS.md.md` — toute
 proposition n'est pas une décision tant qu'elle n'y est pas validée.

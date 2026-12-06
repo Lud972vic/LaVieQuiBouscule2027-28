@@ -37,6 +37,73 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
     );
   }
 
+  Future<void> _cancel(PremiumStatus status) async {
+    final trial = status.status == 'trialing';
+    final date = trial ? status.trialEnd : status.currentPeriodEnd;
+    final label = date == null
+        ? ''
+        : '${date.day.toString().padLeft(2, '0')}/'
+              '${date.month.toString().padLeft(2, '0')}/${date.year}';
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(trial ? 'Annuler l’essai ?' : 'Résilier Premium ?'),
+        content: Text(
+          trial
+              ? 'Vous gardez l’accès Premium jusqu’au $label, sans débit. '
+                    'Aucun engagement ne commencera.'
+              : 'Premium reste actif jusqu’au $label. Aucun nouveau '
+                    'prélèvement ne sera effectué.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+            ),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(trial ? 'Annuler l’essai' : 'Résilier'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    setState(() => _busy = true);
+    try {
+      await ref.read(premiumRepositoryProvider).cancelSubscription();
+      ref.invalidate(premiumStatusProvider);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              trial
+                  ? 'Essai annulé. Premium reste actif jusqu’au $label.'
+                  : 'Résiliation programmée à la fin de la période.',
+            ),
+          ),
+        );
+      }
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              error is StateError
+                  ? error.message
+                  : 'Résiliation impossible.',
+            ),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Future<void> _openStripe(
     Future<String> Function() create,
     String errorMessage,
@@ -123,6 +190,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                     status: value,
                     busy: _busy,
                     onManage: _manage,
+                    onCancel: () => _cancel(value),
                   )
                 else
                   _OfferCard(busy: _busy, onCheckout: _checkout),
@@ -213,11 +281,13 @@ class _ActiveCard extends StatelessWidget {
     required this.status,
     required this.busy,
     required this.onManage,
+    required this.onCancel,
   });
 
   final PremiumStatus status;
   final bool busy;
   final VoidCallback onManage;
+  final VoidCallback onCancel;
 
   String _date(DateTime? value) => value == null
       ? '—'
@@ -228,6 +298,9 @@ class _ActiveCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final trial = status.status == 'trialing' && status.trialEnd != null;
+    final canCancel = trial ||
+        status.commitmentEnd == null ||
+        !DateTime.now().isBefore(status.commitmentEnd!);
     return SurfaceCard(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -283,6 +356,39 @@ class _ActiveCard extends StatelessWidget {
               label: const Text('Gérer mon abonnement'),
             ),
           ),
+          const SizedBox(height: 8),
+          if (status.cancelAtPeriodEnd)
+            Text(
+              'Résiliation programmée à la fin de la période.',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
+            )
+          else if (canCancel)
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: busy ? null : onCancel,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: colors.error,
+                  side: BorderSide(
+                    color: colors.error.withValues(alpha: 0.35),
+                  ),
+                ),
+                icon: const Icon(Icons.cancel_outlined, size: 18),
+                label: Text(trial ? 'Annuler l’essai' : 'Résilier'),
+              ),
+            )
+          else
+            Text(
+              'Résiliation possible à partir du '
+              '${_date(status.commitmentEnd)}.',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
+            ),
         ],
       ),
     );

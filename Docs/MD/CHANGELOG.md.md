@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.65 — 6 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-64), `supabase/functions/cancel-subscription`, `premium_repository.dart`, `premium_screen.dart`
+**Modification :** résiliation encadrée de Premium.
+**Contenu :**
+- Edge Function `cancel-subscription` : autorise l'annulation pendant l'essai ou après `commitment_end` ; refuse avant avec un message daté.
+- Bouton « Annuler l'essai » / « Résilier » dans l'écran Premium.
+- Si l'engagement est en cours, affichage de la date de résiliation possible.
+- Si une résiliation est déjà programmée, message dédié.
+- Test backend : refus **403** pour Bob avant le 05/12/2027 ; essai de Camille toujours actif.
+- Vérifications : `flutter analyze` OK, `flutter test` 23/23, build web.
+**Statut :** livré. Le portail Stripe doit encore être configuré sans annulation libre.
+
+---
+
 ## Version 0.64 — 5 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `AGENTS.md`, `README.md`

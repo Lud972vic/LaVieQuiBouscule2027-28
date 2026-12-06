@@ -64,6 +64,22 @@ class PremiumRepository {
     return _urlFrom(response.data);
   }
 
+  Future<void> cancelSubscription() async {
+    try {
+      final response = await _client.functions.invoke('cancel-subscription');
+      final data = response.data;
+      if (data is Map && data['error'] != null) {
+        throw StateError(data['error'] as String);
+      }
+    } on FunctionException catch (error) {
+      final details = error.details;
+      if (details is Map && details['error'] != null) {
+        throw StateError(details['error'] as String);
+      }
+      rethrow;
+    }
+  }
+
   String _urlFrom(Object? data) {
     if (data is Map && data['url'] is String) {
       return data['url'] as String;

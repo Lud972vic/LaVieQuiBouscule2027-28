@@ -1283,6 +1283,18 @@ Le ZIP ne contient aucun contenu en clair. Les contacts reconstituent la clé av
 
 ---
 
+## D-64 — Résiliation encadrée de Premium
+
+**Décision :** la résiliation est possible **pendant l’essai** (elle prend effet à la fin de l’essai, sans débit) et **à partir de la fin de l’engagement de 12 mois**. Avant `commitment_end`, l’Edge Function `cancel-subscription` refuse la demande. Le portail Stripe est configuré sans annulation libre ; l’app reste le point d’entrée. La demande programme `cancel_at_period_end` et le webhook met à jour le statut.
+
+**Justification :** Stripe ne bloque pas nativement un engagement ; l’application doit être la source de la règle. Cela évite qu’un client contourne l’engagement via le portail tout en laissant une sortie propre pendant l’essai.
+
+**Limites :** le droit de rétractation légal et les cas exceptionnels (déménagement, décès, etc.) restent à traiter dans les CGV et une procédure de support.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.
