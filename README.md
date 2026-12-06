@@ -51,8 +51,9 @@ L'application couvre :
   l'essai ou après les 12 mois ; elle est refusée avant l'échéance.
   Le gratuit reste en lecture seule ; les écritures de contenu sont
   réservées à Premium, avec upsell dans l'application.
-- **Exploitation** : journal d'audit des décisions admin et e-mails
-  Mailpit en local / Resend en production (clé dans Vault).
+- **Exploitation** : journal d'audit des décisions et consultations d'actes,
+  e-mails Mailpit en local / Resend en production (clé dans Vault), et
+  surveillance de la délivrabilité Resend (livrés, rebonds, plaintes).
 
 Les décisions structurantes sont enregistrées dans `Docs/MD/DECISIONS.md.md` — toute
 proposition n'est pas une décision tant qu'elle n'y est pas validée.

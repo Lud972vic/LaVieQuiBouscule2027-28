@@ -50,6 +50,42 @@ class LegacyAuditEntry {
   final String? actorName;
 }
 
+class LegacyEmailEvent {
+  const LegacyEmailEvent({
+    required this.id,
+    required this.eventType,
+    required this.emailId,
+    required this.recipient,
+    required this.subject,
+    required this.occurredAt,
+    required this.createdAt,
+  });
+
+  final int id;
+  final String eventType;
+  final String? emailId;
+  final String? recipient;
+  final String? subject;
+  final DateTime? occurredAt;
+  final DateTime createdAt;
+}
+
+class LegacyEmailMonitor {
+  const LegacyEmailMonitor({
+    required this.total,
+    required this.delivered,
+    required this.bounced,
+    required this.complained,
+    required this.events,
+  });
+
+  final int total;
+  final int delivered;
+  final int bounced;
+  final int complained;
+  final List<LegacyEmailEvent> events;
+}
+
 class LegacyAdminRepository {
   LegacyAdminRepository(this._client);
 
@@ -124,6 +160,43 @@ class LegacyAdminRepository {
     }).toList();
   }
 
+  Future<LegacyEmailMonitor> fetchEmailMonitor() async {
+    final data = await _client.rpc(
+      'admin_email_events',
+      params: {'p_limit': 100},
+    );
+    final row = (data as Map).cast<String, dynamic>();
+    final summary = (row['summary'] as Map?)?.cast<String, dynamic>() ?? {};
+    final events = (row['events'] as List? ?? const []).map((raw) {
+      final event = (raw as Map).cast<String, dynamic>();
+      DateTime? date(Object? value) =>
+          value == null ? null : DateTime.parse(value as String);
+      return LegacyEmailEvent(
+        id: (event['id'] as num).toInt(),
+        eventType: event['event_type'] as String? ?? '',
+        emailId: event['email_id'] as String?,
+        recipient: event['recipient'] as String?,
+        subject: event['subject'] as String?,
+        occurredAt: date(event['occurred_at']),
+        createdAt: DateTime.parse(event['created_at'] as String),
+      );
+    }).toList();
+    return LegacyEmailMonitor(
+      total: (summary['total'] as num?)?.toInt() ?? 0,
+      delivered: (summary['delivered'] as num?)?.toInt() ?? 0,
+      bounced: (summary['bounced'] as num?)?.toInt() ?? 0,
+      complained: (summary['complained'] as num?)?.toInt() ?? 0,
+      events: events,
+    );
+  }
+
+  Future<void> logCertificateView(String caseId) async {
+    await _client.rpc(
+      'log_legacy_certificate_view',
+      params: {'p_case_id': caseId},
+    );
+  }
+
   Future<String?> certificateUrl(String path) async {
     try {
       return await _client.storage
@@ -146,6 +219,11 @@ final isAdminProvider = FutureProvider.autoDispose<bool>(
 final adminAuditLogsProvider =
     FutureProvider.autoDispose<List<LegacyAuditEntry>>(
       (ref) => ref.watch(legacyAdminRepositoryProvider).fetchAuditLogs(),
+    );
+
+final adminEmailMonitorProvider =
+    FutureProvider.autoDispose<LegacyEmailMonitor>(
+      (ref) => ref.watch(legacyAdminRepositoryProvider).fetchEmailMonitor(),
     );
 
 final pendingDeathReviewsProvider =

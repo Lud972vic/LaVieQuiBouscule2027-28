@@ -220,6 +220,8 @@ Règles à respecter :
 | Droits Premium | migration `20261230000000_premium_write_gate.sql`, `premium_gate.dart` | Trigger `enforce_premium_write()` sur les tables de contenu. Gratuit = lecture/profil/invitation. Toute nouvelle table d'écriture doit être ajoutée au trigger. La démo locale utilise `app.bypass_premium` |
 | Audit admin | migration `20261231000000_admin_audit.sql`, `legacy_audit_screen.dart` | Le trigger `legacy_case_review_audit` écrit les validations/refus dans `audit_logs` ; `admin_audit_logs()` et `/admin/audit` sont réservés aux admins. Le journal est immuable |
 | E-mails de production | migration `20261232000000_email_production.sql`, `app_settings` | `legacy_email_provider` = `mailpit` ou `resend`. La clé Resend est dans Vault (`resend_api_key`), jamais dans `app_settings`. Vérifier le domaine avant bascule |
+| Délivrabilité Resend | migration `20261233000000_email_monitoring.sql`, `resend-webhook`, `legacy_email_monitor_screen.dart` | Webhook Svix (`RESEND_WEBHOOK_SECRET`, `verify_jwt = false`) → `email_delivery_events`. Écran `/admin/emails`. Ne pas exposer les événements aux non-admins |
+| Audit des actes | `log_legacy_certificate_view()`, `legacy_death_review_screen.dart` | Toute ouverture d'acte depuis la file admin écrit `legacy_certificate.view`. La consultation directe Storage n'est pas couverte |
 
 ## Commentaire du code
 

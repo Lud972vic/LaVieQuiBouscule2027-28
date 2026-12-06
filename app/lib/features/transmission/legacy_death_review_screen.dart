@@ -27,6 +27,9 @@ class _LegacyDeathReviewScreenState
   Future<void> _view(LegacyDeathReview review) async {
     final path = review.certificatePath;
     if (path == null) return;
+    await ref
+        .read(legacyAdminRepositoryProvider)
+        .logCertificateView(review.caseId);
     final url = await ref
         .read(legacyAdminRepositoryProvider)
         .certificateUrl(path);
@@ -178,6 +181,11 @@ class _LegacyDeathReviewScreenState
         leadingWidth: 64,
         title: const Text('Vérification des actes'),
         actions: [
+          IconButton(
+            tooltip: 'Délivrabilité e-mail',
+            onPressed: () => context.push('/admin/emails'),
+            icon: const Icon(Icons.mark_email_read_outlined),
+          ),
           IconButton(
             tooltip: 'Journal d’audit',
             onPressed: () => context.push('/admin/audit'),

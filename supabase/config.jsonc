@@ -469,6 +469,9 @@
   "functions": {
     "stripe-webhook": {
       "verify_jwt": false
+    },
+    "resend-webhook": {
+      "verify_jwt": false
     }
   },
 

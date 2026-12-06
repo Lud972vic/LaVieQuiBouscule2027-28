@@ -16,6 +16,7 @@ class LegacyAuditScreen extends ConsumerWidget {
   String _actionLabel(String action) => switch (action) {
         'legacy_death.approve' => 'Acte validé',
         'legacy_death.reject' => 'Acte refusé',
+        'legacy_certificate.view' => 'Acte consulté',
         'circle.create' => 'Cercle créé',
         _ => action,
       };
@@ -23,6 +24,7 @@ class LegacyAuditScreen extends ConsumerWidget {
   IconData _actionIcon(String action) => switch (action) {
         'legacy_death.approve' => Icons.verified_outlined,
         'legacy_death.reject' => Icons.gpp_bad_outlined,
+        'legacy_certificate.view' => Icons.visibility_outlined,
         'circle.create' => Icons.group_add_outlined,
         _ => Icons.history_rounded,
       };

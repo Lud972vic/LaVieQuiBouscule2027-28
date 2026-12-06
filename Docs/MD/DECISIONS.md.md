@@ -1333,6 +1333,30 @@ La lecture, le profil, l’acceptation d’une invitation et la sortie d’un ce
 
 ---
 
+## D-68 — Surveillance de la délivrabilité Resend
+
+**Décision :** une Edge Function `resend-webhook` reçoit les événements Resend (`email.delivered`, `email.bounced`, `email.complained`, `email.failed`, etc.), vérifie la signature Svix (`svix-id`, `svix-timestamp`, `svix-signature`) avec `RESEND_WEBHOOK_SECRET`, puis insère dans `email_delivery_events`. La RPC `admin_email_events()` renvoie un résumé (livrés, rebonds, plaintes, total) et les derniers événements ; l’écran `/admin/emails` les affiche.
+
+**Justification :** un e-mail silencieusement perdu est un échec de transmission. Le webhook fournit une trace indépendante de l’envoi, et le tableau de bord permet de réagir aux rebonds/plaintes.
+
+**Limites :** il faut configurer l’endpoint dans Resend et vérifier le domaine. Les événements ne sont pas encore reliés à un message différé précis (l’ID Resend n’est pas stocké côté `pg_net`). La rétention du journal reste à définir.
+
+**Statut :** validée et implémentée.
+
+---
+
+## D-69 — Audit des consultations d’actes
+
+**Décision :** l’ouverture d’un acte depuis la file admin appelle `log_legacy_certificate_view(p_case_id)`, qui vérifie `is_admin` et écrit `legacy_certificate.view` dans `audit_logs` avec le dossier et le chemin. L’écran `/admin/audit` affiche cette action comme les validations/refus.
+
+**Justification :** consulter un acte de décès est une action sensible ; elle doit être traçable au même titre qu’une décision.
+
+**Limites :** la consultation directe du bucket Storage n’est pas couverte ; seul le parcours officiel de l’UI est journalisé.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

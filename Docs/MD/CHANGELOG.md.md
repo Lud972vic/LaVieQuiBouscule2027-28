@@ -1,5 +1,21 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.68 — 6 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-68, D-69), `supabase/migrations/20261233000000_email_monitoring.sql`, `supabase/functions/resend-webhook`, `legacy_admin_repository.dart`, `legacy_email_monitor_screen.dart`, `legacy_death_review_screen.dart`, `legacy_audit_screen.dart`, `app_router.dart`
+**Modification :** surveillance de la délivrabilité Resend et audit des consultations d'actes.
+**Contenu :**
+- Webhook `resend-webhook` avec vérification de signature Svix.
+- Table `email_delivery_events` et RPC `admin_email_events()`.
+- Écran `/admin/emails` : livrés, rebonds, plaintes, derniers événements.
+- RPC `log_legacy_certificate_view()` et action `legacy_certificate.view` dans le journal.
+- Ouverture d'un acte depuis la file admin tracée automatiquement.
+- Test backend : résumé 1 livré / 1 rebond / 1 plainte ; consultation d'acte journalisée.
+- Vérifications : `flutter analyze` OK, `flutter test` 23/23, build web.
+**Statut :** livré. L'endpoint Resend doit être configuré avec `RESEND_WEBHOOK_SECRET` ; le webhook est en `verify_jwt = false` (signature).
+
+---
+
 ## Version 0.67 — 6 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-66, D-67), `supabase/migrations/20261231000000_admin_audit.sql`, `20261232000000_email_production.sql`, `legacy_admin_repository.dart`, `legacy_audit_screen.dart`, `app_router.dart`, `chat_screen.dart`, `albums_screen.dart`, `story_screen.dart`
