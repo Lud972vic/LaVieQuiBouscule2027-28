@@ -1284,6 +1284,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
   /// Ajoute ou retire une de mes réactions sur un message.
   Future<void> _toggleReaction(ChatMessage message, String emoji) async {
+    if (!await ensurePremium(context, ref)) return;
+    if (!mounted) return;
     try {
       await ref
           .read(messagingRepositoryProvider)

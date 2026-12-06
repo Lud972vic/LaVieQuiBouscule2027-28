@@ -20,6 +20,7 @@ import '../features/notifications/notifications_screen.dart';
 import '../features/premium/premium_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/search/global_search_screen.dart';
+import '../features/transmission/legacy_audit_screen.dart';
 import '../features/transmission/legacy_composer_screen.dart';
 import '../features/transmission/legacy_death_review_screen.dart';
 import '../features/transmission/legacy_inbox_screen.dart';
@@ -177,6 +178,10 @@ final routerProvider = Provider<GoRouter>(
         GoRoute(
           path: '/admin/deaths',
           builder: (context, state) => const LegacyDeathReviewScreen(),
+        ),
+        GoRoute(
+          path: '/admin/audit',
+          builder: (context, state) => const LegacyAuditScreen(),
         ),
         GoRoute(
           path: '/premium',

@@ -125,6 +125,8 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
   }
 
   Future<void> _toggleFavorite(MemoryInfo memory) async {
+    if (!await ensurePremium(context, ref)) return;
+    if (!mounted) return;
     try {
       await ref
           .read(memoriesRepositoryProvider)

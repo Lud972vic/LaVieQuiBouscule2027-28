@@ -1,5 +1,21 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.67 — 6 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-66, D-67), `supabase/migrations/20261231000000_admin_audit.sql`, `20261232000000_email_production.sql`, `legacy_admin_repository.dart`, `legacy_audit_screen.dart`, `app_router.dart`, `chat_screen.dart`, `albums_screen.dart`, `story_screen.dart`
+**Modification :** upsells réactions/favoris, audit admin et e-mails de production.
+**Contenu :**
+- Upsell Premium avant une réaction ou un favori.
+- Trigger `audit_legacy_case_review` : validation/refus d'acte écrit dans `audit_logs`.
+- RPC `admin_audit_logs()` et écran `/admin/audit` accessibles depuis la file de vérification.
+- `send_legacy_email()` bascule entre Mailpit local et Resend (`legacy_email_provider`), clé Resend dans Vault.
+- Test local Mailpit après bascule : e-mail reçu.
+- Test audit : validation d'un dossier → entrée `legacy_death.approve`.
+- Vérifications : `flutter analyze` OK, `flutter test` 23/23, build web.
+**Statut :** livré. Resend nécessite un domaine vérifié et une clé Vault ; les CGV restent à valider.
+
+---
+
 ## Version 0.66 — 6 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-65), `supabase/migrations/20261230000000_premium_write_gate.sql`, `supabase/seed.sql`, `supabase/functions/create-portal-session`, `app/lib/features/premium/premium_gate.dart`, écrans de création

@@ -30,6 +30,26 @@ class LegacyDeathReview {
   final DateTime reportedAt;
 }
 
+class LegacyAuditEntry {
+  const LegacyAuditEntry({
+    required this.id,
+    required this.action,
+    required this.entityType,
+    required this.entityId,
+    required this.metadata,
+    required this.createdAt,
+    required this.actorName,
+  });
+
+  final int id;
+  final String action;
+  final String entityType;
+  final String? entityId;
+  final Map<String, dynamic> metadata;
+  final DateTime createdAt;
+  final String? actorName;
+}
+
 class LegacyAdminRepository {
   LegacyAdminRepository(this._client);
 
@@ -83,6 +103,27 @@ class LegacyAdminRepository {
     return (data as num?)?.toInt() ?? 0;
   }
 
+  Future<List<LegacyAuditEntry>> fetchAuditLogs() async {
+    final data = await _client.rpc(
+      'admin_audit_logs',
+      params: {'p_limit': 100},
+    );
+    final list = data is List ? data : const [];
+    return list.map((raw) {
+      final row = (raw as Map).cast<String, dynamic>();
+      return LegacyAuditEntry(
+        id: (row['id'] as num).toInt(),
+        action: row['action'] as String? ?? '',
+        entityType: row['entity_type'] as String? ?? '',
+        entityId: row['entity_id'] as String?,
+        metadata: (row['metadata'] as Map?)?.cast<String, dynamic>() ??
+            const {},
+        createdAt: DateTime.parse(row['created_at'] as String),
+        actorName: row['actor_name'] as String?,
+      );
+    }).toList();
+  }
+
   Future<String?> certificateUrl(String path) async {
     try {
       return await _client.storage
@@ -101,6 +142,11 @@ final legacyAdminRepositoryProvider = Provider<LegacyAdminRepository>(
 final isAdminProvider = FutureProvider.autoDispose<bool>(
   (ref) => ref.watch(legacyAdminRepositoryProvider).isAdmin(),
 );
+
+final adminAuditLogsProvider =
+    FutureProvider.autoDispose<List<LegacyAuditEntry>>(
+      (ref) => ref.watch(legacyAdminRepositoryProvider).fetchAuditLogs(),
+    );
 
 final pendingDeathReviewsProvider =
     FutureProvider.autoDispose<List<LegacyDeathReview>>(

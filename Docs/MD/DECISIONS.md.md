@@ -1309,6 +1309,30 @@ La lecture, le profil, l’acceptation d’une invitation et la sortie d’un ce
 
 ---
 
+## D-66 — Journal d’audit des décisions administratives
+
+**Décision :** chaque validation ou refus d’un acte de décès écrit une ligne dans `audit_logs` (`legacy_death.approve` ou `legacy_death.reject`), avec l’admin, le dossier, le propriétaire et le motif. Un trigger `AFTER UPDATE` sur `legacy_cases` produit la trace, ce qui couvre aussi les évolutions futures. La RPC `admin_audit_logs()` permet aux admins de consulter les dernières entrées ; l’écran `/admin/audit` les affiche.
+
+**Justification :** une décision de libération doit être traçable. Le journal est immuable (trigger existant) et séparé des notifications.
+
+**Limites :** l’audit ne couvre pas encore la consultation d’un acte ni les actions hors `legacy_cases`. La rétention et l’export du journal restent à définir.
+
+**Statut :** validée et implémentée.
+
+---
+
+## D-67 — E-mails de production via Resend, Mailpit en local
+
+**Décision :** `send_legacy_email()` lit `legacy_email_provider` dans `app_settings`. En local, `mailpit` conserve l’API HTTP existante. En production, `resend` envoie à `https://api.resend.com/emails` avec la clé lue dans Supabase Vault (`resend_api_key`), un expéditeur `legacy_email_from` et le même texte. Aucune clé n’est stockée en clair dans le dépôt ni dans `app_settings`.
+
+**Justification :** Resend est une API HTTP simple, compatible avec `pg_net`, sans serveur SMTP à maintenir. Le basculement se fait par une valeur de configuration, sans redéploiement du trigger.
+
+**Limites :** le domaine doit être vérifié chez Resend ; la délivrabilité, les rebonds et les plaintes restent à surveiller. Les e-mails ne contiennent jamais de contenu déchiffré.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

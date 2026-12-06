@@ -114,6 +114,8 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
     WidgetRef ref,
     AlbumInfo album,
   ) async {
+    if (!await ensurePremium(context, ref)) return;
+    if (!context.mounted) return;
     try {
       await ref.read(memoriesRepositoryProvider).toggleAlbumFavorite(album.id);
       ref.invalidate(albumsProvider(album.circleId));

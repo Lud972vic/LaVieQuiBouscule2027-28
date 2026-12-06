@@ -177,6 +177,13 @@ class _LegacyDeathReviewScreenState
         ),
         leadingWidth: 64,
         title: const Text('Vérification des actes'),
+        actions: [
+          IconButton(
+            tooltip: 'Journal d’audit',
+            onPressed: () => context.push('/admin/audit'),
+            icon: const Icon(Icons.history_rounded),
+          ),
+        ],
       ),
       body: AppBackground(
         child: SafeArea(

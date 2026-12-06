@@ -34,9 +34,9 @@ La **Phase 7 — Transmission** est en cours :
   sans annulation libre, résiliation encadrée et **écritures réservées
   aux comptes Premium** (trigger serveur + upsell).
 
-Restent à faire : la journalisation d'audit de l'administration, les
-upsells dédiés aux réactions/favoris, les e-mails de production (hors
-Mailpit) et la validation juridique des CGV/du droit de rétractation.
+Restent à faire : la validation juridique des CGV/du droit de
+rétractation, la surveillance de la délivrabilité Resend, l'audit des
+consultations d'actes et le déploiement de production.
 
 La documentation officielle est dans `Docs/` (vision, cahier des charges,
 décisions validées dans `Docs/MD/DECISIONS.md.md`). **Toute décision
@@ -126,9 +126,26 @@ stripe listen --forward-to http://127.0.0.1:55321/functions/v1/stripe-webhook \
   `APP_URL`, `COMMITMENT_MONTHS=12`, `TRIAL_DAYS=15`.
 - `stripe-webhook` a `verify_jwt = false` : la signature `whsec_…` protège la
   fonction ; sans cela Stripe reçoit 401.
-- `alice@local.fr` est admin local pour la revue des actes.
-- Le portail Stripe doit être configuré sans annulation avant l'échéance des
-  12 mois ; la page « Résilier » reste à construire.
+- `alice@local.fr` est admin local pour la revue des actes et le journal
+  d'audit (`/admin/audit`).
+- Le portail Stripe utilise la configuration `bpc_…` sans annulation libre.
+  La résiliation est gérée dans l'app (`cancel-subscription`).
+
+### Passer les e-mails en production (Resend)
+
+```sql
+select vault.create_secret(
+  're_...', 'resend_api_key', 'Clé Resend production'
+);
+update public.app_settings set value = 'resend'
+where key = 'legacy_email_provider';
+update public.app_settings
+set value = 'La vie qui bouscule <noreply@laviequibouscule.fr>'
+where key = 'legacy_email_from';
+```
+
+Le domaine doit être vérifié dans Resend. Sans clé Vault, les e-mails
+Resend sont silencieusement ignorés ; Mailpit reste le provider local.
 
 ## Architecture : comment l'information circule
 
@@ -201,6 +218,8 @@ Règles à respecter :
 | Visites guidées | migration `20261229000000_guided_tours.sql`, `app/lib/features/tours/` | `GuidedTourHost` affiche une visite par page si `tours_enabled` et si la page n'est pas dans `tour_seen_pages`. La carte profil permet de désactiver et de rejouer. Ajouter une page = ajouter une entrée dans `TourCatalog` |
 | Résiliation Premium | `supabase/functions/cancel-subscription`, `premium_screen.dart` | Autorisée pendant l'essai ou après `commitment_end` ; refus 403 avant. Ne pas se fier au portail Stripe seul : la règle est dans l'Edge Function |
 | Droits Premium | migration `20261230000000_premium_write_gate.sql`, `premium_gate.dart` | Trigger `enforce_premium_write()` sur les tables de contenu. Gratuit = lecture/profil/invitation. Toute nouvelle table d'écriture doit être ajoutée au trigger. La démo locale utilise `app.bypass_premium` |
+| Audit admin | migration `20261231000000_admin_audit.sql`, `legacy_audit_screen.dart` | Le trigger `legacy_case_review_audit` écrit les validations/refus dans `audit_logs` ; `admin_audit_logs()` et `/admin/audit` sont réservés aux admins. Le journal est immuable |
+| E-mails de production | migration `20261232000000_email_production.sql`, `app_settings` | `legacy_email_provider` = `mailpit` ou `resend`. La clé Resend est dans Vault (`resend_api_key`), jamais dans `app_settings`. Vérifier le domaine avant bascule |
 
 ## Commentaire du code
 
