@@ -227,7 +227,7 @@ Règles à respecter :
 | Rappel kit | migration `20261236000000_kit_test_reminder.sql` | `check_continuity_kit_tests()` notifie un kit actif non testé depuis un an, au plus tous les 30 jours |
 | IA locale | migrations `20261237000000_ai_local.sql`, `20261238000000_ai_lmstudio.sql`, `supabase/functions/ai-*` | LM Studio sur `/v1`, Whisper optionnel, quota `ai_usage`. `ai_enabled` est faux par défaut ; aucun appel cloud |
 | MFA admin | migration `20261240000000_admin_mfa_guard.sql`, `admin_security_screen.dart` | TOTP via Supabase Auth. `aal2` obligatoire pour valider/refuser un acte. Enrôler un admin avant de tester une décision |
-| Sauvegarde locale | `scripts/backup-local.ps1`, `Docs/OPS/RUNBOOKS.md` | Dump Postgres + Storage, ZIP, rétention 7 j. Planifier avec Task Scheduler ; production = backups/PITR Supabase |
+| Sauvegarde locale | `scripts/backup-local.ps1`, `admin_backup_screen.dart`, `Docs/OPS/RUNBOOKS.md` | Dump Postgres + Storage, ZIP, rétention 7 j. Écran `/admin/backup` avec commandes copiables. Planifier avec Task Scheduler ; production = backups/PITR Supabase |
 | Runbooks | `Docs/OPS/RUNBOOKS.md` | Procédures Stripe, Resend, Supabase, restauration, admin compromis, IA, rotation des secrets. À mettre à jour après chaque incident |
 | Alertes e-mail | migration `20261239000000_email_alerts.sql` | Rebond/plainte/échec → notification in-app aux admins. Le webhook Resend doit être configuré |
 | Export audit | `legacy_audit_screen.dart`, `admin_audit_logs()` | Export CSV des 500 dernières entrées. La rétention/archivage long terme reste à définir |

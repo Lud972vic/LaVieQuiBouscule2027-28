@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/providers.dart';
+import '../features/admin/admin_backup_screen.dart';
 import '../features/admin/admin_security_screen.dart';
 import '../features/ai/ai_assistant_screen.dart';
 import '../features/auth/login_screen.dart';
@@ -181,6 +182,10 @@ final routerProvider = Provider<GoRouter>(
         GoRoute(
           path: '/admin/deaths',
           builder: (context, state) => const LegacyDeathReviewScreen(),
+        ),
+        GoRoute(
+          path: '/admin/backup',
+          builder: (context, state) => const AdminBackupScreen(),
         ),
         GoRoute(
           path: '/admin/security',

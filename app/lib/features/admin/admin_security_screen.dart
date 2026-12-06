@@ -33,7 +33,7 @@ class _AdminSecurityScreenState extends ConsumerState<AdminSecurityScreen> {
 
   Future<void> _refreshLevel() async {
     try {
-      final level = await Supabase.instance.client.auth.mfa
+      final level = Supabase.instance.client.auth.mfa
           .getAuthenticatorAssuranceLevel();
       if (!mounted) return;
       setState(() {

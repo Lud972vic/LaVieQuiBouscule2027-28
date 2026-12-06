@@ -1,5 +1,18 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.75 — 6 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `app/lib/features/admin/admin_backup_screen.dart`, `profile_screen.dart`, `app_router.dart`
+**Modification :** section admin « Sauvegarde locale et restauration ».
+**Contenu :**
+- Écran `/admin/backup` avec commandes copiables : sauvegarde, vérification, restauration test, planification.
+- Carte « Sauvegarde locale » dans le profil admin.
+- Avertissement : ne pas restaurer sur la base de travail ; Vault non inclus ; production = PITR Supabase.
+- Vérifications : `flutter analyze` OK, `flutter test` 23/23, build web.
+**Statut :** livré.
+
+---
+
 ## Version 0.73 — 6 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-74), `supabase/migrations/20261240000000_admin_mfa_guard.sql`, `app/lib/features/admin/admin_security_screen.dart`, `profile_screen.dart`, `app_router.dart`, `scripts/backup-local.ps1`, `Docs/OPS/RUNBOOKS.md`
