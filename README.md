@@ -61,6 +61,8 @@ L'application couvre :
 - **Sécurité** : MFA TOTP obligatoire pour les décisions admin, sauvegarde
   locale scriptée et runbooks d'incident.
 
+Plan de recette complet : `Docs/TEST/DEMO_TEST_PLAN.md`.
+
 Les décisions structurantes sont enregistrées dans `Docs/MD/DECISIONS.md.md` — toute
 proposition n'est pas une décision tant qu'elle n'y est pas validée.
 

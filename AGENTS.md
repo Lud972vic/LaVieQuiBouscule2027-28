@@ -38,6 +38,8 @@ Restent à faire : la validation juridique des CGV/du droit de
 rétractation, la surveillance de la délivrabilité Resend, l'audit des
 consultations d'actes et le déploiement de production.
 
+Plan de recette : `Docs/TEST/DEMO_TEST_PLAN.md`.
+
 La documentation officielle est dans `Docs/` (vision, cahier des charges,
 décisions validées dans `Docs/MD/DECISIONS.md.md`). **Toute décision
 structurante doit y être enregistrée avant d'être implémentée.**

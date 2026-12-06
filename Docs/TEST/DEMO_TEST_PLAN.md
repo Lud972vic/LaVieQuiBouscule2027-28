@@ -1,0 +1,262 @@
+# Plan de recette — démonstration complète
+
+> Environnement **local uniquement**. Les comptes et mots de passe ci-dessous
+> ne doivent jamais être utilisés en production.
+>
+> App : `http://127.0.0.1:8092`  
+> Supabase : `http://127.0.0.1:55321`  
+> Mailpit : `http://127.0.0.1:55324`  
+> Studio : `http://127.0.0.1:55323`
+
+## 1. Comptes de test
+
+| Rôle | E-mail | Mot de passe | Particularité |
+|---|---|---|---|
+| Admin site | `Lud972vic@laviequibouscule.fr` | `LAvIEQuibouscUk-*e²972` | `is_admin`, MFA à enrôler |
+| Premium actif | `bob@local.fr` | `Demo1234!` | abonnement actif, portail Stripe |
+| Essai Premium | `demo.camille@laviequibouscule.test` | `Demo1234!` | `trialing`, engagement 12 mois |
+| Gratuit | `demo.nina@laviequibouscule.test` | `Demo1234!` | lecture seule |
+| Membre démo | `demo.paul@laviequibouscule.test` | `Demo1234!` | cercle Martin |
+| Membre démo | `demo.jeanne@laviequibouscule.test` | `Demo1234!` | cercle Dupont |
+| Membre démo | `demo.marc@laviequibouscule.test` | `Demo1234!` | cousins |
+| Membre démo | `demo.suzanne@laviequibouscule.test` | `Demo1234!` | tribu vacances |
+| Membre démo | `demo.hugo@laviequibouscule.test` | `Demo1234!` | famille élargie |
+| Bot démo | `demo.bot@laviequibouscule.test` | `Demo1234!` | créateur des cercles |
+
+> Les comptes `demo.*` sont recréés par **Créer la démo**. Le mot de passe
+> commun est `Demo1234!`.
+
+## 2. Avant de tester
+
+```bash
+supabase start
+supabase functions serve --env-file supabase/functions/.env
+cd app && flutter run -d chrome
+```
+
+- LM Studio : charger `qwen/qwen4-35b-a3b`, API `http://localhost:1234/v1`.
+- `ai_enabled = true` dans `app_settings`.
+- Stripe : `stripe listen --forward-to http://127.0.0.1:55321/functions/v1/stripe-webhook`.
+- Mailpit : `http://127.0.0.1:55324`.
+
+## 3. Démo de base
+
+1. Se connecter avec l’admin.
+2. **Accueil → Outils de test → Créer la démo**.
+3. Vérifier :
+   - 5 cercles ;
+   - invitations en attente ;
+   - messages, médias, réactions ;
+   - documents ;
+   - albums, souvenirs, favoris, commentaires ;
+   - notifications.
+4. **Purger** : tout le contenu de démo doit disparaître sans toucher aux comptes.
+
+## 4. Authentification et profil
+
+- [ ] Connexion admin.
+- [ ] Déconnexion / reconnexion.
+- [ ] Modifier le nom affiché.
+- [ ] Changer la photo de profil.
+- [ ] Vérifier l’e-mail affiché.
+- [ ] Mot de passe oublié (Mailpit).
+- [ ] Compte sans MFA : décisions admin bloquées.
+- [ ] Enrôler TOTP dans **Profil → Sécurité admin**.
+- [ ] Après TOTP, une décision admin demande `aal2`.
+
+## 5. Onboarding et visites
+
+- [ ] Nouveau compte : onboarding 3 écrans.
+- [ ] « Passer » ne bloque pas l’accueil.
+- [ ] Visite automatique à la première page.
+- [ ] Spotlight sur l’élément réel.
+- [ ] Suivant / Précédent / Passer.
+- [ ] Désactiver « Visites automatiques ».
+- [ ] Rejouer une visite depuis **Profil → Visites guidées**.
+- [ ] Réinitialiser `tour_seen_pages` pour revoir l’auto.
+
+## 6. Cercles et rôles
+
+- [ ] Créer un cercle (Premium).
+- [ ] Créer un cercle avec un compte gratuit → upsell Premium.
+- [ ] Inviter un membre.
+- [ ] Accepter une invitation.
+- [ ] Refuser une invitation.
+- [ ] Renommer un cercle (owner/admin).
+- [ ] Quitter un cercle (membre).
+- [ ] Retirer un membre (owner/admin).
+- [ ] Vérifier qu’un membre retiré perd l’accès au chat.
+- [ ] Tester les rôles owner / admin / member / guest.
+
+## 7. Discussion
+
+- [ ] Envoyer un texte.
+- [ ] Répondre à un message.
+- [ ] Envoyer une photo.
+- [ ] Envoyer une vidéo.
+- [ ] Envoyer un fichier.
+- [ ] Enregistrer un vocal (micro).
+- [ ] Annuler un vocal.
+- [ ] Réagir avec un emoji.
+- [ ] Changer d’emoji : une seule réaction conservée.
+- [ ] Retirer sa réaction.
+- [ ] Créer un document depuis le chat.
+- [ ] Ouvrir une carte document en modale.
+- [ ] Compte gratuit : envoi/réaction bloqués avec upsell.
+- [ ] Rafraîchir et vérifier la pagination des anciens messages.
+
+## 8. Documents
+
+- [ ] Créer un document Quill.
+- [ ] Mettre en forme : titre, gras, italique, liste, citation, lien.
+- [ ] Modifier et enregistrer.
+- [ ] Partager dans le chat.
+- [ ] Vérifier que le message contient une référence, pas une copie.
+- [ ] Télécharger en PDF.
+- [ ] Vérifier le rendu PDF (accents, titres, listes).
+
+## 9. Souvenirs / albums
+
+- [ ] Créer un album.
+- [ ] Ajouter photo/vidéo.
+- [ ] Ouvrir un média.
+- [ ] Retirer un média.
+- [ ] Aimer un album.
+- [ ] Commenter un album.
+- [ ] Supprimer son commentaire.
+- [ ] Rechercher un album.
+- [ ] Filtrer « Favoris ».
+- [ ] Exporter un album en ZIP.
+- [ ] Exporter le cercle complet (albums, souvenirs, documents, chat HTML).
+- [ ] Vérifier les vidéos/audios intégrés dans le HTML.
+- [ ] Créer un souvenir daté.
+- [ ] Vérifier la timeline par année.
+- [ ] Filtrer par année / favoris / recherche.
+- [ ] Aimer et commenter un souvenir.
+- [ ] Compte gratuit : création/commentaire/favori bloqués.
+
+## 10. Recherche globale
+
+- [ ] Chercher un message.
+- [ ] Chercher un document.
+- [ ] Chercher un souvenir.
+- [ ] Chercher un album.
+- [ ] Vérifier qu’un non-membre ne voit pas les résultats.
+- [ ] Vérifier le lien direct vers le contenu.
+
+## 11. Contacts de confiance et kit
+
+- [ ] Désigner un contact A (compte existant).
+- [ ] Désigner un contact B.
+- [ ] Accepter l’invitation côté contact.
+- [ ] Refuser une désignation.
+- [ ] Remplacer un contact.
+- [ ] Générer le kit : 2 PDF + 1 ZIP.
+- [ ] Vérifier que les deux parts sont différentes.
+- [ ] Tester le kit avec les codes A/B.
+- [ ] Vérifier le compteur et la date du dernier test.
+- [ ] Régénérer : ancienne version révoquée.
+- [ ] Vérifier le rappel annuel (`legacy_kit_test_due`).
+
+## 12. Messages différés
+
+- [ ] Créer un message à date fixe.
+- [ ] Créer un message « au décès ».
+- [ ] Ajouter un fichier, une photo, une vidéo, un audio, un document Quill.
+- [ ] Vérifier le chiffrement XChaCha20.
+- [ ] Supprimer définitivement un message.
+- [ ] Vérifier que la suppression nettoie les pièces jointes.
+- [ ] Libérer un message à date fixe (`release_due_legacy_messages`).
+- [ ] Vérifier la boîte **Messages reçus**.
+- [ ] Vérifier le refus pour un non-destinataire.
+
+## 13. Décès, revue et audit
+
+- [ ] Un contact dépose un acte (PDF/JPG/PNG) + autorité/référence/date.
+- [ ] Vérifier le statut `pending`.
+- [ ] Vérifier la notification propriétaire.
+- [ ] Admin sans MFA : décision bloquée.
+- [ ] Admin avec TOTP : peut ouvrir l’acte.
+- [ ] Vérifier l’audit `legacy_certificate.view`.
+- [ ] Valider → `grace` 14 jours.
+- [ ] Refuser → `cancelled` + motif.
+- [ ] Propriétaire « Je suis en vie » → dossiers annulés.
+- [ ] Simuler la fin de grâce → messages libérés.
+- [ ] Vérifier les notifications et e-mails.
+- [ ] Vérifier qu’un admin ne peut pas traiter son propre dossier.
+
+## 14. Activité et e-mails
+
+- [ ] Simuler 30 jours → notification + e-mail.
+- [ ] Simuler 60 jours → second rappel.
+- [ ] Simuler 90 jours → contact de confiance prévenu.
+- [ ] Ouvrir l’app remet le compteur à zéro.
+- [ ] Vérifier Mailpit.
+- [ ] Passer en Resend et vérifier le webhook.
+- [ ] Vérifier `/admin/emails` : livrés, rebonds, plaintes.
+- [ ] Vérifier l’alerte admin sur rebond/plainte.
+
+## 15. Premium
+
+- [ ] Compte gratuit : lecture seule + bandeau.
+- [ ] Passer Premium : essai 15 jours.
+- [ ] Vérifier `trialing` et engagement à la fin de l’essai.
+- [ ] Payer avec `4242 4242 4242 4242`.
+- [ ] Vérifier `active` après webhook.
+- [ ] Vérifier le quota 250 Go (upload dépassant).
+- [ ] Portail Stripe : moyen de paiement/factures, annulation désactivée.
+- [ ] Annuler l’essai : actif jusqu’à la fin, pas de débit.
+- [ ] Résiliation avant 12 mois : refus 403.
+- [ ] Résiliation après échéance : programmée.
+- [ ] Vérifier l’accès Premium aux écritures.
+
+## 16. IA locale
+
+- [ ] LM Studio chargé, `/v1/models` répond.
+- [ ] `/assistant` : carte santé « LM Studio prêt ».
+- [ ] Poser une question simple.
+- [ ] Vérifier qu’aucune requête cloud n’est faite.
+- [ ] Quota IA : 50 requêtes/jour.
+- [ ] Whisper non configuré : transcription indisponible.
+- [ ] Désactiver `ai_enabled` : message clair.
+
+## 17. Sauvegarde / restauration
+
+- [ ] Lancer `scripts/backup-local.ps1`.
+- [ ] Vérifier le ZIP : `database.sql` + `storage/`.
+- [ ] Vérifier les `INSERT INTO`.
+- [ ] Restaurer dans `restore_test`.
+- [ ] Vérifier les compteurs.
+- [ ] Supprimer `restore_test`.
+- [ ] Vérifier `/admin/backup`.
+- [ ] Planifier Task Scheduler.
+
+## 18. Sécurité / RLS
+
+- [ ] Non-membre : pas d’accès au cercle/chat/documents.
+- [ ] Non-destinataire : pas d’accès aux messages reçus.
+- [ ] Non-admin : pas d’accès à `/admin/*`.
+- [ ] Gratuit : écritures refusées côté base.
+- [ ] Admin non MFA : décision refusée.
+- [ ] Admin propriétaire : auto-review refusée.
+- [ ] Tester les URL signées expirées.
+- [ ] Vérifier `audit_logs` immuable.
+- [ ] Vérifier qu’aucun secret n’est dans le dépôt.
+
+## 19. Responsive / accessibilité
+
+- [ ] Mobile étroit (360 px).
+- [ ] Desktop large (> 1000 px).
+- [ ] Navigation clavier.
+- [ ] Contraste des textes.
+- [ ] Lecteur d’écran sur les boutons principaux.
+- [ ] Zoom navigateur 200 %.
+- [ ] Visites guidées sur mobile/desktop.
+
+## 20. Fin de recette
+
+- [ ] Purger la démo.
+- [ ] Vérifier que les comptes et réglages restent.
+- [ ] Vérifier qu’aucune donnée de démo ne subsiste.
+- [ ] Consigner les anomalies.
+- [ ] Mettre à jour ce fichier et `CHANGELOG.md`.

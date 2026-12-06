@@ -214,6 +214,16 @@ begin
     and storage_path like v_uid::text || '/demo/%';
   get diagnostics v_media = row_count;
 
+  -- Données avancées de démonstration.
+  delete from public.notifications where payload ->> 'demo_scenario' = 'true';
+  delete from public.email_delivery_events where payload ->> 'demo_scenario' = 'true';
+  delete from public.continuity_kits where owner_id = v_uid;
+  delete from public.trusted_contacts
+  where owner_id = v_uid
+    and email like 'demo.%@laviequibouscule.test';
+  delete from public.subscriptions
+  where user_id in (public.demo_user_id(2), public.demo_user_id(3));
+
   return jsonb_build_object(
     'circles', v_circles,
     'direct_conversations', v_direct,
@@ -616,6 +626,76 @@ begin
         )
       )
     );
+
+  -- ---------- Scénarios avancés ----------
+  insert into public.subscriptions (
+    user_id, status, plan, current_period_end, commitment_end
+  ) values
+    (public.demo_user_id(2), 'trialing', 'premium',
+     now() + interval '15 days', now() + interval '1 year 15 days'),
+    (public.demo_user_id(3), 'active', 'premium',
+     now() + interval '1 month', now() + interval '1 year')
+  on conflict (user_id) do update set
+    status = excluded.status,
+    plan = excluded.plan,
+    current_period_end = excluded.current_period_end,
+    commitment_end = excluded.commitment_end,
+    updated_at = now();
+
+  insert into public.trusted_contacts (
+    owner_id, contact_user_id, display_name, email,
+    kit_share, status, accepted_at, active
+  ) values
+    (v_uid, public.demo_user_id(2), 'Camille Martin',
+     'demo.camille@laviequibouscule.test', 'a', 'accepted', now(), true),
+    (v_uid, public.demo_user_id(3), 'Paul Martin',
+     'demo.paul@laviequibouscule.test', 'b', 'accepted', now(), true)
+  on conflict (owner_id, kit_share) do update set
+    contact_user_id = excluded.contact_user_id,
+    display_name = excluded.display_name,
+    email = excluded.email,
+    status = 'accepted',
+    accepted_at = now(),
+    active = true;
+
+  if not exists (
+    select 1 from public.continuity_kits
+    where owner_id = v_uid and status = 'active'
+  ) then
+    insert into public.continuity_kits (
+      owner_id, version, status, contact_a_id, contact_b_id
+    )
+    select v_uid, 1, 'active', a.id, b.id
+    from public.trusted_contacts a
+    join public.trusted_contacts b
+      on b.owner_id = a.owner_id and b.kit_share = 'b'
+    where a.owner_id = v_uid and a.kit_share = 'a';
+  end if;
+
+  insert into public.notifications (user_id, type, title, body, payload)
+  values
+    (v_uid, 'legacy_message', 'Démo — message libéré',
+     'Un message de démonstration vient d’être libéré.',
+     '{"demo_scenario":true}'::jsonb),
+    (v_uid, 'legacy_activity_30', 'Démo — rappel 30 jours',
+     'Cela fait 30 jours sans connexion (scénario de démonstration).',
+     '{"demo_scenario":true}'::jsonb),
+    (v_uid, 'legacy_kit_test_due', 'Démo — test du kit',
+     'Le kit de continuité doit être testé (scénario de démonstration).',
+     '{"demo_scenario":true}'::jsonb),
+    (v_uid, 'email_delivery_issue', 'Démo — rebond e-mail',
+     'Un e-mail de démonstration a rebondi.',
+     '{"demo_scenario":true}'::jsonb);
+
+  insert into public.email_delivery_events (
+    event_type, email_id, recipient, subject, occurred_at, payload
+  ) values
+    ('email.delivered', 'demo_delivered', v_email,
+     'Démo — message libéré', now(), '{"demo_scenario":true}'::jsonb),
+    ('email.bounced', 'demo_bounced', 'invalide@example.test',
+     'Démo — rebond', now(), '{"demo_scenario":true}'::jsonb),
+    ('email.complained', 'demo_complained', 'plainte@example.test',
+     'Démo — plainte', now(), '{"demo_scenario":true}'::jsonb);
 
   perform set_config('app.bypass_premium', 'off', true);
 

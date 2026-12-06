@@ -1,5 +1,18 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.76 — 6 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `supabase/seed.sql`, `Docs/TEST/DEMO_TEST_PLAN.md`, `AGENTS.md`, `README.md`
+**Modification :** démo enrichie et plan de recette complet.
+**Contenu :**
+- La démo crée désormais : Premium actif (Paul), essai Premium (Camille), contacts A/B acceptés, kit actif, notifications de scénarios (message, activité, kit, e-mail) et événements Resend (livré/rebond/plainte).
+- Purge associée pour ces données.
+- `Docs/TEST/DEMO_TEST_PLAN.md` : comptes, mots de passe et 20 sections de scénarios (auth, cercles, chat, documents, souvenirs, transmission, Premium, IA, sauvegarde, RLS, accessibilité).
+- Vérifications : `demo_seed` exécuté, 5 cercles, 2 contacts, 1 kit, 4 notifications, 3 e-mails ; tests Flutter 23/23.
+**Statut :** livré. Les messages différés chiffrés et les actes de décès restent à créer manuellement dans l'UI (clé locale).
+
+---
+
 ## Version 0.75 — 6 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `app/lib/features/admin/admin_backup_screen.dart`, `profile_screen.dart`, `app_router.dart`
