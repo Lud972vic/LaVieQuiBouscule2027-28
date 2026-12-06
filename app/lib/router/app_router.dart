@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/providers.dart';
+import '../features/ai/ai_assistant_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/signup_screen.dart';
 import '../features/documents/document_editor_screen.dart';
@@ -187,6 +188,10 @@ final routerProvider = Provider<GoRouter>(
         GoRoute(
           path: '/admin/emails',
           builder: (context, state) => const LegacyEmailMonitorScreen(),
+        ),
+        GoRoute(
+          path: '/assistant',
+          builder: (context, state) => const AiAssistantScreen(),
         ),
         GoRoute(
           path: '/premium',

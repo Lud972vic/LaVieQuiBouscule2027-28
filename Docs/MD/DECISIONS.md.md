@@ -1395,6 +1395,18 @@ Les ancres sont posées sur les éléments clés : accueil (en-tête, recherche,
 
 ---
 
+## D-73 — IA locale/auto-hébergée
+
+**Décision :** la Phase 5 utilise des modèles **locaux** : LM Studio pour le chat/embeddings et un serveur Whisper compatible OpenAI pour la transcription. Les URL et modèles sont dans `app_settings` ; `ai_enabled` est faux par défaut. Aucun contenu familial n’est envoyé à un fournisseur cloud. L’Edge Function `ai-assistant` vérifie l’utilisateur, consomme un quota quotidien (`ai_usage`) et appelle LM Studio. `ai-transcribe` appelle Whisper. Un écran « Assistant local » et une carte profil exposent la fonctionnalité avec un avertissement de confidentialité.
+
+**Justification :** les souvenirs et messages sont sensibles ; le local préserve la promesse de confidentialité. LM Studio/Whisper sont disponibles sur le poste ou un serveur familial, sans clé API cloud.
+
+**Limites :** qualité et vitesse dépendent du matériel ; il faut installer LM Studio et Whisper, et exposer leurs endpoints au runtime Supabase. La recherche sémantique sur tous les contenus et la dictée temps réel restent à brancher.
+
+**Statut :** socle validé et implémenté.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

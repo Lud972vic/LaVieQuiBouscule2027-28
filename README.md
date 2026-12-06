@@ -54,8 +54,10 @@ L'application couvre :
   appliqué côté base et rappel annuel du kit.
 - **Exploitation** : journal d'audit des décisions et consultations d'actes,
   export CSV, séparation admin/propriétaire,
-  e-mails Mailpit en local / Resend en production (clé dans Vault), et
-  surveillance de la délivrabilité Resend (livrés, rebonds, plaintes).
+  e-mails Mailpit en local / Resend en production (clé dans Vault),
+  surveillance de la délivrabilité Resend et runbooks d'incident.
+- **IA locale** : assistant LM Studio (`/v1`), Whisper optionnel, quota
+  quotidien, aucune donnée envoyée à un fournisseur cloud.
 
 Les décisions structurantes sont enregistrées dans `Docs/MD/DECISIONS.md.md` — toute
 proposition n'est pas une décision tant qu'elle n'y est pas validée.

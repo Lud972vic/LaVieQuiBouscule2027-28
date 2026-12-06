@@ -225,6 +225,9 @@ Règles à respecter :
 | Auto-review admin | migration `20261234000000_admin_self_review_guard.sql` | Un admin ne peut pas passer son propre dossier de `pending` à `grace/cancelled`. Prévoir un second admin en local pour tester |
 | Quota Premium | migration `20261235000000_storage_quota.sql` | 250 GiB sur `media_assets` + `legacy_message_attachments`. Le trigger compte les octets de l'utilisateur ; les exports ne sont pas comptés |
 | Rappel kit | migration `20261236000000_kit_test_reminder.sql` | `check_continuity_kit_tests()` notifie un kit actif non testé depuis un an, au plus tous les 30 jours |
+| IA locale | migrations `20261237000000_ai_local.sql`, `20261238000000_ai_lmstudio.sql`, `supabase/functions/ai-*` | LM Studio sur `/v1`, Whisper optionnel, quota `ai_usage`. `ai_enabled` est faux par défaut ; aucun appel cloud |
+| Runbooks | `Docs/OPS/RUNBOOKS.md` | Procédures Stripe, Resend, Supabase, restauration, admin compromis, IA, rotation des secrets. À mettre à jour après chaque incident |
+| Alertes e-mail | migration `20261239000000_email_alerts.sql` | Rebond/plainte/échec → notification in-app aux admins. Le webhook Resend doit être configuré |
 | Export audit | `legacy_audit_screen.dart`, `admin_audit_logs()` | Export CSV des 500 dernières entrées. La rétention/archivage long terme reste à définir |
 
 ## Commentaire du code

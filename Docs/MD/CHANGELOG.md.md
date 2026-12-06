@@ -1,5 +1,21 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.72 — 6 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-73), `supabase/migrations/20261237000000_ai_local.sql`, `20261238000000_ai_lmstudio.sql`, `20261239000000_email_alerts.sql`, `supabase/functions/ai-*`, `app/lib/features/ai/`, `profile_screen.dart`, `app_router.dart`, `Docs/OPS/RUNBOOKS.md`
+**Modification :** socle IA locale LM Studio, runbooks et alertes e-mail admin.
+**Contenu :**
+- Configuration `ai_provider=lmstudio`, URL `/v1`, modèle de chat, Whisper, quota quotidien.
+- Edge Functions `ai-assistant`, `ai-health`, `ai-transcribe`.
+- Écran `/assistant` et carte profil, avertissement « aucune donnée cloud ».
+- Quota IA via `consume_ai_quota()` et table `ai_usage`.
+- Trigger admin sur rebond/plainte/échec e-mail.
+- Runbooks : Stripe, Resend, Supabase, restauration, compromission admin, IA, rotation des secrets, escalade.
+- Vérifications : `flutter analyze` OK, `flutter test` 23/23, build web.
+**Statut :** socle livré. LM Studio doit être lancé et `ai_enabled=true` ; Whisper reste optionnel.
+
+---
+
 ## Version 0.71 — 6 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-72), `supabase/migrations/20261235000000_storage_quota.sql`, `20261236000000_kit_test_reminder.sql`, `premium_read_only_banner.dart`, `home_screen.dart`, `albums_screen.dart`, `story_screen.dart`
