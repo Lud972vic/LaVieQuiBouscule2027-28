@@ -3,6 +3,9 @@
 > Environnement **local uniquement**. Les comptes et mots de passe ci-dessous
 > ne doivent jamais être utilisés en production.
 >
+> **Tests automatiques** : lancer `powershell -ExecutionPolicy Bypass -File scripts/run-demo-tests.ps1`.
+> Le détail de ce qui est automatisé est dans `Docs/TEST/AUTOMATED_TESTS.md`.
+
 > App : `http://127.0.0.1:8092`  
 > Supabase : `http://127.0.0.1:55321`  
 > Mailpit : `http://127.0.0.1:55324`  

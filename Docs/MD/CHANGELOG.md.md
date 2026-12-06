@@ -1,5 +1,18 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.77 — 6 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `scripts/run-demo-tests.ps1`, `supabase/tests/smoke.sql`, `Docs/TEST/AUTOMATED_TESTS.md`, `DEMO_TEST_PLAN.md`
+**Modification :** automatisation des tests de démonstration.
+**Contenu :**
+- Script `run-demo-tests.ps1` : analyze, tests Flutter, build web et smoke SQL.
+- Smoke SQL : Premium, gate d'écriture, quota 250 Go, libération date fixe, auto-review admin.
+- Documentation de ce qui reste manuel (caméra/micro, Stripe, MFA, Resend, LM Studio, visuel).
+- Vérifications : smoke SQL OK, tests Flutter 23/23.
+**Statut :** livré.
+
+---
+
 ## Version 0.76 — 6 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `supabase/seed.sql`, `Docs/TEST/DEMO_TEST_PLAN.md`, `AGENTS.md`, `README.md`
