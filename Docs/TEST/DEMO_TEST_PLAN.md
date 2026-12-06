@@ -3,13 +3,54 @@
 > Environnement **local uniquement**. Les comptes et mots de passe ci-dessous
 > ne doivent jamais être utilisés en production.
 >
-> **Tests automatiques** : lancer `powershell -ExecutionPolicy Bypass -File scripts/run-demo-tests.ps1`.
-> Le détail de ce qui est automatisé est dans `Docs/TEST/AUTOMATED_TESTS.md`.
-
 > App : `http://127.0.0.1:8092`  
 > Supabase : `http://127.0.0.1:55321`  
 > Mailpit : `http://127.0.0.1:55324`  
 > Studio : `http://127.0.0.1:55323`
+
+## 0. Tests automatiques
+
+### Lancer toute la suite
+
+```powershell
+cd C:\Users\Lud972vic\Documents\LaVieQuiBouscule
+powershell -ExecutionPolicy Bypass -File scripts/run-demo-tests.ps1
+```
+
+Sans rebuild web (plus rapide pendant le développement) :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run-demo-tests.ps1 -SkipBuild
+```
+
+### Ce que le script exécute
+
+1. `flutter analyze`
+2. `flutter test` — 23 tests
+3. `flutter build web --release` (sauf `-SkipBuild`)
+4. `supabase/tests/smoke.sql` :
+   - Bob Premium / Alice gratuite ;
+   - écriture gratuite bloquée (`42501`) ;
+   - quota 250 Go (`54000`) ;
+   - libération à date fixe ;
+   - auto-review admin bloquée.
+
+Le smoke SQL tourne dans une transaction terminée par `rollback` : il ne modifie
+pas la base.
+
+### Résultat attendu
+
+```text
+All tests passed!
+SMOKE TESTS OK
+TOUS LES TESTS AUTOMATIQUES SONT PASSES
+```
+
+### Ce qui reste manuel
+
+Caméra/micro, Stripe Checkout réel, MFA TOTP, Resend, LM Studio/Whisper,
+sauvegarde/restauration, visuel et accessibilité. Détail :
+`Docs/TEST/AUTOMATED_TESTS.md`.
 
 ## 1. Comptes de test
 
