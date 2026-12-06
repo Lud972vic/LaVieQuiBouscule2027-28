@@ -6,6 +6,7 @@ import '../core/providers.dart';
 import '../features/admin/admin_backup_screen.dart';
 import '../features/admin/admin_security_screen.dart';
 import '../features/ai/ai_assistant_screen.dart';
+import '../features/ai/faq_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/signup_screen.dart';
 import '../features/documents/document_editor_screen.dart';
@@ -198,6 +199,10 @@ final routerProvider = Provider<GoRouter>(
         GoRoute(
           path: '/admin/emails',
           builder: (context, state) => const LegacyEmailMonitorScreen(),
+        ),
+        GoRoute(
+          path: '/faq',
+          builder: (context, state) => const FaqScreen(),
         ),
         GoRoute(
           path: '/assistant',

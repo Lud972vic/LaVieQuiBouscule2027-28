@@ -1419,6 +1419,18 @@ Les ancres sont posées sur les éléments clés : accueil (en-tête, recherche,
 
 ---
 
+## D-75 — FAQ et assistance ancrée sur le projet
+
+**Décision :** la FAQ est stockée dans `faq_entries` (catégorie, question, réponse, mots-clés). L’Edge Function `ai-assistant` recherche les 4 entrées les plus pertinentes via `search_faq()` et les injecte dans le prompt système de LM Studio. L’écran `/faq` permet de consulter et filtrer la FAQ ; un bouton mène à l’assistant. La recherche est en OR pour rester tolérante aux questions naturelles.
+
+**Justification :** l’assistant doit répondre sur le projet sans inventer. La FAQ est la source de vérité ; le prompt rappelle de dire clairement quand l’information manque.
+
+**Limites :** la FAQ doit être maintenue à chaque évolution produit. La recherche est lexicale, pas encore sémantique.
+
+**Statut :** validée et implémentée.
+
+---
+
 ## Points ouverts
 
 1. Seuil de contrôle avant lancement (D-26b) — reporté.

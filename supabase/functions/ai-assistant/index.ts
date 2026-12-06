@@ -63,13 +63,32 @@ serve(async (req) => {
       .filter((m: any) => m.content.length > 0);
 
     const provider = settings.ai_provider ?? "lmstudio";
+    const lastUser = safeMessages
+      .filter((m: any) => m.role === "user")
+      .slice(-1)[0]?.content ?? "";
+    let faqContext = "";
+    try {
+      const { data: faq } = await userClient.rpc("search_faq", {
+        p_query: lastUser,
+        p_limit: 4,
+      });
+      if (Array.isArray(faq) && faq.length > 0) {
+        faqContext = "\n\nBase de connaissances FAQ (réponds à partir de ces "
+          + "éléments ; si la réponse n'y est pas, dis-le clairement) :\n"
+          + faq.map((f: any) => `Q: ${f.question}\nR: ${f.answer}`).join("\n\n");
+      }
+    } catch (_) {
+      // La FAQ est optionnelle : l'assistant peut répondre sans elle.
+    }
+
     const systemMessage = {
       role: "system",
       content:
         "Tu es l'assistant local de La vie qui bouscule, un espace "
         + "familial privé. Réponds en français, avec prudence et "
         + "bienveillance. Ne prétends pas remplacer un professionnel "
-        + "de santé ou un juriste. N'invente pas de souvenirs.",
+        + "de santé ou un juriste. N'invente pas de souvenirs."
+        + faqContext,
     };
 
     let model = settings.lmstudio_chat_model ?? "local-model";

@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.78 — 6 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-75), `supabase/migrations/20261242000000_faq.sql`, `20261243000000_faq_search_fix.sql`, `app/lib/features/ai/faq_*`, `ai-assistant`, `app_router.dart`
+**Modification :** FAQ du projet et assistant ancré dessus.
+**Contenu :**
+- Table `faq_entries` avec 40 questions/réponses (projet, compte, cercles, discussion, souvenirs, documents, transmission, Premium, IA, sécurité, dépannage).
+- RPC `search_faq()` en recherche OR classée par pertinence.
+- L’assistant injecte les 4 meilleures réponses FAQ dans le prompt LM Studio.
+- Écran `/faq` avec recherche et accès à l’assistant.
+- Test réel : question Premium → réponse correcte (10 €/mois, 15 jours, 12 mois).
+- Vérifications : `flutter analyze` OK, `flutter test` 23/23, build web.
+**Statut :** livré.
+
+---
+
 ## Version 0.77 — 6 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `scripts/run-demo-tests.ps1`, `supabase/tests/smoke.sql`, `Docs/TEST/AUTOMATED_TESTS.md`, `DEMO_TEST_PLAN.md`

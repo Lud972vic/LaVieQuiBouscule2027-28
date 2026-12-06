@@ -75,6 +75,13 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
         ),
         leadingWidth: 64,
         title: const Text('Assistant local'),
+        actions: [
+          IconButton(
+            tooltip: 'FAQ',
+            onPressed: () => context.push('/faq'),
+            icon: const Icon(Icons.help_outline_rounded),
+          ),
+        ],
       ),
       body: AppBackground(
         child: SafeArea(
