@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../ui/brand.dart';
+import '../tours/guided_tour.dart';
 import '../transmission/legacy_admin_repository.dart';
 import 'admin_dashboard_repository.dart';
 import 'admin_ui.dart';
@@ -20,7 +21,9 @@ class AdminHubScreen extends ConsumerWidget {
     final admin = ref.watch(isAdminProvider).value ?? false;
     final stats = ref.watch(adminDashboardStatsProvider);
 
-    return Scaffold(
+    return GuidedTourHost(
+      path: '/admin',
+      child: Scaffold(
       appBar: AppBar(
         leading: const Padding(
           padding: EdgeInsets.only(left: 8),
@@ -50,20 +53,26 @@ class AdminHubScreen extends ConsumerWidget {
                 )
               else ...[
                 const AdminMfaBanner(),
-                stats.when(
-                  loading: () => const LinearProgressIndicator(),
-                  error: (_, _) => const SurfaceCard(
-                    padding: EdgeInsets.all(16),
-                    child: Text('Compteurs indisponibles pour le moment.'),
+                TourAnchor(
+                  id: 'admin_stats',
+                  child: stats.when(
+                    loading: () => const LinearProgressIndicator(),
+                    error: (_, _) => const SurfaceCard(
+                      padding: EdgeInsets.all(16),
+                      child: Text('Compteurs indisponibles pour le moment.'),
+                    ),
+                    data: (data) => _StatsGrid(data: data),
                   ),
-                  data: (data) => _StatsGrid(data: data),
                 ),
                 const SizedBox(height: 20),
-                _AdminTile(
-                  icon: Icons.people_outline,
-                  title: 'Utilisateurs',
-                  subtitle: 'Rechercher, suspendre, rôles et MFA',
-                  route: '/admin/users',
+                TourAnchor(
+                  id: 'admin_tools',
+                  child: _AdminTile(
+                    icon: Icons.people_outline,
+                    title: 'Utilisateurs',
+                    subtitle: 'Rechercher, suspendre, rôles et MFA',
+                    route: '/admin/users',
+                  ),
                 ),
                 _AdminTile(
                   icon: Icons.workspace_premium_outlined,
@@ -117,6 +126,7 @@ class AdminHubScreen extends ConsumerWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }

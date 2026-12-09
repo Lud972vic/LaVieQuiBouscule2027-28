@@ -1,5 +1,17 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.87 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`
+**Modification :** FAQ, visites guidées et vitrine.
+**Contenu :**
+- FAQ : back-office, MFA, suspension, abonnements, modération, audit, alertes, PDF audio et IA locale.
+- Visite guidée de l’administration ajoutée.
+- Vitrine : IA locale, modération des contenus signalés et lecture audio des documents.
+**Statut :** migration FAQ appliquée, `flutter analyze` OK, 23/23 tests, builds app et landing OK.
+
+---
+
 ## Version 0.86 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`

@@ -113,7 +113,7 @@ const privacyCards = [
   {
     icon: "lock",
     title: "Aucun accès quotidien",
-    text: "Les administrateurs ne disposent pas d’un écran pour parcourir vos photos, vidéos ou messages. Ils voient les métadonnées nécessaires au support, jamais le contenu. Les messages différés sont chiffrés ; leur clé est conservée de façon sécurisée pour la récupération, et l’équipe s’interdit de les consulter.",
+    text: "Les administrateurs ne disposent pas d’un écran pour parcourir librement vos photos, vidéos ou messages. La modération d’un contenu signalé est limitée à ce contenu et tracée. Les messages différés sont chiffrés ; leur clé est conservée de façon sécurisée pour la récupération, et l’équipe s’interdit de les consulter.",
   },
   {
     icon: "shield",
@@ -207,7 +207,7 @@ const faqs = [
   {
     q: "Un administrateur peut-il lire mes messages ?",
     a: [
-      "Non, pas dans l’interface. Les administrateurs n’ont pas d’écran pour parcourir vos contenus. Pour les messages différés, la clé est conservée de façon chiffrée par la plateforme afin de permettre la récupération sur un autre appareil ; aucun écran ne permet de lire les messages et l’équipe s’interdit de les consulter.",
+      "Non, pas pour parcourir librement. Les administrateurs n’ont pas d’écran pour explorer vos contenus. Un message signalé peut être affiché dans la file de modération, uniquement pour décider de le masquer ou de le supprimer ; la décision est auditée. Pour les messages différés, la clé est conservée de façon chiffrée par la plateforme afin de permettre la récupération sur un autre appareil ; aucun écran ne permet de les lire et l’équipe s’interdit de les consulter.",
       "Pour une demande légale ou administrative, un export peut être préparé vers un destinataire vérifié, sans qu’un administrateur le lise à l’écran. L’opération passe par un coffre de conformité, avec trois approbations sur quatre, une alerte et un journal.",
       "Pour les messages différés, cet export n’est possible que sur obligation légale, avec une validation juridique renforcée. Le détail de la procédure sera publié avant l’ouverture.",
     ],
@@ -253,7 +253,7 @@ const faqs = [
   {
     q: "Utilisez-vous l’IA ?",
     a: [
-      "Oui. L’IA sera auto-hébergée et incluse dans Premium avec un quota d’usage raisonnable. Elle pourra aider à transcrire, rechercher ou résumer. Elle n’aura pas accès aux messages différés avant leur libération. Elle n’entraînera pas de modèle sur vos contenus. Aucune publication automatique.",
+      "Oui. L’IA est locale : Ollama pour le texte, Whisper pour la transcription et Kokoro pour la voix. Elle aide à chercher, résumer, transcrire et lire un document. Elle n’a pas accès aux messages différés avant leur libération, n’entraîne pas de modèle sur vos contenus et ne publie rien automatiquement.",
     ],
   },
   {
@@ -293,9 +293,15 @@ const faqs = [
     ],
   },
   {
+    q: "Puis-je écouter un document ou un PDF ?",
+    a: [
+      "Oui. Les documents Quill, les fichiers texte et les PDF contenant du texte peuvent être lus à voix haute. Le PDF est d’abord converti en texte, puis lu par la voix locale Kokoro. Les PDF scannés sans texte nécessiteront encore une étape d’OCR.",
+    ],
+  },
+  {
     q: "Comment signaler un contenu ?",
     a: [
-      "Toute personne identifiable pourra demander le retrait d’une photo ou d’une vidéo. Le contenu sera masqué immédiatement, puis examiné sous 30 jours. Une procédure de recours est prévue.",
+      "Dans l’application, un membre peut signaler un message via le menu du message. Un administrateur peut le masquer ou le supprimer après revue ; chaque décision est tracée dans le journal d’audit. Une procédure de recours et de retrait pour une personne identifiable est prévue avant l’ouverture.",
     ],
   },
 ];
@@ -686,7 +692,7 @@ const faqs = [
 
           <blockquote class="privacy-quote">
             <span aria-hidden="true">“</span>
-            Un administrateur peut faire fournir un contenu. Il ne peut pas le regarder.
+            Un administrateur peut faire fournir un contenu. Il ne peut pas parcourir librement vos souvenirs ; seule la modération d’un contenu signalé est possible, et elle est tracée.
           </blockquote>
           <p class="lede">
             Pour les messages différés, la clé est conservée de façon chiffrée pour la
@@ -962,7 +968,7 @@ const faqs = [
               <li><Icon name="check" />Créer des albums, des souvenirs et des histoires.</li>
               <li><Icon name="check" />Préparer des messages différés.</li>
               <li><Icon name="check" />250 Go inclus, dans le cadre d’un usage familial raisonnable.</li>
-              <li><Icon name="check" />Assistance IA incluse avec un quota d’usage raisonnable : transcription, recherche et résumé.</li>
+              <li><Icon name="check" />IA locale incluse (Ollama, Whisper, Kokoro) avec un quota raisonnable : transcription, recherche, résumé et lecture audio.</li>
               <li><Icon name="check" />Des messages différés conservés jusqu’à leur libération.</li>
             </ul>
             <div class="price-cta">

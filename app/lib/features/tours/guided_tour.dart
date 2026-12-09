@@ -320,6 +320,26 @@ class TourCatalog {
       ],
     ),
     TourPage(
+      key: 'admin',
+      label: 'Administration',
+      icon: Icons.admin_panel_settings_outlined,
+      matches: (path) => path == '/admin',
+      steps: const [
+        TourStep(
+          title: 'Le hub administrateur',
+          targetId: 'admin_stats',
+          text: 'Compteurs des membres, cercles, messages, actes, e-mails '
+              'en alerte et abonnements Premium.',
+        ),
+        TourStep(
+          title: 'Les outils de confiance',
+          targetId: 'admin_tools',
+          text: 'Utilisateurs, abonnements, modération, alertes, actes, '
+              'audit, e-mails et sauvegarde.',
+        ),
+      ],
+    ),
+    TourPage(
       key: 'notifications',
       label: 'Notifications',
       icon: Icons.notifications_outlined,
