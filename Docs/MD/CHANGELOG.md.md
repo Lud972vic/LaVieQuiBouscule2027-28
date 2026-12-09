@@ -1,5 +1,17 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.86 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`
+**Modification :** profil réorganisé en blocs dépliables.
+**Contenu :**
+- Profil allégé : identité et compte restent visibles.
+- Blocs **Transmission**, **Préférences** et **Administration** dépliables.
+- Visite guidée du profil adaptée au nouveau groupe.
+**Statut :** `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 0.85 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`

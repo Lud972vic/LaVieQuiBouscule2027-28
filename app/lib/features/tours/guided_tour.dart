@@ -312,10 +312,10 @@ class TourCatalog {
               'confiés.',
         ),
         TourStep(
-          title: 'Transmission et kit',
-          targetId: 'profile_contacts',
-          text: 'Contacts de confiance, kit de continuité et Premium sont '
-              'regroupés ici.',
+          title: 'Transmission et préférences',
+          targetId: 'profile_groups',
+          text: 'Contacts de confiance, kit de continuité, Premium et '
+              'préférences sont regroupés en blocs dépliables.',
         ),
       ],
     ),

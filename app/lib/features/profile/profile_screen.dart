@@ -16,6 +16,7 @@ import '../tours/guided_tour.dart';
 import '../tours/tours_card.dart';
 import '../transmission/continuity_kit_card.dart';
 import '../transmission/legacy_death_review_screen.dart' show LegacyAdminCard;
+import '../transmission/legacy_admin_repository.dart' show isAdminProvider;
 import '../transmission/trusted_contacts_card.dart';
 import '../transmission/legacy_inbox_screen.dart' show LegacyInboxCard;
 import '../transmission/legacy_messages_screen.dart' show LegacyMessagesCard;
@@ -308,6 +309,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   Widget build(BuildContext context) {
     final user = ref.watch(currentUserProvider);
     final colors = Theme.of(context).colorScheme;
+    final isAdmin = ref.watch(isAdminProvider).value ?? false;
     final avatarName = _displayName.trim().isEmpty
         ? (user?.email ?? '?')
         : _displayName.trim();
@@ -486,54 +488,54 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       child: _PrivacyCard(),
                     ),
                     const SizedBox(height: 26),
-                    const FadeSlideIn(
-                      delay: Duration(milliseconds: 260),
-                      child: TourAnchor(
-                        id: 'profile_contacts',
-                        child: TrustedContactsCard(),
+                    TourAnchor(
+                      id: 'profile_groups',
+                      child: Column(
+                        children: [
+                          _ProfileGroup(
+                            icon: Icons.family_restroom_rounded,
+                            title: 'Transmission',
+                            subtitle:
+                                'Contacts de confiance, kit et messages pour demain',
+                            children: const [
+                              TrustedContactsCard(),
+                              SizedBox(height: 12),
+                              ContinuityKitCard(),
+                              SizedBox(height: 12),
+                              LegacyMessagesCard(),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          _ProfileGroup(
+                            icon: Icons.tune_rounded,
+                            title: 'Préférences',
+                            subtitle: 'Premium, assistant local et visites guidées',
+                            children: const [
+                              PremiumCard(),
+                              SizedBox(height: 12),
+                              AiAssistantCard(),
+                              SizedBox(height: 12),
+                              ToursCard(),
+                            ],
+                          ),
+                          if (isAdmin) ...[
+                            const SizedBox(height: 12),
+                            _ProfileGroup(
+                              icon: Icons.admin_panel_settings_outlined,
+                              title: 'Administration',
+                              subtitle:
+                                  'Actes, sécurité, sauvegarde et journal',
+                              children: const [
+                                LegacyAdminCard(),
+                                SizedBox(height: 12),
+                                AdminSecurityCard(),
+                                SizedBox(height: 12),
+                                AdminBackupCard(),
+                              ],
+                            ),
+                          ],
+                        ],
                       ),
-                    ),
-                    const SizedBox(height: 14),
-                    const FadeSlideIn(
-                      delay: Duration(milliseconds: 270),
-                      child: TourAnchor(
-                        id: 'profile_kit',
-                        child: ContinuityKitCard(),
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    const FadeSlideIn(
-                      delay: Duration(milliseconds: 280),
-                      child: LegacyAdminCard(),
-                    ),
-                    const SizedBox(height: 14),
-                    const FadeSlideIn(
-                      delay: Duration(milliseconds: 282),
-                      child: AdminSecurityCard(),
-                    ),
-                    const SizedBox(height: 14),
-                    const FadeSlideIn(
-                      delay: Duration(milliseconds: 284),
-                      child: AdminBackupCard(),
-                    ),
-                    const FadeSlideIn(
-                      delay: Duration(milliseconds: 280),
-                      child: LegacyMessagesCard(),
-                    ),
-                    const SizedBox(height: 14),
-                    const FadeSlideIn(
-                      delay: Duration(milliseconds: 285),
-                      child: PremiumCard(),
-                    ),
-                    const SizedBox(height: 14),
-                    const FadeSlideIn(
-                      delay: Duration(milliseconds: 288),
-                      child: AiAssistantCard(),
-                    ),
-                    const SizedBox(height: 14),
-                    const FadeSlideIn(
-                      delay: Duration(milliseconds: 290),
-                      child: ToursCard(),
                     ),
                     const SizedBox(height: 28),
                     FadeSlideIn(
@@ -552,6 +554,58 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     ),
                   ],
                 ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ProfileGroup extends StatelessWidget {
+  const _ProfileGroup({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.children,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return SurfaceCard(
+      padding: EdgeInsets.zero,
+      child: Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          maintainState: true,
+          tilePadding: const EdgeInsets.fromLTRB(16, 4, 12, 4),
+          childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 14),
+          shape: const Border(),
+          collapsedShape: const Border(),
+          leading: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: colors.primaryContainer,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, size: 20, color: colors.onPrimaryContainer),
+          ),
+          title: Text(
+            title,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          subtitle: Text(
+            subtitle,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+          children: children,
         ),
       ),
     );
