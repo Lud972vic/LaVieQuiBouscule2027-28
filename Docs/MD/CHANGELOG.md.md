@@ -1,5 +1,18 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.94 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`
+**Modification :** ultimes libellés visibles FR/EN.
+**Contenu :**
+- Profil : nom affiché, enregistrement, compte privé, déconnexion.
+- Chat : pièces jointes, réactions, téléchargements, filtres et périodes.
+- Contacts de confiance et assistant local.
+- Slogan, carte « Entre vous », Messages reçus et confidentialité.
+**Statut :** `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 0.93 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`

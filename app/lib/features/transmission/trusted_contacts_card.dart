@@ -9,6 +9,8 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/app_localizations.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../ui/brand.dart';
@@ -36,13 +38,14 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         icon: const Icon(Icons.health_and_safety_outlined, size: 34),
-        title: Text(existing == null ? 'Désigner un contact' : 'Remplacer'),
+        title: Text(existing == null
+            ? AppLocalizations.of(context)!.contactsDesignateTitle
+            : AppLocalizations.of(context)!.contactsReplaceTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Part ${slot.toUpperCase()} du kit de continuité. '
-              'La personne devra accepter cette désignation.',
+              AppLocalizations.of(context)!.contactsPartHint(slot.toUpperCase()),
               style: Theme.of(dialogContext).textTheme.bodySmall?.copyWith(
                 color: Theme.of(dialogContext).colorScheme.onSurfaceVariant,
               ),
@@ -69,10 +72,10 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
             const SizedBox(height: 10),
             TextField(
               controller: relationship,
-              decoration: const InputDecoration(
-                labelText: 'Lien (facultatif)',
-                hintText: 'Ex. sœur, ami de toujours',
-                prefixIcon: Icon(Icons.link_rounded),
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context)!.contactRelationshipLabel,
+                hintText: AppLocalizations.of(context)!.contactsExample,
+                prefixIcon: const Icon(Icons.link_rounded),
               ),
             ),
           ],
@@ -84,7 +87,7 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Désigner'),
+            child: Text(AppLocalizations.of(context)!.contactsDesignate),
           ),
         ],
       ),
@@ -248,8 +251,8 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
   }
 
   String _statusLabel(String status) => switch (status) {
-        'accepted' => 'Accepté',
-        'declined' => 'Refusé',
+        'accepted' => AppLocalizations.of(context)!.contactsAccepted,
+        'declined' => AppLocalizations.of(context)!.contactsDeclined,
         _ => 'En attente',
       };
 
@@ -370,7 +373,7 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         Text(
-                          'Deux parts du kit de continuité (A et B).',
+                          AppLocalizations.of(context)!.contactsKitSubtitle,
                           style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(color: colors.onSurfaceVariant),
                         ),
@@ -381,8 +384,7 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
               ),
               const SizedBox(height: 10),
               Text(
-                'Ces personnes pourront être sollicitées pour ouvrir le kit '
-                'de continuité. Elles doivent accepter leur désignation.',
+                AppLocalizations.of(context)!.contactsKitHelp,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: colors.onSurfaceVariant,
                   height: 1.45,

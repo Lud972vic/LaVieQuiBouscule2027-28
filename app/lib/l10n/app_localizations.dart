@@ -1879,6 +1879,276 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Un bonjour, une photo, un vocal…'**
   String get chatReadySubtitle;
+
+  /// No description provided for @contactsDesignateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désigner un contact'**
+  String get contactsDesignateTitle;
+
+  /// No description provided for @contactsReplaceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remplacer'**
+  String get contactsReplaceTitle;
+
+  /// No description provided for @contactsPartHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Part {slot} du kit de continuité. La personne devra accepter cette désignation.'**
+  String contactsPartHint(Object slot);
+
+  /// No description provided for @contactsExample.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. sœur, ami de toujours'**
+  String get contactsExample;
+
+  /// No description provided for @contactsDesignated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contact de confiance désigné.'**
+  String get contactsDesignated;
+
+  /// No description provided for @contactsDesignationError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désignation impossible.'**
+  String get contactsDesignationError;
+
+  /// No description provided for @contactsRemoveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer ce contact ?'**
+  String get contactsRemoveTitle;
+
+  /// No description provided for @contactsRemoveBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {name} » ne détiendra plus la part {slot}.'**
+  String contactsRemoveBody(Object name, Object slot);
+
+  /// No description provided for @contactsAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepté'**
+  String get contactsAccepted;
+
+  /// No description provided for @contactsDeclined.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusé'**
+  String get contactsDeclined;
+
+  /// No description provided for @contactsAcceptedMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous êtes désormais contact de confiance.'**
+  String get contactsAcceptedMessage;
+
+  /// No description provided for @contactsDeclinedMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désignation refusée.'**
+  String get contactsDeclinedMessage;
+
+  /// No description provided for @contactsResponseError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse impossible.'**
+  String get contactsResponseError;
+
+  /// No description provided for @contactsInvitation.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} vous désigne comme contact de confiance.'**
+  String contactsInvitation(Object name);
+
+  /// No description provided for @contactsKitSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Deux parts du kit de continuité (A et B).'**
+  String get contactsKitSubtitle;
+
+  /// No description provided for @contactsKitHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces personnes pourront être sollicitées pour ouvrir le kit de continuité. Elles doivent accepter leur désignation.'**
+  String get contactsKitHelp;
+
+  /// No description provided for @circlePrivateUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Discussion privée indisponible.'**
+  String get circlePrivateUnavailable;
+
+  /// No description provided for @circleDeleteBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'seront définitivement supprimés. Cette action est irréversible.'**
+  String get circleDeleteBody;
+
+  /// No description provided for @circleLeaveBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'de « {name} ». Le propriétaire devra vous réinviter pour revenir.'**
+  String circleLeaveBody(Object name);
+
+  /// No description provided for @circleRemoveBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {name} » perdra l’accès aux messages, documents et souvenirs.'**
+  String circleRemoveBody(Object name);
+
+  /// No description provided for @circleRemoved.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {name} » a été retiré.'**
+  String circleRemoved(Object name);
+
+  /// No description provided for @circleInvitationSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation envoyée à {email}.'**
+  String circleInvitationSent(Object email);
+
+  /// No description provided for @circleInvitationError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation impossible. Réessayez.'**
+  String get circleInvitationError;
+
+  /// No description provided for @circleMembers.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 membre réuni dans un espace privé.} other{{count} membres réunis dans un espace privé.}}'**
+  String circleMembers(num count);
+
+  /// No description provided for @circleAllInOne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout le cercle au même endroit'**
+  String get circleAllInOne;
+
+  /// No description provided for @circleAlbumsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Albums photo/vidéo et mémoire familiale'**
+  String get circleAlbumsSubtitle;
+
+  /// No description provided for @circleDocsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recettes, récits et histoires partagées'**
+  String get circleDocsSubtitle;
+
+  /// No description provided for @circlePrivateChat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Discuter en privé'**
+  String get circlePrivateChat;
+
+  /// No description provided for @aiNoAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune réponse à écouter.'**
+  String get aiNoAnswer;
+
+  /// No description provided for @aiListenLast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écouter la dernière réponse'**
+  String get aiListenLast;
+
+  /// No description provided for @aiTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un assistant sans cloud'**
+  String get aiTitle;
+
+  /// No description provided for @aiIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Posez une question sur l’organisation de vos souvenirs, la transmission ou la rédaction d’un message. L’assistant ne remplace pas un professionnel de santé ou un juriste.'**
+  String get aiIntro;
+
+  /// No description provided for @aiHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire à l’assistant local…'**
+  String get aiHint;
+
+  /// No description provided for @aiChecking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérification des services locaux…'**
+  String get aiChecking;
+
+  /// No description provided for @aiCheckError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de vérifier l’IA locale.'**
+  String get aiCheckError;
+
+  /// No description provided for @aiDisabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA locale désactivée. Activez-la dans app_settings (ai_enabled = true) après avoir lancé la stack IA locale (Ollama).'**
+  String get aiDisabled;
+
+  /// No description provided for @aiReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ollama répond'**
+  String get aiReady;
+
+  /// No description provided for @aiWhisperReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Whisper prêt'**
+  String get aiWhisperReady;
+
+  /// No description provided for @aiWhisperMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Whisper non configuré'**
+  String get aiWhisperMissing;
+
+  /// No description provided for @aiUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ollama ne répond pas sur le serveur local.'**
+  String get aiUnavailable;
+
+  /// No description provided for @aiReadyBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ollama prêt · aucune donnée cloud'**
+  String get aiReadyBadge;
+
+  /// No description provided for @aiDisabledBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA locale désactivée'**
+  String get aiDisabledBadge;
+
+  /// No description provided for @aiEyebrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA locale'**
+  String get aiEyebrow;
+
+  /// No description provided for @aiSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ollama, Whisper et Kokoro tournent sur votre serveur. Vos souvenirs ne partent pas chez un fournisseur.'**
+  String get aiSubtitle;
+
+  /// No description provided for @contactRelationshipLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien (facultatif)'**
+  String get contactRelationshipLabel;
 }
 
 class _AppLocalizationsDelegate

@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../ui/brand.dart';
 import 'ai_repository.dart';
 
@@ -147,14 +148,9 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                     _HealthCard(health: health),
                     const SizedBox(height: 14),
                     if (_messages.isEmpty)
-                      const SurfaceCard(
-                        padding: EdgeInsets.all(18),
-                        child: Text(
-                          'Posez une question sur l’organisation de vos '
-                          'souvenirs, la transmission ou la rédaction d’un '
-                          'message. L’assistant ne remplace pas un '
-                          'professionnel de santé ou un juriste.',
-                        ),
+                      SurfaceCard(
+                        padding: const EdgeInsets.all(18),
+                        child: Text(AppLocalizations.of(context)!.aiIntro),
                       ),
                     for (final message in _messages) ...[
                       const SizedBox(height: 10),
@@ -175,7 +171,7 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                                 ),
                               )
                             : const Icon(Icons.volume_up_outlined, size: 18),
-                        label: const Text('Écouter la dernière réponse'),
+                        label: Text(AppLocalizations.of(context)!.aiListenLast),
                       ),
                     ],
                   ],
@@ -193,9 +189,9 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                         maxLines: 4,
                         textInputAction: TextInputAction.send,
                         onSubmitted: (_) => _send(),
-                        decoration: const InputDecoration(
-                          hintText: 'Écrire à l’assistant local…',
-                          prefixIcon: Icon(Icons.auto_awesome_outlined),
+                        decoration: InputDecoration(
+                          hintText: AppLocalizations.of(context)!.aiHint,
+                          prefixIcon: const Icon(Icons.auto_awesome_outlined),
                         ),
                       ),
                     ),
@@ -280,25 +276,22 @@ class _HealthCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return health.when(
-      loading: () => const SurfaceCard(
-        padding: EdgeInsets.all(14),
-        child: Text('Vérification des services locaux…'),
+      loading: () => SurfaceCard(
+        padding: const EdgeInsets.all(14),
+        child: Text(AppLocalizations.of(context)!.aiChecking),
       ),
       error: (_, _) => SurfaceCard(
         padding: const EdgeInsets.all(14),
         child: Text(
-          'Impossible de vérifier l’IA locale.',
+          AppLocalizations.of(context)!.aiCheckError,
           style: TextStyle(color: colors.error),
         ),
       ),
       data: (value) {
         if (!value.enabled) {
-          return const SurfaceCard(
-            padding: EdgeInsets.all(14),
-            child: Text(
-              'IA locale désactivée. Activez-la dans app_settings '
-              '(ai_enabled = true) après avoir lancé la stack IA locale (Ollama).',
-            ),
+          return SurfaceCard(
+            padding: const EdgeInsets.all(14),
+            child: Text(AppLocalizations.of(context)!.aiDisabled),
           );
         }
         return SurfaceCard(
@@ -315,8 +308,8 @@ class _HealthCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   value.llm
-                      ? 'Ollama répond${value.whisper ? ' · Whisper prêt' : ' · Whisper non configuré'}'
-                      : 'Ollama ne répond pas sur le serveur local.',
+                      ? '${AppLocalizations.of(context)!.aiReady}${value.whisper ? ' · ${AppLocalizations.of(context)!.aiWhisperReady}' : ' · ${AppLocalizations.of(context)!.aiWhisperMissing}'}'
+                      : AppLocalizations.of(context)!.aiUnavailable,
                 ),
               ),
             ],
@@ -356,15 +349,15 @@ class AiAssistantCard extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Assistant local',
+                  AppLocalizations.of(context)!.aiEyebrow,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 Text(
                   health?.enabled == true
                       ? health!.llm
-                            ? 'Ollama prêt · aucune donnée cloud'
-                            : 'Ollama indisponible'
-                      : 'IA locale désactivée',
+                            ? AppLocalizations.of(context)!.aiReadyBadge
+                            : AppLocalizations.of(context)!.aiUnavailable
+                      : AppLocalizations.of(context)!.aiDisabledBadge,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: colors.onSurfaceVariant,
                   ),

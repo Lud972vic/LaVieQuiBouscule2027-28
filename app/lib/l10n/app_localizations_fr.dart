@@ -980,4 +980,167 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chatReadySubtitle => 'Un bonjour, une photo, un vocal…';
+
+  @override
+  String get contactsDesignateTitle => 'Désigner un contact';
+
+  @override
+  String get contactsReplaceTitle => 'Remplacer';
+
+  @override
+  String contactsPartHint(Object slot) {
+    return 'Part $slot du kit de continuité. La personne devra accepter cette désignation.';
+  }
+
+  @override
+  String get contactsExample => 'Ex. sœur, ami de toujours';
+
+  @override
+  String get contactsDesignated => 'Contact de confiance désigné.';
+
+  @override
+  String get contactsDesignationError => 'Désignation impossible.';
+
+  @override
+  String get contactsRemoveTitle => 'Retirer ce contact ?';
+
+  @override
+  String contactsRemoveBody(Object name, Object slot) {
+    return '« $name » ne détiendra plus la part $slot.';
+  }
+
+  @override
+  String get contactsAccepted => 'Accepté';
+
+  @override
+  String get contactsDeclined => 'Refusé';
+
+  @override
+  String get contactsAcceptedMessage =>
+      'Vous êtes désormais contact de confiance.';
+
+  @override
+  String get contactsDeclinedMessage => 'Désignation refusée.';
+
+  @override
+  String get contactsResponseError => 'Réponse impossible.';
+
+  @override
+  String contactsInvitation(Object name) {
+    return '$name vous désigne comme contact de confiance.';
+  }
+
+  @override
+  String get contactsKitSubtitle => 'Deux parts du kit de continuité (A et B).';
+
+  @override
+  String get contactsKitHelp =>
+      'Ces personnes pourront être sollicitées pour ouvrir le kit de continuité. Elles doivent accepter leur désignation.';
+
+  @override
+  String get circlePrivateUnavailable => 'Discussion privée indisponible.';
+
+  @override
+  String get circleDeleteBody =>
+      'seront définitivement supprimés. Cette action est irréversible.';
+
+  @override
+  String circleLeaveBody(Object name) {
+    return 'de « $name ». Le propriétaire devra vous réinviter pour revenir.';
+  }
+
+  @override
+  String circleRemoveBody(Object name) {
+    return '« $name » perdra l’accès aux messages, documents et souvenirs.';
+  }
+
+  @override
+  String circleRemoved(Object name) {
+    return '« $name » a été retiré.';
+  }
+
+  @override
+  String circleInvitationSent(Object email) {
+    return 'Invitation envoyée à $email.';
+  }
+
+  @override
+  String get circleInvitationError => 'Invitation impossible. Réessayez.';
+
+  @override
+  String circleMembers(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count membres réunis dans un espace privé.',
+      one: '1 membre réuni dans un espace privé.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get circleAllInOne => 'Tout le cercle au même endroit';
+
+  @override
+  String get circleAlbumsSubtitle => 'Albums photo/vidéo et mémoire familiale';
+
+  @override
+  String get circleDocsSubtitle => 'Recettes, récits et histoires partagées';
+
+  @override
+  String get circlePrivateChat => 'Discuter en privé';
+
+  @override
+  String get aiNoAnswer => 'Aucune réponse à écouter.';
+
+  @override
+  String get aiListenLast => 'Écouter la dernière réponse';
+
+  @override
+  String get aiTitle => 'Un assistant sans cloud';
+
+  @override
+  String get aiIntro =>
+      'Posez une question sur l’organisation de vos souvenirs, la transmission ou la rédaction d’un message. L’assistant ne remplace pas un professionnel de santé ou un juriste.';
+
+  @override
+  String get aiHint => 'Écrire à l’assistant local…';
+
+  @override
+  String get aiChecking => 'Vérification des services locaux…';
+
+  @override
+  String get aiCheckError => 'Impossible de vérifier l’IA locale.';
+
+  @override
+  String get aiDisabled =>
+      'IA locale désactivée. Activez-la dans app_settings (ai_enabled = true) après avoir lancé la stack IA locale (Ollama).';
+
+  @override
+  String get aiReady => 'Ollama répond';
+
+  @override
+  String get aiWhisperReady => 'Whisper prêt';
+
+  @override
+  String get aiWhisperMissing => 'Whisper non configuré';
+
+  @override
+  String get aiUnavailable => 'Ollama ne répond pas sur le serveur local.';
+
+  @override
+  String get aiReadyBadge => 'Ollama prêt · aucune donnée cloud';
+
+  @override
+  String get aiDisabledBadge => 'IA locale désactivée';
+
+  @override
+  String get aiEyebrow => 'IA locale';
+
+  @override
+  String get aiSubtitle =>
+      'Ollama, Whisper et Kokoro tournent sur votre serveur. Vos souvenirs ne partent pas chez un fournisseur.';
+
+  @override
+  String get contactRelationshipLabel => 'Lien (facultatif)';
 }
