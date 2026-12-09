@@ -44,6 +44,30 @@ class _AdminSecurityScreenState extends ConsumerState<AdminSecurityScreen> {
     }
   }
 
+  Future<void> _showSessionExpired() async {
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Session expirée'),
+        content: const Text(
+          'La session Supabase n’est plus valide. Reconnecte-toi pour '
+          'enrôler la MFA.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () async {
+              Navigator.pop(dialogContext);
+              await Supabase.instance.client.auth.signOut();
+              if (mounted) context.go('/login');
+            },
+            child: const Text('Se reconnecter'),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _enroll() async {
     setState(() => _busy = true);
     try {
@@ -57,7 +81,11 @@ class _AdminSecurityScreenState extends ConsumerState<AdminSecurityScreen> {
         _secret = response.totp?.secret;
       });
     } catch (error) {
-      if (mounted) {
+      final message = error.toString();
+      if (message.contains('Session not found') ||
+          message.contains('session_not_found')) {
+        await _showSessionExpired();
+      } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Enrôlement impossible : $error')),
         );
@@ -85,8 +113,12 @@ class _AdminSecurityScreenState extends ConsumerState<AdminSecurityScreen> {
           const SnackBar(content: Text('Double authentification activée.')),
         );
       }
-    } catch (_) {
-      if (mounted) {
+    } catch (error) {
+      final message = error.toString();
+      if (message.contains('Session not found') ||
+          message.contains('session_not_found')) {
+        await _showSessionExpired();
+      } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Code invalide.')),
         );
