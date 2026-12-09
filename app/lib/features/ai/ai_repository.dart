@@ -1,6 +1,7 @@
 /// Accès à l'assistant et à la transcription IA locale (D-73).
 library;
 
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -43,6 +44,16 @@ class AiRepository {
     final data = (response.data as Map?)?.cast<String, dynamic>() ?? {};
     if (data['error'] != null) throw StateError(data['error'] as String);
     return data['answer'] as String? ?? '';
+  }
+
+  Future<Uint8List> speak(String text) async {
+    final response = await _client.functions.invoke(
+      'ai-speak',
+      body: {'text': text},
+    );
+    final data = (response.data as Map?)?.cast<String, dynamic>() ?? {};
+    if (data['error'] != null) throw StateError(data['error'] as String);
+    return base64Decode(data['audio_base64'] as String);
   }
 
   Future<String> transcribe({

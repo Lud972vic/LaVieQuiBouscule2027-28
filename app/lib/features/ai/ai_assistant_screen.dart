@@ -4,6 +4,7 @@
 /// l'app appelle Ollama via une Edge Function locale.
 library;
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,11 +22,14 @@ class AiAssistantScreen extends ConsumerStatefulWidget {
 class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
   final _controller = TextEditingController();
   final _messages = <_AiMessage>[];
+  final _player = AudioPlayer();
   bool _busy = false;
+  bool _speaking = false;
 
   @override
   void dispose() {
     _controller.dispose();
+    _player.dispose();
     super.dispose();
   }
 
@@ -64,6 +68,35 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
     }
   }
 
+  Future<void> _speakLast() async {
+    final last = _messages.reversed
+        .where((m) => m.role == 'assistant' && !m.error)
+        .firstOrNull;
+    if (last == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Aucune réponse à écouter.')),
+      );
+      return;
+    }
+    setState(() => _speaking = true);
+    try {
+      final bytes = await ref.read(aiRepositoryProvider).speak(last.text);
+      await _player.play(BytesSource(bytes));
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              error is StateError ? error.message : 'Lecture audio impossible.',
+            ),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _speaking = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final health = ref.watch(aiHealthProvider);
@@ -76,6 +109,17 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
         leadingWidth: 64,
         title: const Text('Assistant local'),
         actions: [
+          IconButton(
+            tooltip: 'Écouter la dernière réponse',
+            onPressed: _speaking ? null : _speakLast,
+            icon: _speaking
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.volume_up_outlined),
+          ),
           IconButton(
             tooltip: 'FAQ',
             onPressed: () => context.push('/faq'),

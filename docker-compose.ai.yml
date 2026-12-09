@@ -34,6 +34,15 @@ services:
     networks:
       - supabase
 
+  kokoro:
+    image: ghcr.io/remsky/kokoro-fastapi-cpu:latest
+    container_name: lavie_kokoro
+    restart: unless-stopped
+    ports:
+      - "8880:8880"
+    networks:
+      - supabase
+
 networks:
   supabase:
     external: true
