@@ -1476,4 +1476,56 @@ class AppLocalizationsEn extends AppLocalizations {
   String albumsStorageUsed(Object size) {
     return '$size used';
   }
+
+  @override
+  String get contactsRemoveError => 'Unable to remove.';
+
+  @override
+  String contactsDeathReported(Object count, Object name) {
+    return 'Certificate submitted for $name. It will be reviewed before any release. $count message(s) affected.';
+  }
+
+  @override
+  String get contactsDeathReportError => 'Unable to report.';
+
+  @override
+  String get contactsPending => 'Pending';
+
+  @override
+  String get premiumCancelTrialTitle => 'Cancel the trial?';
+
+  @override
+  String get premiumCancelTitle => 'Cancel Premium?';
+
+  @override
+  String premiumCancelTrialBody(Object date) {
+    return 'You keep Premium access until $date, with no charge. No commitment will start.';
+  }
+
+  @override
+  String premiumCancelBody(Object date) {
+    return 'Premium remains active until $date. No further charge will be made.';
+  }
+
+  @override
+  String get premiumCancelTrial => 'Cancel trial';
+
+  @override
+  String get premiumCancelConfirm => 'Cancel';
+
+  @override
+  String get premiumCanceledNotice =>
+      'Payment canceled. No amount was charged.';
+
+  @override
+  String get premiumIntroSubtitle =>
+      'Your whole family space, transmission and memories together. €10 per month, 12-month commitment.';
+
+  @override
+  String get premiumStripeNote =>
+      'Secure payment by Stripe. In test mode, no real card is charged.';
+
+  @override
+  String get premiumTrialLine =>
+      '15 days free, then a 12-month commitment from the end of the trial.';
 }

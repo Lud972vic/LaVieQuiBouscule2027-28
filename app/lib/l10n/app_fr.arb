@@ -438,5 +438,19 @@
   "albumsMediaCount": "{count} média",
   "albumsBeFirst": "Soyez le premier à réagir.",
   "albumsCommentHint": "Écrire un commentaire…",
-  "albumsStorageUsed": "{size} utilisés"
+  "albumsStorageUsed": "{size} utilisés",
+  "contactsRemoveError": "Retrait impossible.",
+  "contactsDeathReported": "Acte déposé pour {name}. Il sera vérifié avant toute libération. {count} message(s) concerné(s).",
+  "contactsDeathReportError": "Signalement impossible.",
+  "contactsPending": "En attente",
+  "premiumCancelTrialTitle": "Annuler l’essai ?",
+  "premiumCancelTitle": "Résilier Premium ?",
+  "premiumCancelTrialBody": "Vous gardez l’accès Premium jusqu’au {date}, sans débit. Aucun engagement ne commencera.",
+  "premiumCancelBody": "Premium reste actif jusqu’au {date}. Aucun nouveau prélèvement ne sera effectué.",
+  "premiumCancelTrial": "Annuler l’essai",
+  "premiumCancelConfirm": "Résilier",
+  "premiumCanceledNotice": "Paiement annulé. Aucun montant n’a été débité.",
+  "premiumIntroSubtitle": "Tout l’espace familial, la transmission et les souvenirs réunis. 10 € par mois, engagement 12 mois.",
+  "premiumStripeNote": "Paiement sécurisé par Stripe. En mode test, aucune carte réelle n’est débitée.",
+  "premiumTrialLine": "15 jours offerts, puis engagement 12 mois à partir de la fin de l’essai."
 }

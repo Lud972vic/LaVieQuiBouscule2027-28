@@ -2731,6 +2731,90 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{size} utilisés'**
   String albumsStorageUsed(Object size);
+
+  /// No description provided for @contactsRemoveError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait impossible.'**
+  String get contactsRemoveError;
+
+  /// No description provided for @contactsDeathReported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Acte déposé pour {name}. Il sera vérifié avant toute libération. {count} message(s) concerné(s).'**
+  String contactsDeathReported(Object count, Object name);
+
+  /// No description provided for @contactsDeathReportError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signalement impossible.'**
+  String get contactsDeathReportError;
+
+  /// No description provided for @contactsPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get contactsPending;
+
+  /// No description provided for @premiumCancelTrialTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler l’essai ?'**
+  String get premiumCancelTrialTitle;
+
+  /// No description provided for @premiumCancelTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résilier Premium ?'**
+  String get premiumCancelTitle;
+
+  /// No description provided for @premiumCancelTrialBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous gardez l’accès Premium jusqu’au {date}, sans débit. Aucun engagement ne commencera.'**
+  String premiumCancelTrialBody(Object date);
+
+  /// No description provided for @premiumCancelBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Premium reste actif jusqu’au {date}. Aucun nouveau prélèvement ne sera effectué.'**
+  String premiumCancelBody(Object date);
+
+  /// No description provided for @premiumCancelTrial.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler l’essai'**
+  String get premiumCancelTrial;
+
+  /// No description provided for @premiumCancelConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résilier'**
+  String get premiumCancelConfirm;
+
+  /// No description provided for @premiumCanceledNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement annulé. Aucun montant n’a été débité.'**
+  String get premiumCanceledNotice;
+
+  /// No description provided for @premiumIntroSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout l’espace familial, la transmission et les souvenirs réunis. 10 € par mois, engagement 12 mois.'**
+  String get premiumIntroSubtitle;
+
+  /// No description provided for @premiumStripeNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement sécurisé par Stripe. En mode test, aucune carte réelle n’est débitée.'**
+  String get premiumStripeNote;
+
+  /// No description provided for @premiumTrialLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'15 jours offerts, puis engagement 12 mois à partir de la fin de l’essai.'**
+  String get premiumTrialLine;
 }
 
 class _AppLocalizationsDelegate

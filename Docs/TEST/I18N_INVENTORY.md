@@ -2,7 +2,7 @@
 
 Généré par `scripts/i18n-inventory.py`.
 
-- Occurrences détectées : **1046**
+- Occurrences détectées : **1015**
 - Fichiers concernés : **62**
 - Périmètre : chaînes littérales dans `app/lib`, hors fichiers générés `l10n/`.
 - Les contenus en base (FAQ, notifications, e-mails) sont listés séparément plus bas.
@@ -14,14 +14,14 @@ Généré par `scripts/i18n-inventory.py`.
 | `features/tours/guided_tour.dart` | 159 |
 | `features/messaging/chat_screen.dart` | 73 |
 | `features/family/circle_detail_screen.dart` | 63 |
-| `features/transmission/trusted_contacts_card.dart` | 46 |
 | `features/transmission/legacy_messages_screen.dart` | 44 |
-| `features/premium/premium_screen.dart` | 39 |
 | `features/family/circles_screen.dart` | 34 |
 | `features/transmission/legacy_death_review_screen.dart` | 34 |
 | `features/memories/story_screen.dart` | 32 |
+| `features/transmission/trusted_contacts_card.dart` | 30 |
 | `features/transmission/continuity_kit_pdf.dart` | 28 |
 | `features/transmission/continuity_kit_card.dart` | 26 |
+| `features/premium/premium_screen.dart` | 24 |
 | `features/admin/admin_users_screen.dart` | 22 |
 | `features/memories/albums_screen.dart` | 22 |
 | `features/transmission/legacy_composer_screen.dart` | 22 |
@@ -377,54 +377,6 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 1259 : `Envoyer l’invitation`
 - ligne 1282 : `Inviter`
 
-### `features/transmission/trusted_contacts_card.dart`
-- ligne 59 : `Nom du contact`
-- ligne 86 : `Annuler`
-- ligne 120 : `Contact de confiance désigné.`
-- ligne 129 : `Désignation impossible.`
-- ligne 143 : `Retirer ce contact ?`
-- ligne 145 : `« ${contact.displayName} » ne détiendra plus la part`
-- ligne 146 : `${contact.slot.toUpperCase()} du kit.`
-- ligne 151 : `Annuler`
-- ligne 170 : `Retrait impossible.`
-- ligne 201 : `Acte déposé pour ${designation.ownerName}.`
-- ligne 202 : `Il sera vérifié avant toute libération.`
-- ligne 203 : `} concerné`
-- ligne 215 : `Signalement impossible.`
-- ligne 237 : `Vous êtes désormais contact de confiance.`
-- ligne 238 : `Désignation refusée.`
-- ligne 245 : `Réponse impossible.`
-- ligne 315 : `${invitation.ownerName ??`
-- ligne 315 : `} vous désigne comme`
-- ligne 316 : `contact de confiance (part ${invitation.slot.toUpperCase()}).`
-- ligne 327 : `Accepter`
-- ligne 336 : `Refuser`
-- ligne 459 : `Part ${slot.toUpperCase()} — personne désignée`
-- ligne 490 : `Désigner`
-- ligne 560 : `Vous êtes contact de confiance`
-- ligne 564 : `Pour ${designation.ownerName} ·`
-- ligne 577 : `En cas de décès, vous pouvez déposer un acte officiel.`
-- ligne 578 : `La personne sera notifiée et disposera de 14 jours pour`
-- ligne 579 : `confirmer qu’elle est en vie.`
-- ligne 603 : `Signaler un décès`
-- ligne 682 : `Impossible de lire ce fichier.`
-- ligne 710 : `Signaler un décès`
-- ligne 725 : `Cette action est grave. Elle concerne ${widget.ownerName}`
-- ligne 726 : `et ne doit être utilisée qu’en cas de décès réel.`
-- ligne 727 : `Un acte officiel est obligatoire.`
-- ligne 736 : `La personne sera notifiée immédiatement et disposera de`
-- ligne 737 : `14 jours pour répondre « Je suis en vie ». Sans réponse,`
-- ligne 738 : `ses messages « au décès » seront libérés.`
-- ligne 750 : `Choisir l’acte officiel`
-- ligne 781 : `Autorité émettrice *`
-- ligne 782 : `Mairie, hôpital, notaire…`
-- ligne 790 : `Référence de l’acte (facultatif)`
-- ligne 801 : `Acte daté du`
-- ligne 815 : `Je certifie être informé du décès de ${widget.ownerName}`
-- ligne 816 : `et déposer un acte officiel.`
-- ligne 827 : `Annuler`
-- ligne 846 : `Déposer l’acte`
-
 ### `features/transmission/legacy_messages_screen.dart`
 - ligne 24 : `Au décès`
 - ligne 24 : `À une date`
@@ -470,47 +422,6 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 642 : `Un décès a été signalé`
 - ligne 654 : `Si vous êtes en vie, confirmez-le sans attendre : vos messages`
 - ligne 655 : `seront libérés après le $date sans réponse.`
-
-### `features/premium/premium_screen.dart`
-- ligne 30 : `Paiement indisponible. Vérifie que les fonctions Stripe sont`
-- ligne 31 : `servies et configurées.`
-- ligne 38 : `Portail indisponible. Vérifie que la fonction Stripe est servie.`
-- ligne 52 : `Annuler l’essai ?`
-- ligne 52 : `Résilier Premium ?`
-- ligne 55 : `Vous gardez l’accès Premium jusqu’au $label, sans débit.`
-- ligne 56 : `Aucun engagement ne commencera.`
-- ligne 57 : `Premium reste actif jusqu’au $label. Aucun nouveau`
-- ligne 58 : `prélèvement ne sera effectué.`
-- ligne 63 : `Annuler`
-- ligne 70 : `Annuler l’essai`
-- ligne 70 : `Résilier`
-- ligne 86 : `Essai annulé. Premium reste actif jusqu’au $label.`
-- ligne 87 : `Résiliation programmée à la fin de la période.`
-- ligne 99 : `Résiliation impossible.`
-- ligne 159 : `Impossible de charger le statut Premium.`
-- ligne 170 : `Paiement reçu. Le statut Premium peut prendre quelques`
-- ligne 171 : `secondes pour apparaître. Actualise si besoin.`
-- ligne 178 : `Paiement annulé. Aucun montant n’a été débité.`
-- ligne 186 : `Tout l’espace familial, la transmission et les souvenirs`
-- ligne 187 : `réunis. 10 € par mois, engagement 12 mois.`
-- ligne 209 : `Paiement sécurisé par Stripe. En mode test, aucune carte`
-- ligne 210 : `réelle n’est débitée.`
-- ligne 260 : `15 jours offerts, puis engagement 12 mois à partir de la fin`
-- ligne 322 : `Premium actif`
-- ligne 333 : `Essai gratuit jusqu’au ${_date(status.trialEnd)}`
-- ligne 334 : `Prochaine échéance : ${_date(status.currentPeriodEnd)}`
-- ligne 339 : `Puis 10 €/mois, engagement jusqu’au`
-- ligne 347 : `Engagement jusqu’au ${_date(status.commitmentEnd)}`
-- ligne 370 : `Résiliation programmée à la fin de la période.`
-- ligne 388 : `Annuler l’essai`
-- ligne 388 : `Résilier`
-- ligne 393 : `Résiliation possible à partir du`
-- ligne 410 : `Créer et animer vos cercles familiaux`
-- ligne 411 : `Albums, souvenirs et documents sans limite de lecture`
-- ligne 412 : `Messages différés et contacts de confiance`
-- ligne 413 : `Kit de continuité et export chiffré`
-- ligne 426 : `Ce que Premium débloque`
-- ligne 527 : `Abonnement actif`
 
 ### `features/family/circles_screen.dart`
 - ligne 71 : `Nouveau cercle`
@@ -618,6 +529,38 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 1248 : `Annuler`
 - ligne 1267 : `Ajouter`
 
+### `features/transmission/trusted_contacts_card.dart`
+- ligne 59 : `Nom du contact`
+- ligne 311 : `${invitation.ownerName ??`
+- ligne 311 : `} vous désigne comme`
+- ligne 312 : `contact de confiance (part ${invitation.slot.toUpperCase()}).`
+- ligne 323 : `Accepter`
+- ligne 332 : `Refuser`
+- ligne 455 : `Part ${slot.toUpperCase()} — personne désignée`
+- ligne 486 : `Désigner`
+- ligne 556 : `Vous êtes contact de confiance`
+- ligne 560 : `Pour ${designation.ownerName} ·`
+- ligne 573 : `En cas de décès, vous pouvez déposer un acte officiel.`
+- ligne 574 : `La personne sera notifiée et disposera de 14 jours pour`
+- ligne 575 : `confirmer qu’elle est en vie.`
+- ligne 599 : `Signaler un décès`
+- ligne 678 : `Impossible de lire ce fichier.`
+- ligne 706 : `Signaler un décès`
+- ligne 721 : `Cette action est grave. Elle concerne ${widget.ownerName}`
+- ligne 722 : `et ne doit être utilisée qu’en cas de décès réel.`
+- ligne 723 : `Un acte officiel est obligatoire.`
+- ligne 732 : `La personne sera notifiée immédiatement et disposera de`
+- ligne 733 : `14 jours pour répondre « Je suis en vie ». Sans réponse,`
+- ligne 734 : `ses messages « au décès » seront libérés.`
+- ligne 746 : `Choisir l’acte officiel`
+- ligne 777 : `Autorité émettrice *`
+- ligne 778 : `Mairie, hôpital, notaire…`
+- ligne 786 : `Référence de l’acte (facultatif)`
+- ligne 797 : `Acte daté du`
+- ligne 811 : `Je certifie être informé du décès de ${widget.ownerName}`
+- ligne 812 : `et déposer un acte officiel.`
+- ligne 842 : `Déposer l’acte`
+
 ### `features/transmission/continuity_kit_pdf.dart`
 - ligne 25 : `Kit de continuité - part $partLabel`
 - ligne 26 : `La vie qui bouscule`
@@ -675,6 +618,32 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 249 : `Régénérez le kit et redistribuez les nouvelles parts.`
 - ligne 264 : `Kit validé. Test n°${result.testCount} enregistré.`
 - ligne 272 : `Test du kit impossible.`
+
+### `features/premium/premium_screen.dart`
+- ligne 30 : `Paiement indisponible. Vérifie que les fonctions Stripe sont`
+- ligne 31 : `servies et configurées.`
+- ligne 38 : `Portail indisponible. Vérifie que la fonction Stripe est servie.`
+- ligne 88 : `Essai annulé. Premium reste actif jusqu’au $label.`
+- ligne 89 : `Résiliation programmée à la fin de la période.`
+- ligne 101 : `Résiliation impossible.`
+- ligne 161 : `Impossible de charger le statut Premium.`
+- ligne 172 : `Paiement reçu. Le statut Premium peut prendre quelques`
+- ligne 173 : `secondes pour apparaître. Actualise si besoin.`
+- ligne 320 : `Premium actif`
+- ligne 331 : `Essai gratuit jusqu’au ${_date(status.trialEnd)}`
+- ligne 332 : `Prochaine échéance : ${_date(status.currentPeriodEnd)}`
+- ligne 337 : `Puis 10 €/mois, engagement jusqu’au`
+- ligne 345 : `Engagement jusqu’au ${_date(status.commitmentEnd)}`
+- ligne 368 : `Résiliation programmée à la fin de la période.`
+- ligne 386 : `Annuler l’essai`
+- ligne 386 : `Résilier`
+- ligne 391 : `Résiliation possible à partir du`
+- ligne 408 : `Créer et animer vos cercles familiaux`
+- ligne 409 : `Albums, souvenirs et documents sans limite de lecture`
+- ligne 410 : `Messages différés et contacts de confiance`
+- ligne 411 : `Kit de continuité et export chiffré`
+- ligne 424 : `Ce que Premium débloque`
+- ligne 525 : `Abonnement actif`
 
 ### `features/admin/admin_users_screen.dart`
 - ligne 78 : `Annuler`

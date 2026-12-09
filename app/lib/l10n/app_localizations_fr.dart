@@ -1478,4 +1478,56 @@ class AppLocalizationsFr extends AppLocalizations {
   String albumsStorageUsed(Object size) {
     return '$size utilisés';
   }
+
+  @override
+  String get contactsRemoveError => 'Retrait impossible.';
+
+  @override
+  String contactsDeathReported(Object count, Object name) {
+    return 'Acte déposé pour $name. Il sera vérifié avant toute libération. $count message(s) concerné(s).';
+  }
+
+  @override
+  String get contactsDeathReportError => 'Signalement impossible.';
+
+  @override
+  String get contactsPending => 'En attente';
+
+  @override
+  String get premiumCancelTrialTitle => 'Annuler l’essai ?';
+
+  @override
+  String get premiumCancelTitle => 'Résilier Premium ?';
+
+  @override
+  String premiumCancelTrialBody(Object date) {
+    return 'Vous gardez l’accès Premium jusqu’au $date, sans débit. Aucun engagement ne commencera.';
+  }
+
+  @override
+  String premiumCancelBody(Object date) {
+    return 'Premium reste actif jusqu’au $date. Aucun nouveau prélèvement ne sera effectué.';
+  }
+
+  @override
+  String get premiumCancelTrial => 'Annuler l’essai';
+
+  @override
+  String get premiumCancelConfirm => 'Résilier';
+
+  @override
+  String get premiumCanceledNotice =>
+      'Paiement annulé. Aucun montant n’a été débité.';
+
+  @override
+  String get premiumIntroSubtitle =>
+      'Tout l’espace familial, la transmission et les souvenirs réunis. 10 € par mois, engagement 12 mois.';
+
+  @override
+  String get premiumStripeNote =>
+      'Paiement sécurisé par Stripe. En mode test, aucune carte réelle n’est débitée.';
+
+  @override
+  String get premiumTrialLine =>
+      '15 jours offerts, puis engagement 12 mois à partir de la fin de l’essai.';
 }

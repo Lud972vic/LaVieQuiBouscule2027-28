@@ -438,5 +438,19 @@
   "albumsMediaCount": "{count} media",
   "albumsBeFirst": "Be the first to react.",
   "albumsCommentHint": "Write a comment…",
-  "albumsStorageUsed": "{size} used"
+  "albumsStorageUsed": "{size} used",
+  "contactsRemoveError": "Unable to remove.",
+  "contactsDeathReported": "Certificate submitted for {name}. It will be reviewed before any release. {count} message(s) affected.",
+  "contactsDeathReportError": "Unable to report.",
+  "contactsPending": "Pending",
+  "premiumCancelTrialTitle": "Cancel the trial?",
+  "premiumCancelTitle": "Cancel Premium?",
+  "premiumCancelTrialBody": "You keep Premium access until {date}, with no charge. No commitment will start.",
+  "premiumCancelBody": "Premium remains active until {date}. No further charge will be made.",
+  "premiumCancelTrial": "Cancel trial",
+  "premiumCancelConfirm": "Cancel",
+  "premiumCanceledNotice": "Payment canceled. No amount was charged.",
+  "premiumIntroSubtitle": "Your whole family space, transmission and memories together. €10 per month, 12-month commitment.",
+  "premiumStripeNote": "Secure payment by Stripe. In test mode, no real card is charged.",
+  "premiumTrialLine": "15 days free, then a 12-month commitment from the end of the trial."
 }

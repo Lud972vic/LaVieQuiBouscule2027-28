@@ -83,7 +83,7 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Annuler'),
+            child: Text(AppLocalizations.of(context)!.commonCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
@@ -117,7 +117,7 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
       if (!mounted) return;
       ref.invalidate(myTrustedContactsProvider);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Contact de confiance désigné.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.contactsDesignated)),
       );
     } catch (error) {
       if (mounted) {
@@ -126,7 +126,7 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
             content: Text(
               error is PostgrestException
                   ? error.message
-                  : 'Désignation impossible.',
+                  : AppLocalizations.of(context)!.contactsDesignationError,
             ),
           ),
         );
@@ -140,22 +140,21 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Retirer ce contact ?'),
+        title: Text(AppLocalizations.of(context)!.contactsRemoveTitle),
         content: Text(
-          '« ${contact.displayName} » ne détiendra plus la part '
-          '${contact.slot.toUpperCase()} du kit.',
+          AppLocalizations.of(context)!.contactsRemoveBody(contact.displayName, contact.slot.toUpperCase()),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Annuler'),
+            child: Text(AppLocalizations.of(context)!.commonCancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: Theme.of(dialogContext).colorScheme.error,
             ),
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Retirer'),
+            child: Text(AppLocalizations.of(context)!.contactsRemove),
           ),
         ],
       ),
@@ -167,7 +166,7 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Retrait impossible.')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.contactsRemoveError)),
         );
       }
     }
@@ -198,10 +197,7 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Acte déposé pour ${designation.ownerName}. '
-            'Il sera vérifié avant toute libération. '
-            '$count message${count > 1 ? 's' : ''} concerné'
-            '${count > 1 ? 's' : ''}.',
+            AppLocalizations.of(context)!.contactsDeathReported(designation.ownerName, count),
           ),
         ),
       );
@@ -212,7 +208,7 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
             content: Text(
               error is PostgrestException
                   ? error.message
-                  : 'Signalement impossible.',
+                  : AppLocalizations.of(context)!.contactsDeathReportError,
             ),
           ),
         );
@@ -234,15 +230,15 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
         SnackBar(
           content: Text(
             accept
-                ? 'Vous êtes désormais contact de confiance.'
-                : 'Désignation refusée.',
+                ? AppLocalizations.of(context)!.contactsAcceptedMessage
+                : AppLocalizations.of(context)!.contactsDeclinedMessage,
           ),
         ),
       );
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Réponse impossible.')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.contactsResponseError)),
         );
       }
     } finally {
@@ -253,7 +249,7 @@ class _TrustedContactsCardState extends ConsumerState<TrustedContactsCard> {
   String _statusLabel(String status) => switch (status) {
         'accepted' => AppLocalizations.of(context)!.contactsAccepted,
         'declined' => AppLocalizations.of(context)!.contactsDeclined,
-        _ => 'En attente',
+        _ => AppLocalizations.of(context)!.contactsPending,
       };
 
   PillTone _statusTone(String status) => switch (status) {
@@ -824,7 +820,7 @@ class _DeathReportDialogState extends State<_DeathReportDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Annuler'),
+          child: Text(AppLocalizations.of(context)!.commonCancel),
         ),
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: colors.error),

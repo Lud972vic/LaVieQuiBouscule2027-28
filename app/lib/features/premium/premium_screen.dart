@@ -49,25 +49,27 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(trial ? 'Annuler l’essai ?' : 'Résilier Premium ?'),
+        title: Text(trial
+            ? AppLocalizations.of(context)!.premiumCancelTrialTitle
+            : AppLocalizations.of(context)!.premiumCancelTitle),
         content: Text(
           trial
-              ? 'Vous gardez l’accès Premium jusqu’au $label, sans débit. '
-                    'Aucun engagement ne commencera.'
-              : 'Premium reste actif jusqu’au $label. Aucun nouveau '
-                    'prélèvement ne sera effectué.',
+              ? AppLocalizations.of(context)!.premiumCancelTrialBody(label)
+              : AppLocalizations.of(context)!.premiumCancelBody(label),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Annuler'),
+            child: Text(AppLocalizations.of(context)!.commonCancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: Theme.of(dialogContext).colorScheme.error,
             ),
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text(trial ? 'Annuler l’essai' : 'Résilier'),
+            child: Text(trial
+                ? AppLocalizations.of(context)!.premiumCancelTrial
+                : AppLocalizations.of(context)!.premiumCancelConfirm),
           ),
         ],
       ),
@@ -173,18 +175,16 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                   const SizedBox(height: 14),
                 ],
                 if (canceled) ...[
-                  const _Notice(
+                  _Notice(
                     icon: Icons.info_outline_rounded,
-                    text: 'Paiement annulé. Aucun montant n’a été débité.',
+                    text: AppLocalizations.of(context)!.premiumCanceledNotice,
                   ),
                   const SizedBox(height: 14),
                 ],
                 PageIntro(
                   eyebrow: 'Abonnement',
                   title: AppLocalizations.of(context)!.premiumTitle,
-                  subtitle:
-                      'Tout l’espace familial, la transmission et les souvenirs '
-                      'réunis. 10 € par mois, engagement 12 mois.',
+                  subtitle: AppLocalizations.of(context)!.premiumIntroSubtitle,
                 ),
                 const SizedBox(height: 18),
                 if (value.isPremium)
@@ -206,8 +206,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                 const _BenefitsCard(),
                 const SizedBox(height: 14),
                 Text(
-                  'Paiement sécurisé par Stripe. En mode test, aucune carte '
-                  'réelle n’est débitée.',
+                  AppLocalizations.of(context)!.premiumStripeNote,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -257,8 +256,7 @@ class _OfferCard extends StatelessWidget {
             ],
           ),
           Text(
-            '15 jours offerts, puis engagement 12 mois à partir de la fin '
-            'de l’essai.',
+            AppLocalizations.of(context)!.premiumTrialLine,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: colors.onSurfaceVariant,
             ),
