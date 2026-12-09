@@ -6,7 +6,7 @@
 **Modification :** back-office administrateur complet.
 **Contenu :**
 - Gestion utilisateurs : recherche, suspension (bannissement Auth), réactivation, réinitialisation MFA, promotion/rétrogradation admin.
-- Abonnements : essai offert, geste commercial, historique (`subscription_events`).
+- Abonnements : essai offert, geste commercial, historique (`subscription_events`) et synchronisation Stripe réelle (`admin-stripe-sync`).
 - Modération : signalement par les membres, file admin, masquage, suppression douce, audit.
 - Audit : journal append-only, export CSV, conservation sans purge applicative.
 - Sécurité : AAL2 obligatoire, session admin 30 min, rate limit 120 actions/min.

@@ -14,12 +14,16 @@ Sans AAL2, les RPC admin refusent l’accès (volontaire).
 | Section | Actions |
 |---|---|
 | Utilisateurs | recherche, suspension, réactivation, reset MFA, promotion admin |
-| Abonnements | essai offert, geste commercial, historique |
+| Abonnements | essai offert, geste commercial, historique, synchronisation Stripe |
 | Modération | signalements, masquage, suppression douce |
 | Alertes | actes, e-mails, signalements, sauvegardes |
 | Audit | journal append-only, export CSV |
 | Décès | revue humaine des actes |
 | Sauvegarde | commandes locales |
+
+## Synchronisation Stripe
+
+Le bouton **Synchroniser Stripe** appelle `admin-stripe-sync` : vérification AAL2 + `is_admin`, lecture de `stripe_customers`, appel Stripe avec `STRIPE_SECRET_KEY` côté serveur, puis upsert local. La clé secrète ne quitte jamais l’Edge Function.
 
 ## Garde-fous
 

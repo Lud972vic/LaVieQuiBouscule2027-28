@@ -1469,6 +1469,6 @@ Les ancres sont posées sur les éléments clés : accueil (en-tête, recherche,
 
 **Modération :** les membres signalent via `report_content()` ; l’admin masque (`hidden_at`) ou supprime doucement (`deleted_at`). Les policies de lecture excluent le contenu masqué. Chaque décision est auditée.
 
-**Abonnements :** Stripe reste la source de vérité. Les essais et gestes commerciaux sont des écritures locales tracées (`granted_by`, `grant_reason`, `subscription_events`).
+**Abonnements :** `admin-stripe-sync` relit l’abonnement chez Stripe avec la clé secrète côté Edge Function, après vérification AAL2 et `is_admin`. Stripe reste la source de vérité. Les essais et gestes commerciaux sont des écritures locales tracées (`granted_by`, `grant_reason`, `subscription_events`).
 
 **Audit :** `audit_logs` reste append-only ; aucune purge applicative. L’export CSV est la voie de conservation externe. En production, prévoir un archivage froid et une politique de rétention documentée.

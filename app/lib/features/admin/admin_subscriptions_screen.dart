@@ -118,6 +118,28 @@ class _AdminSubscriptionsScreenState
     }
   }
 
+  Future<void> _sync(Map<String, dynamic> item) async {
+    setState(() => _busy = true);
+    try {
+      final result = await ref
+          .read(adminBackofficeRepositoryProvider)
+          .syncStripe(item['user_id'] as String);
+      if (mounted) {
+        adminSnack(
+          context,
+          result['synced'] == true
+              ? 'Abonnement synchronisé depuis Stripe.'
+              : (result['message'] as String? ?? 'Aucun abonnement Stripe.'),
+        );
+      }
+      await _load();
+    } catch (error) {
+      if (mounted) adminSnack(context, adminError(error));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Future<void> _history(Map<String, dynamic> item) async {
     try {
       final events = await ref
@@ -227,6 +249,7 @@ class _AdminSubscriptionsScreenState
                         onSelected: (value) {
                           if (value == 'trial') _grant(item, trial: true);
                           if (value == 'grant') _grant(item, trial: false);
+                          if (value == 'sync') _sync(item);
                           if (value == 'history') _history(item);
                         },
                         itemBuilder: (context) => const [
@@ -237,6 +260,10 @@ class _AdminSubscriptionsScreenState
                           PopupMenuItem(
                             value: 'grant',
                             child: Text('Geste commercial'),
+                          ),
+                          PopupMenuItem(
+                            value: 'sync',
+                            child: Text('Synchroniser Stripe'),
                           ),
                           PopupMenuItem(
                             value: 'history',

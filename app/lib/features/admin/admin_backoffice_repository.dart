@@ -65,6 +65,16 @@ class AdminBackofficeRepository {
     });
   }
 
+  Future<Map<String, dynamic>> syncStripe(String userId) async {
+    final response = await _client.functions.invoke(
+      'admin-stripe-sync',
+      body: {'user_id': userId},
+    );
+    final data = (response.data as Map?)?.cast<String, dynamic>() ?? {};
+    if (data['error'] != null) throw StateError(data['error'] as String);
+    return data;
+  }
+
   Future<List<Map<String, dynamic>>> subscriptionHistory(String userId) async {
     final data = await _client.rpc(
       'admin_subscription_history',
