@@ -1,0 +1,85 @@
+.dev-section {
+  background: linear-gradient(180deg, var(--ivory, #f7f3eb) 0%, #efe8dc 100%);
+}
+.dev-head { max-width: 58rem; margin-bottom: 2.2rem; }
+.dev-kicker {
+  margin: 0 0 .7rem;
+  color: #b05b3f;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.dev-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin-top: 1rem;
+  padding: .55rem .9rem;
+  border: 1px solid rgba(38, 74, 60, .18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .55);
+  color: #264a3c;
+  font-size: .78rem;
+  font-weight: 600;
+}
+.dev-dot {
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: #c96a4a;
+  box-shadow: 0 0 0 0 rgba(201, 106, 74, .45);
+  animation: dev-pulse 2s infinite;
+}
+@keyframes dev-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 106, 74, .35); }
+  50% { box-shadow: 0 0 0 .45rem rgba(201, 106, 74, 0); }
+}
+.dev-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.dev-card {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(38, 74, 60, .14);
+  border-radius: 1.1rem;
+  background: #fffdf8;
+  box-shadow: 0 .8rem 2rem rgba(38, 45, 38, .06);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.dev-card:hover {
+  transform: translateY(-.3rem);
+  box-shadow: 0 1.2rem 2.4rem rgba(38, 45, 38, .12);
+}
+.dev-card--wide { grid-column: span 2; }
+.dev-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+}
+.dev-card--wide img { aspect-ratio: 16 / 8.4; }
+.dev-card figcaption {
+  display: grid;
+  gap: .18rem;
+  padding: .85rem 1rem 1rem;
+  color: #4d5a52;
+  font-size: .82rem;
+}
+.dev-card figcaption strong { color: #264a3c; font-size: .92rem; }
+.dev-note {
+  margin: 1.3rem 0 0;
+  color: #6c756e;
+  font-size: .78rem;
+}
+@media (max-width: 900px) {
+  .dev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dev-card--wide { grid-column: span 2; }
+}
+@media (max-width: 560px) {
+  .dev-grid { grid-template-columns: 1fr; }
+  .dev-card--wide { grid-column: span 1; }
+}

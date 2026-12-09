@@ -1,5 +1,18 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 1.03 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`
+**Modification :** vitrine — section développement et captures.
+**Contenu :**
+- Section « Développement en cours » avec statut du projet.
+- Galerie de 7 captures réelles de l’application.
+- Captures stockées dans `landing/public/screenshots/`.
+- Le dossier local `Médias/` reste hors Git.
+**Statut :** build vitrine OK, app 200.
+
+---
+
 ## Version 1.02 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `Docs/TEST/I18N_INVENTORY.md`
