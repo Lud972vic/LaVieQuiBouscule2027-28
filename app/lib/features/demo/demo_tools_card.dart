@@ -8,6 +8,8 @@ library;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/app_localizations.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../config/app_config.dart';
@@ -64,11 +66,11 @@ class _DemoToolsCardState extends ConsumerState<DemoToolsCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Outils de test',
+                      AppLocalizations.of(context)!.demoToolsTitle,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     Text(
-                      'Données de démonstration, en local uniquement',
+                      AppLocalizations.of(context)!.demoToolsSubtitle,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
@@ -80,9 +82,7 @@ class _DemoToolsCardState extends ConsumerState<DemoToolsCard> {
           ),
           const SizedBox(height: 12),
           Text(
-            'Génère 5 familles avec des invités, des messages, des photos, '
-            'des vidéos, des documents, des réactions et des notifications. '
-            '« Purger » efface tout et remet l’espace à zéro.',
+            AppLocalizations.of(context)!.demoToolsDescription,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: colors.onSurfaceVariant,
               height: 1.5,
@@ -92,7 +92,7 @@ class _DemoToolsCardState extends ConsumerState<DemoToolsCard> {
           FilledButton.icon(
             onPressed: _busy ? null : _seed,
             icon: const Icon(Icons.auto_awesome_rounded, size: 18),
-            label: Text(_busy ? 'Traitement…' : 'Créer la démo'),
+            label: Text(_busy ? AppLocalizations.of(context)!.demoProcessing : AppLocalizations.of(context)!.demoCreate),
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(
@@ -102,7 +102,7 @@ class _DemoToolsCardState extends ConsumerState<DemoToolsCard> {
               side: BorderSide(color: colors.error.withValues(alpha: 0.35)),
             ),
             icon: const Icon(Icons.delete_sweep_outlined, size: 18),
-            label: const Text('Purger'),
+            label: Text(AppLocalizations.of(context)!.demoPurge),
           ),
         ],
       ),
@@ -136,12 +136,8 @@ class _DemoToolsCardState extends ConsumerState<DemoToolsCard> {
           Icons.delete_sweep_outlined,
           color: Theme.of(dialogContext).colorScheme.error,
         ),
-        title: const Text('Purger la démonstration ?'),
-        content: const Text(
-          'Toutes les familles, messages, documents, médias et '
-          'notifications de démonstration seront supprimés. Vos propres '
-          'cercles et données ne sont pas touchés.',
-        ),
+        title: Text(AppLocalizations.of(dialogContext)!.demoPurgeTitle),
+        content: Text(AppLocalizations.of(dialogContext)!.demoPurgeBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
@@ -153,7 +149,7 @@ class _DemoToolsCardState extends ConsumerState<DemoToolsCard> {
               foregroundColor: Theme.of(dialogContext).colorScheme.onError,
             ),
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Purger'),
+            child: Text(AppLocalizations.of(dialogContext)!.demoPurge),
           ),
         ],
       ),
@@ -165,7 +161,7 @@ class _DemoToolsCardState extends ConsumerState<DemoToolsCard> {
     });
     if (!mounted || !ok) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Données de démonstration supprimées.')),
+      SnackBar(content: Text(AppLocalizations.of(context)!.demoPurged)),
     );
   }
 

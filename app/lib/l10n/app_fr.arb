@@ -216,5 +216,14 @@
   "tourNext": "Suivant",
   "tourPrevious": "Précédent",
   "tourFinish": "Terminer",
-  "tourGuided": "Visite guidée"
+  "tourGuided": "Visite guidée",
+  "demoToolsTitle": "Outils de test",
+  "demoToolsSubtitle": "Données de démonstration, en local uniquement",
+  "demoToolsDescription": "Génère 5 familles avec des invités, des messages, des photos, des vidéos, des documents, des réactions et des notifications. « Purger » efface tout et remet l’espace à zéro.",
+  "demoCreate": "Créer la démo",
+  "demoProcessing": "Traitement…",
+  "demoPurge": "Purger",
+  "demoPurgeTitle": "Purger la démonstration ?",
+  "demoPurgeBody": "Toutes les familles, messages, documents, médias et notifications de démonstration seront supprimés. Vos propres cercles et données ne sont pas touchés.",
+  "demoPurged": "Données de démonstration supprimées."
 }

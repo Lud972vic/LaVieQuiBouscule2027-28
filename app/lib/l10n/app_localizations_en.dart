@@ -725,4 +725,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tourGuided => 'Guided tour';
+
+  @override
+  String get demoToolsTitle => 'Test tools';
+
+  @override
+  String get demoToolsSubtitle => 'Demo data, local only';
+
+  @override
+  String get demoToolsDescription =>
+      'Creates 5 families with guests, messages, photos, videos, documents, reactions and notifications. “Purge” clears everything and resets the space.';
+
+  @override
+  String get demoCreate => 'Create demo';
+
+  @override
+  String get demoProcessing => 'Working…';
+
+  @override
+  String get demoPurge => 'Purge';
+
+  @override
+  String get demoPurgeTitle => 'Purge the demo?';
+
+  @override
+  String get demoPurgeBody =>
+      'All demo families, messages, documents, media and notifications will be deleted. Your own circles and data are not affected.';
+
+  @override
+  String get demoPurged => 'Demo data deleted.';
 }

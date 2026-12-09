@@ -1399,6 +1399,60 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Visite guidée'**
   String get tourGuided;
+
+  /// No description provided for @demoToolsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Outils de test'**
+  String get demoToolsTitle;
+
+  /// No description provided for @demoToolsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Données de démonstration, en local uniquement'**
+  String get demoToolsSubtitle;
+
+  /// No description provided for @demoToolsDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Génère 5 familles avec des invités, des messages, des photos, des vidéos, des documents, des réactions et des notifications. « Purger » efface tout et remet l’espace à zéro.'**
+  String get demoToolsDescription;
+
+  /// No description provided for @demoCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer la démo'**
+  String get demoCreate;
+
+  /// No description provided for @demoProcessing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traitement…'**
+  String get demoProcessing;
+
+  /// No description provided for @demoPurge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Purger'**
+  String get demoPurge;
+
+  /// No description provided for @demoPurgeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Purger la démonstration ?'**
+  String get demoPurgeTitle;
+
+  /// No description provided for @demoPurgeBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les familles, messages, documents, médias et notifications de démonstration seront supprimés. Vos propres cercles et données ne sont pas touchés.'**
+  String get demoPurgeBody;
+
+  /// No description provided for @demoPurged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Données de démonstration supprimées.'**
+  String get demoPurged;
 }
 
 class _AppLocalizationsDelegate

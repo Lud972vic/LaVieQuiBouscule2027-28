@@ -364,11 +364,9 @@ class CirclesScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 110),
               children: [
                 PageIntro(
-                  eyebrow: 'Vos familles',
-                  title: 'Les cercles qui\nvous rassemblent',
-                  subtitle:
-                      'Chaque cercle est un espace privé pour vos proches. '
-                      'Invitez, discutez, gardez le lien.',
+                  eyebrow: AppLocalizations.of(context)!.circlesEyebrow,
+                  title: AppLocalizations.of(context)!.circlesTitle,
+                  subtitle: AppLocalizations.of(context)!.circlesSubtitle,
                   trailing: circles.hasValue
                       ? StatusPill(
                           label: '$count',

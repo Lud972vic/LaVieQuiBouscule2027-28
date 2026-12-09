@@ -725,4 +725,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tourGuided => 'Visite guidée';
+
+  @override
+  String get demoToolsTitle => 'Outils de test';
+
+  @override
+  String get demoToolsSubtitle =>
+      'Données de démonstration, en local uniquement';
+
+  @override
+  String get demoToolsDescription =>
+      'Génère 5 familles avec des invités, des messages, des photos, des vidéos, des documents, des réactions et des notifications. « Purger » efface tout et remet l’espace à zéro.';
+
+  @override
+  String get demoCreate => 'Créer la démo';
+
+  @override
+  String get demoProcessing => 'Traitement…';
+
+  @override
+  String get demoPurge => 'Purger';
+
+  @override
+  String get demoPurgeTitle => 'Purger la démonstration ?';
+
+  @override
+  String get demoPurgeBody =>
+      'Toutes les familles, messages, documents, médias et notifications de démonstration seront supprimés. Vos propres cercles et données ne sont pas touchés.';
+
+  @override
+  String get demoPurged => 'Données de démonstration supprimées.';
 }

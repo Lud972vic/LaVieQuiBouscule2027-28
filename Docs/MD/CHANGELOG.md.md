@@ -1,5 +1,17 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.92 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`
+**Modification :** derniers libellés FR visibles et visites guidées bilingues.
+**Contenu :**
+- « Purger », « Créer la démo » et les outils de test traduits.
+- Titre « Les cercles qui vous rassemblent » corrigé en anglais.
+- Toutes les étapes et libellés des visites guidées traduits en anglais.
+**Statut :** `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 0.91 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`

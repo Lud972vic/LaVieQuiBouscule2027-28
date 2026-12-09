@@ -64,6 +64,179 @@ class TourPage {
 class TourCatalog {
   TourCatalog._();
 
+
+  /// Traductions anglaises des étapes, indexées par leur titre français.
+  static const Map<String, (String, String)> enSteps = {
+    'Votre point de départ': (
+      'Your starting point',
+      'Home brings together your circles, pending invitations and unread notifications.',
+    ),
+    'Tout est à portée': (
+      'Everything within reach',
+      'Use the search icon to find a message, document or memory across all your circles.',
+    ),
+    'Les outils de test': (
+      'Test tools',
+      'Locally, the Test tools card creates or clears a complete demonstration.',
+    ),
+    'Un cercle par famille': (
+      'One circle per family',
+      'Each circle is a private space: members see the circle’s messages, memories and documents.',
+    ),
+    'Invitez vos proches': (
+      'Invite your loved ones',
+      'The owner and admins can invite, rename or moderate members.',
+    ),
+    'Tout le cercle au même endroit': (
+      'The whole circle in one place',
+      'Open a circle to find the conversation, memories, documents and exports.',
+    ),
+    'La conversation du cercle': (
+      'The circle conversation',
+      'Send a message, photo, video, audio or file. Media stays private to the circle.',
+    ),
+    'Réagir et répondre': (
+      'React and reply',
+      'One reaction per person per message: choosing another emoji replaces the previous one.',
+    ),
+    'Écrire un document': (
+      'Write a document',
+      'The Write a document button opens the rich Quill editor and shares a live reference in the chat.',
+    ),
+    'Les albums du cercle': (
+      'The circle albums',
+      'Group photos and videos by moment, trip or season.',
+    ),
+    'Favoris et commentaires': (
+      'Favorites and comments',
+      'Like an album and leave a comment: loved ones see the count and the discussion.',
+    ),
+    'Export': (
+      'Export',
+      'The archive icon exports the circle’s memories, documents and chat as HTML in a ZIP.',
+    ),
+    'Une timeline familiale': (
+      'A family timeline',
+      'Dated memories unfold by year, with a visual line and alternating cards.',
+    ),
+    'Filtrer et chercher': (
+      'Filter and search',
+      'Filter by year, favorites or a word in the title and story.',
+    ),
+    'Faire vivre un souvenir': (
+      'Bring a memory to life',
+      'Like, comment and open a memory in a modal to read the full story.',
+    ),
+    'Les écrits de la famille': (
+      'The family’s writings',
+      'Write rich-text documents attached to the circle.',
+    ),
+    'Une référence, pas une copie': (
+      'A reference, not a copy',
+      'Shared in the chat, the document stays editable and opens in a preview.',
+    ),
+    'Export PDF': (
+      'PDF export',
+      'From My words for tomorrow, Quill documents are downloaded as readable PDFs.',
+    ),
+    'Les mots qui vous attendent': (
+      'Words waiting for you',
+      'Messages released to you appear here, with their author and delivery date.',
+    ),
+    'Lire et télécharger': (
+      'Read and download',
+      'The text is decrypted when opened; attachments can be downloaded.',
+    ),
+    'Un message, pas une notification': (
+      'A message, not a notification',
+      'A notification alerts you, but the full message stays in this space.',
+    ),
+    'Écrire aujourd’hui': (
+      'Write today',
+      'Write a message to be delivered on a chosen date or after your death.',
+    ),
+    'Chiffré et complet': (
+      'Encrypted and complete',
+      'Text, photo, video, audio and Quill documents are encrypted before storage.',
+    ),
+    'Le kit de continuité': (
+      'The continuity kit',
+      'Your profile lets you generate two PDF shares and an encrypted archive for trusted contacts.',
+    ),
+    '15 jours offerts': (
+      '15 days free',
+      'The trial gives access to Premium with no charge. It ends after 15 days.',
+    ),
+    'Puis 10 €/mois': (
+      'Then €10/month',
+      'The 12-month commitment starts at the end of the trial.',
+    ),
+    'Gérer son abonnement': (
+      'Manage your subscription',
+      'The Stripe portal lets you update your payment method and manage the subscription.',
+    ),
+    'Votre espace personnel': (
+      'Your personal space',
+      'Change your name, photo and sign-in address.',
+    ),
+    'Messages reçus': (
+      'Received messages',
+      'The large card at the top leads to messages entrusted to you.',
+    ),
+    'Transmission et préférences': (
+      'Transmission and preferences',
+      'Trusted contacts, continuity kit, Premium and preferences are grouped in expandable blocks.',
+    ),
+    'Le hub administrateur': (
+      'The admin hub',
+      'Counts for members, circles, messages, certificates, email alerts and Premium subscriptions.',
+    ),
+    'Les outils de confiance': (
+      'Trust tools',
+      'Users, subscriptions, moderation, alerts, certificates, audit, email and backup.',
+    ),
+    'Ce qui mérite votre attention': (
+      'What deserves your attention',
+      'Unread notifications appear first; the filter lets you review history.',
+    ),
+    'Ouvrir directement': (
+      'Open directly',
+      'A message notification opens the chat; a released message opens the inbox.',
+    ),
+    'Chercher partout': (
+      'Search everywhere',
+      'Search covers messages, documents, memories and albums in your circles.',
+    ),
+    'Résultats liés': (
+      'Linked results',
+      'Each result shows its type and circle, and opens the content directly.',
+    ),
+    'Vérifier un acte': (
+      'Review a certificate',
+      'Certificates submitted by contacts await human review before any release.',
+    ),
+    'Valider ou refuser': (
+      'Approve or reject',
+      'Approval starts a 14-day grace period; rejection cancels the report with a reason.',
+    ),
+  };
+
+  static const Map<String, String> enLabels = {
+    'Accueil': 'Home',
+    'Cercles': 'Circles',
+    'Discussion': 'Chat',
+    'Albums': 'Albums',
+    'Notre histoire': 'Our story',
+    'Documents': 'Documents',
+    'Messages reçus': 'Received messages',
+    'Mes mots pour demain': 'My words for tomorrow',
+    'Premium': 'Premium',
+    'Profil': 'Profile',
+    'Administration': 'Administration',
+    'Notifications': 'Notifications',
+    'Recherche': 'Search',
+  };
+
   static final pages = <TourPage>[
     TourPage(
       key: 'home',
@@ -522,6 +695,10 @@ class _TourCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
+    final translation = isEnglish ? TourCatalog.enSteps[step.title] : null;
+    final title = translation?.$1 ?? step.title;
+    final text = translation?.$2 ?? step.text;
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 12, 18, 16),
       decoration: BoxDecoration(
@@ -572,7 +749,7 @@ class _TourCard extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  step.title,
+                  title,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     color: AppColors.green,
                     fontWeight: FontWeight.w700,
@@ -583,7 +760,7 @@ class _TourCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            step.text,
+            text,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: AppColors.muted,
               height: 1.45,

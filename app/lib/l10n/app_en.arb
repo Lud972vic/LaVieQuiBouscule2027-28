@@ -216,5 +216,14 @@
   "tourNext": "Next",
   "tourPrevious": "Previous",
   "tourFinish": "Finish",
-  "tourGuided": "Guided tour"
+  "tourGuided": "Guided tour",
+  "demoToolsTitle": "Test tools",
+  "demoToolsSubtitle": "Demo data, local only",
+  "demoToolsDescription": "Creates 5 families with guests, messages, photos, videos, documents, reactions and notifications. “Purge” clears everything and resets the space.",
+  "demoCreate": "Create demo",
+  "demoProcessing": "Working…",
+  "demoPurge": "Purge",
+  "demoPurgeTitle": "Purge the demo?",
+  "demoPurgeBody": "All demo families, messages, documents, media and notifications will be deleted. Your own circles and data are not affected.",
+  "demoPurged": "Demo data deleted."
 }

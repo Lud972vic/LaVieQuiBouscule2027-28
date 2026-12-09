@@ -113,7 +113,11 @@ class ToursCard extends ConsumerWidget {
               for (final page in TourCatalog.pages)
                 ActionChip(
                   avatar: Icon(page.icon, size: 17),
-                  label: Text(page.label),
+                  label: Text(
+                    Localizations.localeOf(context).languageCode == 'en'
+                        ? (TourCatalog.enLabels[page.label] ?? page.label)
+                        : page.label,
+                  ),
                   onPressed: () => _play(context, ref, page),
                 ),
             ],
