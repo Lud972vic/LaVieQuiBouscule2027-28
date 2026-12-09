@@ -83,3 +83,61 @@
   .dev-grid { grid-template-columns: 1fr; }
   .dev-card--wide { grid-column: span 1; }
 }
+
+.dev-mobile {
+  margin-top: 2.4rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(38, 74, 60, .12);
+}
+.dev-mobile-head { max-width: 38rem; margin-bottom: 1.2rem; }
+.dev-mobile-head h3 { margin: .2rem 0 .4rem; color: #264a3c; font-size: 1.5rem; }
+.dev-mobile-head p { margin: 0; color: #5d685f; font-size: .86rem; line-height: 1.55; }
+.dev-phones {
+  display: flex;
+  gap: 1.2rem;
+  overflow-x: auto;
+  padding: .4rem .2rem 1rem;
+  scroll-snap-type: x mandatory;
+}
+.phone {
+  flex: 0 0 220px;
+  margin: 0;
+  scroll-snap-align: start;
+  padding: .45rem;
+  border: 7px solid #1e2d26;
+  border-radius: 2rem;
+  background: #1e2d26;
+  box-shadow: 0 1.2rem 2.2rem rgba(30, 45, 38, .18);
+  position: relative;
+}
+.phone::before {
+  content: "";
+  position: absolute;
+  top: .45rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42%;
+  height: .8rem;
+  border-radius: 0 0 .8rem .8rem;
+  background: #1e2d26;
+  z-index: 1;
+}
+.phone img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 1.5rem;
+  background: #f7f3eb;
+}
+.phone figcaption {
+  padding: .55rem .2rem .2rem;
+  color: #e9e4d8;
+  text-align: center;
+  font-size: .74rem;
+  font-weight: 600;
+}
+@media (max-width: 560px) {
+  .phone { flex-basis: 78vw; }
+}
