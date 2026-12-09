@@ -132,12 +132,18 @@ void adminSnack(BuildContext context, String message) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
 }
 
-String adminError(Object error) {
-  if (error is PostgrestException) {
-    return error.message;
+String adminError(Object error, [BuildContext? context]) {
+  final message = error is PostgrestException
+      ? error.message
+      : error is StateError
+      ? error.message
+      : 'Action impossible.';
+  if (context != null &&
+      Localizations.localeOf(context).languageCode == 'en' &&
+      message.contains('Double authentification admin requise')) {
+    return AppLocalizations.of(context)!.adminMfaError;
   }
-  if (error is StateError) return error.message;
-  return 'Action impossible.';
+  return message;
 }
 
 String adminDate(dynamic value) {

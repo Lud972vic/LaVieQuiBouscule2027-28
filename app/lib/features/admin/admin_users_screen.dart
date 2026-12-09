@@ -46,7 +46,7 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
           .searchUsers(_search.text.trim());
       if (mounted) setState(() => _users = users);
     } catch (error) {
-      if (mounted) setState(() => _error = adminError(error));
+      if (mounted) setState(() => _error = adminError(error, context));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -60,7 +60,7 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
       if (mounted) adminSnack(context, success);
       await _load();
     } catch (error) {
-      if (mounted) adminSnack(context, adminError(error));
+      if (mounted) adminSnack(context, adminError(error, context));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

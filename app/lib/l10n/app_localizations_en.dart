@@ -1196,4 +1196,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adminSecurityWarning =>
       '⚠️ Without MFA, certificate approval/rejection decisions are blocked. Keep a backup code offline.';
+
+  @override
+  String get adminDeathReviewTitle => 'Certificate review';
+
+  @override
+  String get adminAuditTitle => 'Audit log';
+
+  @override
+  String get adminBackupTitle => 'Local backup';
+
+  @override
+  String get adminBackupIntroTitle => 'Back up\nand restore';
+
+  @override
+  String get adminBackupIntroSubtitle =>
+      'Local procedure for Postgres and Storage. Production uses Supabase backups/PITR.';
+
+  @override
+  String get adminAlertsHeaderSubtitle =>
+      'Alerts are computed on demand. The audit log is append-only and exportable as CSV.';
+
+  @override
+  String get adminModerationHeaderSubtitle =>
+      'Hide or delete content, or dismiss the report. Every decision is audited.';
+
+  @override
+  String get adminMfaError =>
+      'Admin two-factor authentication required (TOTP).';
 }

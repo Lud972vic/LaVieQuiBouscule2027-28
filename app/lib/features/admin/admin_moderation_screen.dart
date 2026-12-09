@@ -39,7 +39,7 @@ class _AdminModerationScreenState extends ConsumerState<AdminModerationScreen> {
           await ref.read(adminBackofficeRepositoryProvider).reports();
       if (mounted) setState(() => _reports = reports);
     } catch (error) {
-      if (mounted) setState(() => _error = adminError(error));
+      if (mounted) setState(() => _error = adminError(error, context));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -82,7 +82,7 @@ class _AdminModerationScreenState extends ConsumerState<AdminModerationScreen> {
       if (mounted) adminSnack(context, 'Signalement traité.');
       await _load();
     } catch (error) {
-      if (mounted) adminSnack(context, adminError(error));
+      if (mounted) adminSnack(context, adminError(error, context));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -100,9 +100,7 @@ class _AdminModerationScreenState extends ConsumerState<AdminModerationScreen> {
           AdminHeader(
             eyebrow: 'Administration',
             title: AppLocalizations.of(context)!.adminModeration,
-            subtitle:
-                'Masquer ou supprimer un contenu, ou classer le signalement. '
-                'Chaque décision est auditée.',
+            subtitle: AppLocalizations.of(context)!.adminModerationHeaderSubtitle,
           ),
           const SizedBox(height: 14),
           if (_busy) const LinearProgressIndicator(),

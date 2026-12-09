@@ -1,5 +1,17 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.95 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`
+**Modification :** écrans Admin secondaires et messages d’erreur.
+**Contenu :**
+- Alertes, modération, revue des actes, audit et sauvegarde locale.
+- Message MFA admin traduit côté client.
+- Derniers blocs visibles : confidentialité, astuce Discussions, introduction du chat, boîte vide.
+**Statut :** `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 0.94 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`

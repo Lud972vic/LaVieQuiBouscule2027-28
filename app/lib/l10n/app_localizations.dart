@@ -2239,6 +2239,54 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'⚠️ Sans MFA, les décisions de validation/refus d’un acte sont bloquées. Gardez un code de secours hors ligne.'**
   String get adminSecurityWarning;
+
+  /// No description provided for @adminDeathReviewTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérification des actes'**
+  String get adminDeathReviewTitle;
+
+  /// No description provided for @adminAuditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journal d’audit'**
+  String get adminAuditTitle;
+
+  /// No description provided for @adminBackupTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde locale'**
+  String get adminBackupTitle;
+
+  /// No description provided for @adminBackupIntroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarder\net restaurer'**
+  String get adminBackupIntroTitle;
+
+  /// No description provided for @adminBackupIntroSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Procédure locale pour Postgres et Storage. La production utilise les backups/PITR Supabase.'**
+  String get adminBackupIntroSubtitle;
+
+  /// No description provided for @adminAlertsHeaderSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les alertes sont calculées à la demande. Le journal d’audit est append-only et exportable en CSV.'**
+  String get adminAlertsHeaderSubtitle;
+
+  /// No description provided for @adminModerationHeaderSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer ou supprimer un contenu, ou classer le signalement. Chaque décision est auditée.'**
+  String get adminModerationHeaderSubtitle;
+
+  /// No description provided for @adminMfaError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Double authentification admin requise (TOTP).'**
+  String get adminMfaError;
 }
 
 class _AppLocalizationsDelegate

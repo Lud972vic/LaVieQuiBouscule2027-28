@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../ui/app_motion.dart';
+import '../../l10n/app_localizations.dart';
 import '../../ui/brand.dart';
 import 'legacy_admin_repository.dart';
 
@@ -179,7 +180,7 @@ class _LegacyDeathReviewScreenState
           child: SoftBackButton(fallbackLocation: '/profile'),
         ),
         leadingWidth: 64,
-        title: const Text('Vérification des actes'),
+        title: Text(AppLocalizations.of(context)!.adminDeathReviewTitle),
         actions: [
           IconButton(
             tooltip: 'Délivrabilité e-mail',

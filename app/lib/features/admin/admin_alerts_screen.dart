@@ -42,7 +42,7 @@ class _AdminAlertsScreenState extends ConsumerState<AdminAlertsScreen> {
       final alerts = await ref.read(adminBackofficeRepositoryProvider).alerts();
       if (mounted) setState(() => _alerts = alerts);
     } catch (error) {
-      if (mounted) setState(() => _error = adminError(error));
+      if (mounted) setState(() => _error = adminError(error, context));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -79,7 +79,7 @@ class _AdminAlertsScreenState extends ConsumerState<AdminAlertsScreen> {
       );
       if (mounted) adminSnack(context, 'Journal exporté en CSV.');
     } catch (error) {
-      if (mounted) adminSnack(context, adminError(error));
+      if (mounted) adminSnack(context, adminError(error, context));
     } finally {
       if (mounted) setState(() => _exporting = false);
     }
@@ -98,9 +98,7 @@ class _AdminAlertsScreenState extends ConsumerState<AdminAlertsScreen> {
           AdminHeader(
             eyebrow: 'Administration',
             title: AppLocalizations.of(context)!.adminAlerts,
-            subtitle:
-                'Les alertes sont calculées à la demande. Le journal d’audit '
-                'est append-only et exportable en CSV.',
+            subtitle: AppLocalizations.of(context)!.adminAlertsHeaderSubtitle,
           ),
           const SizedBox(height: 14),
           if (_loading)

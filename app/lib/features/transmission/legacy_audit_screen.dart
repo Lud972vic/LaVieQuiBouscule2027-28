@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../ui/app_motion.dart';
+import '../../l10n/app_localizations.dart';
 import '../../ui/brand.dart';
 import 'legacy_admin_repository.dart';
 
@@ -90,7 +91,7 @@ class LegacyAuditScreen extends ConsumerWidget {
           child: SoftBackButton(fallbackLocation: '/admin/deaths'),
         ),
         leadingWidth: 64,
-        title: const Text('Journal d’audit'),
+        title: Text(AppLocalizations.of(context)!.adminAuditTitle),
         actions: [
           IconButton(
             tooltip: 'Exporter en CSV',

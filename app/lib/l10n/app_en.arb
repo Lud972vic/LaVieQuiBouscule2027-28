@@ -356,5 +356,13 @@
   "adminSecurityIntroSubtitle": "Protect transmission decisions with a TOTP code.",
   "adminSecurityStep1": "1. Install an authenticator app (Aegis, 1Password, Google Authenticator…).",
   "adminSecurityGenerate": "Generate QR code",
-  "adminSecurityWarning": "⚠️ Without MFA, certificate approval/rejection decisions are blocked. Keep a backup code offline."
+  "adminSecurityWarning": "⚠️ Without MFA, certificate approval/rejection decisions are blocked. Keep a backup code offline.",
+  "adminDeathReviewTitle": "Certificate review",
+  "adminAuditTitle": "Audit log",
+  "adminBackupTitle": "Local backup",
+  "adminBackupIntroTitle": "Back up\nand restore",
+  "adminBackupIntroSubtitle": "Local procedure for Postgres and Storage. Production uses Supabase backups/PITR.",
+  "adminAlertsHeaderSubtitle": "Alerts are computed on demand. The audit log is append-only and exportable as CSV.",
+  "adminModerationHeaderSubtitle": "Hide or delete content, or dismiss the report. Every decision is audited.",
+  "adminMfaError": "Admin two-factor authentication required (TOTP)."
 }

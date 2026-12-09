@@ -1196,4 +1196,31 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get adminSecurityWarning =>
       '⚠️ Sans MFA, les décisions de validation/refus d’un acte sont bloquées. Gardez un code de secours hors ligne.';
+
+  @override
+  String get adminDeathReviewTitle => 'Vérification des actes';
+
+  @override
+  String get adminAuditTitle => 'Journal d’audit';
+
+  @override
+  String get adminBackupTitle => 'Sauvegarde locale';
+
+  @override
+  String get adminBackupIntroTitle => 'Sauvegarder\net restaurer';
+
+  @override
+  String get adminBackupIntroSubtitle =>
+      'Procédure locale pour Postgres et Storage. La production utilise les backups/PITR Supabase.';
+
+  @override
+  String get adminAlertsHeaderSubtitle =>
+      'Les alertes sont calculées à la demande. Le journal d’audit est append-only et exportable en CSV.';
+
+  @override
+  String get adminModerationHeaderSubtitle =>
+      'Masquer ou supprimer un contenu, ou classer le signalement. Chaque décision est auditée.';
+
+  @override
+  String get adminMfaError => 'Double authentification admin requise (TOTP).';
 }

@@ -48,7 +48,7 @@ class _AdminSubscriptionsScreenState
           .subscriptions(_search.text.trim());
       if (mounted) setState(() => _items = items);
     } catch (error) {
-      if (mounted) setState(() => _error = adminError(error));
+      if (mounted) setState(() => _error = adminError(error, context));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -113,7 +113,7 @@ class _AdminSubscriptionsScreenState
       if (mounted) adminSnack(context, 'Abonnement mis à jour.');
       await _load();
     } catch (error) {
-      if (mounted) adminSnack(context, adminError(error));
+      if (mounted) adminSnack(context, adminError(error, context));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -135,7 +135,7 @@ class _AdminSubscriptionsScreenState
       }
       await _load();
     } catch (error) {
-      if (mounted) adminSnack(context, adminError(error));
+      if (mounted) adminSnack(context, adminError(error, context));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -173,7 +173,7 @@ class _AdminSubscriptionsScreenState
         ),
       );
     } catch (error) {
-      if (mounted) adminSnack(context, adminError(error));
+      if (mounted) adminSnack(context, adminError(error, context));
     }
   }
 

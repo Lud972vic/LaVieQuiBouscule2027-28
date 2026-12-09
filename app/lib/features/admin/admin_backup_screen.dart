@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../ui/brand.dart';
 import '../transmission/legacy_admin_repository.dart';
 
@@ -24,7 +25,7 @@ class AdminBackupScreen extends ConsumerWidget {
           child: SoftBackButton(fallbackLocation: '/profile'),
         ),
         leadingWidth: 64,
-        title: const Text('Sauvegarde locale'),
+        title: Text(AppLocalizations.of(context)!.adminBackupTitle),
       ),
       body: AppBackground(
         child: SafeArea(
@@ -32,12 +33,10 @@ class AdminBackupScreen extends ConsumerWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
             children: [
-              const PageIntro(
-                eyebrow: 'Administration',
-                title: 'Sauvegarder\net restaurer',
-                subtitle:
-                    'Procédure locale pour Postgres et Storage. La production '
-                    'utilise les backups/PITR Supabase.',
+              PageIntro(
+                eyebrow: AppLocalizations.of(context)!.adminTitle,
+                title: AppLocalizations.of(context)!.adminBackupIntroTitle,
+                subtitle: AppLocalizations.of(context)!.adminBackupIntroSubtitle,
               ),
               const SizedBox(height: 16),
               if (!admin)
