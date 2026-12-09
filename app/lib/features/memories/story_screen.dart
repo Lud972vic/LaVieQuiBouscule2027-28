@@ -203,19 +203,17 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                     padding: const EdgeInsets.all(20),
                     children: [
                       PageIntro(
-                        eyebrow: 'Mémoire familiale',
+                        eyebrow: AppLocalizations.of(context)!.storyEyebrow,
                         title: 'Racontez\nvotre histoire',
                         subtitle:
-                            'Un récit, une anecdote, un événement : chaque '
-                            'souvenir daté construit la mémoire du cercle.',
+                            AppLocalizations.of(context)!.storyIntroLine,
                       ),
                       const SizedBox(height: 24),
                       EmptyState(
                         icon: Icons.auto_stories_outlined,
                         title: AppLocalizations.of(context)!.storyEmpty,
                         message:
-                            'Ajoutez le premier récit familial avec le bouton '
-                            'ci-dessous.',
+                            AppLocalizations.of(context)!.storyEmptyMessage,
                         actionLabel: 'Ajouter un souvenir',
                         onAction: _addMemory,
                       ),
@@ -254,7 +252,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 110),
                   children: [
                     PageIntro(
-                      eyebrow: 'Mémoire familiale',
+                      eyebrow: AppLocalizations.of(context)!.storyEyebrow,
                       title: AppLocalizations.of(context)!.storyTitle,
                       subtitle:
                           '${filtered.length} souvenir'
@@ -334,8 +332,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                         icon: Icons.search_off_rounded,
                         title: AppLocalizations.of(context)!.storyNoResult,
                         message:
-                            'Essayez un autre mot, une autre année, ou '
-                            'désactivez le filtre « Favoris ».',
+                            AppLocalizations.of(context)!.storyNoResultMessage,
                       ),
                     for (final year in groupYears) ...[
                       _TimelineYearHeader(
@@ -624,7 +621,7 @@ class _TimelineCard extends StatelessWidget {
             if (media?.ownerName != null) ...[
               const SizedBox(height: 6),
               Text(
-                'Ajouté par ${media!.ownerName}',
+                AppLocalizations.of(context)!.storyAddedBy(media!.ownerName ?? ''),
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: colors.outline,
                 ),
@@ -821,7 +818,7 @@ class _MemoryDetailDialog extends StatelessWidget {
                       if (media?.ownerName != null) ...[
                         const SizedBox(height: 12),
                         Text(
-                          'Ajouté par ${media!.ownerName}',
+                          AppLocalizations.of(context)!.storyAddedBy(media!.ownerName ?? ''),
                           style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(color: colors.outline),
                         ),
@@ -997,8 +994,7 @@ class _CommentsSheetState extends ConsumerState<_CommentsSheet> {
                       child: Padding(
                         padding: const EdgeInsets.all(24),
                         child: Text(
-                          'Aucun commentaire pour l’instant. '
-                          'Soyez le premier à réagir.',
+                          AppLocalizations.of(context)!.storyBeFirst,
                           textAlign: TextAlign.center,
                           style: TextStyle(color: colors.onSurfaceVariant),
                         ),
@@ -1088,8 +1084,8 @@ class _CommentsSheetState extends ConsumerState<_CommentsSheet> {
                       minLines: 1,
                       maxLines: 3,
                       textCapitalization: TextCapitalization.sentences,
-                      decoration: const InputDecoration(
-                        hintText: 'Écrire un commentaire…',
+                      decoration: InputDecoration(
+                        hintText: AppLocalizations.of(context)!.storyCommentHint,
                         isDense: true,
                       ),
                     ),
@@ -1198,9 +1194,9 @@ class _MemoryDialogState extends State<_MemoryDialog> {
                 controller: _titleController,
                 autofocus: true,
                 textCapitalization: TextCapitalization.sentences,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Titre',
-                  hintText: 'Ex. Le premier été à Belle-Île',
+                  hintText: AppLocalizations.of(context)!.storyTitleHint,
                   prefixIcon: Icon(Icons.title_rounded),
                 ),
               ),
@@ -1209,8 +1205,8 @@ class _MemoryDialogState extends State<_MemoryDialog> {
                 controller: _storyController,
                 maxLines: 5,
                 minLines: 3,
-                decoration: const InputDecoration(
-                  labelText: 'Récit (facultatif)',
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.storyStoryLabel,
                   alignLabelWithHint: true,
                   prefixIcon: Icon(Icons.notes_rounded),
                 ),

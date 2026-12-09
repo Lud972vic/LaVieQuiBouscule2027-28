@@ -2,7 +2,7 @@
 
 Généré par `scripts/i18n-inventory.py`.
 
-- Occurrences détectées : **1099**
+- Occurrences détectées : **1046**
 - Fichiers concernés : **62**
 - Périmètre : chaînes littérales dans `app/lib`, hors fichiers générés `l10n/`.
 - Les contenus en base (FAQ, notifications, e-mails) sont listés séparément plus bas.
@@ -12,18 +12,18 @@ Généré par `scripts/i18n-inventory.py`.
 | Fichier | Occurrences |
 |---|---:|
 | `features/tours/guided_tour.dart` | 159 |
-| `features/family/circle_detail_screen.dart` | 81 |
 | `features/messaging/chat_screen.dart` | 73 |
-| `features/memories/story_screen.dart` | 46 |
+| `features/family/circle_detail_screen.dart` | 63 |
 | `features/transmission/trusted_contacts_card.dart` | 46 |
 | `features/transmission/legacy_messages_screen.dart` | 44 |
-| `features/memories/albums_screen.dart` | 43 |
 | `features/premium/premium_screen.dart` | 39 |
 | `features/family/circles_screen.dart` | 34 |
 | `features/transmission/legacy_death_review_screen.dart` | 34 |
+| `features/memories/story_screen.dart` | 32 |
 | `features/transmission/continuity_kit_pdf.dart` | 28 |
 | `features/transmission/continuity_kit_card.dart` | 26 |
 | `features/admin/admin_users_screen.dart` | 22 |
+| `features/memories/albums_screen.dart` | 22 |
 | `features/transmission/legacy_composer_screen.dart` | 22 |
 | `features/admin/admin_backup_screen.dart` | 17 |
 | `features/transmission/legacy_media_menu.dart` | 17 |
@@ -237,89 +237,6 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 566 : `signalement avec un motif.`
 - ligne 584 : `Visite guidée`
 
-### `features/family/circle_detail_screen.dart`
-- ligne 79 : `Discussion`
-- ligne 86 : `Discussion indisponible : $e`
-- ligne 109 : `Discussion privée indisponible.`
-- ligne 123 : `Renommer le cercle`
-- ligne 128 : `Nom du cercle`
-- ligne 134 : `Annuler`
-- ligne 138 : `Enregistrer`
-- ligne 157 : `Renommage impossible : $e`
-- ligne 172 : `Supprimer ce cercle ?`
-- ligne 174 : `Le cercle, ses membres, ses discussions et ses invitations`
-- ligne 175 : `seront définitivement supprimés. Cette action est irréversible.`
-- ligne 180 : `Annuler`
-- ligne 187 : `Supprimer`
-- ligne 205 : `Suppression impossible : $e`
-- ligne 216 : `Quitter ce cercle ?`
-- ligne 218 : `Vous ne verrez plus les messages, les documents ni les membres`
-- ligne 219 : `de « $circleName ». Le propriétaire devra vous réinviter pour`
-- ligne 225 : `Annuler`
-- ligne 249 : `Impossible de quitter le cercle.`
-- ligne 262 : `Retirer ce membre ?`
-- ligne 264 : `« ${member.displayName} » perdra l’accès aux messages, documents`
-- ligne 265 : `et membres de ce cercle.`
-- ligne 270 : `Annuler`
-- ligne 295 : `« ${member.displayName} » a été retiré.`
-- ligne 304 : `Retrait impossible.`
-- ligne 332 : `Invitation envoyée à $email.`
-- ligne 338 : `Invitation impossible. Réessayez.`
-- ligne 369 : `Renommer le cercle`
-- ligne 371 : `Nouveau cercle`
-- ligne 390 : `Supprimer le cercle`
-- ligne 439 : `Cercle familial`
-- ligne 440 : `Votre cercle`
-- ligne 441 : `Chargement des membres…`
-- ligne 455 : `Cercle familial`
-- ligne 456 : `Votre cercle`
-- ligne 460 : `Impossible de charger les membres du cercle.`
-- ligne 493 : `Cercle familial`
-- ligne 494 : `Votre cercle`
-- ligne 496 : `${list.length} membre${list.length > 1 ?`
-- ligne 497 : `réuni${list.length > 1 ?`
-- ligne 497 : `} dans un espace privé.`
-- ligne 538 : `Les visages`
-- ligne 539 : `Membres du cercle`
-- ligne 593 : `Faire grandir le cercle`
-- ligne 594 : `Inviter un proche`
-- ligne 622 : `ce cercle`
-- ligne 635 : `Quitter le cercle`
-- ligne 727 : `Tout le cercle au même endroit`
-- ligne 734 : `Un message, une photo, un vocal : les petits riens`
-- ligne 735 : `qui gardent le lien.`
-- ligne 754 : `Ouvrir la discussion`
-- ligne 804 : `Souvenirs du cercle`
-- ligne 810 : `Albums photo/vidéo et mémoire familiale`
-- ligne 888 : `Documents du cercle`
-- ligne 895 : `Recettes, récits et histoires partagées`
-- ligne 928 : `Propriétaire`
-- ligne 930 : `Invité`
-- ligne 931 : `Membre`
-- ligne 960 : `Membre`
-- ligne 968 : `Vous`
-- ligne 984 : `Discuter en privé`
-- ligne 994 : `Retirer du cercle`
-- ligne 1037 : `Invité`
-- ligne 1038 : `Membre`
-- ligne 1053 : `Invitation relancée jusqu’au ${_date(expiresAt)}.`
-- ligne 1064 : `Renvoi de l’invitation impossible.`
-- ligne 1094 : `Invitations en attente`
-- ligne 1101 : `Ces personnes n’ont pas encore rejoint le cercle.`
-- ligne 1102 : `« Renvoyer » prolonge l’invitation de 14 jours.`
-- ligne 1125 : `${_role(invitation.role)} · expire le`
-- ligne 1126 : `${_date(invitation.expiresAt)}`
-- ligne 1134 : `Renvoyer l’invitation`
-- ligne 1201 : `Un proche vous manque ?`
-- ligne 1209 : `Il recevra une invitation par e-mail. Vous choisissez son rôle`
-- ligne 1210 : `dans le cercle.`
-- ligne 1232 : `Rôle`
-- ligne 1234 : `Membre`
-- ligne 1236 : `Invité`
-- ligne 1258 : `Envoi…`
-- ligne 1258 : `Envoyer l’invitation`
-- ligne 1281 : `Inviter`
-
 ### `features/messaging/chat_screen.dart`
 - ligne 83 : `Média joint`
 - ligne 164 : `Marquage de la conversation comme lue impossible : $e`
@@ -395,53 +312,70 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 4987 : `vidéos`
 - ligne 4995 : `ce contenu`
 
-### `features/memories/story_screen.dart`
-- ligne 57 : `souvenir.jpg`
-- ligne 75 : `Ajout impossible : $error`
-- ligne 85 : `Supprimer ce souvenir ?`
-- ligne 86 : `« ${memory.title} » sera supprimé pour tout le cercle.`
-- ligne 90 : `Annuler`
-- ligne 97 : `Supprimer`
-- ligne 109 : `Suppression impossible.`
-- ligne 140 : `Favori impossible.`
-- ligne 194 : `Impossible de charger Notre histoire.`
-- ligne 206 : `Mémoire familiale`
-- ligne 209 : `Un récit, une anecdote, un événement : chaque`
-- ligne 210 : `souvenir daté construit la mémoire du cercle.`
-- ligne 217 : `Ajoutez le premier récit familial avec le bouton`
-- ligne 219 : `Ajouter un souvenir`
-- ligne 257 : `Mémoire familiale`
-- ligne 260 : `${filtered.length} souvenir`
-- ligne 262 : `affiché${filtered.length > 1 ?`
-- ligne 262 : `} sur`
-- ligne 270 : `Rechercher un souvenir…`
-- ligne 276 : `Effacer la recherche`
-- ligne 337 : `Essayez un autre mot, une autre année, ou`
-- ligne 338 : `désactivez le filtre « Favoris ».`
-- ligne 565 : `Actions du souvenir`
-- ligne 577 : `Supprimer`
-- ligne 627 : `Ajouté par ${media!.ownerName}`
-- ligne 645 : `Retirer des favoris`
-- ligne 646 : `Ajouter aux favoris`
-- ligne 768 : `Fermer`
-- ligne 824 : `Ajouté par ${media!.ownerName}`
-- ligne 848 : `Retirer des favoris`
-- ligne 913 : `Commentaire impossible.`
-- ligne 929 : `Suppression impossible.`
-- ligne 976 : `Fermer`
-- ligne 990 : `Impossible de charger les commentaires.`
-- ligne 1000 : `Aucun commentaire pour l’instant.`
-- ligne 1001 : `Soyez le premier à réagir.`
-- ligne 1052 : `Supprimer le commentaire`
-- ligne 1092 : `Écrire un commentaire…`
-- ligne 1099 : `Envoyer`
-- ligne 1190 : `Nouveau souvenir`
-- ligne 1203 : `Ex. Le premier été à Belle-Île`
-- ligne 1213 : `Récit (facultatif)`
-- ligne 1226 : `Choisir une date`
-- ligne 1238 : `Ajouter une photo`
-- ligne 1252 : `Annuler`
-- ligne 1271 : `Ajouter`
+### `features/family/circle_detail_screen.dart`
+- ligne 80 : `Discussion`
+- ligne 87 : `Discussion indisponible : $e`
+- ligne 124 : `Renommer le cercle`
+- ligne 129 : `Nom du cercle`
+- ligne 135 : `Annuler`
+- ligne 139 : `Enregistrer`
+- ligne 158 : `Renommage impossible : $e`
+- ligne 173 : `Supprimer ce cercle ?`
+- ligne 175 : `Le cercle, ses membres, ses discussions et ses invitations`
+- ligne 176 : `seront définitivement supprimés. Cette action est irréversible.`
+- ligne 181 : `Annuler`
+- ligne 188 : `Supprimer`
+- ligne 206 : `Suppression impossible : $e`
+- ligne 217 : `Quitter ce cercle ?`
+- ligne 219 : `Vous ne verrez plus les messages, les documents ni les membres`
+- ligne 220 : `de « $circleName ». Le propriétaire devra vous réinviter pour`
+- ligne 226 : `Annuler`
+- ligne 250 : `Impossible de quitter le cercle.`
+- ligne 263 : `Retirer ce membre ?`
+- ligne 265 : `« ${member.displayName} » perdra l’accès aux messages, documents`
+- ligne 266 : `et membres de ce cercle.`
+- ligne 271 : `Annuler`
+- ligne 305 : `Retrait impossible.`
+- ligne 370 : `Renommer le cercle`
+- ligne 372 : `Nouveau cercle`
+- ligne 391 : `Supprimer le cercle`
+- ligne 440 : `Cercle familial`
+- ligne 441 : `Votre cercle`
+- ligne 442 : `Chargement des membres…`
+- ligne 456 : `Cercle familial`
+- ligne 457 : `Votre cercle`
+- ligne 461 : `Impossible de charger les membres du cercle.`
+- ligne 494 : `Cercle familial`
+- ligne 495 : `Votre cercle`
+- ligne 497 : `${list.length} membre${list.length > 1 ?`
+- ligne 498 : `réuni${list.length > 1 ?`
+- ligne 498 : `} dans un espace privé.`
+- ligne 539 : `Les visages`
+- ligne 540 : `Membres du cercle`
+- ligne 594 : `Faire grandir le cercle`
+- ligne 595 : `Inviter un proche`
+- ligne 623 : `ce cercle`
+- ligne 636 : `Quitter le cercle`
+- ligne 735 : `Un message, une photo, un vocal : les petits riens`
+- ligne 736 : `qui gardent le lien.`
+- ligne 755 : `Ouvrir la discussion`
+- ligne 805 : `Souvenirs du cercle`
+- ligne 889 : `Documents du cercle`
+- ligne 961 : `Membre`
+- ligne 969 : `Vous`
+- ligne 995 : `Retirer du cercle`
+- ligne 1065 : `Renvoi de l’invitation impossible.`
+- ligne 1095 : `Invitations en attente`
+- ligne 1102 : `Ces personnes n’ont pas encore rejoint le cercle.`
+- ligne 1126 : `${_role(invitation.role)} · expire le`
+- ligne 1127 : `${_date(invitation.expiresAt)}`
+- ligne 1135 : `Renvoyer l’invitation`
+- ligne 1202 : `Un proche vous manque ?`
+- ligne 1210 : `Il recevra une invitation par e-mail. Vous choisissez son rôle`
+- ligne 1211 : `dans le cercle.`
+- ligne 1259 : `Envoi…`
+- ligne 1259 : `Envoyer l’invitation`
+- ligne 1282 : `Inviter`
 
 ### `features/transmission/trusted_contacts_card.dart`
 - ligne 59 : `Nom du contact`
@@ -536,51 +470,6 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 642 : `Un décès a été signalé`
 - ligne 654 : `Si vous êtes en vie, confirmez-le sans attendre : vos messages`
 - ligne 655 : `seront libérés après le $date sans réponse.`
-
-### `features/memories/albums_screen.dart`
-- ligne 79 : `Annuler`
-- ligne 84 : `Créer`
-- ligne 108 : `Création de l’album impossible.`
-- ligne 127 : `Favori impossible.`
-- ligne 153 : `Exporter les souvenirs ?`
-- ligne 155 : `Tous les albums, photos, vidéos, souvenirs, documents et la`
-- ligne 156 : `discussion du cercle seront réunis dans une archive ZIP`
-- ligne 157 : `(transcript HTML pour le chat). Cela peut prendre du temps.`
-- ligne 162 : `Annuler`
-- ligne 173 : `Préparation…`
-- ligne 183 : `cercle`
-- ligne 198 : `Export terminé : ${result.files} fichiers,`
-- ligne 199 : `${result.albums} albums, ${result.memories} souvenirs,`
-- ligne 210 : `Export impossible.`
-- ligne 262 : `Souvenirs de famille`
-- ligne 263 : `Les albums\ndu cercle`
-- ligne 265 : `Photos et vidéos réunies par souvenir. Tout le cercle`
-- ligne 266 : `peut consulter et enrichir les albums.`
-- ligne 280 : `Rechercher un album…`
-- ligne 286 : `Effacer la recherche`
-- ligne 355 : `Récits, anecdotes et souvenirs datés`
-- ligne 378 : `Photos et vidéos`
-- ligne 394 : `Impossible de charger les albums.`
-- ligne 410 : `Aucun album pour l’instant`
-- ligne 411 : `Aucun album trouvé`
-- ligne 413 : `Créez un album puis ajoutez les photos et`
-- ligne 414 : `vidéos de vos souvenirs.`
-- ligne 415 : `Essayez un autre mot ou désactivez le filtre`
-- ligne 416 : `« Favoris ».`
-- ligne 418 : `Créer un album`
-- ligne 476 : `${visible[i].itemCount} média`
-- ligne 651 : `Commentaire impossible.`
-- ligne 667 : `Suppression impossible.`
-- ligne 712 : `Fermer`
-- ligne 725 : `Impossible de charger les commentaires.`
-- ligne 735 : `Aucun commentaire pour l’instant.`
-- ligne 736 : `Soyez le premier à réagir.`
-- ligne 787 : `Supprimer le commentaire`
-- ligne 826 : `Écrire un commentaire…`
-- ligne 833 : `Envoyer`
-- ligne 924 : `Stockage du cercle`
-- ligne 925 : `${formatBytes(used)} utilisés`
-- ligne 930 : `sur 250 Go`
 
 ### `features/premium/premium_screen.dart`
 - ligne 30 : `Paiement indisponible. Vérifie que les fonctions Stripe sont`
@@ -695,6 +584,40 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 449 : `} à vérifier`
 - ligne 465 : `Ouvrir l’administration`
 
+### `features/memories/story_screen.dart`
+- ligne 57 : `souvenir.jpg`
+- ligne 75 : `Ajout impossible : $error`
+- ligne 85 : `Supprimer ce souvenir ?`
+- ligne 86 : `« ${memory.title} » sera supprimé pour tout le cercle.`
+- ligne 90 : `Annuler`
+- ligne 97 : `Supprimer`
+- ligne 109 : `Suppression impossible.`
+- ligne 140 : `Favori impossible.`
+- ligne 194 : `Impossible de charger Notre histoire.`
+- ligne 217 : `Ajouter un souvenir`
+- ligne 258 : `${filtered.length} souvenir`
+- ligne 260 : `affiché${filtered.length > 1 ?`
+- ligne 260 : `} sur`
+- ligne 268 : `Rechercher un souvenir…`
+- ligne 274 : `Effacer la recherche`
+- ligne 562 : `Actions du souvenir`
+- ligne 574 : `Supprimer`
+- ligne 642 : `Retirer des favoris`
+- ligne 643 : `Ajouter aux favoris`
+- ligne 765 : `Fermer`
+- ligne 845 : `Retirer des favoris`
+- ligne 910 : `Commentaire impossible.`
+- ligne 926 : `Suppression impossible.`
+- ligne 973 : `Fermer`
+- ligne 987 : `Impossible de charger les commentaires.`
+- ligne 1048 : `Supprimer le commentaire`
+- ligne 1095 : `Envoyer`
+- ligne 1186 : `Nouveau souvenir`
+- ligne 1222 : `Choisir une date`
+- ligne 1234 : `Ajouter une photo`
+- ligne 1248 : `Annuler`
+- ligne 1267 : `Ajouter`
+
 ### `features/transmission/continuity_kit_pdf.dart`
 - ligne 25 : `Kit de continuité - part $partLabel`
 - ligne 26 : `La vie qui bouscule`
@@ -776,6 +699,30 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 217 : `MFA réinitialisée pour $name.`
 - ligne 282 : `Réactiver`
 - ligne 295 : `Réinitialiser la MFA`
+
+### `features/memories/albums_screen.dart`
+- ligne 79 : `Annuler`
+- ligne 127 : `Favori impossible.`
+- ligne 153 : `Exporter les souvenirs ?`
+- ligne 156 : `(transcript HTML pour le chat). Cela peut prendre du temps.`
+- ligne 161 : `Annuler`
+- ligne 182 : `cercle`
+- ligne 198 : `${result.albums} albums, ${result.memories} souvenirs,`
+- ligne 209 : `Export impossible.`
+- ligne 261 : `Souvenirs de famille`
+- ligne 262 : `Les albums\ndu cercle`
+- ligne 278 : `Rechercher un album…`
+- ligne 284 : `Effacer la recherche`
+- ligne 392 : `Impossible de charger les albums.`
+- ligne 408 : `Aucun album pour l’instant`
+- ligne 646 : `Commentaire impossible.`
+- ligne 662 : `Suppression impossible.`
+- ligne 707 : `Fermer`
+- ligne 720 : `Impossible de charger les commentaires.`
+- ligne 781 : `Supprimer le commentaire`
+- ligne 827 : `Envoyer`
+- ligne 918 : `Stockage du cercle`
+- ligne 924 : `sur 250 Go`
 
 ### `features/transmission/legacy_composer_screen.dart`
 - ligne 62 : `Ajoutez un titre et un message.`

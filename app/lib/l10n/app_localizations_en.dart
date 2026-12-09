@@ -1378,4 +1378,102 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatLastMessages => 'Latest messages';
+
+  @override
+  String circleInvitationExtended(Object date) {
+    return 'Invitation extended until $date.';
+  }
+
+  @override
+  String get circleResendHint => '“Resend” extends the invitation by 14 days.';
+
+  @override
+  String get circleRoleLabel => 'Role';
+
+  @override
+  String get storyEyebrow => 'Family memory';
+
+  @override
+  String get storyIntroLine =>
+      'A story, an anecdote, an event: every dated memory builds the circle’s memory.';
+
+  @override
+  String get storyEmptyMessage =>
+      'Add the first family story with the button below.';
+
+  @override
+  String get storyNoResultMessage =>
+      'Try another word, another year, or turn off the “Favorites” filter.';
+
+  @override
+  String storyAddedBy(Object name) {
+    return 'Added by $name';
+  }
+
+  @override
+  String get storyBeFirst => 'Be the first to react.';
+
+  @override
+  String get storyCommentHint => 'Write a comment…';
+
+  @override
+  String get storyTitleHint => 'E.g. The first summer in Belle-Île';
+
+  @override
+  String get storyStoryLabel => 'Story (optional)';
+
+  @override
+  String get albumsCreate => 'Create';
+
+  @override
+  String get albumsCreateError => 'Unable to create the album.';
+
+  @override
+  String get albumsExportBody =>
+      'All albums, photos, videos, memories, documents and the circle conversation will be gathered in a ZIP archive.';
+
+  @override
+  String get albumsExportProgress => 'Preparing…';
+
+  @override
+  String albumsExportDone(Object files, Object size) {
+    return 'Export complete: $files files, $size.';
+  }
+
+  @override
+  String get albumsIntroLine =>
+      'Photos and videos gathered by memory. Everyone in the circle can view and enrich the albums.';
+
+  @override
+  String get albumsOurStorySubtitle => 'Stories, anecdotes and dated memories';
+
+  @override
+  String get albumsSectionEyebrow => 'Photos and videos';
+
+  @override
+  String get albumsCreateFirst =>
+      'Create an album, then add photos and videos from your memories.';
+
+  @override
+  String get albumsTryOther =>
+      'Try another word or turn off the “Favorites” filter.';
+
+  @override
+  String get albumsCreateAlbum => 'Create an album';
+
+  @override
+  String albumsMediaCount(Object count) {
+    return '$count media';
+  }
+
+  @override
+  String get albumsBeFirst => 'Be the first to react.';
+
+  @override
+  String get albumsCommentHint => 'Write a comment…';
+
+  @override
+  String albumsStorageUsed(Object size) {
+    return '$size used';
+  }
 }

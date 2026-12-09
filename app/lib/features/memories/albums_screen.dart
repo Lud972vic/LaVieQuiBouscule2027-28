@@ -81,7 +81,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
           FilledButton(
             onPressed: () =>
                 Navigator.pop(dialogContext, titleController.text),
-            child: const Text('Créer'),
+            child: Text(AppLocalizations.of(context)!.albumsCreate),
           ),
         ],
       ),
@@ -105,7 +105,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Création de l’album impossible.')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.albumsCreateError)),
         );
       }
     }
@@ -151,9 +151,8 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
       builder: (dialogContext) => AlertDialog(
         icon: const Icon(Icons.archive_outlined, size: 34),
         title: const Text('Exporter les souvenirs ?'),
-        content: const Text(
-          'Tous les albums, photos, vidéos, souvenirs, documents et la '
-          'discussion du cercle seront réunis dans une archive ZIP '
+        content: Text(
+          '${AppLocalizations.of(context)!.albumsExportBody} '
           '(transcript HTML pour le chat). Cela peut prendre du temps.',
         ),
         actions: [
@@ -170,7 +169,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
     );
     if (confirmed != true || !context.mounted) return;
 
-    final progress = ValueNotifier<String>('Préparation…');
+    final progress = ValueNotifier<String>(AppLocalizations.of(context)!.albumsExportProgress);
     var dialogOpen = true;
     showDialog<void>(
       context: context,
@@ -195,7 +194,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Export terminé : ${result.files} fichiers, '
+            '${AppLocalizations.of(context)!.albumsExportDone(result.files, '')} '
             '${result.albums} albums, ${result.memories} souvenirs, '
             '${result.documents} documents, ${result.messages} messages.',
           ),
@@ -262,8 +261,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
                   eyebrow: 'Souvenirs de famille',
                   title: 'Les albums\ndu cercle',
                   subtitle:
-                      'Photos et vidéos réunies par souvenir. Tout le cercle '
-                      'peut consulter et enrichir les albums.',
+                      AppLocalizations.of(context)!.albumsIntroLine,
                   trailing: albums.hasValue
                       ? StatusPill(
                           label: '${albums.value!.length}',
@@ -352,7 +350,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
                                 style: Theme.of(context).textTheme.titleMedium,
                               ),
                               Text(
-                                'Récits, anecdotes et souvenirs datés',
+                                AppLocalizations.of(context)!.albumsOurStorySubtitle,
                                 style: Theme.of(context).textTheme.bodySmall
                                     ?.copyWith(
                                       color: Theme.of(context)
@@ -375,7 +373,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
                 ),
                 const SizedBox(height: 24),
                 SectionHeader(
-                  eyebrow: 'Photos et vidéos',
+                  eyebrow: AppLocalizations.of(context)!.albumsSectionEyebrow,
                   title: AppLocalizations.of(context)!.albumsSectionTitle,
                   trailing: albums.hasValue
                       ? StatusPill(
@@ -408,14 +406,12 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
                         icon: Icons.photo_album_outlined,
                         title: list.isEmpty
                             ? 'Aucun album pour l’instant'
-                            : 'Aucun album trouvé',
+                            : AppLocalizations.of(context)!.albumsNoResult,
                         message: list.isEmpty
-                            ? 'Créez un album puis ajoutez les photos et '
-                                'vidéos de vos souvenirs.'
-                            : 'Essayez un autre mot ou désactivez le filtre '
-                                '« Favoris ».',
+                            ? AppLocalizations.of(context)!.albumsCreateFirst
+                            : AppLocalizations.of(context)!.albumsTryOther,
                         actionLabel:
-                            list.isEmpty ? 'Créer un album' : null,
+                            list.isEmpty ? AppLocalizations.of(context)!.albumsCreateAlbum : null,
                         onAction: list.isEmpty
                             ? () => _createAlbum(context, ref)
                             : null,
@@ -473,8 +469,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
                                           ),
                                           const SizedBox(height: 2),
                                           Text(
-                                            '${visible[i].itemCount} média'
-                                            '${visible[i].itemCount > 1 ? 's' : ''}',
+                                            AppLocalizations.of(context)!.albumsMediaCount(visible[i].itemCount),
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .bodySmall
@@ -732,8 +727,7 @@ class _AlbumCommentsSheetState extends ConsumerState<_AlbumCommentsSheet> {
                       child: Padding(
                         padding: const EdgeInsets.all(24),
                         child: Text(
-                          'Aucun commentaire pour l’instant. '
-                          'Soyez le premier à réagir.',
+                          AppLocalizations.of(context)!.albumsBeFirst,
                           textAlign: TextAlign.center,
                           style: TextStyle(color: colors.onSurfaceVariant),
                         ),
@@ -822,8 +816,8 @@ class _AlbumCommentsSheetState extends ConsumerState<_AlbumCommentsSheet> {
                       minLines: 1,
                       maxLines: 3,
                       textCapitalization: TextCapitalization.sentences,
-                      decoration: const InputDecoration(
-                        hintText: 'Écrire un commentaire…',
+                      decoration: InputDecoration(
+                        hintText: AppLocalizations.of(context)!.albumsCommentHint,
                         isDense: true,
                       ),
                     ),
@@ -922,7 +916,7 @@ class _StorageCard extends StatelessWidget {
                 child: Text(
                   usage == null
                       ? 'Stockage du cercle'
-                      : '${formatBytes(used)} utilisés',
+                      : AppLocalizations.of(context)!.albumsStorageUsed(formatBytes(used)),
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
               ),

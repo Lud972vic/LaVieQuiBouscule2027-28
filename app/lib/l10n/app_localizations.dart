@@ -2569,6 +2569,168 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Derniers messages'**
   String get chatLastMessages;
+
+  /// No description provided for @circleInvitationExtended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation relancée jusqu’au {date}.'**
+  String circleInvitationExtended(Object date);
+
+  /// No description provided for @circleResendHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'« Renvoyer » prolonge l’invitation de 14 jours.'**
+  String get circleResendHint;
+
+  /// No description provided for @circleRoleLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rôle'**
+  String get circleRoleLabel;
+
+  /// No description provided for @storyEyebrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mémoire familiale'**
+  String get storyEyebrow;
+
+  /// No description provided for @storyIntroLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un récit, une anecdote, un événement : chaque souvenir daté construit la mémoire du cercle.'**
+  String get storyIntroLine;
+
+  /// No description provided for @storyEmptyMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez le premier récit familial avec le bouton ci-dessous.'**
+  String get storyEmptyMessage;
+
+  /// No description provided for @storyNoResultMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayez un autre mot, une autre année, ou désactivez le filtre « Favoris ».'**
+  String get storyNoResultMessage;
+
+  /// No description provided for @storyAddedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouté par {name}'**
+  String storyAddedBy(Object name);
+
+  /// No description provided for @storyBeFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soyez le premier à réagir.'**
+  String get storyBeFirst;
+
+  /// No description provided for @storyCommentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire un commentaire…'**
+  String get storyCommentHint;
+
+  /// No description provided for @storyTitleHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. Le premier été à Belle-Île'**
+  String get storyTitleHint;
+
+  /// No description provided for @storyStoryLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récit (facultatif)'**
+  String get storyStoryLabel;
+
+  /// No description provided for @albumsCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer'**
+  String get albumsCreate;
+
+  /// No description provided for @albumsCreateError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Création de l’album impossible.'**
+  String get albumsCreateError;
+
+  /// No description provided for @albumsExportBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les albums, photos, vidéos, souvenirs, documents et la discussion du cercle seront réunis dans une archive ZIP.'**
+  String get albumsExportBody;
+
+  /// No description provided for @albumsExportProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préparation…'**
+  String get albumsExportProgress;
+
+  /// No description provided for @albumsExportDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Export terminé : {files} fichiers, {size}.'**
+  String albumsExportDone(Object files, Object size);
+
+  /// No description provided for @albumsIntroLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos et vidéos réunies par souvenir. Tout le cercle peut consulter et enrichir les albums.'**
+  String get albumsIntroLine;
+
+  /// No description provided for @albumsOurStorySubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récits, anecdotes et souvenirs datés'**
+  String get albumsOurStorySubtitle;
+
+  /// No description provided for @albumsSectionEyebrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos et vidéos'**
+  String get albumsSectionEyebrow;
+
+  /// No description provided for @albumsCreateFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez un album puis ajoutez les photos et vidéos de vos souvenirs.'**
+  String get albumsCreateFirst;
+
+  /// No description provided for @albumsTryOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayez un autre mot ou désactivez le filtre « Favoris ».'**
+  String get albumsTryOther;
+
+  /// No description provided for @albumsCreateAlbum.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un album'**
+  String get albumsCreateAlbum;
+
+  /// No description provided for @albumsMediaCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} média'**
+  String albumsMediaCount(Object count);
+
+  /// No description provided for @albumsBeFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soyez le premier à réagir.'**
+  String get albumsBeFirst;
+
+  /// No description provided for @albumsCommentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire un commentaire…'**
+  String get albumsCommentHint;
+
+  /// No description provided for @albumsStorageUsed.
+  ///
+  /// In fr, this message translates to:
+  /// **'{size} utilisés'**
+  String albumsStorageUsed(Object size);
 }
 
 class _AppLocalizationsDelegate

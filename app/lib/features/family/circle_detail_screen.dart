@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
@@ -106,7 +107,7 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
             content: Text(
               error is PostgrestException
                   ? error.message
-                  : 'Discussion privée indisponible.',
+                  : AppLocalizations.of(context)!.circlePrivateUnavailable,
             ),
           ),
         );
@@ -292,7 +293,7 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
       ref.invalidate(myCirclesProvider);
       ref.invalidate(circleConversationsProvider);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('« ${member.displayName} » a été retiré.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.circleRemoved(member.displayName))),
       );
     } catch (error) {
       if (mounted) {
@@ -329,13 +330,13 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
       if (mounted) {
         ref.invalidate(circleInvitationsProvider(widget.circleId));
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Invitation envoyée à $email.')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.circleInvitationSent(email))),
         );
       }
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Invitation impossible. Réessayez.')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.circleInvitationError)),
         );
       }
     } finally {
@@ -724,7 +725,7 @@ class _ConversationCard extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            'Tout le cercle au même endroit',
+            AppLocalizations.of(context)!.circleAllInOne,
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
               color: AppColors.ivoryStrong,
             ),
@@ -807,7 +808,7 @@ class _MemoriesCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Albums photo/vidéo et mémoire familiale',
+                      AppLocalizations.of(context)!.circleAlbumsSubtitle,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
@@ -892,7 +893,7 @@ class _DocumentsCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'Recettes, récits et histoires partagées',
+                    AppLocalizations.of(context)!.circleDocsSubtitle,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: colors.onSurfaceVariant,
                     ),
@@ -923,12 +924,12 @@ class _MemberRow extends StatelessWidget {
   final VoidCallback? onRemove;
   final VoidCallback? onMessage;
 
-  String get _role {
+  String _role(AppLocalizations l10n) {
     return switch (member.role) {
-      'owner' => 'Propriétaire',
-      'admin' => 'Admin',
-      'guest' => 'Invité',
-      _ => 'Membre',
+      'owner' => l10n.circlesOwner,
+      'admin' => l10n.circlesAdmin,
+      'guest' => l10n.circlesGuest,
+      _ => l10n.circlesMember,
     };
   }
 
@@ -971,7 +972,7 @@ class _MemberRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  _role,
+                  _role(AppLocalizations.of(context)!),
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: colors.onSurfaceVariant,
                   ),
@@ -981,7 +982,7 @@ class _MemberRow extends StatelessWidget {
           ),
           if (!member.isSelf)
             IconButton(
-              tooltip: 'Discuter en privé',
+              tooltip: AppLocalizations.of(context)!.circlePrivateChat,
               onPressed: onMessage,
               icon: Icon(
                 Icons.forum_outlined,
@@ -1033,9 +1034,9 @@ class _PendingInvitationsCardState
   }
 
   String _role(String role) => switch (role) {
-        'admin' => 'Admin',
-        'guest' => 'Invité',
-        _ => 'Membre',
+        'admin' => AppLocalizations.of(context)!.circlesAdmin,
+        'guest' => AppLocalizations.of(context)!.circlesGuest,
+        _ => AppLocalizations.of(context)!.circlesMember,
       };
 
   Future<void> _resend(CircleInvitation invitation) async {
@@ -1050,7 +1051,7 @@ class _PendingInvitationsCardState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Invitation relancée jusqu’au ${_date(expiresAt)}.',
+            AppLocalizations.of(context)!.circleInvitationExtended(_date(expiresAt)),
           ),
         ),
       );
@@ -1099,7 +1100,7 @@ class _PendingInvitationsCardState
           const SizedBox(height: 6),
           Text(
             'Ces personnes n’ont pas encore rejoint le cercle. '
-            '« Renvoyer » prolonge l’invitation de 14 jours.',
+            '${AppLocalizations.of(context)!.circleResendHint}',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: colors.onSurfaceVariant,
               height: 1.45,
@@ -1229,11 +1230,11 @@ class _InviteCard extends StatelessWidget {
               );
               final roleField = DropdownButtonFormField<String>(
                 initialValue: role,
-                decoration: const InputDecoration(labelText: 'Rôle'),
-                items: const [
-                  DropdownMenuItem(value: 'member', child: Text('Membre')),
-                  DropdownMenuItem(value: 'admin', child: Text('Admin')),
-                  DropdownMenuItem(value: 'guest', child: Text('Invité')),
+                decoration: InputDecoration(labelText: AppLocalizations.of(context)!.circleRoleLabel),
+                items: [
+                  DropdownMenuItem(value: 'member', child: Text(AppLocalizations.of(context)!.circlesMember)),
+                  DropdownMenuItem(value: 'admin', child: Text(AppLocalizations.of(context)!.circlesAdmin)),
+                  DropdownMenuItem(value: 'guest', child: Text(AppLocalizations.of(context)!.circlesGuest)),
                 ],
                 onChanged: (value) => onRoleChanged(value ?? 'member'),
               );

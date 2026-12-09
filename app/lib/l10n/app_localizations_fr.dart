@@ -1379,4 +1379,103 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chatLastMessages => 'Derniers messages';
+
+  @override
+  String circleInvitationExtended(Object date) {
+    return 'Invitation relancée jusqu’au $date.';
+  }
+
+  @override
+  String get circleResendHint =>
+      '« Renvoyer » prolonge l’invitation de 14 jours.';
+
+  @override
+  String get circleRoleLabel => 'Rôle';
+
+  @override
+  String get storyEyebrow => 'Mémoire familiale';
+
+  @override
+  String get storyIntroLine =>
+      'Un récit, une anecdote, un événement : chaque souvenir daté construit la mémoire du cercle.';
+
+  @override
+  String get storyEmptyMessage =>
+      'Ajoutez le premier récit familial avec le bouton ci-dessous.';
+
+  @override
+  String get storyNoResultMessage =>
+      'Essayez un autre mot, une autre année, ou désactivez le filtre « Favoris ».';
+
+  @override
+  String storyAddedBy(Object name) {
+    return 'Ajouté par $name';
+  }
+
+  @override
+  String get storyBeFirst => 'Soyez le premier à réagir.';
+
+  @override
+  String get storyCommentHint => 'Écrire un commentaire…';
+
+  @override
+  String get storyTitleHint => 'Ex. Le premier été à Belle-Île';
+
+  @override
+  String get storyStoryLabel => 'Récit (facultatif)';
+
+  @override
+  String get albumsCreate => 'Créer';
+
+  @override
+  String get albumsCreateError => 'Création de l’album impossible.';
+
+  @override
+  String get albumsExportBody =>
+      'Tous les albums, photos, vidéos, souvenirs, documents et la discussion du cercle seront réunis dans une archive ZIP.';
+
+  @override
+  String get albumsExportProgress => 'Préparation…';
+
+  @override
+  String albumsExportDone(Object files, Object size) {
+    return 'Export terminé : $files fichiers, $size.';
+  }
+
+  @override
+  String get albumsIntroLine =>
+      'Photos et vidéos réunies par souvenir. Tout le cercle peut consulter et enrichir les albums.';
+
+  @override
+  String get albumsOurStorySubtitle => 'Récits, anecdotes et souvenirs datés';
+
+  @override
+  String get albumsSectionEyebrow => 'Photos et vidéos';
+
+  @override
+  String get albumsCreateFirst =>
+      'Créez un album puis ajoutez les photos et vidéos de vos souvenirs.';
+
+  @override
+  String get albumsTryOther =>
+      'Essayez un autre mot ou désactivez le filtre « Favoris ».';
+
+  @override
+  String get albumsCreateAlbum => 'Créer un album';
+
+  @override
+  String albumsMediaCount(Object count) {
+    return '$count média';
+  }
+
+  @override
+  String get albumsBeFirst => 'Soyez le premier à réagir.';
+
+  @override
+  String get albumsCommentHint => 'Écrire un commentaire…';
+
+  @override
+  String albumsStorageUsed(Object size) {
+    return '$size utilisés';
+  }
 }

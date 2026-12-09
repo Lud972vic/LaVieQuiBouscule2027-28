@@ -1,5 +1,17 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.99 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `Docs/TEST/I18N_INVENTORY.md`
+**Modification :** détail de cercle, souvenirs et albums.
+**Contenu :**
+- Rôles, invitation, discussion privée et cartes du détail de cercle.
+- Notre histoire : introduction, états vides, commentaires, ajout.
+- Albums : création, export, favoris, commentaires et stockage.
+**Statut :** `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 0.98 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `Docs/TEST/I18N_INVENTORY.md`
