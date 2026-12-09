@@ -91,12 +91,24 @@ class TtsIconButton extends ConsumerStatefulWidget {
   ConsumerState<TtsIconButton> createState() => _TtsIconButtonState();
 }
 
-class _TtsIconButtonState extends ConsumerState<TtsIconButton> {
+class _TtsIconButtonState extends ConsumerState<TtsIconButton>
+    with SingleTickerProviderStateMixin {
   final _player = AudioPlayer();
+  late final AnimationController _pulse;
   bool _busy = false;
 
   @override
+  void initState() {
+    super.initState();
+    _pulse = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1400),
+    )..repeat(reverse: true);
+  }
+
+  @override
   void dispose() {
+    _pulse.dispose();
     _player.dispose();
     super.dispose();
   }
@@ -137,7 +149,12 @@ class _TtsIconButtonState extends ConsumerState<TtsIconButton> {
               height: 14,
               child: CircularProgressIndicator(strokeWidth: 2),
             )
-          : const Icon(Icons.volume_up_outlined),
+          : FadeTransition(
+              opacity: Tween<double>(begin: 0.55, end: 1).animate(
+                CurvedAnimation(parent: _pulse, curve: Curves.easeInOut),
+              ),
+              child: const Icon(Icons.volume_up_outlined),
+            ),
     );
   }
 }
