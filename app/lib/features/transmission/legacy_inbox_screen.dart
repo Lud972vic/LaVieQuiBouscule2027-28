@@ -483,7 +483,7 @@ class LegacyInboxCard extends ConsumerWidget {
               icon: const Icon(Icons.mark_email_read_outlined, size: 19),
               label: Text(
                 hasMessages
-                    ? 'Ouvrir mes messages reçus'
+                    ? AppLocalizations.of(context)!.inboxButton
                     : AppLocalizations.of(context)!.inboxButton,
               ),
             ),

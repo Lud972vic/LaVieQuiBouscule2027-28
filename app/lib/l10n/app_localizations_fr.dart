@@ -1335,4 +1335,45 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get adminBackupCardSubtitle =>
       'Postgres + Storage · restauration testable';
+
+  @override
+  String get chatFamilyDiscussion => 'Discussion familiale';
+
+  @override
+  String get chatPrivateDiscussion => 'Discussion privée';
+
+  @override
+  String get chatInfoSubtitle =>
+      'Tous les messages de votre cercle, réunis dans un espace privé et chaleureux.';
+
+  @override
+  String get chatInfoHint =>
+      'Appuyez longuement sur un message pour y réagir, répondre, le modifier ou le supprimer.';
+
+  @override
+  String get chatViewDocuments => 'Voir les documents du cercle';
+
+  @override
+  String get chatSearchInDiscussion => 'Rechercher dans la discussion';
+
+  @override
+  String get chatSearchHint => 'Rechercher dans la discussion…';
+
+  @override
+  String get chatInfoTooltip => 'Infos de la discussion';
+
+  @override
+  String get chatTypeLabel => 'Type';
+
+  @override
+  String get chatAuthorLabel => 'Auteur';
+
+  @override
+  String get circlesActions => 'Actions du cercle';
+
+  @override
+  String get circlesOpenDiscussion => 'Ouvrir la discussion';
+
+  @override
+  String get notificationsMarkRead => 'Marquer comme lue';
 }

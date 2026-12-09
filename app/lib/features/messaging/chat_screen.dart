@@ -480,7 +480,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                           Text(
                             widget.isDirect
                                 ? 'Discussion privée'
-                                : 'Discussion familiale',
+                                : AppLocalizations.of(context)!.chatFamilyDiscussion,
                             style: Theme.of(sheetContext).textTheme.bodySmall
                                 ?.copyWith(color: colors.onSurfaceVariant),
                           ),
@@ -496,8 +496,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Tous les messages de votre cercle, réunis dans un espace '
-                  'privé et chaleureux.',
+                  AppLocalizations.of(context)!.chatInfoSubtitle,
                   style: Theme.of(sheetContext).textTheme.bodyMedium
                       ?.copyWith(color: colors.onSurfaceVariant, height: 1.5),
                 ),
@@ -546,8 +545,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          'Appuyez longuement sur un message pour y réagir, '
-                          'répondre, le modifier ou le supprimer.',
+                          AppLocalizations.of(context)!.chatInfoHint,
                           style: Theme.of(sheetContext).textTheme.bodySmall
                               ?.copyWith(
                                 color: colors.onSurfaceVariant,
@@ -583,7 +581,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         Icons.auto_stories_outlined,
                         size: 19,
                       ),
-                      label: const Text('Voir les documents du cercle'),
+                      label: Text(AppLocalizations.of(context)!.chatViewDocuments),
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -596,7 +594,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       setState(() => _searching = true);
                     },
                     icon: const Icon(Icons.search_rounded, size: 19),
-                    label: const Text('Rechercher dans la discussion'),
+                    label: Text(AppLocalizations.of(context)!.chatSearchInDiscussion),
                   ),
                 ),
               ],
@@ -2162,7 +2160,7 @@ class _ChatHeader extends StatelessWidget {
                           onChanged: onSearchChanged,
                           style: Theme.of(context).textTheme.bodyMedium,
                           decoration: InputDecoration(
-                            hintText: 'Rechercher dans la discussion…',
+                            hintText: AppLocalizations.of(context)!.chatSearchHint,
                             filled: false,
                             isDense: true,
                             border: InputBorder.none,
@@ -2260,7 +2258,7 @@ class _ChatHeader extends StatelessWidget {
                                 child: Text(
                                   isDirect
                                       ? 'Discussion privée'
-                                      : 'Discussion familiale',
+                                      : AppLocalizations.of(context)!.chatFamilyDiscussion,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: Theme.of(context).textTheme.labelSmall
@@ -2283,7 +2281,7 @@ class _ChatHeader extends StatelessWidget {
                     const SizedBox(width: 7),
                     _HeaderIconButton(
                       icon: Icons.info_outline_rounded,
-                      tooltip: 'Infos de la discussion',
+                      tooltip: AppLocalizations.of(context)!.chatInfoTooltip,
                       onPressed: onOpenInfo,
                     ),
                   ],
@@ -4874,9 +4872,9 @@ class _SearchFiltersBar extends StatelessWidget {
               onTap: () => onPeriodChanged('week'),
             ),
             separator(),
-            _FilterGroupLabel(label: 'Type'),
+            _FilterGroupLabel(label: AppLocalizations.of(context)!.chatTypeLabel),
             _SearchChip(
-              label: 'Tous',
+              label: AppLocalizations.of(context)!.chatFilterAll,
               selected: typeFilter == 'all',
               onTap: () => onTypeChanged('all'),
             ),
@@ -4907,9 +4905,9 @@ class _SearchFiltersBar extends StatelessWidget {
             ),
             if (authorEntries.length > 1) ...[
               separator(),
-              _FilterGroupLabel(label: 'Auteur'),
+              _FilterGroupLabel(label: AppLocalizations.of(context)!.chatAuthorLabel),
               _SearchChip(
-                label: 'Tous',
+                label: AppLocalizations.of(context)!.chatFilterAll,
                 selected: authorFilter == null,
                 onTap: () => onAuthorChanged(null),
               ),

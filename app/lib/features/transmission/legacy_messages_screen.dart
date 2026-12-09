@@ -578,7 +578,7 @@ class LegacyMessagesCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Mes mots pour demain',
+                      AppLocalizations.of(context)!.profileLegacyTitle,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     Text(
@@ -598,7 +598,7 @@ class LegacyMessagesCard extends StatelessWidget {
             child: FilledButton.tonalIcon(
               onPressed: () => context.push('/transmission/mots'),
               icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-              label: const Text('Ouvrir mes messages'),
+              label: Text(AppLocalizations.of(context)!.profileOpenMessages),
             ),
           ),
         ],

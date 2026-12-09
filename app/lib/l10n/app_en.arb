@@ -397,5 +397,18 @@
   "adminCardSubtitle": "Death certificate review",
   "adminOpen": "Open administration",
   "adminSecurityCardSubtitle": "TOTP two-factor authentication",
-  "adminBackupCardSubtitle": "Postgres + Storage · testable restore"
+  "adminBackupCardSubtitle": "Postgres + Storage · testable restore",
+  "chatFamilyDiscussion": "Family conversation",
+  "chatPrivateDiscussion": "Private conversation",
+  "chatInfoSubtitle": "All the messages in your circle, gathered in a private and warm space.",
+  "chatInfoHint": "Long-press a message to react, reply, edit or delete it.",
+  "chatViewDocuments": "View circle documents",
+  "chatSearchInDiscussion": "Search in the conversation",
+  "chatSearchHint": "Search in the conversation…",
+  "chatInfoTooltip": "Conversation info",
+  "chatTypeLabel": "Type",
+  "chatAuthorLabel": "Author",
+  "circlesActions": "Circle actions",
+  "circlesOpenDiscussion": "Open conversation",
+  "notificationsMarkRead": "Mark as read"
 }

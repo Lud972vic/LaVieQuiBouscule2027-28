@@ -624,7 +624,7 @@ class _CircleMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return PopupMenuButton<_CircleAction>(
-      tooltip: 'Actions du cercle',
+      tooltip: AppLocalizations.of(context)!.circlesActions,
       icon: const Icon(Icons.more_horiz_rounded, size: 20),
       style: IconButton.styleFrom(
         backgroundColor: colors.surfaceContainerHigh,
@@ -796,7 +796,7 @@ class _ChatButton extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         IconButton(
-          tooltip: 'Ouvrir la discussion',
+          tooltip: AppLocalizations.of(context)!.circlesOpenDiscussion,
           onPressed: onTap,
           icon: LivelyIcon(
             icon: Icons.forum_outlined,

@@ -1334,4 +1334,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminBackupCardSubtitle => 'Postgres + Storage · testable restore';
+
+  @override
+  String get chatFamilyDiscussion => 'Family conversation';
+
+  @override
+  String get chatPrivateDiscussion => 'Private conversation';
+
+  @override
+  String get chatInfoSubtitle =>
+      'All the messages in your circle, gathered in a private and warm space.';
+
+  @override
+  String get chatInfoHint =>
+      'Long-press a message to react, reply, edit or delete it.';
+
+  @override
+  String get chatViewDocuments => 'View circle documents';
+
+  @override
+  String get chatSearchInDiscussion => 'Search in the conversation';
+
+  @override
+  String get chatSearchHint => 'Search in the conversation…';
+
+  @override
+  String get chatInfoTooltip => 'Conversation info';
+
+  @override
+  String get chatTypeLabel => 'Type';
+
+  @override
+  String get chatAuthorLabel => 'Author';
+
+  @override
+  String get circlesActions => 'Circle actions';
+
+  @override
+  String get circlesOpenDiscussion => 'Open conversation';
+
+  @override
+  String get notificationsMarkRead => 'Mark as read';
 }

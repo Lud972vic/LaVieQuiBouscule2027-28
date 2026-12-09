@@ -497,7 +497,7 @@ class _NotificationCard extends StatelessWidget {
                   ),
                   if (onMarkRead != null)
                     IconButton(
-                      tooltip: 'Marquer comme lue',
+                      tooltip: AppLocalizations.of(context)!.notificationsMarkRead,
                       onPressed: onMarkRead,
                       icon: Icon(
                         Icons.mark_email_read_outlined,

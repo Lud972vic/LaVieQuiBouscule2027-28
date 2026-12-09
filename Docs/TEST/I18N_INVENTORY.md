@@ -2,31 +2,24 @@
 
 Généré par `scripts/i18n-inventory.py`.
 
-- Occurrences détectées : **1123**
+- Occurrences détectées : **1101**
 - Fichiers concernés : **62**
 - Périmètre : chaînes littérales dans `app/lib`, hors fichiers générés `l10n/`.
 - Les contenus en base (FAQ, notifications, e-mails) sont listés séparément plus bas.
-
-## Lecture du rapport
-
-- `features/tours/guided_tour.dart` contient le catalogue français **et** sa traduction anglaise par mapping : ses 159 occurrences ne sont pas toutes à traduire.
-- Les fichiers `*_repository.dart` contiennent des libellés de repli ou des types de données ; ils sont à traiter au cas par cas.
-- Les chemins, commandes, noms de tables et clés techniques sont filtrés.
-- Le reste est classé par page dans le détail ci-dessous.
 
 ## Par fichier
 
 | Fichier | Occurrences |
 |---|---:|
 | `features/tours/guided_tour.dart` | 159 |
-| `features/messaging/chat_screen.dart` | 87 |
 | `features/family/circle_detail_screen.dart` | 81 |
+| `features/messaging/chat_screen.dart` | 75 |
 | `features/memories/story_screen.dart` | 46 |
-| `features/transmission/legacy_messages_screen.dart` | 46 |
 | `features/transmission/trusted_contacts_card.dart` | 46 |
+| `features/transmission/legacy_messages_screen.dart` | 44 |
 | `features/memories/albums_screen.dart` | 43 |
 | `features/premium/premium_screen.dart` | 39 |
-| `features/family/circles_screen.dart` | 36 |
+| `features/family/circles_screen.dart` | 34 |
 | `features/transmission/legacy_death_review_screen.dart` | 34 |
 | `features/transmission/continuity_kit_pdf.dart` | 28 |
 | `features/transmission/continuity_kit_card.dart` | 26 |
@@ -46,10 +39,10 @@ Généré par `scripts/i18n-inventory.py`.
 | `features/documents/document_editor_screen.dart` | 13 |
 | `features/documents/documents_screen.dart` | 13 |
 | `features/onboarding/onboarding_intro.dart` | 13 |
-| `features/transmission/legacy_inbox_screen.dart` | 13 |
 | `features/admin/admin_moderation_screen.dart` | 12 |
 | `features/family/invitations_screen.dart` | 12 |
 | `features/profile/profile_screen.dart` | 12 |
+| `features/transmission/legacy_inbox_screen.dart` | 12 |
 | `features/auth/auth_shell.dart` | 11 |
 | `features/memories/album_detail_screen.dart` | 10 |
 | `features/messaging/conversations_screen.dart` | 10 |
@@ -61,7 +54,6 @@ Généré par `scripts/i18n-inventory.py`.
 | `features/messaging/messaging_repository.dart` | 7 |
 | `features/demo/demo_tools_card.dart` | 6 |
 | `features/search/global_search_repository.dart` | 6 |
-| `features/tours/tours_card.dart` | 6 |
 | `ui/brand.dart` | 6 |
 | `features/admin/admin_hub_screen.dart` | 5 |
 | `features/ai/tts_button.dart` | 5 |
@@ -77,6 +69,7 @@ Généré par `scripts/i18n-inventory.py`.
 | `features/premium/premium_read_only_banner.dart` | 2 |
 | `features/transmission/continuity_kit_archive.dart` | 2 |
 | `features/documents/quill_markdown.dart` | 1 |
+| `features/tours/tours_card.dart` | 1 |
 | `features/transmission/legacy_admin_repository.dart` | 1 |
 | `features/transmission/trusted_contacts_repository.dart` | 1 |
 | `router/app_router.dart` | 1 |
@@ -244,95 +237,6 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 566 : `signalement avec un motif.`
 - ligne 584 : `Visite guidée`
 
-### `features/messaging/chat_screen.dart`
-- ligne 83 : `Média joint`
-- ligne 164 : `Marquage de la conversation comme lue impossible : $e`
-- ligne 374 : `Recherche impossible.`
-- ligne 482 : `Discussion privée`
-- ligne 483 : `Discussion familiale`
-- ligne 499 : `Tous les messages de votre cercle, réunis dans un espace`
-- ligne 500 : `privé et chaleureux.`
-- ligne 549 : `Appuyez longuement sur un message pour y réagir,`
-- ligne 550 : `répondre, le modifier ou le supprimer.`
-- ligne 586 : `Voir les documents du cercle`
-- ligne 599 : `Rechercher dans la discussion`
-- ligne 663 : `Partager dans la discussion`
-- ligne 681 : `Titre, mise en forme… puis partage dans la discussion`
-- ligne 775 : `Envoi du fichier impossible.`
-- ligne 801 : `Joindre un fichier`
-- ligne 838 : `Un petit mot pour vos proches…`
-- ligne 849 : `Annuler`
-- ligne 853 : `Envoyer`
-- ligne 892 : `Aucun codec audio supporté par ce navigateur`
-- ligne 918 : `Enregistrement vocal impossible : $e`
-- ligne 922 : `Enregistrement impossible : $detail`
-- ligne 982 : `Envoi du vocal impossible.`
-- ligne 1010 : `« ${media.fileName} » téléchargé.`
-- ligne 1229 : `Annuler l’enregistrement`
-- ligne 1255 : `Appuyez sur envoyer pour partager.`
-- ligne 1279 : `Envoyer le vocal`
-- ligne 1310 : `Réaction impossible.`
-- ligne 1321 : `Modifier le message`
-- ligne 1329 : `Votre message…`
-- ligne 1337 : `Annuler`
-- ligne 1341 : `Enregistrer`
-- ligne 1360 : `Modification impossible.`
-- ligne 1372 : `Signaler ce message`
-- ligne 1392 : `Annuler`
-- ligne 1421 : `Signalement impossible.`
-- ligne 1477 : `Votre message`
-- ligne 1525 : `Une seule réaction : en choisir une autre remplacera`
-- ligne 1526 : `la vôtre.`
-- ligne 1641 : `Suppression impossible.`
-- ligne 1757 : `Impossible de charger les messages pour le moment.`
-- ligne 1780 : `Bonjour la famille 👋`
-- ligne 1922 : `Bonjour la famille 👋`
-- ligne 2144 : `Fermer la recherche`
-- ligne 2165 : `Rechercher dans la discussion…`
-- ligne 2262 : `Discussion privée`
-- ligne 2263 : `Discussion familiale`
-- ligne 2280 : `Rechercher`
-- ligne 2286 : `Infos de la discussion`
-- ligne 2720 : `Partager une photo`
-- ligne 2725 : `Envoyer un vocal`
-- ligne 2776 : `pour « $query »`
-- ligne 2828 : `Aucun message trouvé`
-- ligne 2834 : `Aucun message ne correspond à « $query ». Essayez un autre`
-- ligne 2835 : `mot ou une autre expression.`
-- ligne 2844 : `Effacer la recherche`
-- ligne 2918 : `févr.`
-- ligne 2919 : `août`
-- ligne 2919 : `déc.`
-- ligne 3124 : `Modifier ou supprimer`
-- ligne 3275 : `février`
-- ligne 3281 : `août`
-- ligne 3285 : `décembre`
-- ligne 3464 : `En réponse à ${message.authorName}`
-- ligne 3684 : `Agrandir la photo`
-- ligne 3727 : `Fermer la photo`
-- ligne 3749 : `Agrandir le document`
-- ligne 3751 : `Télécharger le document`
-- ligne 3840 : `Document du cercle · toucher pour prévisualiser`
-- ligne 3938 : `Téléchargement du PDF impossible.`
-- ligne 3982 : `Écouter`
-- ligne 3987 : `Écouter`
-- ligne 3995 : `Fermer`
-- ligne 4048 : `Ouvrir`
-- ligne 4064 : `Aperçu indisponible — ouvrez le fichier pour le lire.`
-- ligne 4093 : `Aucun aperçu pour ce type de fichier.`
-- ligne 4100 : `Utilisez « Ouvrir » pour le consulter dans votre navigateur.`
-- ligne 4327 : `Écouter`
-- ligne 4394 : `Télécharger l’audio`
-- ligne 4548 : `Télécharger la vidéo`
-- ligne 4747 : `Chargement…`
-- ligne 4748 : `Messages précédents`
-- ligne 4879 : `Tous`
-- ligne 4912 : `Tous`
-- ligne 4944 : `Tout`
-- ligne 4947 : `Vidéos`
-- ligne 4986 : `vidéos`
-- ligne 4994 : `ce contenu`
-
 ### `features/family/circle_detail_screen.dart`
 - ligne 79 : `Discussion`
 - ligne 86 : `Discussion indisponible : $e`
@@ -416,6 +320,83 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 1258 : `Envoyer l’invitation`
 - ligne 1281 : `Inviter`
 
+### `features/messaging/chat_screen.dart`
+- ligne 83 : `Média joint`
+- ligne 164 : `Marquage de la conversation comme lue impossible : $e`
+- ligne 374 : `Recherche impossible.`
+- ligne 482 : `Discussion privée`
+- ligne 661 : `Partager dans la discussion`
+- ligne 679 : `Titre, mise en forme… puis partage dans la discussion`
+- ligne 773 : `Envoi du fichier impossible.`
+- ligne 799 : `Joindre un fichier`
+- ligne 836 : `Un petit mot pour vos proches…`
+- ligne 847 : `Annuler`
+- ligne 851 : `Envoyer`
+- ligne 890 : `Aucun codec audio supporté par ce navigateur`
+- ligne 916 : `Enregistrement vocal impossible : $e`
+- ligne 920 : `Enregistrement impossible : $detail`
+- ligne 980 : `Envoi du vocal impossible.`
+- ligne 1008 : `« ${media.fileName} » téléchargé.`
+- ligne 1227 : `Annuler l’enregistrement`
+- ligne 1253 : `Appuyez sur envoyer pour partager.`
+- ligne 1277 : `Envoyer le vocal`
+- ligne 1308 : `Réaction impossible.`
+- ligne 1319 : `Modifier le message`
+- ligne 1327 : `Votre message…`
+- ligne 1335 : `Annuler`
+- ligne 1339 : `Enregistrer`
+- ligne 1358 : `Modification impossible.`
+- ligne 1370 : `Signaler ce message`
+- ligne 1390 : `Annuler`
+- ligne 1419 : `Signalement impossible.`
+- ligne 1475 : `Votre message`
+- ligne 1523 : `Une seule réaction : en choisir une autre remplacera`
+- ligne 1524 : `la vôtre.`
+- ligne 1639 : `Suppression impossible.`
+- ligne 1755 : `Impossible de charger les messages pour le moment.`
+- ligne 1778 : `Bonjour la famille 👋`
+- ligne 1920 : `Bonjour la famille 👋`
+- ligne 2142 : `Fermer la recherche`
+- ligne 2260 : `Discussion privée`
+- ligne 2278 : `Rechercher`
+- ligne 2718 : `Partager une photo`
+- ligne 2723 : `Envoyer un vocal`
+- ligne 2774 : `pour « $query »`
+- ligne 2826 : `Aucun message trouvé`
+- ligne 2832 : `Aucun message ne correspond à « $query ». Essayez un autre`
+- ligne 2833 : `mot ou une autre expression.`
+- ligne 2842 : `Effacer la recherche`
+- ligne 2916 : `févr.`
+- ligne 2917 : `août`
+- ligne 2917 : `déc.`
+- ligne 3122 : `Modifier ou supprimer`
+- ligne 3273 : `février`
+- ligne 3279 : `août`
+- ligne 3283 : `décembre`
+- ligne 3462 : `En réponse à ${message.authorName}`
+- ligne 3682 : `Agrandir la photo`
+- ligne 3725 : `Fermer la photo`
+- ligne 3747 : `Agrandir le document`
+- ligne 3749 : `Télécharger le document`
+- ligne 3838 : `Document du cercle · toucher pour prévisualiser`
+- ligne 3936 : `Téléchargement du PDF impossible.`
+- ligne 3980 : `Écouter`
+- ligne 3985 : `Écouter`
+- ligne 3993 : `Fermer`
+- ligne 4046 : `Ouvrir`
+- ligne 4062 : `Aperçu indisponible — ouvrez le fichier pour le lire.`
+- ligne 4091 : `Aucun aperçu pour ce type de fichier.`
+- ligne 4098 : `Utilisez « Ouvrir » pour le consulter dans votre navigateur.`
+- ligne 4325 : `Écouter`
+- ligne 4392 : `Télécharger l’audio`
+- ligne 4546 : `Télécharger la vidéo`
+- ligne 4745 : `Chargement…`
+- ligne 4746 : `Messages précédents`
+- ligne 4942 : `Tout`
+- ligne 4945 : `Vidéos`
+- ligne 4984 : `vidéos`
+- ligne 4992 : `ce contenu`
+
 ### `features/memories/story_screen.dart`
 - ligne 57 : `souvenir.jpg`
 - ligne 75 : `Ajout impossible : $error`
@@ -464,54 +445,6 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 1252 : `Annuler`
 - ligne 1271 : `Ajouter`
 
-### `features/transmission/legacy_messages_screen.dart`
-- ligne 24 : `Au décès`
-- ligne 24 : `À une date`
-- ligne 27 : `Scellé`
-- ligne 28 : `Programmé`
-- ligne 29 : `Libéré`
-- ligne 30 : `Annulé`
-- ligne 31 : `Contesté`
-- ligne 84 : `Impossible de déchiffrer ce message.`
-- ligne 85 : `Vérifiez votre connexion.`
-- ligne 93 : `Pièces jointes`
-- ligne 111 : `Déchiffrer et télécharger`
-- ligne 164 : `Déchiffrement impossible.`
-- ligne 206 : `« $fileName » déchiffré et téléchargé.`
-- ligne 220 : `Supprimer ce message ?`
-- ligne 222 : `Le message et ses pièces jointes seront définitivement supprimés.`
-- ligne 246 : `Suppression impossible.`
-- ligne 260 : `Annuler ce message ?`
-- ligne 262 : `Le message ne sera pas remis. Cette action est définitive.`
-- ligne 274 : `Annuler le message`
-- ligne 286 : `Annulation impossible.`
-- ligne 301 : `Vous êtes en vie ?`
-- ligne 303 : `Tous les signalements de décès en cours seront annulés.`
-- ligne 304 : `Vos messages resteront scellés et ne seront pas libérés.`
-- ligne 327 : `Signalement annulé. Vos messages restent scellés.`
-- ligne 335 : `Confirmation impossible.`
-- ligne 356 : `Messages reçus`
-- ligne 383 : `Impossible de charger vos messages.`
-- ligne 401 : `Transmission`
-- ligne 402 : `Des mots\npour plus tard`
-- ligne 404 : `Écrivez aujourd’hui un message qui sera remis à`
-- ligne 405 : `une date choisie, ou après votre décès.`
-- ligne 412 : `Écrire un message`
-- ligne 437 : `Transmission`
-- ligne 441 : `} conservé`
-- ligne 442 : `} et chiffré`
-- ligne 443 : `} sur la plateforme.`
-- ligne 498 : `Annuler le message`
-- ligne 502 : `Supprimer`
-- ligne 522 : `Aucun destinataire`
-- ligne 523 : `Pour ${message.recipients.join(`
-- ligne 581 : `Mes mots pour demain`
-- ligne 585 : `Messages remis à une date choisie ou après votre décès`
-- ligne 601 : `Ouvrir mes messages`
-- ligne 642 : `Un décès a été signalé`
-- ligne 654 : `Si vous êtes en vie, confirmez-le sans attendre : vos messages`
-- ligne 655 : `seront libérés après le $date sans réponse.`
-
 ### `features/transmission/trusted_contacts_card.dart`
 - ligne 59 : `Nom du contact`
 - ligne 86 : `Annuler`
@@ -559,6 +492,52 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 816 : `et déposer un acte officiel.`
 - ligne 827 : `Annuler`
 - ligne 846 : `Déposer l’acte`
+
+### `features/transmission/legacy_messages_screen.dart`
+- ligne 24 : `Au décès`
+- ligne 24 : `À une date`
+- ligne 27 : `Scellé`
+- ligne 28 : `Programmé`
+- ligne 29 : `Libéré`
+- ligne 30 : `Annulé`
+- ligne 31 : `Contesté`
+- ligne 84 : `Impossible de déchiffrer ce message.`
+- ligne 85 : `Vérifiez votre connexion.`
+- ligne 93 : `Pièces jointes`
+- ligne 111 : `Déchiffrer et télécharger`
+- ligne 164 : `Déchiffrement impossible.`
+- ligne 206 : `« $fileName » déchiffré et téléchargé.`
+- ligne 220 : `Supprimer ce message ?`
+- ligne 222 : `Le message et ses pièces jointes seront définitivement supprimés.`
+- ligne 246 : `Suppression impossible.`
+- ligne 260 : `Annuler ce message ?`
+- ligne 262 : `Le message ne sera pas remis. Cette action est définitive.`
+- ligne 274 : `Annuler le message`
+- ligne 286 : `Annulation impossible.`
+- ligne 301 : `Vous êtes en vie ?`
+- ligne 303 : `Tous les signalements de décès en cours seront annulés.`
+- ligne 304 : `Vos messages resteront scellés et ne seront pas libérés.`
+- ligne 327 : `Signalement annulé. Vos messages restent scellés.`
+- ligne 335 : `Confirmation impossible.`
+- ligne 356 : `Messages reçus`
+- ligne 383 : `Impossible de charger vos messages.`
+- ligne 401 : `Transmission`
+- ligne 402 : `Des mots\npour plus tard`
+- ligne 404 : `Écrivez aujourd’hui un message qui sera remis à`
+- ligne 405 : `une date choisie, ou après votre décès.`
+- ligne 412 : `Écrire un message`
+- ligne 437 : `Transmission`
+- ligne 441 : `} conservé`
+- ligne 442 : `} et chiffré`
+- ligne 443 : `} sur la plateforme.`
+- ligne 498 : `Annuler le message`
+- ligne 502 : `Supprimer`
+- ligne 522 : `Aucun destinataire`
+- ligne 523 : `Pour ${message.recipients.join(`
+- ligne 585 : `Messages remis à une date choisie ou après votre décès`
+- ligne 642 : `Un décès a été signalé`
+- ligne 654 : `Si vous êtes en vie, confirmez-le sans attendre : vos messages`
+- ligne 655 : `seront libérés après le $date sans réponse.`
 
 ### `features/memories/albums_screen.dart`
 - ligne 79 : `Annuler`
@@ -681,8 +660,6 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 398 : `puis invitez-les par e-mail. Tout commence ici.`
 - ligne 399 : `Créer mon premier cercle`
 - ligne 563 : `Ouvrir le cercle ${circle.name}`
-- ligne 627 : `Actions du cercle`
-- ligne 799 : `Ouvrir la discussion`
 
 ### `features/transmission/legacy_death_review_screen.dart`
 - ligne 55 : `La grâce de 14 jours commencera pour ${review.ownerName}.`
@@ -1061,21 +1038,6 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 85 : `préparent la transmission, sans jamais la précipiter.`
 - ligne 207 : `Bienvenue dans votre espace familial.`
 
-### `features/transmission/legacy_inbox_screen.dart`
-- ligne 59 : `Impossible de charger les messages reçus.`
-- ligne 207 : `TRANSMISSION`
-- ligne 216 : `Des mots\npour vous`
-- ligne 227 : `vous attend${count > 1 ?`
-- ligne 245 : `$count à découvrir`
-- ligne 459 : `vous attend${count > 1 ?`
-- ligne 486 : `Ouvrir mes messages reçus`
-- ligne 600 : `Déchiffrement impossible.`
-- ligne 664 : `Le contenu n’a pas pu être déchiffré.`
-- ligne 665 : `La clé de l’auteur est peut-être indisponible.`
-- ligne 672 : `Pièces jointes`
-- ligne 688 : `Déchiffrer et télécharger`
-- ligne 701 : `Fermer`
-
 ### `features/admin/admin_moderation_screen.dart`
 - ligne 56 : `Supprimer le contenu`
 - ligne 58 : `Le contenu sera retiré pour tous les membres.`
@@ -1117,6 +1079,20 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 280 : `Vous devrez saisir votre adresse e-mail et votre mot de passe`
 - ligne 281 : `pour retrouver vos cercles.`
 - ligne 286 : `Annuler`
+
+### `features/transmission/legacy_inbox_screen.dart`
+- ligne 59 : `Impossible de charger les messages reçus.`
+- ligne 207 : `TRANSMISSION`
+- ligne 216 : `Des mots\npour vous`
+- ligne 227 : `vous attend${count > 1 ?`
+- ligne 245 : `$count à découvrir`
+- ligne 459 : `vous attend${count > 1 ?`
+- ligne 600 : `Déchiffrement impossible.`
+- ligne 664 : `Le contenu n’a pas pu être déchiffré.`
+- ligne 665 : `La clé de l’auteur est peut-être indisponible.`
+- ligne 672 : `Pièces jointes`
+- ligne 688 : `Déchiffrer et télécharger`
+- ligne 701 : `Fermer`
 
 ### `features/auth/auth_shell.dart`
 - ligne 230 : `Vos échanges restent dans votre cercle familial.`
@@ -1232,14 +1208,6 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 102 : `Cercle`
 - ligne 123 : `Cercle`
 
-### `features/tours/tours_card.dart`
-- ligne 28 : `Préférence non enregistrée.`
-- ligne 77 : `Visites guidées`
-- ligne 81 : `Revoir une page ou désactiver les visites automatiques`
-- ligne 98 : `Visites automatiques`
-- ligne 100 : `À la première ouverture de chaque page`
-- ligne 105 : `Revoir une visite`
-
 ### `ui/brand.dart`
 - ligne 127 : `La vie qui bouscule`
 - ligne 232 : `La vie qui bouscule`
@@ -1320,6 +1288,9 @@ Généré par `scripts/i18n-inventory.py`.
 
 ### `features/documents/quill_markdown.dart`
 - ligne 54 : `[Vidéo]($video)`
+
+### `features/tours/tours_card.dart`
+- ligne 29 : `Préférence non enregistrée.`
 
 ### `features/transmission/legacy_admin_repository.dart`
 - ligne 113 : `Un proche`

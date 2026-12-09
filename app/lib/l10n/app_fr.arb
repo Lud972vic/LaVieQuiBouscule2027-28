@@ -397,5 +397,18 @@
   "adminCardSubtitle": "Vérification des actes de décès",
   "adminOpen": "Ouvrir l’administration",
   "adminSecurityCardSubtitle": "Double authentification TOTP",
-  "adminBackupCardSubtitle": "Postgres + Storage · restauration testable"
+  "adminBackupCardSubtitle": "Postgres + Storage · restauration testable",
+  "chatFamilyDiscussion": "Discussion familiale",
+  "chatPrivateDiscussion": "Discussion privée",
+  "chatInfoSubtitle": "Tous les messages de votre cercle, réunis dans un espace privé et chaleureux.",
+  "chatInfoHint": "Appuyez longuement sur un message pour y réagir, répondre, le modifier ou le supprimer.",
+  "chatViewDocuments": "Voir les documents du cercle",
+  "chatSearchInDiscussion": "Rechercher dans la discussion",
+  "chatSearchHint": "Rechercher dans la discussion…",
+  "chatInfoTooltip": "Infos de la discussion",
+  "chatTypeLabel": "Type",
+  "chatAuthorLabel": "Auteur",
+  "circlesActions": "Actions du cercle",
+  "circlesOpenDiscussion": "Ouvrir la discussion",
+  "notificationsMarkRead": "Marquer comme lue"
 }

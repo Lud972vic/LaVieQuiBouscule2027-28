@@ -2485,6 +2485,84 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Postgres + Storage · restauration testable'**
   String get adminBackupCardSubtitle;
+
+  /// No description provided for @chatFamilyDiscussion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Discussion familiale'**
+  String get chatFamilyDiscussion;
+
+  /// No description provided for @chatPrivateDiscussion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Discussion privée'**
+  String get chatPrivateDiscussion;
+
+  /// No description provided for @chatInfoSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les messages de votre cercle, réunis dans un espace privé et chaleureux.'**
+  String get chatInfoSubtitle;
+
+  /// No description provided for @chatInfoHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appuyez longuement sur un message pour y réagir, répondre, le modifier ou le supprimer.'**
+  String get chatInfoHint;
+
+  /// No description provided for @chatViewDocuments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir les documents du cercle'**
+  String get chatViewDocuments;
+
+  /// No description provided for @chatSearchInDiscussion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher dans la discussion'**
+  String get chatSearchInDiscussion;
+
+  /// No description provided for @chatSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher dans la discussion…'**
+  String get chatSearchHint;
+
+  /// No description provided for @chatInfoTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Infos de la discussion'**
+  String get chatInfoTooltip;
+
+  /// No description provided for @chatTypeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type'**
+  String get chatTypeLabel;
+
+  /// No description provided for @chatAuthorLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Auteur'**
+  String get chatAuthorLabel;
+
+  /// No description provided for @circlesActions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actions du cercle'**
+  String get circlesActions;
+
+  /// No description provided for @circlesOpenDiscussion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir la discussion'**
+  String get circlesOpenDiscussion;
+
+  /// No description provided for @notificationsMarkRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme lue'**
+  String get notificationsMarkRead;
 }
 
 class _AppLocalizationsDelegate

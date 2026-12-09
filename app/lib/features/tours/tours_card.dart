@@ -7,6 +7,7 @@ library;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../ui/brand.dart';
 import 'guided_tour.dart';
 import 'tour_repository.dart';
@@ -74,11 +75,11 @@ class ToursCard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Visites guidées',
+                      AppLocalizations.of(context)!.toursCardTitle,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     Text(
-                      'Revoir une page ou désactiver les visites automatiques',
+                      AppLocalizations.of(context)!.toursCardSubtitle,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
@@ -95,14 +96,14 @@ class ToursCard extends ConsumerWidget {
             onChanged: prefs == null
                 ? null
                 : (value) => _toggle(context, ref, value),
-            title: const Text('Visites automatiques'),
-            subtitle: const Text(
-              'À la première ouverture de chaque page',
+            title: Text(AppLocalizations.of(context)!.toursAutoTitle),
+            subtitle: Text(
+              AppLocalizations.of(context)!.toursAutoSubtitle,
             ),
           ),
           const Divider(height: 20),
           Text(
-            'Revoir une visite',
+            AppLocalizations.of(context)!.toursReview,
             style: Theme.of(context).textTheme.titleSmall,
           ),
           const SizedBox(height: 8),

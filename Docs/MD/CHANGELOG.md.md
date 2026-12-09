@@ -1,5 +1,18 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.97 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `Docs/TEST/I18N_INVENTORY.md`
+**Modification :** chat, notifications, visites et carte Transmission.
+**Contenu :**
+- Infos de discussion, documents du cercle, recherche dans le chat.
+- Filtres Type/Auteur, actions de cercle, marquer comme lue.
+- Carte Mes mots pour demain et messages reçus.
+- Visites guidées et inventaire i18n actualisé (1 101 occurrences brutes).
+**Statut :** `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 0.96 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `Docs/TEST/I18N_INVENTORY.md`
