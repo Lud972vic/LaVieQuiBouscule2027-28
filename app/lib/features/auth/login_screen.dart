@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/hover_shine.dart';
 import '../../ui/lively_icon.dart';
@@ -63,7 +64,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       if (mounted) setState(() => _error = e.message);
     } catch (_) {
       if (mounted) {
-        setState(() => _error = 'Connexion impossible. Réessayez.');
+        setState(() => _error = AppLocalizations.of(context)!.loginError);
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -72,16 +73,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AuthShell(
-      eyebrow: 'Espace familial',
-      title: 'Retrouvez les vôtres.',
-      subtitle:
-          'Connectez-vous pour retrouver vos cercles, vos discussions '
-          'et les petits riens du quotidien.',
+      eyebrow: l10n.loginEyebrow,
+      title: l10n.loginTitle,
+      subtitle: l10n.loginSubtitle,
       illustration: 'assets/illustrations/walking-together_2u0k.svg',
       footer: TextButton(
         onPressed: () => context.push('/signup'),
-        child: const Text('Pas encore de compte ? Créer un compte'),
+        child: Text(l10n.loginNoAccount),
       ),
       child: AutofillGroup(
         child: Column(
@@ -93,10 +93,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.email],
               onSubmitted: (_) => _passwordFocus.requestFocus(),
-              decoration: const InputDecoration(
-                labelText: 'Adresse e-mail',
-                hintText: 'prenom@exemple.fr',
-                prefixIcon: LivelyIcon(
+              decoration: InputDecoration(
+                labelText: l10n.authEmailLabel,
+                hintText: l10n.authEmailHint,
+                prefixIcon: const LivelyIcon(
                   icon: Icons.mail_outline_rounded,
                   size: 20,
                 ),
@@ -111,13 +111,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               autofillHints: const [AutofillHints.password],
               onSubmitted: (_) => _submit(),
               decoration: InputDecoration(
-                labelText: 'Mot de passe',
+                labelText: l10n.authPasswordLabel,
                 prefixIcon: const LivelyIcon(
                   icon: Icons.lock_outline_rounded,
                   size: 20,
                 ),
                 suffixIcon: IconButton(
-                  tooltip: _obscure ? 'Afficher le mot de passe' : 'Masquer',
+                  tooltip: _obscure ? l10n.authShowPassword : l10n.authHidePassword,
                   icon: LivelyIcon(
                     icon: _obscure
                         ? Icons.visibility_outlined
@@ -163,7 +163,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             key: const ValueKey('label'),
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Text('Se connecter'),
+                              Text(l10n.loginButton),
                               const SizedBox(width: 8),
                               LivelyIcon(
                                 icon: Icons.arrow_forward_rounded,
@@ -178,8 +178,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             ),
             const SizedBox(height: 14),
             Text(
-              'Votre mot de passe est chiffré et ne quitte jamais '
-              'les serveurs de votre espace familial.',
+              l10n.loginSecurity,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
                 height: 1.45,

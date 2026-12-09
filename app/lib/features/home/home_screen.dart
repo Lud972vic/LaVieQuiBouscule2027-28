@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
@@ -44,6 +45,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(currentUserProvider);
+    final l10n = AppLocalizations.of(context)!;
     final displayName = ref.watch(displayNameProvider).value;
     final avatarUrl = ref.watch(profileAvatarUrlProvider).value;
     final circlesAsync = ref.watch(myCirclesProvider);
@@ -74,7 +76,7 @@ class HomeScreen extends ConsumerWidget {
                     firstName: firstName,
                     avatarUrl: avatarUrl,
                     dateLabel: _frenchDate(now),
-                    greeting: now.hour >= 18 ? 'Bonsoir' : 'Bonjour',
+                    greeting: now.hour >= 18 ? l10n.homeGoodEvening : l10n.homeGoodMorning,
                     circleCount: circleCount,
                     pendingCount: pendingCount,
                     unreadCount: unreadNotifs,
@@ -102,10 +104,10 @@ class HomeScreen extends ConsumerWidget {
                 FadeSlideIn(
                   delay: const Duration(milliseconds: 120),
                   child: SectionHeader(
-                    eyebrow: 'Au quotidien',
-                    title: 'Tout votre espace',
+                    eyebrow: l10n.homeEyebrow,
+                    title: l10n.homeSectionTitle,
                     trailing: StatusPill(
-                      label: '$circleCount cercle${circleCount > 1 ? 's' : ''}',
+                      label: l10n.homeCirclesCount(circleCount),
                       icon: Icons.groups_outlined,
                       tone: PillTone.success,
                     ),
@@ -122,11 +124,10 @@ class HomeScreen extends ConsumerWidget {
                           AppColors.terracotta,
                           AppColors.terracottaInk,
                         ],
-                        title: 'Mes cercles',
+                        title: l10n.homeMyCircles,
                         subtitle: circleCount == 0
-                            ? 'Créez votre premier cercle'
-                            : '$circleCount cercle${circleCount > 1 ? 's' : ''} '
-                                  'pour rester en lien',
+                            ? l10n.homeCreateFirstCircle
+                            : l10n.homeMyCirclesSubtitle(circleCount),
                         badge: pendingCount > 0
                             ? '$pendingCount invitation${pendingCount > 1 ? 's' : ''}'
                             : null,
@@ -138,8 +139,8 @@ class HomeScreen extends ConsumerWidget {
                           Color(0xFF3E6B5F),
                           AppColors.greenDeep,
                         ],
-                        title: 'Discussions',
-                        subtitle: 'Vos échanges, vos photos, vos vocaux',
+                        title: l10n.homeDiscussions,
+                        subtitle: l10n.homeDiscussionsSubtitle,
                         onTap: () => context.go('/conversations'),
                       ),
                       _DashboardTile(
@@ -148,10 +149,10 @@ class HomeScreen extends ConsumerWidget {
                           AppColors.sage,
                           Color(0xFFA9C0AB),
                         ],
-                        title: 'Invitations',
+                        title: l10n.homeInvitations,
                         subtitle: pendingCount > 0
-                            ? '$pendingCount en attente de votre réponse'
-                            : 'Aucune invitation en attente',
+                            ? l10n.homeInvitationsPending(pendingCount)
+                            : l10n.homeNoInvitations,
                         badge: pendingCount > 0 ? '$pendingCount' : null,
                         onTap: () => context.go('/invitations'),
                       ),
@@ -161,10 +162,10 @@ class HomeScreen extends ConsumerWidget {
                           AppColors.terracottaSoft,
                           AppColors.terracotta,
                         ],
-                        title: 'Notifications',
+                        title: l10n.homeNotifications,
                         subtitle: unreadNotifs > 0
-                            ? '$unreadNotifs nouveauté${unreadNotifs > 1 ? 's' : ''}'
-                            : 'Tout est à jour',
+                            ? l10n.homeNewCount(unreadNotifs)
+                            : l10n.homeAllUpToDate,
                         badge: unreadNotifs > 0 ? '$unreadNotifs' : null,
                         onTap: () => context.go('/notifications'),
                       ),
@@ -174,8 +175,8 @@ class HomeScreen extends ConsumerWidget {
                           Color(0xFF7C8F85),
                           AppColors.green,
                         ],
-                        title: 'Mon profil',
-                        subtitle: 'Votre nom, votre adresse, vos réglages',
+                        title: l10n.homeMyProfile,
+                        subtitle: l10n.homeMyProfileSubtitle,
                         onTap: () => context.go('/profile'),
                       ),
                     ];
@@ -304,6 +305,7 @@ class _HeroHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       decoration: BoxDecoration(
         gradient: const LinearGradient(
@@ -438,7 +440,7 @@ class _HeroHeader extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Voici ce qui se passe dans votre famille aujourd’hui.',
+                    l10n.homeHeroSubtitle,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: AppColors.ivoryStrong.withValues(alpha: 0.68),
                       height: 1.5,
@@ -615,7 +617,7 @@ class _FirstCircleCard extends StatelessWidget {
     return PressableScale(
       onTap: onTap,
       borderRadius: BorderRadius.circular(24),
-      semanticLabel: 'Créer votre premier cercle',
+      semanticLabel: AppLocalizations.of(context)!.homeCreateFirstCircle,
       child: SurfaceCard(
         padding: const EdgeInsets.fromLTRB(20, 18, 16, 18),
         child: Row(
@@ -762,6 +764,7 @@ class _PrivacyNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -781,7 +784,7 @@ class _PrivacyNote extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Un espace rien qu’à vous',
+                  l10n.homePrivacy,
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 const SizedBox(height: 3),

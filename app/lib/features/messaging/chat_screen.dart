@@ -43,6 +43,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../core/providers.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
@@ -1085,7 +1086,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         children: [
           _ComposerIconButton(
             icon: Icons.attach_file_rounded,
-            tooltip: 'Joindre un fichier',
+            tooltip: AppLocalizations.of(context)!.chatAttachFile,
             onPressed: _sending ? null : () => _openAttachSheet(circleId),
           ),
           // Raccourci direct visible (hors très petits écrans, où la modale
@@ -1093,7 +1094,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           if (circleId != null && MediaQuery.sizeOf(context).width >= 320)
             _ComposerIconButton(
               icon: Icons.edit_note_rounded,
-              tooltip: 'Écrire un document',
+              tooltip: AppLocalizations.of(context)!.chatWriteDocument,
               onPressed: _sending ? null : () => _createDocument(circleId),
             ),
           const SizedBox(width: 2),
@@ -1110,7 +1111,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 // Sur écran étroit, l'indicatif long se coupe mot à mot.
                 hintText: MediaQuery.sizeOf(context).width < 360
                     ? 'Écrire…'
-                    : 'Écrivez à la famille…',
+                    : (widget.isDirect
+                          ? AppLocalizations.of(context)!.chatComposerPrivateHint
+                          : AppLocalizations.of(context)!.chatComposerHint),
                 filled: false,
                 isDense: true,
                 contentPadding: const EdgeInsets.symmetric(
@@ -1142,7 +1145,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         key: const ValueKey('send'),
                         padding: const EdgeInsets.only(left: 2),
                         child: IconButton(
-                          tooltip: 'Envoyer',
+                          tooltip: AppLocalizations.of(context)!.chatSend,
                           onPressed: _sending ? null : _send,
                           style: IconButton.styleFrom(
                             backgroundColor: colors.primary,
@@ -1178,7 +1181,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         padding: const EdgeInsets.only(left: 2),
                         child: _ComposerIconButton(
                           icon: Icons.mic_none_rounded,
-                          tooltip: 'Message vocal',
+                          tooltip: AppLocalizations.of(context)!.chatVoiceMessage,
                           onPressed: _sending ? null : _toggleRecording,
                         ),
                       ),
@@ -1586,7 +1589,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     borderRadius: BorderRadius.circular(14),
                   ),
                   leading: const Icon(Icons.reply_rounded),
-                  title: const Text('Répondre'),
+                  title: Text(AppLocalizations.of(sheetContext)!.chatReply),
                   onTap: () {
                     setState(() => _replyTo = message);
                     Navigator.pop(sheetContext);
@@ -1602,7 +1605,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         borderRadius: BorderRadius.circular(14),
                       ),
                       leading: const Icon(Icons.edit_outlined),
-                      title: const Text('Modifier'),
+                      title: Text(AppLocalizations.of(sheetContext)!.chatEdit),
                       onTap: () {
                         Navigator.pop(sheetContext);
                         _editMessage(message);
@@ -1618,7 +1621,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       color: colors.error,
                     ),
                     title: Text(
-                      'Supprimer',
+                      AppLocalizations.of(sheetContext)!.chatDelete,
                       style: TextStyle(color: colors.error),
                     ),
                     onTap: () async {
@@ -1651,7 +1654,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     ),
                     leading: Icon(Icons.flag_outlined, color: colors.error),
                     title: Text(
-                      'Signaler',
+                      AppLocalizations.of(sheetContext)!.chatReport,
                       style: TextStyle(color: colors.error),
                     ),
                     onTap: () {
@@ -3117,7 +3120,7 @@ class _Bubble extends StatelessWidget {
                   if (message.body != null && message.body!.isNotEmpty)
                     TtsIconButton(
                       text: message.body!,
-                      tooltip: 'Écouter ce message',
+                      tooltip: AppLocalizations.of(context)!.chatListen,
                       color: secondaryText,
                     ),
                   if (message.isMine)
@@ -4860,7 +4863,7 @@ class _SearchFiltersBar extends StatelessWidget {
           children: [
             _FilterGroupLabel(label: 'Période'),
             _SearchChip(
-              label: 'Tout',
+              label: AppLocalizations.of(context)!.chatFilterAll,
               selected: periodFilter == 'all',
               onTap: () => onPeriodChanged('all'),
             ),
@@ -4882,27 +4885,27 @@ class _SearchFiltersBar extends StatelessWidget {
               onTap: () => onTypeChanged('all'),
             ),
             _SearchChip(
-              label: 'Texte',
+              label: AppLocalizations.of(context)!.chatFilterText,
               selected: typeFilter == 'text',
               onTap: () => onTypeChanged('text'),
             ),
             _SearchChip(
-              label: 'Images',
+              label: AppLocalizations.of(context)!.chatFilterImages,
               selected: typeFilter == 'image',
               onTap: () => onTypeChanged('image'),
             ),
             _SearchChip(
-              label: 'Vidéos',
+              label: AppLocalizations.of(context)!.chatFilterVideos,
               selected: typeFilter == 'video',
               onTap: () => onTypeChanged('video'),
             ),
             _SearchChip(
-              label: 'Audio',
+              label: AppLocalizations.of(context)!.chatFilterAudio,
               selected: typeFilter == 'audio',
               onTap: () => onTypeChanged('audio'),
             ),
             _SearchChip(
-              label: 'Fichiers',
+              label: AppLocalizations.of(context)!.chatFilterFiles,
               selected: typeFilter == 'file',
               onTap: () => onTypeChanged('file'),
             ),

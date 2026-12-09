@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/hover_shine.dart';
 import '../../ui/lively_icon.dart';
@@ -73,7 +74,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       if (mounted) setState(() => _error = e.message);
     } catch (_) {
       if (mounted) {
-        setState(() => _error = 'Inscription impossible. Réessayez.');
+        setState(() => _error = AppLocalizations.of(context)!.signupError);
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -82,16 +83,17 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AuthShell(
-      eyebrow: _accountCreated ? 'Presque là' : 'Bienvenue',
-      title: _accountCreated ? 'Vérifiez votre boîte mail' : 'Rejoindre la famille',
+      eyebrow: _accountCreated ? l10n.signupAlmostThere : l10n.signupEyebrow,
+      title: _accountCreated ? l10n.signupTitleCreated : l10n.signupTitle,
       subtitle: _accountCreated
-          ? 'Un dernier pas pour activer votre espace privé.'
-          : 'Un espace privé pour vos souvenirs, vos nouvelles et vos mots.',
+          ? l10n.signupSubtitleCreated
+          : l10n.signupSubtitle,
       illustration: 'assets/illustrations/sign-up_qamz.svg',
       footer: _accountCreated
           ? Text(
-              'Pensez à regarder dans vos spams.',
+              l10n.signupSpam,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
@@ -101,7 +103,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
               // URL (web) sans page précédente ; `pop` ferait alors échouer
               // le bouton « Déjà un compte ? ».
               onPressed: () => context.go('/login'),
-              child: const Text('Déjà un compte ? Se connecter'),
+              child: Text(l10n.signupHaveAccount),
             ),
       child: AnimatedSwitcher(
         duration: appMotion(context, const Duration(milliseconds: 320)),
@@ -131,10 +133,10 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       textInputAction: TextInputAction.next,
                       autofillHints: const [AutofillHints.name],
                       onSubmitted: (_) => _emailFocus.requestFocus(),
-                      decoration: const InputDecoration(
-                        labelText: 'Votre prénom',
-                        hintText: 'Camille',
-                        prefixIcon: LivelyIcon(
+                      decoration: InputDecoration(
+                        labelText: l10n.signupNameLabel,
+                        hintText: l10n.signupNameHint,
+                        prefixIcon: const LivelyIcon(
                           icon: Icons.person_outline_rounded,
                           size: 20,
                         ),
@@ -148,10 +150,10 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       textInputAction: TextInputAction.next,
                       autofillHints: const [AutofillHints.email],
                       onSubmitted: (_) => _passwordFocus.requestFocus(),
-                      decoration: const InputDecoration(
-                        labelText: 'Adresse e-mail',
-                        hintText: 'prenom@exemple.fr',
-                        prefixIcon: LivelyIcon(
+                      decoration: InputDecoration(
+                        labelText: l10n.authEmailLabel,
+                        hintText: l10n.authEmailHint,
+                        prefixIcon: const LivelyIcon(
                           icon: Icons.mail_outline_rounded,
                           size: 20,
                         ),
@@ -166,15 +168,16 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       autofillHints: const [AutofillHints.newPassword],
                       onSubmitted: (_) => _submit(),
                       decoration: InputDecoration(
-                        labelText: 'Mot de passe',
-                        helperText: '8 caractères minimum',
+                        labelText: l10n.authPasswordLabel,
+                        helperText: l10n.signupPasswordHelper,
                         prefixIcon: const LivelyIcon(
                           icon: Icons.lock_outline_rounded,
                           size: 20,
                         ),
                         suffixIcon: IconButton(
-                          tooltip:
-                              _obscure ? 'Afficher le mot de passe' : 'Masquer',
+                          tooltip: _obscure
+                              ? l10n.authShowPassword
+                              : l10n.authHidePassword,
                           icon: LivelyIcon(
                             icon: _obscure
                                 ? Icons.visibility_outlined
@@ -224,7 +227,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                                     key: const ValueKey('label'),
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      const Text('Créer mon compte'),
+                                      Text(l10n.signupButton),
                                       const SizedBox(width: 8),
                                       LivelyIcon(
                                         icon: Icons.arrow_forward_rounded,
@@ -258,6 +261,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
   Widget _buildConfirmation() {
     final colors = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     final email = _emailController.text.trim();
 
     return Column(
@@ -290,13 +294,13 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         ),
         const SizedBox(height: 20),
         Text(
-          'Un lien vient de partir',
+          l10n.signupLinkSent,
           style: Theme.of(context).textTheme.titleLarge,
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 8),
         Text(
-          'Ouvrez le message envoyé à',
+          l10n.signupOpenMessage,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
             color: colors.onSurfaceVariant,
           ),
@@ -311,7 +315,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
               borderRadius: BorderRadius.circular(999),
             ),
             child: Text(
-              email.isEmpty ? 'votre adresse e-mail' : email,
+              email.isEmpty ? l10n.signupYourEmail : email,
               style: Theme.of(context).textTheme.labelLarge?.copyWith(
                 color: colors.onPrimaryContainer,
               ),
@@ -320,8 +324,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         ),
         const SizedBox(height: 18),
         Text(
-          'Cliquez sur le lien de confirmation pour activer votre compte, '
-          'puis revenez vous connecter.',
+          l10n.signupConfirmHelp,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
             color: colors.onSurfaceVariant,
             height: 1.55,
@@ -331,7 +334,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         const SizedBox(height: 24),
         FilledButton(
           onPressed: () => context.go('/login'),
-          child: const Text('Retour à la connexion'),
+          child: Text(l10n.signupBackLogin),
         ),
         const SizedBox(height: 8),
         TextButton(
@@ -339,7 +342,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             _accountCreated = false;
             _error = null;
           }),
-          child: const Text('Utiliser une autre adresse'),
+          child: Text(l10n.signupOtherEmail),
         ),
       ],
     );

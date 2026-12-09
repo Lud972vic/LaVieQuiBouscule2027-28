@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
@@ -350,7 +351,7 @@ class CirclesScreen extends ConsumerWidget {
         child: FloatingActionButton.extended(
           onPressed: () => _createCircle(context, ref),
           icon: const LivelyIcon(icon: Icons.add_rounded, size: 22),
-          label: const Text('Nouveau cercle'),
+          label: Text(AppLocalizations.of(context)!.circlesNew),
         ),
       ),
       body: AppBackground(
@@ -393,7 +394,7 @@ class CirclesScreen extends ConsumerWidget {
                         child: EmptyState(
                           illustration:
                               'assets/illustrations/houses_owky.svg',
-                          title: 'Votre premier cercle vous attend',
+                          title: AppLocalizations.of(context)!.circlesEmptyTitle,
                           message:
                               'Réunissez vos proches dans un espace privé, '
                               'puis invitez-les par e-mail. Tout commence ici.',
@@ -461,18 +462,19 @@ class _CircleCard extends ConsumerWidget {
   final VoidCallback onLeave;
   final ConversationInfo? conversation;
 
-  String get _role {
+  String _role(AppLocalizations l10n) {
     return switch (circle.role) {
-      'owner' => 'Propriétaire',
-      'admin' => 'Admin',
-      'guest' => 'Invité',
-      _ => 'Membre',
+      'owner' => l10n.circlesOwner,
+      'admin' => l10n.circlesAdmin,
+      'guest' => l10n.circlesGuest,
+      _ => l10n.circlesMember,
     };
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     // Sous 380 px, les actions passent SOUS le texte : la colonne garde
     // toute la largeur pour le nom, le dernier message et les documents.
     final compact = MediaQuery.sizeOf(context).width < 380;
@@ -490,7 +492,7 @@ class _CircleCard extends ConsumerWidget {
         Row(
           children: [
             StatusPill(
-              label: _role,
+              label: _role(l10n),
               tone: circle.role == 'owner' || circle.role == 'admin'
                   ? PillTone.accent
                   : PillTone.neutral,
@@ -498,7 +500,7 @@ class _CircleCard extends ConsumerWidget {
             const SizedBox(width: 8),
             Flexible(
               child: Text(
-                'Espace privé',
+                l10n.circlesPrivate,
                 style: Theme.of(
                   context,
                 ).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
@@ -639,16 +641,16 @@ class _CircleMenu extends StatelessWidget {
       },
       itemBuilder: (context) => [
         if (circle.role == 'owner' || circle.role == 'admin')
-          const PopupMenuItem(
+          PopupMenuItem(
             value: _CircleAction.rename,
-            child: _MenuRow(icon: Icons.edit_outlined, label: 'Renommer'),
+            child: _MenuRow(icon: Icons.edit_outlined, label: AppLocalizations.of(context)!.circlesRename),
           ),
         if (circle.role != 'owner')
-          const PopupMenuItem(
+          PopupMenuItem(
             value: _CircleAction.leave,
             child: _MenuRow(
               icon: Icons.logout_rounded,
-              label: 'Quitter le cercle',
+              label: AppLocalizations.of(context)!.circlesLeave,
             ),
           ),
         if (circle.role == 'owner')
@@ -656,7 +658,7 @@ class _CircleMenu extends StatelessWidget {
             value: _CircleAction.delete,
             child: _MenuRow(
               icon: Icons.delete_outline_rounded,
-              label: 'Supprimer',
+              label: AppLocalizations.of(context)!.circlesDelete,
               color: colors.error,
             ),
           ),

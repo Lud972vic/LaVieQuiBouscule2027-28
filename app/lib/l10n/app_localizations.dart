@@ -241,6 +241,492 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Langue enregistrée.'**
   String get languageSaved;
+
+  /// No description provided for @loginEyebrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace familial'**
+  String get loginEyebrow;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrouvez les vôtres.'**
+  String get loginTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous pour retrouver vos cercles, vos discussions et les petits riens du quotidien.'**
+  String get loginSubtitle;
+
+  /// No description provided for @loginNoAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de compte ? Créer un compte'**
+  String get loginNoAccount;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail'**
+  String get authEmailLabel;
+
+  /// No description provided for @authEmailHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'prenom@exemple.fr'**
+  String get authEmailHint;
+
+  /// No description provided for @authPasswordLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe'**
+  String get authPasswordLabel;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher le mot de passe'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer'**
+  String get authHidePassword;
+
+  /// No description provided for @loginButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get loginButton;
+
+  /// No description provided for @loginSecurity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre mot de passe est chiffré et ne quitte jamais les serveurs de votre espace familial.'**
+  String get loginSecurity;
+
+  /// No description provided for @loginError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion impossible. Réessayez.'**
+  String get loginError;
+
+  /// No description provided for @signupEyebrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue'**
+  String get signupEyebrow;
+
+  /// No description provided for @signupAlmostThere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Presque là'**
+  String get signupAlmostThere;
+
+  /// No description provided for @signupTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rejoindre la famille'**
+  String get signupTitle;
+
+  /// No description provided for @signupTitleCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez votre boîte mail'**
+  String get signupTitleCreated;
+
+  /// No description provided for @signupSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un espace privé pour vos souvenirs, vos nouvelles et vos mots.'**
+  String get signupSubtitle;
+
+  /// No description provided for @signupSubtitleCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un dernier pas pour activer votre espace privé.'**
+  String get signupSubtitleCreated;
+
+  /// No description provided for @signupSpam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pensez à regarder dans vos spams.'**
+  String get signupSpam;
+
+  /// No description provided for @signupHaveAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà un compte ? Se connecter'**
+  String get signupHaveAccount;
+
+  /// No description provided for @signupNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre prénom'**
+  String get signupNameLabel;
+
+  /// No description provided for @signupNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Camille'**
+  String get signupNameHint;
+
+  /// No description provided for @signupPasswordHelper.
+  ///
+  /// In fr, this message translates to:
+  /// **'8 caractères minimum'**
+  String get signupPasswordHelper;
+
+  /// No description provided for @signupButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer mon compte'**
+  String get signupButton;
+
+  /// No description provided for @signupError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inscription impossible. Réessayez.'**
+  String get signupError;
+
+  /// No description provided for @signupLinkSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un lien vient de partir'**
+  String get signupLinkSent;
+
+  /// No description provided for @signupOpenMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrez le message envoyé à'**
+  String get signupOpenMessage;
+
+  /// No description provided for @signupYourEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'votre adresse e-mail'**
+  String get signupYourEmail;
+
+  /// No description provided for @signupConfirmHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cliquez sur le lien de confirmation pour activer votre compte, puis revenez vous connecter.'**
+  String get signupConfirmHelp;
+
+  /// No description provided for @signupBackLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour à la connexion'**
+  String get signupBackLogin;
+
+  /// No description provided for @signupOtherEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser une autre adresse'**
+  String get signupOtherEmail;
+
+  /// No description provided for @homeEyebrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au quotidien'**
+  String get homeEyebrow;
+
+  /// No description provided for @homeSectionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout votre espace'**
+  String get homeSectionTitle;
+
+  /// No description provided for @homeMyCircles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes cercles'**
+  String get homeMyCircles;
+
+  /// No description provided for @homeCreateFirstCircle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez votre premier cercle'**
+  String get homeCreateFirstCircle;
+
+  /// No description provided for @homeMyCirclesSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Votre espace familial} =1{1 cercle pour rester en lien} other{{count} cercles pour rester en lien}}'**
+  String homeMyCirclesSubtitle(num count);
+
+  /// No description provided for @homeDiscussions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Discussions'**
+  String get homeDiscussions;
+
+  /// No description provided for @homeDiscussionsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos échanges, vos photos, vos vocaux'**
+  String get homeDiscussionsSubtitle;
+
+  /// No description provided for @homeInvitations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitations'**
+  String get homeInvitations;
+
+  /// No description provided for @homeNoInvitations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune invitation en attente'**
+  String get homeNoInvitations;
+
+  /// No description provided for @homeInvitationsPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 en attente de votre réponse} other{{count} en attente de votre réponse}}'**
+  String homeInvitationsPending(num count);
+
+  /// No description provided for @homeNotifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get homeNotifications;
+
+  /// No description provided for @homeAllUpToDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est à jour'**
+  String get homeAllUpToDate;
+
+  /// No description provided for @homeNewCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 nouveauté} other{{count} nouveautés}}'**
+  String homeNewCount(num count);
+
+  /// No description provided for @homeMyProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon profil'**
+  String get homeMyProfile;
+
+  /// No description provided for @homeMyProfileSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre nom, votre adresse, vos réglages'**
+  String get homeMyProfileSubtitle;
+
+  /// No description provided for @homeGoodMorning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour'**
+  String get homeGoodMorning;
+
+  /// No description provided for @homeGoodEvening.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonsoir'**
+  String get homeGoodEvening;
+
+  /// No description provided for @homeHeroSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voici ce qui se passe dans votre famille aujourd’hui.'**
+  String get homeHeroSubtitle;
+
+  /// No description provided for @homePrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un espace rien qu’à vous. Vos cercles sont privés. Personne en dehors des membres invités ne peut lire vos échanges.'**
+  String get homePrivacy;
+
+  /// No description provided for @homeCirclesCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{0 cercle} =1{1 cercle} other{{count} cercles}}'**
+  String homeCirclesCount(num count);
+
+  /// No description provided for @circlesEyebrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos familles'**
+  String get circlesEyebrow;
+
+  /// No description provided for @circlesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les cercles qui vous rassemblent'**
+  String get circlesTitle;
+
+  /// No description provided for @circlesSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque cercle est un espace privé pour vos proches. Invitez, discutez, gardez le lien.'**
+  String get circlesSubtitle;
+
+  /// No description provided for @circlesNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau cercle'**
+  String get circlesNew;
+
+  /// No description provided for @circlesEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre premier cercle vous attend'**
+  String get circlesEmptyTitle;
+
+  /// No description provided for @circlesPrivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace privé'**
+  String get circlesPrivate;
+
+  /// No description provided for @circlesOwner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Propriétaire'**
+  String get circlesOwner;
+
+  /// No description provided for @circlesAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Admin'**
+  String get circlesAdmin;
+
+  /// No description provided for @circlesMember.
+  ///
+  /// In fr, this message translates to:
+  /// **'Membre'**
+  String get circlesMember;
+
+  /// No description provided for @circlesGuest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invité'**
+  String get circlesGuest;
+
+  /// No description provided for @circlesRename.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renommer'**
+  String get circlesRename;
+
+  /// No description provided for @circlesLeave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter le cercle'**
+  String get circlesLeave;
+
+  /// No description provided for @circlesDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get circlesDelete;
+
+  /// No description provided for @chatComposerHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez à la famille…'**
+  String get chatComposerHint;
+
+  /// No description provided for @chatComposerPrivateHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez un message…'**
+  String get chatComposerPrivateHint;
+
+  /// No description provided for @chatFilterAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get chatFilterAll;
+
+  /// No description provided for @chatFilterText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte'**
+  String get chatFilterText;
+
+  /// No description provided for @chatFilterImages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Images'**
+  String get chatFilterImages;
+
+  /// No description provided for @chatFilterVideos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéos'**
+  String get chatFilterVideos;
+
+  /// No description provided for @chatFilterAudio.
+  ///
+  /// In fr, this message translates to:
+  /// **'Audio'**
+  String get chatFilterAudio;
+
+  /// No description provided for @chatFilterFiles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichiers'**
+  String get chatFilterFiles;
+
+  /// No description provided for @chatAttachFile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Joindre un fichier'**
+  String get chatAttachFile;
+
+  /// No description provided for @chatWriteDocument.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire un document'**
+  String get chatWriteDocument;
+
+  /// No description provided for @chatVoiceMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message vocal'**
+  String get chatVoiceMessage;
+
+  /// No description provided for @chatEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get chatEdit;
+
+  /// No description provided for @chatDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get chatDelete;
+
+  /// No description provided for @chatReport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler'**
+  String get chatReport;
+
+  /// No description provided for @chatReply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répondre'**
+  String get chatReply;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get chatSend;
+
+  /// No description provided for @chatListen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écouter ce message'**
+  String get chatListen;
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.89 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`
+**Modification :** i18n FR/EN des écrans d’entrée et des surfaces principales.
+**Contenu :**
+- Connexion et inscription traduites.
+- Accueil, tuiles du quotidien et message de confidentialité traduits.
+- Cercles : titre, création, rôle, espace privé et menu traduits.
+- Chat : composeur, filtres, pièces jointes et actions principales traduits.
+- ARB FR/EN enrichis.
+**Statut :** `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 0.88 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md`
