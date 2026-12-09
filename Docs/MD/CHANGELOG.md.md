@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.84 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`
+**Modification :** deuxième passe de micro-animations.
+**Contenu :**
+- Squelette de chargement avec reflet animé plus visible.
+- Transition entre filtres de discussions, sans double carte.
+- Effet de survol (scale + ombre) sur les cartes pressables desktop.
+- Entrée animée du message le plus récent dans le chat.
+- Micro-interaction sur les boutons « J’aime » des albums.
+**Statut :** `flutter analyze` OK, build web OK.
+
+---
+
 ## Version 0.83 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`

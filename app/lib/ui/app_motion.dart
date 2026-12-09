@@ -175,6 +175,7 @@ class PressableScale extends StatefulWidget {
 class _PressableScaleState extends State<PressableScale> {
   bool _pressed = false;
   bool _focused = false;
+  bool _hovered = false;
 
   void _setPressed(bool value) {
     if (widget.onTap == null || _pressed == value) return;
@@ -206,6 +207,8 @@ class _PressableScaleState extends State<PressableScale> {
             : const <Type, Action<Intent>>{},
         child: MouseRegion(
           cursor: enabled ? SystemMouseCursors.click : MouseCursor.defer,
+          onEnter: enabled ? (_) => setState(() => _hovered = true) : null,
+          onExit: enabled ? (_) => setState(() => _hovered = false) : null,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: widget.onTap,
@@ -213,11 +216,13 @@ class _PressableScaleState extends State<PressableScale> {
             onTapUp: enabled ? (_) => _setPressed(false) : null,
             onTapCancel: enabled ? () => _setPressed(false) : null,
             child: AnimatedScale(
-              scale: _pressed && !reduce ? widget.scale : 1,
-              duration: appMotion(context, const Duration(milliseconds: 130)),
+              scale: _pressed && !reduce
+                  ? widget.scale
+                  : (_hovered && !reduce ? 1.012 : 1),
+              duration: appMotion(context, const Duration(milliseconds: 160)),
               curve: Curves.easeOut,
               child: AnimatedContainer(
-                duration: appMotion(context, const Duration(milliseconds: 180)),
+                duration: appMotion(context, const Duration(milliseconds: 200)),
                 decoration: BoxDecoration(
                   borderRadius: widget.borderRadius,
                   border: Border.all(
@@ -226,6 +231,15 @@ class _PressableScaleState extends State<PressableScale> {
                         : Colors.transparent,
                     width: 2,
                   ),
+                  boxShadow: _hovered && !reduce
+                      ? [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.08),
+                            blurRadius: 18,
+                            offset: const Offset(0, 7),
+                          ),
+                        ]
+                      : const [],
                 ),
                 child: widget.child,
               ),
@@ -390,8 +404,8 @@ class _PulseSkeletonState extends State<PulseSkeleton>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1100),
-      lowerBound: 0.35,
+      duration: const Duration(milliseconds: 1300),
+      lowerBound: 0,
       upperBound: 1,
     );
   }
@@ -416,18 +430,22 @@ class _PulseSkeletonState extends State<PulseSkeleton>
 
   @override
   Widget build(BuildContext context) {
-    final base = widget.color ?? AppColors.green.withValues(alpha: 0.09);
+    final base = widget.color ?? AppColors.green.withValues(alpha: 0.10);
+    final soft = base.withValues(alpha: 0.05);
+    final strong = base.withValues(alpha: 0.20);
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, _) {
+        final shift = -1.2 + (_controller.value * 2.4);
         return Container(
           width: widget.width,
           height: widget.height,
           decoration: BoxDecoration(
-            color: Color.lerp(
-              base,
-              base.withValues(alpha: 0.5),
-              1 - _controller.value,
+            gradient: LinearGradient(
+              begin: Alignment(shift - 1, 0),
+              end: Alignment(shift + 1, 0),
+              colors: [soft, strong, soft],
+              stops: const [0.1, 0.5, 0.9],
             ),
             borderRadius: BorderRadius.circular(widget.borderRadius),
           ),

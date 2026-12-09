@@ -196,7 +196,35 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                       ),
                     ),
                     const SizedBox(height: 18),
-                    conversations.when(
+                    AnimatedSwitcher(
+                      duration: appMotion(
+                        context,
+                        const Duration(milliseconds: 240),
+                      ),
+                      switchInCurve: Curves.easeOutCubic,
+                      switchOutCurve: Curves.easeInCubic,
+                      // Évite que l'ancienne liste reste visible sous la
+                      // nouvelle pendant le fondu (effet de double carte).
+                      layoutBuilder: (currentChild, previousChildren) =>
+                          currentChild ?? const SizedBox.shrink(),
+                      transitionBuilder: (child, animation) {
+                        final slide = Tween<Offset>(
+                          begin: const Offset(0, 0.025),
+                          end: Offset.zero,
+                        ).animate(animation);
+                        return FadeTransition(
+                          opacity: animation,
+                          child: SlideTransition(
+                            position: slide,
+                            child: child,
+                          ),
+                        );
+                      },
+                      child: KeyedSubtree(
+                        key: ValueKey(
+                          '${_filter.name}-$_query-${conversations.hasValue}',
+                        ),
+                        child: conversations.when(
                       loading: () => const SkeletonList(
                         count: 4,
                         height: 76,
@@ -284,6 +312,8 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                           ],
                         );
                       },
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 20),
                     SurfaceCard(

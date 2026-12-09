@@ -571,7 +571,9 @@ class _AlbumSocialPill extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(999),
-      child: Container(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
           color: active
@@ -582,7 +584,15 @@ class _AlbumSocialPill extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 16, color: tone),
+            TweenAnimationBuilder<double>(
+              key: ValueKey('${active}_$count'),
+              tween: Tween(begin: active ? 0.75 : 0.92, end: 1),
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutBack,
+              builder: (context, scale, child) =>
+                  Transform.scale(scale: scale, child: child),
+              child: Icon(icon, size: 16, color: tone),
+            ),
             const SizedBox(width: 5),
             Text(
               count > 0 ? '$label · $count' : label,

@@ -1975,34 +1975,43 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                                 .abs() >
                                             5;
 
+                                    final bubble = RepaintBoundary(
+                                      key: ValueKey('message-${message.id}'),
+                                      child: _Bubble(
+                                        message: message,
+                                        firstInGroup: firstInGroup,
+                                        lastInGroup: lastInGroup,
+                                        onLongPress: () =>
+                                            _onLongPress(message),
+                                        onMediaDownload: (media) =>
+                                            _downloadMedia(media, context),
+                                        onReact: (emoji) =>
+                                            _toggleReaction(message, emoji),
+                                      ),
+                                    );
+
                                     return Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.stretch,
                                       children: [
                                         if (firstOfDay)
                                           _DateDivider(date: message.createdAt),
-                                        // Pas d'animation d'entrée par
-                                        // message : à l'ouverture d'un fil,
-                                        // 40 animations simultanées
-                                        // provoquaient des saccades.
-                                        // `RepaintBoundary` isole chaque
-                                        // bulle pour un défilement fluide.
-                                        RepaintBoundary(
-                                          key: ValueKey(
-                                            'message-${message.id}',
-                                          ),
-                                          child: _Bubble(
-                                            message: message,
-                                            firstInGroup: firstInGroup,
-                                            lastInGroup: lastInGroup,
-                                            onLongPress: () =>
-                                                _onLongPress(message),
-                                            onMediaDownload: (media) =>
-                                                _downloadMedia(media, context),
-                                            onReact: (emoji) =>
-                                                _toggleReaction(message, emoji),
-                                          ),
-                                        ),
+                                        // Seul le message le plus récent
+                                        // s'anime : pas de rafale de 40
+                                        // animations à l'ouverture du fil.
+                                        if (index == 0)
+                                          FadeSlideIn(
+                                            key: ValueKey(
+                                              'newest-${message.id}',
+                                            ),
+                                            duration: const Duration(
+                                              milliseconds: 280,
+                                            ),
+                                            offset: const Offset(0, 0.035),
+                                            child: bubble,
+                                          )
+                                        else
+                                          bubble,
                                       ],
                                     );
                                   },
