@@ -1,5 +1,16 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.85 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`
+**Modification :** logo cliquable.
+**Contenu :**
+- Le logo du rail desktop ramène à l’accueil.
+- Le composant `BrandWordmark` accepte un `onTap` optionnel.
+**Statut :** `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 0.84 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`

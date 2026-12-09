@@ -314,7 +314,11 @@ class _DesktopRail extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const BrandWordmark(markSize: 40, showTagline: true),
+              BrandWordmark(
+                markSize: 40,
+                showTagline: true,
+                onTap: () => context.go('/'),
+              ),
               const SizedBox(height: 30),
               Text(
                 'NAVIGATION',

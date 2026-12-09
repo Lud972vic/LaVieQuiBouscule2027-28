@@ -202,11 +202,13 @@ class BrandWordmark extends StatelessWidget {
     this.onDark = false,
     this.markSize = 40,
     this.showTagline = false,
+    this.onTap,
   });
 
   final bool onDark;
   final double markSize;
   final bool showTagline;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -216,7 +218,7 @@ class BrandWordmark extends StatelessWidget {
         ? AppColors.ivoryStrong.withValues(alpha: 0.65)
         : colors.onSurfaceVariant;
 
-    return Row(
+    final content = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         BrandMark(size: markSize, onDark: onDark),
@@ -243,6 +245,24 @@ class BrandWordmark extends StatelessWidget {
           ],
         ),
       ],
+    );
+
+    if (onTap == null) return content;
+
+    return Semantics(
+      button: true,
+      label: 'Retour à l’accueil',
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(14),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 2),
+            child: content,
+          ),
+        ),
+      ),
     );
   }
 }
