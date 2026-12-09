@@ -268,3 +268,15 @@ Le projet est commenté pour un relecteur débutant. En modifiant un fichier :
 - Migration : `20261245000000_admin_backoffice.sql` et `20261246000000_admin_mfa_all.sql`.
 - Doc : `Docs/OPS/ADMIN.md`.
 - Ne jamais accorder `service_role` à l’app ; les RPC `security definer` vérifient `is_admin`.
+
+## Reprise vitrine (9 décembre 2026)
+
+- Vitrine locale : `python -m http.server 4321 --directory landing/dist`
+- URL : http://127.0.0.1:4321
+- Pages : https://lud972vic.github.io/LaVieQuiBouscule2027-28/
+- Section directe : https://lud972vic.github.io/LaVieQuiBouscule2027-28/#developpement
+- Captures : `landing/public/screenshots/` (desktop + mobile + English).
+- Le dossier local `Médias/` est volontairement non commité.
+- Dernier commit vitrine : `e9d92c9`.
+- Workflow de déploiement : `.github/workflows/deploy-landing.yml` (push sur `main`, chemins `landing/**`).
+- i18n : inventaire dans `Docs/TEST/I18N_INVENTORY.md`, script `scripts/i18n-inventory.py`.

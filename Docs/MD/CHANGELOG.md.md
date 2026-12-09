@@ -1,5 +1,20 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 1.04 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `AGENTS.md`
+**Modification :** vitrine publiée et suivi de reprise.
+**Contenu :**
+- Section « Développement en cours » publiée sur GitHub Pages.
+- 8 captures desktop + 5 captures mobile, dont l’interface anglaise.
+- Captures avec 5 cercles, 46 messages, 13 médias, photos/vidéo et assistant.
+- Vitrine locale : http://127.0.0.1:4321
+- Pages : https://lud972vic.github.io/LaVieQuiBouscule2027-28/#developpement
+- Le dossier `Médias/` reste hors Git.
+**Statut :** build vitrine OK, app 200, déploiement Pages effectué.
+
+---
+
 ## Version 1.03 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`
