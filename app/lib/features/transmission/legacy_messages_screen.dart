@@ -20,15 +20,16 @@ import 'legacy_messages_repository.dart';
 class LegacyMessagesScreen extends ConsumerWidget {
   const LegacyMessagesScreen({super.key});
 
-  String _modeLabel(String mode) =>
-      mode == 'on_death' ? 'Au décès' : 'À une date';
+  String _modeLabel(BuildContext context, String mode) => mode == 'on_death'
+      ? AppLocalizations.of(context)!.transmissionDeath
+      : AppLocalizations.of(context)!.transmissionDate;
 
-  String _statusLabel(String status) => switch (status) {
-        'sealed' => 'Scellé',
-        'scheduled' => 'Programmé',
-        'released' => 'Libéré',
-        'cancelled' => 'Annulé',
-        'disputed' => 'Contesté',
+  String _statusLabel(BuildContext context, String status) => switch (status) {
+        'sealed' => AppLocalizations.of(context)!.legacyStatusSealed,
+        'scheduled' => AppLocalizations.of(context)!.legacyStatusScheduled,
+        'released' => AppLocalizations.of(context)!.legacyStatusReleased,
+        'cancelled' => AppLocalizations.of(context)!.legacyStatusCancelled,
+        'disputed' => AppLocalizations.of(context)!.legacyStatusDisputed,
         _ => 'Brouillon',
       };
 
@@ -67,7 +68,7 @@ class LegacyMessagesScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${_modeLabel(message.deliveryMode)} · '
+                  '${_modeLabel(context, message.deliveryMode)} · '
                   '${_date(message.deliveryDate)}',
                   style: Theme.of(dialogContext).textTheme.bodySmall?.copyWith(
                     color: Theme.of(dialogContext).colorScheme.onSurfaceVariant,
@@ -81,8 +82,7 @@ class LegacyMessagesScreen extends ConsumerWidget {
                 const SizedBox(height: 14),
                 Text(
                   text ??
-                      'Impossible de déchiffrer ce message. '
-                          'Vérifiez votre connexion.',
+                      AppLocalizations.of(context)!.legacyDecryptError,
                   style: Theme.of(dialogContext).textTheme.bodyMedium?.copyWith(
                     height: 1.55,
                   ),
@@ -90,7 +90,7 @@ class LegacyMessagesScreen extends ConsumerWidget {
                 if (attachments.isNotEmpty) ...[
                   const SizedBox(height: 16),
                   Text(
-                    'Pièces jointes',
+                    AppLocalizations.of(context)!.legacyAttachments,
                     style: Theme.of(dialogContext).textTheme.titleSmall,
                   ),
                   const SizedBox(height: 4),
@@ -108,7 +108,7 @@ class LegacyMessagesScreen extends ConsumerWidget {
                       ),
                       subtitle: Text(attachment.kind),
                       trailing: IconButton(
-                        tooltip: 'Déchiffrer et télécharger',
+                        tooltip: AppLocalizations.of(context)!.legacyDecryptDownload,
                         onPressed: () => _downloadAttachment(
                           dialogContext,
                           ref,
@@ -161,7 +161,7 @@ class LegacyMessagesScreen extends ConsumerWidget {
     if (clear == null) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Déchiffrement impossible.')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.legacyDecryptFailed)),
         );
       }
       return;
@@ -217,10 +217,8 @@ class LegacyMessagesScreen extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Supprimer ce message ?'),
-        content: const Text(
-          'Le message et ses pièces jointes seront définitivement supprimés.',
-        ),
+        title: Text(AppLocalizations.of(context)!.commonDelete),
+        content: Text(AppLocalizations.of(context)!.legacyDeleteBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
@@ -257,10 +255,8 @@ class LegacyMessagesScreen extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Annuler ce message ?'),
-        content: const Text(
-          'Le message ne sera pas remis. Cette action est définitive.',
-        ),
+        title: Text(AppLocalizations.of(context)!.commonCancel),
+        content: Text(AppLocalizations.of(context)!.legacyCancelBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
@@ -298,11 +294,8 @@ class LegacyMessagesScreen extends ConsumerWidget {
           size: 34,
           color: Theme.of(dialogContext).colorScheme.primary,
         ),
-        title: const Text('Vous êtes en vie ?'),
-        content: const Text(
-          'Tous les signalements de décès en cours seront annulés. '
-          'Vos messages resteront scellés et ne seront pas libérés.',
-        ),
+        title: Text(AppLocalizations.of(context)!.legacyAliveTitle),
+        content: Text(AppLocalizations.of(context)!.legacyAliveBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
@@ -322,10 +315,8 @@ class LegacyMessagesScreen extends ConsumerWidget {
       ref.invalidate(myLegacyMessagesProvider);
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'Signalement annulé. Vos messages restent scellés.',
-            ),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.legacyAliveConfirmed),
           ),
         );
       }
@@ -353,7 +344,7 @@ class LegacyMessagesScreen extends ConsumerWidget {
         title: Text(AppLocalizations.of(context)!.transmissionTitle),
         actions: [
           IconButton(
-            tooltip: 'Messages reçus',
+            tooltip: AppLocalizations.of(context)!.legacyInboxTooltip,
             onPressed: () => context.push('/transmission/mots/recus'),
             icon: const Icon(Icons.inbox_outlined),
           ),
@@ -401,15 +392,14 @@ class LegacyMessagesScreen extends ConsumerWidget {
                         eyebrow: 'Transmission',
                         title: 'Des mots\npour plus tard',
                         subtitle:
-                            'Écrivez aujourd’hui un message qui sera remis à '
-                            'une date choisie, ou après votre décès.',
+                            AppLocalizations.of(context)!.legacyIntroLine,
                       ),
                       const SizedBox(height: 24),
                       EmptyState(
                         icon: Icons.mark_email_unread_outlined,
                         title: AppLocalizations.of(context)!.transmissionEmpty,
                         message: AppLocalizations.of(context)!.transmissionEmptyMessage,
-                        actionLabel: 'Écrire un message',
+                        actionLabel: AppLocalizations.of(context)!.legacyEmptyCta,
                         onAction: () =>
                             context.push('/transmission/mots/nouveau'),
                       ),
@@ -476,7 +466,7 @@ class LegacyMessagesScreen extends ConsumerWidget {
                                     ),
                                   ),
                                   StatusPill(
-                                    label: _statusLabel(message.status),
+                                    label: _statusLabel(context, message.status),
                                     tone: _statusTone(message.status),
                                   ),
                                   PopupMenuButton<String>(
@@ -507,7 +497,7 @@ class LegacyMessagesScreen extends ConsumerWidget {
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                '${_modeLabel(message.deliveryMode)} · '
+                                '${_modeLabel(context, message.deliveryMode)} · '
                                 '${_date(message.deliveryDate)}',
                                 style: Theme.of(context).textTheme.bodySmall
                                     ?.copyWith(
@@ -582,7 +572,7 @@ class LegacyMessagesCard extends StatelessWidget {
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     Text(
-                      'Messages remis à une date choisie ou après votre décès',
+                      AppLocalizations.of(context)!.legacyCardSubtitle,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
@@ -639,7 +629,7 @@ class _DeathAlert extends StatelessWidget {
               const SizedBox(width: 9),
               Expanded(
                 child: Text(
-                  'Un décès a été signalé',
+                  AppLocalizations.of(context)!.legacyDeathReported,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: colors.onErrorContainer,
                     fontWeight: FontWeight.w700,
@@ -651,8 +641,7 @@ class _DeathAlert extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             'Signalement de ${caseInfo.reporterName ?? 'un contact de confiance'}. '
-            'Si vous êtes en vie, confirmez-le sans attendre : vos messages '
-            'seront libérés après le $date sans réponse.',
+            '${AppLocalizations.of(context)!.legacyAlivePrompt(date)}',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: colors.onErrorContainer,
               height: 1.45,

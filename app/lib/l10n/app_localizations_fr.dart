@@ -1547,4 +1547,102 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get conversationsViewCircles => 'Voir mes cercles';
+
+  @override
+  String get legacyStatusSealed => 'Scellé';
+
+  @override
+  String get legacyStatusScheduled => 'Programmé';
+
+  @override
+  String get legacyStatusReleased => 'Libéré';
+
+  @override
+  String get legacyStatusCancelled => 'Annulé';
+
+  @override
+  String get legacyStatusDisputed => 'Contesté';
+
+  @override
+  String get legacyDecryptError =>
+      'Impossible de déchiffrer ce message. Vérifiez votre connexion.';
+
+  @override
+  String get legacyAttachments => 'Pièces jointes';
+
+  @override
+  String get legacyDecryptDownload => 'Déchiffrer et télécharger';
+
+  @override
+  String get legacyDecryptFailed => 'Déchiffrement impossible.';
+
+  @override
+  String get legacyDownloaded => 'Déchiffré et téléchargé.';
+
+  @override
+  String get legacyDeleteBody =>
+      'Le message et ses pièces jointes seront définitivement supprimés.';
+
+  @override
+  String get legacyCancelBody =>
+      'Le message ne sera pas remis. Cette action est définitive.';
+
+  @override
+  String get legacyAliveTitle => 'Vous êtes en vie ?';
+
+  @override
+  String get legacyAliveBody =>
+      'Tous les signalements de décès en cours seront annulés. Vos messages resteront scellés et ne seront pas libérés.';
+
+  @override
+  String get legacyAliveConfirmed =>
+      'Signalement annulé. Vos messages restent scellés.';
+
+  @override
+  String get legacyInboxTooltip => 'Messages reçus';
+
+  @override
+  String get legacyEmptyCta => 'Écrire un message';
+
+  @override
+  String get legacyIntroLine =>
+      'Écrivez aujourd’hui un message qui sera remis à une date choisie, ou après votre décès.';
+
+  @override
+  String get legacyCardSubtitle =>
+      'Messages remis à une date choisie ou après votre décès';
+
+  @override
+  String get legacyDeathReported => 'Un décès a été signalé';
+
+  @override
+  String legacyAlivePrompt(Object date) {
+    return 'Si vous êtes en vie, confirmez-le sans attendre : vos messages seront libérés après le $date sans réponse.';
+  }
+
+  @override
+  String get composerPrivacy =>
+      'La clé est conservée de façon chiffrée par la plateforme pour permettre la récupération sur un autre appareil. L’équipe s’interdit de lire vos messages ; aucun écran d’administration ne le permet.';
+
+  @override
+  String get composerHint => 'Écrivez ce que vous voulez transmettre…';
+
+  @override
+  String get composerAddMedia => 'Ajouter un média ou un document';
+
+  @override
+  String get composerDateBody => 'Le message sera remis à cette date.';
+
+  @override
+  String get composerDeathBody =>
+      'Le message pourra aussi être remis après un décès documenté.';
+
+  @override
+  String get composerTitleError => 'Ajoutez un titre et un message.';
+
+  @override
+  String get composerRecipientError => 'Choisissez au moins un destinataire.';
+
+  @override
+  String get composerSaveError => 'Enregistrement impossible.';
 }

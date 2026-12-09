@@ -1,5 +1,18 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 1.02 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `Docs/TEST/I18N_INVENTORY.md`
+**Modification :** Mes mots pour demain et composeur.
+**Contenu :**
+- Statuts des messages différés.
+- Déchiffrement, pièces jointes, suppression et annulation.
+- Confirmation « Je suis en vie ».
+- Composeur : confidentialité, média, date/décès, erreurs.
+**Statut :** `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 1.01 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `Docs/TEST/I18N_INVENTORY.md`

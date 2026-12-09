@@ -2845,6 +2845,180 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Voir mes cercles'**
   String get conversationsViewCircles;
+
+  /// No description provided for @legacyStatusSealed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scellé'**
+  String get legacyStatusSealed;
+
+  /// No description provided for @legacyStatusScheduled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programmé'**
+  String get legacyStatusScheduled;
+
+  /// No description provided for @legacyStatusReleased.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libéré'**
+  String get legacyStatusReleased;
+
+  /// No description provided for @legacyStatusCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulé'**
+  String get legacyStatusCancelled;
+
+  /// No description provided for @legacyStatusDisputed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contesté'**
+  String get legacyStatusDisputed;
+
+  /// No description provided for @legacyDecryptError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de déchiffrer ce message. Vérifiez votre connexion.'**
+  String get legacyDecryptError;
+
+  /// No description provided for @legacyAttachments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pièces jointes'**
+  String get legacyAttachments;
+
+  /// No description provided for @legacyDecryptDownload.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déchiffrer et télécharger'**
+  String get legacyDecryptDownload;
+
+  /// No description provided for @legacyDecryptFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déchiffrement impossible.'**
+  String get legacyDecryptFailed;
+
+  /// No description provided for @legacyDownloaded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déchiffré et téléchargé.'**
+  String get legacyDownloaded;
+
+  /// No description provided for @legacyDeleteBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le message et ses pièces jointes seront définitivement supprimés.'**
+  String get legacyDeleteBody;
+
+  /// No description provided for @legacyCancelBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le message ne sera pas remis. Cette action est définitive.'**
+  String get legacyCancelBody;
+
+  /// No description provided for @legacyAliveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous êtes en vie ?'**
+  String get legacyAliveTitle;
+
+  /// No description provided for @legacyAliveBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les signalements de décès en cours seront annulés. Vos messages resteront scellés et ne seront pas libérés.'**
+  String get legacyAliveBody;
+
+  /// No description provided for @legacyAliveConfirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signalement annulé. Vos messages restent scellés.'**
+  String get legacyAliveConfirmed;
+
+  /// No description provided for @legacyInboxTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages reçus'**
+  String get legacyInboxTooltip;
+
+  /// No description provided for @legacyEmptyCta.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire un message'**
+  String get legacyEmptyCta;
+
+  /// No description provided for @legacyIntroLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez aujourd’hui un message qui sera remis à une date choisie, ou après votre décès.'**
+  String get legacyIntroLine;
+
+  /// No description provided for @legacyCardSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages remis à une date choisie ou après votre décès'**
+  String get legacyCardSubtitle;
+
+  /// No description provided for @legacyDeathReported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un décès a été signalé'**
+  String get legacyDeathReported;
+
+  /// No description provided for @legacyAlivePrompt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si vous êtes en vie, confirmez-le sans attendre : vos messages seront libérés après le {date} sans réponse.'**
+  String legacyAlivePrompt(Object date);
+
+  /// No description provided for @composerPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'La clé est conservée de façon chiffrée par la plateforme pour permettre la récupération sur un autre appareil. L’équipe s’interdit de lire vos messages ; aucun écran d’administration ne le permet.'**
+  String get composerPrivacy;
+
+  /// No description provided for @composerHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez ce que vous voulez transmettre…'**
+  String get composerHint;
+
+  /// No description provided for @composerAddMedia.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un média ou un document'**
+  String get composerAddMedia;
+
+  /// No description provided for @composerDateBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le message sera remis à cette date.'**
+  String get composerDateBody;
+
+  /// No description provided for @composerDeathBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le message pourra aussi être remis après un décès documenté.'**
+  String get composerDeathBody;
+
+  /// No description provided for @composerTitleError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez un titre et un message.'**
+  String get composerTitleError;
+
+  /// No description provided for @composerRecipientError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez au moins un destinataire.'**
+  String get composerRecipientError;
+
+  /// No description provided for @composerSaveError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrement impossible.'**
+  String get composerSaveError;
 }
 
 class _AppLocalizationsDelegate

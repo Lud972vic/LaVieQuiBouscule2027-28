@@ -2,7 +2,7 @@
 
 Généré par `scripts/i18n-inventory.py`.
 
-- Occurrences détectées : **1008**
+- Occurrences détectées : **970**
 - Fichiers concernés : **62**
 - Périmètre : chaînes littérales dans `app/lib`, hors fichiers générés `l10n/`.
 - Les contenus en base (FAQ, notifications, e-mails) sont listés séparément plus bas.
@@ -14,7 +14,6 @@ Généré par `scripts/i18n-inventory.py`.
 | `features/tours/guided_tour.dart` | 159 |
 | `features/messaging/chat_screen.dart` | 73 |
 | `features/family/circle_detail_screen.dart` | 63 |
-| `features/transmission/legacy_messages_screen.dart` | 44 |
 | `features/transmission/legacy_death_review_screen.dart` | 34 |
 | `features/memories/story_screen.dart` | 32 |
 | `features/family/circles_screen.dart` | 31 |
@@ -24,13 +23,13 @@ Généré par `scripts/i18n-inventory.py`.
 | `features/premium/premium_screen.dart` | 24 |
 | `features/admin/admin_users_screen.dart` | 22 |
 | `features/memories/albums_screen.dart` | 22 |
-| `features/transmission/legacy_composer_screen.dart` | 22 |
 | `features/admin/admin_backup_screen.dart` | 17 |
 | `features/transmission/legacy_media_menu.dart` | 17 |
 | `features/demo/demo_service.dart` | 16 |
 | `features/documents/document_composer_dialog.dart` | 16 |
 | `features/home/home_screen.dart` | 16 |
 | `features/transmission/legacy_email_monitor_screen.dart` | 16 |
+| `features/transmission/legacy_messages_screen.dart` | 16 |
 | `features/transmission/legacy_audit_screen.dart` | 15 |
 | `features/admin/admin_security_screen.dart` | 14 |
 | `features/memories/circle_export_service.dart` | 14 |
@@ -42,6 +41,7 @@ Généré par `scripts/i18n-inventory.py`.
 | `features/admin/admin_moderation_screen.dart` | 12 |
 | `features/family/invitations_screen.dart` | 12 |
 | `features/profile/profile_screen.dart` | 12 |
+| `features/transmission/legacy_composer_screen.dart` | 12 |
 | `features/transmission/legacy_inbox_screen.dart` | 12 |
 | `features/auth/auth_shell.dart` | 11 |
 | `features/memories/album_detail_screen.dart` | 10 |
@@ -377,52 +377,6 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 1259 : `Envoyer l’invitation`
 - ligne 1282 : `Inviter`
 
-### `features/transmission/legacy_messages_screen.dart`
-- ligne 24 : `Au décès`
-- ligne 24 : `À une date`
-- ligne 27 : `Scellé`
-- ligne 28 : `Programmé`
-- ligne 29 : `Libéré`
-- ligne 30 : `Annulé`
-- ligne 31 : `Contesté`
-- ligne 84 : `Impossible de déchiffrer ce message.`
-- ligne 85 : `Vérifiez votre connexion.`
-- ligne 93 : `Pièces jointes`
-- ligne 111 : `Déchiffrer et télécharger`
-- ligne 164 : `Déchiffrement impossible.`
-- ligne 206 : `« $fileName » déchiffré et téléchargé.`
-- ligne 220 : `Supprimer ce message ?`
-- ligne 222 : `Le message et ses pièces jointes seront définitivement supprimés.`
-- ligne 246 : `Suppression impossible.`
-- ligne 260 : `Annuler ce message ?`
-- ligne 262 : `Le message ne sera pas remis. Cette action est définitive.`
-- ligne 274 : `Annuler le message`
-- ligne 286 : `Annulation impossible.`
-- ligne 301 : `Vous êtes en vie ?`
-- ligne 303 : `Tous les signalements de décès en cours seront annulés.`
-- ligne 304 : `Vos messages resteront scellés et ne seront pas libérés.`
-- ligne 327 : `Signalement annulé. Vos messages restent scellés.`
-- ligne 335 : `Confirmation impossible.`
-- ligne 356 : `Messages reçus`
-- ligne 383 : `Impossible de charger vos messages.`
-- ligne 401 : `Transmission`
-- ligne 402 : `Des mots\npour plus tard`
-- ligne 404 : `Écrivez aujourd’hui un message qui sera remis à`
-- ligne 405 : `une date choisie, ou après votre décès.`
-- ligne 412 : `Écrire un message`
-- ligne 437 : `Transmission`
-- ligne 441 : `} conservé`
-- ligne 442 : `} et chiffré`
-- ligne 443 : `} sur la plateforme.`
-- ligne 498 : `Annuler le message`
-- ligne 502 : `Supprimer`
-- ligne 522 : `Aucun destinataire`
-- ligne 523 : `Pour ${message.recipients.join(`
-- ligne 585 : `Messages remis à une date choisie ou après votre décès`
-- ligne 642 : `Un décès a été signalé`
-- ligne 654 : `Si vous êtes en vie, confirmez-le sans attendre : vos messages`
-- ligne 655 : `seront libérés après le $date sans réponse.`
-
 ### `features/transmission/legacy_death_review_screen.dart`
 - ligne 55 : `La grâce de 14 jours commencera pour ${review.ownerName}.`
 - ligne 56 : `Ses messages « au décès » seront libérés à l’échéance si elle`
@@ -690,30 +644,6 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 918 : `Stockage du cercle`
 - ligne 924 : `sur 250 Go`
 
-### `features/transmission/legacy_composer_screen.dart`
-- ligne 62 : `Ajoutez un titre et un message.`
-- ligne 68 : `Choisissez au moins un destinataire.`
-- ligne 101 : `Enregistrement impossible : $error`
-- ligne 146 : `Transmission`
-- ligne 147 : `Un mot\npour demain`
-- ligne 159 : `La clé est conservée de façon chiffrée par la`
-- ligne 160 : `plateforme pour permettre la récupération sur un`
-- ligne 161 : `autre appareil. L’équipe s’interdit de lire vos`
-- ligne 162 : `messages ; aucun écran d’administration ne le permet.`
-- ligne 177 : `Titre du message`
-- ligne 178 : `Ex. Pour le jour de ton mariage`
-- ligne 189 : `Votre message`
-- ligne 191 : `Écrivez ce que vous voulez transmettre…`
-- ligne 211 : `Ajouter un média ou un document`
-- ligne 212 : `Ajouter un média ou un document`
-- ligne 238 : `Quand le remettre ?`
-- ligne 272 : `La date sert de garde-fou : le message pourra`
-- ligne 273 : `aussi être remis après un décès documenté.`
-- ligne 274 : `Le message sera remis à cette date.`
-- ligne 294 : `Impossible de charger les membres des cercles.`
-- ligne 300 : `Aucun membre disponible. Invitez d’abord des proches`
-- ligne 301 : `dans un cercle.`
-
 ### `features/admin/admin_backup_screen.dart`
 - ligne 45 : `Cette section est réservée aux administrateurs.`
 - ligne 51 : `Génère un ZIP avec database.sql et les fichiers Storage.`
@@ -823,6 +753,24 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 102 : `${data.total} événement`
 - ligne 103 : `} enregistré`
 - ligne 144 : `Livrés`
+
+### `features/transmission/legacy_messages_screen.dart`
+- ligne 206 : `« $fileName » déchiffré et téléchargé.`
+- ligne 244 : `Suppression impossible.`
+- ligne 270 : `Annuler le message`
+- ligne 282 : `Annulation impossible.`
+- ligne 326 : `Confirmation impossible.`
+- ligne 374 : `Impossible de charger vos messages.`
+- ligne 392 : `Transmission`
+- ligne 393 : `Des mots\npour plus tard`
+- ligne 427 : `Transmission`
+- ligne 431 : `} conservé`
+- ligne 432 : `} et chiffré`
+- ligne 433 : `} sur la plateforme.`
+- ligne 488 : `Annuler le message`
+- ligne 492 : `Supprimer`
+- ligne 512 : `Aucun destinataire`
+- ligne 513 : `Pour ${message.recipients.join(`
 
 ### `features/transmission/legacy_audit_screen.dart`
 - ligne 22 : `Acte validé`
@@ -990,6 +938,20 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 280 : `Vous devrez saisir votre adresse e-mail et votre mot de passe`
 - ligne 281 : `pour retrouver vos cercles.`
 - ligne 286 : `Annuler`
+
+### `features/transmission/legacy_composer_screen.dart`
+- ligne 101 : `Enregistrement impossible : $error`
+- ligne 146 : `Transmission`
+- ligne 147 : `Un mot\npour demain`
+- ligne 174 : `Titre du message`
+- ligne 175 : `Ex. Pour le jour de ton mariage`
+- ligne 186 : `Votre message`
+- ligne 235 : `Quand le remettre ?`
+- ligne 269 : `La date sert de garde-fou : le message pourra`
+- ligne 270 : `aussi être remis après un décès documenté.`
+- ligne 291 : `Impossible de charger les membres des cercles.`
+- ligne 297 : `Aucun membre disponible. Invitez d’abord des proches`
+- ligne 298 : `dans un cercle.`
 
 ### `features/transmission/legacy_inbox_screen.dart`
 - ligne 59 : `Impossible de charger les messages reçus.`

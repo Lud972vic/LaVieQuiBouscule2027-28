@@ -1545,4 +1545,102 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conversationsViewCircles => 'View my circles';
+
+  @override
+  String get legacyStatusSealed => 'Sealed';
+
+  @override
+  String get legacyStatusScheduled => 'Scheduled';
+
+  @override
+  String get legacyStatusReleased => 'Released';
+
+  @override
+  String get legacyStatusCancelled => 'Cancelled';
+
+  @override
+  String get legacyStatusDisputed => 'Disputed';
+
+  @override
+  String get legacyDecryptError =>
+      'Unable to decrypt this message. Check your connection.';
+
+  @override
+  String get legacyAttachments => 'Attachments';
+
+  @override
+  String get legacyDecryptDownload => 'Decrypt and download';
+
+  @override
+  String get legacyDecryptFailed => 'Unable to decrypt.';
+
+  @override
+  String get legacyDownloaded => 'Decrypted and downloaded.';
+
+  @override
+  String get legacyDeleteBody =>
+      'The message and its attachments will be permanently deleted.';
+
+  @override
+  String get legacyCancelBody =>
+      'The message will not be delivered. This action is final.';
+
+  @override
+  String get legacyAliveTitle => 'Are you alive?';
+
+  @override
+  String get legacyAliveBody =>
+      'All current death reports will be cancelled. Your messages stay sealed and will not be released.';
+
+  @override
+  String get legacyAliveConfirmed =>
+      'Report cancelled. Your messages stay sealed.';
+
+  @override
+  String get legacyInboxTooltip => 'Received messages';
+
+  @override
+  String get legacyEmptyCta => 'Write a message';
+
+  @override
+  String get legacyIntroLine =>
+      'Write today a message to be delivered on a chosen date, or after your death.';
+
+  @override
+  String get legacyCardSubtitle =>
+      'Messages delivered on a chosen date or after your death';
+
+  @override
+  String get legacyDeathReported => 'A death has been reported';
+
+  @override
+  String legacyAlivePrompt(Object date) {
+    return 'If you are alive, confirm it now: your messages will be released after $date without an answer.';
+  }
+
+  @override
+  String get composerPrivacy =>
+      'The key is stored encrypted by the platform to allow recovery on another device. The team is forbidden from reading your messages; no admin screen allows it.';
+
+  @override
+  String get composerHint => 'Write what you want to pass on…';
+
+  @override
+  String get composerAddMedia => 'Add media or a document';
+
+  @override
+  String get composerDateBody => 'The message will be delivered on this date.';
+
+  @override
+  String get composerDeathBody =>
+      'The message may also be delivered after a documented death.';
+
+  @override
+  String get composerTitleError => 'Add a title and a message.';
+
+  @override
+  String get composerRecipientError => 'Choose at least one recipient.';
+
+  @override
+  String get composerSaveError => 'Unable to save.';
 }

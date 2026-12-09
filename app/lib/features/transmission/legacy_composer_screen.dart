@@ -59,13 +59,13 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
     final text = _textController.text.trim();
     if (title.isEmpty || text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Ajoutez un titre et un message.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.composerTitleError)),
       );
       return;
     }
     if (_selected.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Choisissez au moins un destinataire.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.composerRecipientError)),
       );
       return;
     }
@@ -156,10 +156,7 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'La clé est conservée de façon chiffrée par la '
-                        'plateforme pour permettre la récupération sur un '
-                        'autre appareil. L’équipe s’interdit de lire vos '
-                        'messages ; aucun écran d’administration ne le permet.',
+                        AppLocalizations.of(context)!.composerPrivacy,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: colors.onSurfaceVariant,
                           height: 1.45,
@@ -185,10 +182,10 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
                 minLines: 8,
                 maxLines: 20,
                 textCapitalization: TextCapitalization.sentences,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Votre message',
                   alignLabelWithHint: true,
-                  hintText: 'Écrivez ce que vous voulez transmettre…',
+                  hintText: AppLocalizations.of(context)!.composerHint,
                 ),
               ),
               const SizedBox(height: 12),
@@ -208,8 +205,8 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
                 icon: const Icon(Icons.add_rounded, size: 18),
                 label: Text(
                   _attachments.isEmpty
-                      ? 'Ajouter un média ou un document'
-                      : 'Ajouter un média ou un document '
+                      ? AppLocalizations.of(context)!.composerAddMedia
+                      : '${AppLocalizations.of(context)!.composerAddMedia} '
                           '(${_attachments.length})',
                 ),
               ),
@@ -271,7 +268,7 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
                       _mode == 'on_death'
                           ? 'La date sert de garde-fou : le message pourra '
                               'aussi être remis après un décès documenté.'
-                          : 'Le message sera remis à cette date.',
+                          : AppLocalizations.of(context)!.composerDateBody,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
