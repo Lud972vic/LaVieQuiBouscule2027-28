@@ -160,6 +160,24 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                       const SizedBox(height: 10),
                       _Bubble(message: message),
                     ],
+                    if (_messages.any(
+                      (m) => m.role == 'assistant' && !m.error,
+                    )) ...[
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: _speaking ? null : _speakLast,
+                        icon: _speaking
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Icon(Icons.volume_up_outlined, size: 18),
+                        label: const Text('Écouter la dernière réponse'),
+                      ),
+                    ],
                   ],
                 ),
               ),
