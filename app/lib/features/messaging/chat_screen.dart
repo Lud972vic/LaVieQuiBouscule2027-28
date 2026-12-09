@@ -3391,7 +3391,7 @@ class _JumpToLatest extends StatelessWidget {
               Icon(Icons.south_rounded, size: 16, color: colors.secondary),
               const SizedBox(width: 6),
               Text(
-                'Derniers messages',
+                AppLocalizations.of(context)!.chatLastMessages,
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: colors.onSurface,
                   fontWeight: FontWeight.w600,
@@ -4938,14 +4938,17 @@ class _ThreadTypeFilterBar extends StatelessWidget {
   final String typeFilter;
   final ValueChanged<String> onTypeChanged;
 
-  static const _options = [
-    ('all', 'Tout'),
-    ('text', 'Texte'),
-    ('image', 'Images'),
-    ('video', 'Vidéos'),
-    ('audio', 'Audio'),
-    ('file', 'Fichiers'),
-  ];
+  List<(String, String)> _options(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return [
+      ('all', l10n.chatFilterAll),
+      ('text', l10n.chatFilterText),
+      ('image', l10n.chatFilterImages),
+      ('video', l10n.chatFilterVideos),
+      ('audio', l10n.chatFilterAudio),
+      ('file', l10n.chatFilterFiles),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -4955,7 +4958,7 @@ class _ThreadTypeFilterBar extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         child: Row(
           children: [
-            for (final option in _options)
+            for (final option in _options(context))
               Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: _SearchChip(

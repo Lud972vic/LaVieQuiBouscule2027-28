@@ -1376,4 +1376,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get notificationsMarkRead => 'Marquer comme lue';
+
+  @override
+  String get chatLastMessages => 'Derniers messages';
 }

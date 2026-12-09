@@ -2,7 +2,7 @@
 
 Généré par `scripts/i18n-inventory.py`.
 
-- Occurrences détectées : **1101**
+- Occurrences détectées : **1099**
 - Fichiers concernés : **62**
 - Périmètre : chaînes littérales dans `app/lib`, hors fichiers générés `l10n/`.
 - Les contenus en base (FAQ, notifications, e-mails) sont listés séparément plus bas.
@@ -13,7 +13,7 @@ Généré par `scripts/i18n-inventory.py`.
 |---|---:|
 | `features/tours/guided_tour.dart` | 159 |
 | `features/family/circle_detail_screen.dart` | 81 |
-| `features/messaging/chat_screen.dart` | 75 |
+| `features/messaging/chat_screen.dart` | 73 |
 | `features/memories/story_screen.dart` | 46 |
 | `features/transmission/trusted_contacts_card.dart` | 46 |
 | `features/transmission/legacy_messages_screen.dart` | 44 |
@@ -392,10 +392,8 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 4546 : `Télécharger la vidéo`
 - ligne 4745 : `Chargement…`
 - ligne 4746 : `Messages précédents`
-- ligne 4942 : `Tout`
-- ligne 4945 : `Vidéos`
-- ligne 4984 : `vidéos`
-- ligne 4992 : `ce contenu`
+- ligne 4987 : `vidéos`
+- ligne 4995 : `ce contenu`
 
 ### `features/memories/story_screen.dart`
 - ligne 57 : `souvenir.jpg`

@@ -1375,4 +1375,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsMarkRead => 'Mark as read';
+
+  @override
+  String get chatLastMessages => 'Latest messages';
 }

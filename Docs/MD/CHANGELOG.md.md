@@ -1,5 +1,18 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.98 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `Docs/TEST/I18N_INVENTORY.md`
+**Modification :** filtres du chat et derniers libellés visibles.
+**Contenu :**
+- Filtres Tous/Texte/Images/Vidéos/Audio/Fichiers.
+- Derniers messages, infos de discussion, actions de cercle.
+- Marquer comme lue, carte Mes mots pour demain, visites.
+- Inventaire i18n actualisé.
+**Statut :** `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 0.97 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `Docs/TEST/I18N_INVENTORY.md`

@@ -410,5 +410,6 @@
   "chatAuthorLabel": "Auteur",
   "circlesActions": "Actions du cercle",
   "circlesOpenDiscussion": "Ouvrir la discussion",
-  "notificationsMarkRead": "Marquer comme lue"
+  "notificationsMarkRead": "Marquer comme lue",
+  "chatLastMessages": "Derniers messages"
 }

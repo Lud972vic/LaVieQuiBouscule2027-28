@@ -2563,6 +2563,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Marquer comme lue'**
   String get notificationsMarkRead;
+
+  /// No description provided for @chatLastMessages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Derniers messages'**
+  String get chatLastMessages;
 }
 
 class _AppLocalizationsDelegate
