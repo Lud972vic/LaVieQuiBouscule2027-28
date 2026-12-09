@@ -8,6 +8,8 @@ library;
 import 'package:file_saver/file_saver.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/app_localizations.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../ui/brand.dart';
@@ -289,11 +291,6 @@ class _ContinuityKitCardState extends ConsumerState<ContinuityKitCard> {
         : '${kit.createdAt.day.toString().padLeft(2, '0')}/'
               '${kit.createdAt.month.toString().padLeft(2, '0')}/'
               '${kit.createdAt.year}';
-    final lastTest = kit?.lastTestedAt == null
-        ? null
-        : '${kit!.lastTestedAt!.day.toString().padLeft(2, '0')}/'
-              '${kit.lastTestedAt!.month.toString().padLeft(2, '0')}/'
-              '${kit.lastTestedAt!.year}';
 
     return SurfaceCard(
       padding: const EdgeInsets.all(18),
@@ -320,14 +317,13 @@ class _ContinuityKitCardState extends ConsumerState<ContinuityKitCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Kit de continuité',
+                      AppLocalizations.of(context)!.kitTitle,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     Text(
                       kit == null
-                          ? 'Deux parts à remettre aux contacts A et B'
-                          : 'Version ${kit.version} active · générée le $date'
-                                '${lastTest == null ? '' : ' · testée le $lastTest'}',
+                          ? AppLocalizations.of(context)!.kitNoVersion
+                          : AppLocalizations.of(context)!.kitVersion(kit.version, date ?? ''),
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
@@ -336,14 +332,15 @@ class _ContinuityKitCardState extends ConsumerState<ContinuityKitCard> {
                 ),
               ),
               if (kit != null)
-                const StatusPill(label: 'Actif', tone: PillTone.success),
+                StatusPill(
+                  label: AppLocalizations.of(context)!.kitActive,
+                  tone: PillTone.success,
+                ),
             ],
           ),
           const SizedBox(height: 10),
           Text(
-            'Le kit contient deux PDF de parts et une archive chiffrée des '
-            'messages. Les deux parts sont nécessaires pour reconstituer la '
-            'clé ; la plateforme ne les conserve pas.',
+            AppLocalizations.of(context)!.kitDescription,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: colors.onSurfaceVariant,
               height: 1.45,
@@ -358,8 +355,7 @@ class _ContinuityKitCardState extends ConsumerState<ContinuityKitCard> {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
-                'Les deux contacts A et B doivent avoir accepté leur '
-                'désignation avant de générer le kit.',
+                AppLocalizations.of(context)!.kitNeedContacts,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: colors.onSurfaceVariant,
                 ),
@@ -373,7 +369,7 @@ class _ContinuityKitCardState extends ConsumerState<ContinuityKitCard> {
               child: OutlinedButton.icon(
                 onPressed: !ready || _busy ? null : () => _testKit(kit),
                 icon: const Icon(Icons.verified_outlined, size: 18),
-                label: const Text('Tester le kit'),
+                label: Text(AppLocalizations.of(context)!.kitTest),
               ),
             ),
             const SizedBox(height: 8),
@@ -393,8 +389,8 @@ class _ContinuityKitCardState extends ConsumerState<ContinuityKitCard> {
                   : const Icon(Icons.download_rounded, size: 18),
               label: Text(
                 kit == null
-                    ? 'Générer les deux parts'
-                    : 'Régénérer et télécharger',
+                    ? AppLocalizations.of(context)!.kitGenerate
+                    : AppLocalizations.of(context)!.kitRegenerate,
               ),
             ),
           ),

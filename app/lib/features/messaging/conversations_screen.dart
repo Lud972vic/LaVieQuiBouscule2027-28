@@ -271,11 +271,11 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                                   : Icons.search_off_rounded,
                               title: noConversation
                                   ? 'Aucune discussion pour l’instant'
-                                  : 'Aucun résultat',
+                                  : AppLocalizations.of(context)!.conversationsNoResultTitle,
                               message: noConversation
                                   ? 'Ouvrez la discussion d’un cercle depuis '
                                         'son détail pour commencer à échanger.'
-                                  : 'Essayez un autre mot ou un autre filtre.',
+                                  : AppLocalizations.of(context)!.conversationsNoResultMessage,
                               actionLabel: noConversation
                                   ? 'Voir mes cercles'
                                   : null,

@@ -141,7 +141,7 @@ class _DemoToolsCardState extends ConsumerState<DemoToolsCard> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Annuler'),
+            child: Text(AppLocalizations.of(dialogContext)!.commonCancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(

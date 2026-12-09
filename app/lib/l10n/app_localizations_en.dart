@@ -1224,4 +1224,114 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adminMfaError =>
       'Admin two-factor authentication required (TOTP).';
+
+  @override
+  String get invitationsEyebrow => 'Pending';
+
+  @override
+  String get invitationsTitle => 'Loved ones are\ninviting you';
+
+  @override
+  String get invitationsSubtitle =>
+      'Accept an invitation to join a circle and meet its members.';
+
+  @override
+  String invitationsInvitedBy(Object name) {
+    return 'Invited by $name';
+  }
+
+  @override
+  String invitationsValidUntil(Object date) {
+    return 'Invitation valid until $date';
+  }
+
+  @override
+  String get invitationsRefuse => 'Decline';
+
+  @override
+  String get invitationsJoin => 'Join the circle';
+
+  @override
+  String get conversationsNoResultTitle => 'No result';
+
+  @override
+  String get conversationsNoResultMessage =>
+      'Try another word or another filter.';
+
+  @override
+  String get inboxCardTitle => 'Words for you';
+
+  @override
+  String get kitTitle => 'Continuity kit';
+
+  @override
+  String get kitNoVersion => 'Two shares to give to contacts A and B';
+
+  @override
+  String kitVersion(Object date, Object version) {
+    return 'Version $version active · generated on $date';
+  }
+
+  @override
+  String get kitActive => 'Active';
+
+  @override
+  String get kitDescription =>
+      'The kit contains two PDF shares and an encrypted archive of messages. Both shares are required to rebuild the key; the platform does not keep them.';
+
+  @override
+  String get kitNeedContacts =>
+      'Contacts A and B must both accept their designation before generating the kit.';
+
+  @override
+  String get kitTest => 'Test the kit';
+
+  @override
+  String get kitGenerate => 'Generate both shares';
+
+  @override
+  String get kitRegenerate => 'Regenerate and download';
+
+  @override
+  String get profileLegacyTitle => 'My words for tomorrow';
+
+  @override
+  String get profileLegacySubtitle =>
+      'Messages delivered on a chosen date or after your death';
+
+  @override
+  String get profileOpenMessages => 'Open my messages';
+
+  @override
+  String get premiumCardSubtitle => 'Active subscription';
+
+  @override
+  String get actionOpen => 'Open';
+
+  @override
+  String get toursCardTitle => 'Guided tours';
+
+  @override
+  String get toursCardSubtitle => 'Replay a page or disable automatic tours';
+
+  @override
+  String get toursAutoTitle => 'Automatic tours';
+
+  @override
+  String get toursAutoSubtitle => 'On the first visit to each page';
+
+  @override
+  String get toursReview => 'Replay a tour';
+
+  @override
+  String get adminCardSubtitle => 'Death certificate review';
+
+  @override
+  String get adminOpen => 'Open administration';
+
+  @override
+  String get adminSecurityCardSubtitle => 'TOTP two-factor authentication';
+
+  @override
+  String get adminBackupCardSubtitle => 'Postgres + Storage · testable restore';
 }

@@ -1,5 +1,17 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.96 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `Docs/TEST/I18N_INVENTORY.md`
+**Modification :** inventaire i18n complet et derniers blocs visibles.
+**Contenu :**
+- Script `scripts/i18n-inventory.py` et rapport `Docs/TEST/I18N_INVENTORY.md`.
+- 1 123 occurrences brutes détectées, 62 fichiers, hors l10n généré.
+- Derniers blocs : invitations, kit de continuité, purge, recherche vide.
+**Statut :** `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 0.95 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`

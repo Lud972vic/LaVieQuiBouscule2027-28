@@ -1223,4 +1223,116 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get adminMfaError => 'Double authentification admin requise (TOTP).';
+
+  @override
+  String get invitationsEyebrow => 'En attente';
+
+  @override
+  String get invitationsTitle => 'Des proches vous\ninvitent';
+
+  @override
+  String get invitationsSubtitle =>
+      'Acceptez une invitation pour rejoindre un cercle et retrouver ses membres.';
+
+  @override
+  String invitationsInvitedBy(Object name) {
+    return 'Invité par $name';
+  }
+
+  @override
+  String invitationsValidUntil(Object date) {
+    return 'Invitation valable jusqu’au $date';
+  }
+
+  @override
+  String get invitationsRefuse => 'Refuser';
+
+  @override
+  String get invitationsJoin => 'Rejoindre le cercle';
+
+  @override
+  String get conversationsNoResultTitle => 'Aucun résultat';
+
+  @override
+  String get conversationsNoResultMessage =>
+      'Essayez un autre mot ou un autre filtre.';
+
+  @override
+  String get inboxCardTitle => 'Des mots pour vous';
+
+  @override
+  String get kitTitle => 'Kit de continuité';
+
+  @override
+  String get kitNoVersion => 'Deux parts à remettre aux contacts A et B';
+
+  @override
+  String kitVersion(Object date, Object version) {
+    return 'Version $version active · générée le $date';
+  }
+
+  @override
+  String get kitActive => 'Actif';
+
+  @override
+  String get kitDescription =>
+      'Le kit contient deux PDF de parts et une archive chiffrée des messages. Les deux parts sont nécessaires pour reconstituer la clé ; la plateforme ne les conserve pas.';
+
+  @override
+  String get kitNeedContacts =>
+      'Les deux contacts A et B doivent avoir accepté leur désignation avant de générer le kit.';
+
+  @override
+  String get kitTest => 'Tester le kit';
+
+  @override
+  String get kitGenerate => 'Générer les deux parts';
+
+  @override
+  String get kitRegenerate => 'Régénérer et télécharger';
+
+  @override
+  String get profileLegacyTitle => 'Mes mots pour demain';
+
+  @override
+  String get profileLegacySubtitle =>
+      'Messages remis à une date choisie ou après votre décès';
+
+  @override
+  String get profileOpenMessages => 'Ouvrir mes messages';
+
+  @override
+  String get premiumCardSubtitle => 'Abonnement actif';
+
+  @override
+  String get actionOpen => 'Ouvrir';
+
+  @override
+  String get toursCardTitle => 'Visites guidées';
+
+  @override
+  String get toursCardSubtitle =>
+      'Revoir une page ou désactiver les visites automatiques';
+
+  @override
+  String get toursAutoTitle => 'Visites automatiques';
+
+  @override
+  String get toursAutoSubtitle => 'À la première ouverture de chaque page';
+
+  @override
+  String get toursReview => 'Revoir une visite';
+
+  @override
+  String get adminCardSubtitle => 'Vérification des actes de décès';
+
+  @override
+  String get adminOpen => 'Ouvrir l’administration';
+
+  @override
+  String get adminSecurityCardSubtitle => 'Double authentification TOTP';
+
+  @override
+  String get adminBackupCardSubtitle =>
+      'Postgres + Storage · restauration testable';
 }

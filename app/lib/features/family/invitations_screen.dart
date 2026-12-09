@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -90,11 +92,9 @@ class _InvitationsScreenState extends ConsumerState<InvitationsScreen> {
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 34),
               children: [
                 PageIntro(
-                  eyebrow: 'En attente',
+                  eyebrow: AppLocalizations.of(context)!.invitationsEyebrow,
                   title: 'Des proches vous\ninvitent',
-                  subtitle:
-                      'Acceptez une invitation pour rejoindre un cercle '
-                      'et retrouver ses membres.',
+                  subtitle: AppLocalizations.of(context)!.invitationsSubtitle,
                   trailing: invitations.hasValue
                       ? StatusPill(
                           label: '$count',
@@ -220,7 +220,7 @@ class _InvitationCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Invité par ${invitation.invitedByName}',
+                      AppLocalizations.of(context)!.invitationsInvitedBy(invitation.invitedByName),
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
@@ -251,7 +251,7 @@ class _InvitationCard extends StatelessWidget {
                 const SizedBox(width: 7),
                 Expanded(
                   child: Text(
-                    'Invitation valable jusqu’au ${_dateLabel(invitation.expiresAt)}',
+                    AppLocalizations.of(context)!.invitationsValidUntil(_dateLabel(invitation.expiresAt)),
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: colors.onSurfaceVariant,
                     ),
@@ -266,7 +266,7 @@ class _InvitationCard extends StatelessWidget {
               Expanded(
                 child: OutlinedButton(
                   onPressed: disabled ? null : onDecline,
-                  child: const Text('Refuser'),
+                  child: Text(AppLocalizations.of(context)!.invitationsRefuse),
                 ),
               ),
               const SizedBox(width: 10),
@@ -286,13 +286,13 @@ class _InvitationCard extends StatelessWidget {
                             height: 18,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const Row(
-                            key: ValueKey('idle'),
+                        : Row(
+                            key: const ValueKey('idle'),
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text('Rejoindre le cercle'),
-                              SizedBox(width: 6),
-                              Icon(Icons.arrow_forward_rounded, size: 17),
+                              Text(AppLocalizations.of(context)!.invitationsJoin),
+                              const SizedBox(width: 6),
+                              const Icon(Icons.arrow_forward_rounded, size: 17),
                             ],
                           ),
                   ),

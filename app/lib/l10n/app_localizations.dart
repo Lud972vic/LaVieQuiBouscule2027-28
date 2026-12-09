@@ -2287,6 +2287,204 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Double authentification admin requise (TOTP).'**
   String get adminMfaError;
+
+  /// No description provided for @invitationsEyebrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get invitationsEyebrow;
+
+  /// No description provided for @invitationsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des proches vous\ninvitent'**
+  String get invitationsTitle;
+
+  /// No description provided for @invitationsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Acceptez une invitation pour rejoindre un cercle et retrouver ses membres.'**
+  String get invitationsSubtitle;
+
+  /// No description provided for @invitationsInvitedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invité par {name}'**
+  String invitationsInvitedBy(Object name);
+
+  /// No description provided for @invitationsValidUntil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation valable jusqu’au {date}'**
+  String invitationsValidUntil(Object date);
+
+  /// No description provided for @invitationsRefuse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get invitationsRefuse;
+
+  /// No description provided for @invitationsJoin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rejoindre le cercle'**
+  String get invitationsJoin;
+
+  /// No description provided for @conversationsNoResultTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun résultat'**
+  String get conversationsNoResultTitle;
+
+  /// No description provided for @conversationsNoResultMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayez un autre mot ou un autre filtre.'**
+  String get conversationsNoResultMessage;
+
+  /// No description provided for @inboxCardTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des mots pour vous'**
+  String get inboxCardTitle;
+
+  /// No description provided for @kitTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Kit de continuité'**
+  String get kitTitle;
+
+  /// No description provided for @kitNoVersion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Deux parts à remettre aux contacts A et B'**
+  String get kitNoVersion;
+
+  /// No description provided for @kitVersion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version {version} active · générée le {date}'**
+  String kitVersion(Object date, Object version);
+
+  /// No description provided for @kitActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actif'**
+  String get kitActive;
+
+  /// No description provided for @kitDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le kit contient deux PDF de parts et une archive chiffrée des messages. Les deux parts sont nécessaires pour reconstituer la clé ; la plateforme ne les conserve pas.'**
+  String get kitDescription;
+
+  /// No description provided for @kitNeedContacts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les deux contacts A et B doivent avoir accepté leur désignation avant de générer le kit.'**
+  String get kitNeedContacts;
+
+  /// No description provided for @kitTest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tester le kit'**
+  String get kitTest;
+
+  /// No description provided for @kitGenerate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Générer les deux parts'**
+  String get kitGenerate;
+
+  /// No description provided for @kitRegenerate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Régénérer et télécharger'**
+  String get kitRegenerate;
+
+  /// No description provided for @profileLegacyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes mots pour demain'**
+  String get profileLegacyTitle;
+
+  /// No description provided for @profileLegacySubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages remis à une date choisie ou après votre décès'**
+  String get profileLegacySubtitle;
+
+  /// No description provided for @profileOpenMessages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir mes messages'**
+  String get profileOpenMessages;
+
+  /// No description provided for @premiumCardSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnement actif'**
+  String get premiumCardSubtitle;
+
+  /// No description provided for @actionOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir'**
+  String get actionOpen;
+
+  /// No description provided for @toursCardTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visites guidées'**
+  String get toursCardTitle;
+
+  /// No description provided for @toursCardSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revoir une page ou désactiver les visites automatiques'**
+  String get toursCardSubtitle;
+
+  /// No description provided for @toursAutoTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visites automatiques'**
+  String get toursAutoTitle;
+
+  /// No description provided for @toursAutoSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'À la première ouverture de chaque page'**
+  String get toursAutoSubtitle;
+
+  /// No description provided for @toursReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revoir une visite'**
+  String get toursReview;
+
+  /// No description provided for @adminCardSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérification des actes de décès'**
+  String get adminCardSubtitle;
+
+  /// No description provided for @adminOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir l’administration'**
+  String get adminOpen;
+
+  /// No description provided for @adminSecurityCardSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Double authentification TOTP'**
+  String get adminSecurityCardSubtitle;
+
+  /// No description provided for @adminBackupCardSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Postgres + Storage · restauration testable'**
+  String get adminBackupCardSubtitle;
 }
 
 class _AppLocalizationsDelegate
