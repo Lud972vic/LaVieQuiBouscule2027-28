@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../ui/brand.dart';
 import '../transmission/legacy_admin_repository.dart';
 import 'admin_dashboard_repository.dart';
+import 'admin_ui.dart';
 
 class AdminHubScreen extends ConsumerWidget {
   const AdminHubScreen({super.key});
@@ -48,6 +49,7 @@ class AdminHubScreen extends ConsumerWidget {
                   child: Text('Cette section est réservée aux administrateurs.'),
                 )
               else ...[
+                const AdminMfaBanner(),
                 stats.when(
                   loading: () => const LinearProgressIndicator(),
                   error: (_, _) => const SurfaceCard(

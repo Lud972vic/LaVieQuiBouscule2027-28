@@ -2,11 +2,51 @@
 library;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../ui/brand.dart';
 import '../transmission/legacy_admin_repository.dart';
+
+final adminAal2Provider = FutureProvider.autoDispose<bool>((ref) async {
+  final level = Supabase.instance.client.auth.mfa
+      .getAuthenticatorAssuranceLevel();
+  return level.currentLevel.toString().contains('aal2');
+});
+
+class AdminMfaBanner extends ConsumerWidget {
+  const AdminMfaBanner({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final aal2 = ref.watch(adminAal2Provider).value;
+    if (aal2 != false) return const SizedBox.shrink();
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: SurfaceCard(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          children: [
+            Icon(Icons.security_outlined, color: colors.primary),
+            const SizedBox(width: 10),
+            const Expanded(
+              child: Text(
+                'MFA requise : les listes admin restent vides tant que le '
+                'TOTP n’est pas activé.',
+              ),
+            ),
+            TextButton(
+              onPressed: () => context.push('/admin/security'),
+              child: const Text('Configurer'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 class AdminPage extends ConsumerWidget {
   const AdminPage({
@@ -38,7 +78,15 @@ class AdminPage extends ConsumerWidget {
         child: SafeArea(
           top: false,
           child: admin
-              ? child
+              ? Column(
+                  children: [
+                    const Padding(
+                      padding: EdgeInsets.fromLTRB(20, 12, 20, 0),
+                      child: AdminMfaBanner(),
+                    ),
+                    Expanded(child: child),
+                  ],
+                )
               : ListView(
                   padding: const EdgeInsets.all(20),
                   children: [

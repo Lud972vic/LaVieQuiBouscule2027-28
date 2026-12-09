@@ -261,6 +261,7 @@ Le projet est commenté pour un relecteur débutant. En modifiant un fichier :
 
 - Compte local : `admin@laviequibouscule.fr` / `@dmin123` (seed local uniquement).
 - MFA/TOTP obligatoire : sans AAL2, toutes les RPC admin répondent `42501`.
+- TOTP activé dans `supabase/config.jsonc` (`auth.mfa.totp.enroll_enabled` et `verify_enabled`). Après modification, `supabase stop && supabase start`.
 - Session admin : 30 minutes maximum ; rate limit 120 actions/minute.
 - Routes : `/admin`, `/admin/users`, `/admin/subscriptions`, `/admin/moderation`, `/admin/alerts`, `/admin/deaths`, `/admin/audit`, `/admin/emails`, `/admin/security`, `/admin/backup`.
 - Migration : `20261245000000_admin_backoffice.sql` et `20261246000000_admin_mfa_all.sql`.
