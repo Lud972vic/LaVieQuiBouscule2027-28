@@ -63,6 +63,7 @@ dependencies:
   flutter_quill: ^11.6.0
   # Export PDF des documents Quill.
   pdf: ^3.13.1
+  intl: 0.20.3
 
 dev_dependencies:
   flutter_test:
@@ -84,6 +85,7 @@ flutter:
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
+  generate: true
   uses-material-design: true
 
   assets:

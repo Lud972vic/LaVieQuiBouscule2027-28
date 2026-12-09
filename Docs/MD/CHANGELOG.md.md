@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.88 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md`
+**Modification :** socle i18n FR/EN.
+**Contenu :**
+- `flutter_localizations`, `intl`, fichiers ARB et génération `AppLocalizations`.
+- Locale persistée dans `profiles.locale`.
+- Sélecteur Français/English dans Profil → Préférences.
+- Navigation et Profil traduits ; base prête pour ES/PT.
+- FAQ mise à jour sur l’état de la traduction.
+**Statut :** `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 0.87 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`

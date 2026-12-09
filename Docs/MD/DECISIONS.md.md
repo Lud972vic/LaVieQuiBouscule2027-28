@@ -1472,3 +1472,8 @@ Les ancres sont posées sur les éléments clés : accueil (en-tête, recherche,
 **Abonnements :** `admin-stripe-sync` relit l’abonnement chez Stripe avec la clé secrète côté Edge Function, après vérification AAL2 et `is_admin`. Stripe reste la source de vérité. Les essais et gestes commerciaux sont des écritures locales tracées (`granted_by`, `grant_reason`, `subscription_events`).
 
 **Audit :** `audit_logs` reste append-only ; aucune purge applicative. L’export CSV est la voie de conservation externe. En production, prévoir un archivage froid et une politique de rétention documentée.
+
+
+## D-82 — Internationalisation FR/EN (9 décembre 2026)
+
+**Décision :** l’application utilise `flutter_localizations`, `intl` et des fichiers ARB. La langue est stockée dans `profiles.locale` et appliquée par `localeProvider`. Le français reste la langue de référence ; l’anglais est la première traduction. Les fichiers ES/PT seront ajoutés sans changer l’architecture. Les emails, PDF, notifications, FAQ et visites guidées seront traduits écran par écran.

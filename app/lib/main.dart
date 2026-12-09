@@ -23,6 +23,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'config/app_config.dart';
+import 'core/locale_controller.dart';
+import 'l10n/app_localizations.dart';
 import 'router/app_router.dart';
 import 'theme/app_theme.dart';
 
@@ -43,20 +45,20 @@ class LaVieQuiBousculeApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
+    final locale = ref.watch(localeProvider).value ?? const Locale('fr');
 
     return MaterialApp.router(
-      title: 'La vie qui bouscule',
+      onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: ThemeMode.system,
-      // L'application est entièrement en français : on fixe la locale pour
-      // que les libellés Material et la barre d'outils Quill le soient aussi.
-      locale: const Locale('fr'),
-      supportedLocales: const [Locale('fr')],
+      locale: locale,
+      supportedLocales: AppLocalizations.supportedLocales,
       // ⚠️ `FlutterQuillLocalizations.delegate` est obligatoire : sans lui,
       // l'écran « Modifier le document » plante au premier rendu avec
       // « FlutterQuillLocalizations instance is required and could not found ».
       localizationsDelegates: const [
+        AppLocalizations.delegate,
         FlutterQuillLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,

@@ -2,7 +2,9 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/locale_controller.dart';
 import '../../core/providers.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
@@ -310,6 +312,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final user = ref.watch(currentUserProvider);
     final colors = Theme.of(context).colorScheme;
     final isAdmin = ref.watch(isAdminProvider).value ?? false;
+    final l10n = AppLocalizations.of(context)!;
     final avatarName = _displayName.trim().isEmpty
         ? (user?.email ?? '?')
         : _displayName.trim();
@@ -357,9 +360,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     const SizedBox(height: 26),
                     FadeSlideIn(
                       delay: const Duration(milliseconds: 70),
-                      child: const SectionHeader(
-                        eyebrow: 'Votre identité',
-                        title: 'Comment vous appelle-t-on ?',
+                      child: SectionHeader(
+                        eyebrow: l10n.profileIdentityEyebrow,
+                        title: l10n.profileIdentityTitle,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -424,9 +427,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     const SizedBox(height: 26),
                     FadeSlideIn(
                       delay: const Duration(milliseconds: 160),
-                      child: const SectionHeader(
-                        eyebrow: 'Votre compte',
-                        title: 'Adresse de connexion',
+                      child: SectionHeader(
+                        eyebrow: l10n.profileAccountEyebrow,
+                        title: l10n.profileAccountTitle,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -462,7 +465,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                   ),
                                   const SizedBox(height: 3),
                                   Text(
-                                    'Visible uniquement par vous',
+                                    l10n.profileEmailPrivate,
                                     style: Theme.of(context)
                                         .textTheme
                                         .bodySmall
@@ -494,9 +497,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         children: [
                           _ProfileGroup(
                             icon: Icons.family_restroom_rounded,
-                            title: 'Transmission',
-                            subtitle:
-                                'Contacts de confiance, kit et messages pour demain',
+                            title: l10n.profileGroupTransmission,
+                            subtitle: l10n.profileGroupTransmissionSubtitle,
                             children: const [
                               TrustedContactsCard(),
                               SizedBox(height: 12),
@@ -508,23 +510,24 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           const SizedBox(height: 12),
                           _ProfileGroup(
                             icon: Icons.tune_rounded,
-                            title: 'Préférences',
-                            subtitle: 'Premium, assistant local et visites guidées',
+                            title: l10n.profileGroupPreferences,
+                            subtitle: l10n.profileGroupPreferencesSubtitle,
                             children: const [
                               PremiumCard(),
                               SizedBox(height: 12),
                               AiAssistantCard(),
                               SizedBox(height: 12),
                               ToursCard(),
+                              SizedBox(height: 12),
+                              _LanguageCard(),
                             ],
                           ),
                           if (isAdmin) ...[
                             const SizedBox(height: 12),
                             _ProfileGroup(
                               icon: Icons.admin_panel_settings_outlined,
-                              title: 'Administration',
-                              subtitle:
-                                  'Actes, sécurité, sauvegarde et journal',
+                              title: l10n.profileGroupAdmin,
+                              subtitle: l10n.profileGroupAdminSubtitle,
                               children: const [
                                 LegacyAdminCard(),
                                 SizedBox(height: 12),
@@ -549,12 +552,71 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           ),
                         ),
                         icon: const Icon(Icons.logout_rounded, size: 18),
-                        label: const Text('Se déconnecter'),
+                        label: Text(l10n.profileLogout),
                       ),
                     ),
                   ],
                 ),
         ),
+      ),
+    );
+  }
+}
+
+class _LanguageCard extends ConsumerWidget {
+  const _LanguageCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final locale = ref.watch(localeProvider).value ?? const Locale('fr');
+    return SurfaceCard(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.translate_rounded, size: 20),
+              const SizedBox(width: 10),
+              Text(
+                l10n.languageTitle,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l10n.languageSubtitle,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 12),
+          SegmentedButton<String>(
+            segments: [
+              ButtonSegment(
+                value: 'fr',
+                label: Text(l10n.languageFrench),
+              ),
+              ButtonSegment(
+                value: 'en',
+                label: Text(l10n.languageEnglish),
+              ),
+            ],
+            selected: {locale.languageCode},
+            onSelectionChanged: (selection) async {
+              await ref
+                  .read(localeProvider.notifier)
+                  .setLocale(Locale(selection.first));
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(l10n.languageSaved)),
+                );
+              }
+            },
+          ),
+        ],
       ),
     );
   }

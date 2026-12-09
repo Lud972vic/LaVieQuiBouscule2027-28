@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/messaging/messaging_repository.dart';
+import '../l10n/app_localizations.dart';
 import '../features/notifications/notifications_screen.dart';
 import '../features/tours/guided_tour.dart';
 import '../features/transmission/legacy_admin_repository.dart';
@@ -47,6 +48,16 @@ class _Destination {
   final String label;
   final IconData icon;
   final IconData selectedIcon;
+
+  String labelFor(AppLocalizations l10n) => switch (path) {
+    '/' => l10n.navHome,
+    '/circles' => l10n.navCircles,
+    '/conversations' => l10n.navDiscussions,
+    '/notifications' => l10n.navNotifications,
+    '/profile' => l10n.navProfile,
+    '/admin' => l10n.navAdmin,
+    _ => label,
+  };
 }
 
 const _destinations = <_Destination>[
@@ -194,7 +205,9 @@ class AppShell extends ConsumerWidget {
                     _ => 0,
                   },
                 ),
-                label: destinations[i].label,
+                label: destinations[i].labelFor(
+                  AppLocalizations.of(context)!,
+                ),
               ),
           ],
         ),
@@ -455,7 +468,7 @@ class _RailTile extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    destination.label,
+                    destination.labelFor(AppLocalizations.of(context)!),
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       color: foreground,
                       fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
