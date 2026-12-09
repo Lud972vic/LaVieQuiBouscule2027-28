@@ -341,5 +341,20 @@
   "aiDisabledBadge": "Local AI disabled",
   "aiEyebrow": "Local AI",
   "aiSubtitle": "Ollama, Whisper and Kokoro run on your server. Your memories do not go to a provider.",
-  "contactRelationshipLabel": "Relationship (optional)"
+  "contactRelationshipLabel": "Relationship (optional)",
+  "convTip": "Tip: long-press a message to react, edit or delete it.",
+  "chatRoomTitle": "The family room",
+  "chatRoomSubtitle": "A space of your own for the small and big everyday news.",
+  "chatStarterHello": "Say hello",
+  "chatStarterPhoto": "A photo",
+  "chatStarterVoice": "A voice note",
+  "chatRoomCount": "{messages} messages · {people} people wrote",
+  "inboxEmptyTitle": "No message yet",
+  "inboxEmptyMessage": "It is quiet for now. Words meant for you will appear here on the day they are released, like a letter finally arriving.",
+  "adminSecurityTitle": "Admin security",
+  "adminSecurityIntroTitle": "Two-factor\nauthentication",
+  "adminSecurityIntroSubtitle": "Protect transmission decisions with a TOTP code.",
+  "adminSecurityStep1": "1. Install an authenticator app (Aegis, 1Password, Google Authenticator…).",
+  "adminSecurityGenerate": "Generate QR code",
+  "adminSecurityWarning": "⚠️ Without MFA, certificate approval/rejection decisions are blocked. Keep a backup code offline."
 }

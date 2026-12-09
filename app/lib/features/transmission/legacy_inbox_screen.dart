@@ -369,7 +369,7 @@ class _EmptyInbox extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Aucun message pour l’instant',
+            AppLocalizations.of(context)!.inboxEmptyTitle,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
               color: AppColors.green,
@@ -378,9 +378,7 @@ class _EmptyInbox extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'C’est calme pour le moment. Les mots qui vous sont destinés '
-            'apparaîtront ici le jour de leur libération, comme une lettre '
-            'qui arrive enfin.',
+            AppLocalizations.of(context)!.inboxEmptyMessage,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: AppColors.muted,

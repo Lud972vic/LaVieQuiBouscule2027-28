@@ -1143,4 +1143,57 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get contactRelationshipLabel => 'Lien (facultatif)';
+
+  @override
+  String get convTip =>
+      'Astuce : appuyez longuement sur un message pour y réagir, le modifier ou le supprimer.';
+
+  @override
+  String get chatRoomTitle => 'Le salon de la famille';
+
+  @override
+  String get chatRoomSubtitle =>
+      'Un espace rien qu’à vous pour les petites et grandes nouvelles du quotidien.';
+
+  @override
+  String get chatStarterHello => 'Dire bonjour';
+
+  @override
+  String get chatStarterPhoto => 'Une photo';
+
+  @override
+  String get chatStarterVoice => 'Un vocal';
+
+  @override
+  String chatRoomCount(Object messages, Object people) {
+    return '$messages messages · $people personnes ont écrit';
+  }
+
+  @override
+  String get inboxEmptyTitle => 'Aucun message pour l’instant';
+
+  @override
+  String get inboxEmptyMessage =>
+      'C’est calme pour le moment. Les mots qui vous sont destinés apparaîtront ici le jour de leur libération, comme une lettre qui arrive enfin.';
+
+  @override
+  String get adminSecurityTitle => 'Sécurité admin';
+
+  @override
+  String get adminSecurityIntroTitle => 'Double\nauthentification';
+
+  @override
+  String get adminSecurityIntroSubtitle =>
+      'Protégez les décisions de transmission par un code TOTP.';
+
+  @override
+  String get adminSecurityStep1 =>
+      '1. Installez une application d’authentification (Aegis, 1Password, Google Authenticator…).';
+
+  @override
+  String get adminSecurityGenerate => 'Générer le QR code';
+
+  @override
+  String get adminSecurityWarning =>
+      '⚠️ Sans MFA, les décisions de validation/refus d’un acte sont bloquées. Gardez un code de secours hors ligne.';
 }

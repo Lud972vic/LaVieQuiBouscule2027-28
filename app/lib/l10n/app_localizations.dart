@@ -2149,6 +2149,96 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Lien (facultatif)'**
   String get contactRelationshipLabel;
+
+  /// No description provided for @convTip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Astuce : appuyez longuement sur un message pour y réagir, le modifier ou le supprimer.'**
+  String get convTip;
+
+  /// No description provided for @chatRoomTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le salon de la famille'**
+  String get chatRoomTitle;
+
+  /// No description provided for @chatRoomSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un espace rien qu’à vous pour les petites et grandes nouvelles du quotidien.'**
+  String get chatRoomSubtitle;
+
+  /// No description provided for @chatStarterHello.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dire bonjour'**
+  String get chatStarterHello;
+
+  /// No description provided for @chatStarterPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une photo'**
+  String get chatStarterPhoto;
+
+  /// No description provided for @chatStarterVoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un vocal'**
+  String get chatStarterVoice;
+
+  /// No description provided for @chatRoomCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{messages} messages · {people} personnes ont écrit'**
+  String chatRoomCount(Object messages, Object people);
+
+  /// No description provided for @inboxEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun message pour l’instant'**
+  String get inboxEmptyTitle;
+
+  /// No description provided for @inboxEmptyMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'C’est calme pour le moment. Les mots qui vous sont destinés apparaîtront ici le jour de leur libération, comme une lettre qui arrive enfin.'**
+  String get inboxEmptyMessage;
+
+  /// No description provided for @adminSecurityTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sécurité admin'**
+  String get adminSecurityTitle;
+
+  /// No description provided for @adminSecurityIntroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Double\nauthentification'**
+  String get adminSecurityIntroTitle;
+
+  /// No description provided for @adminSecurityIntroSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Protégez les décisions de transmission par un code TOTP.'**
+  String get adminSecurityIntroSubtitle;
+
+  /// No description provided for @adminSecurityStep1.
+  ///
+  /// In fr, this message translates to:
+  /// **'1. Installez une application d’authentification (Aegis, 1Password, Google Authenticator…).'**
+  String get adminSecurityStep1;
+
+  /// No description provided for @adminSecurityGenerate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Générer le QR code'**
+  String get adminSecurityGenerate;
+
+  /// No description provided for @adminSecurityWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'⚠️ Sans MFA, les décisions de validation/refus d’un acte sont bloquées. Gardez un code de secours hors ligne.'**
+  String get adminSecurityWarning;
 }
 
 class _AppLocalizationsDelegate

@@ -2547,16 +2547,13 @@ class _ThreadIntro extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Le salon de la famille',
+                              AppLocalizations.of(context)!.chatRoomTitle,
                               style: Theme.of(context).textTheme.titleLarge
                                   ?.copyWith(fontSize: 19),
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              '$messageCount message'
-                              '${messageCount > 1 ? 's' : ''} · '
-                              '$participantCount '
-                              '${participantCount > 1 ? 'personnes ont écrit' : 'personne a écrit'}',
+                              AppLocalizations.of(context)!.chatRoomCount(messageCount, participantCount),
                               style: Theme.of(context).textTheme.labelSmall
                                   ?.copyWith(
                                     color: colors.onSurfaceVariant,
@@ -2570,8 +2567,7 @@ class _ThreadIntro extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Un espace rien qu’à vous pour les petites et grandes '
-                    'nouvelles du quotidien.',
+                    AppLocalizations.of(context)!.chatRoomSubtitle,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: colors.onSurfaceVariant,
                       height: 1.45,
@@ -2589,17 +2585,17 @@ class _ThreadIntro extends StatelessWidget {
                       ),
                       _StarterChip(
                         emoji: '👋',
-                        label: 'Dire bonjour',
+                        label: AppLocalizations.of(context)!.chatStarterHello,
                         onTap: onGreet,
                       ),
                       _StarterChip(
                         emoji: '📸',
-                        label: 'Une photo',
+                        label: AppLocalizations.of(context)!.chatStarterPhoto,
                         onTap: onPhoto,
                       ),
                       _StarterChip(
                         emoji: '🎙️',
-                        label: 'Un vocal',
+                        label: AppLocalizations.of(context)!.chatStarterVoice,
                         onTap: onVoice,
                       ),
                       if (onDocument != null)
@@ -2696,7 +2692,7 @@ class _EmptyThread extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Text(
-                'Le salon de la famille',
+                AppLocalizations.of(context)!.chatRoomTitle,
                 style: Theme.of(context).textTheme.headlineMedium,
                 textAlign: TextAlign.center,
               ),

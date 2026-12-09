@@ -341,5 +341,20 @@
   "aiDisabledBadge": "IA locale désactivée",
   "aiEyebrow": "IA locale",
   "aiSubtitle": "Ollama, Whisper et Kokoro tournent sur votre serveur. Vos souvenirs ne partent pas chez un fournisseur.",
-  "contactRelationshipLabel": "Lien (facultatif)"
+  "contactRelationshipLabel": "Lien (facultatif)",
+  "convTip": "Astuce : appuyez longuement sur un message pour y réagir, le modifier ou le supprimer.",
+  "chatRoomTitle": "Le salon de la famille",
+  "chatRoomSubtitle": "Un espace rien qu’à vous pour les petites et grandes nouvelles du quotidien.",
+  "chatStarterHello": "Dire bonjour",
+  "chatStarterPhoto": "Une photo",
+  "chatStarterVoice": "Un vocal",
+  "chatRoomCount": "{messages} messages · {people} personnes ont écrit",
+  "inboxEmptyTitle": "Aucun message pour l’instant",
+  "inboxEmptyMessage": "C’est calme pour le moment. Les mots qui vous sont destinés apparaîtront ici le jour de leur libération, comme une lettre qui arrive enfin.",
+  "adminSecurityTitle": "Sécurité admin",
+  "adminSecurityIntroTitle": "Double\nauthentification",
+  "adminSecurityIntroSubtitle": "Protégez les décisions de transmission par un code TOTP.",
+  "adminSecurityStep1": "1. Installez une application d’authentification (Aegis, 1Password, Google Authenticator…).",
+  "adminSecurityGenerate": "Générer le QR code",
+  "adminSecurityWarning": "⚠️ Sans MFA, les décisions de validation/refus d’un acte sont bloquées. Gardez un code de secours hors ligne."
 }

@@ -1143,4 +1143,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contactRelationshipLabel => 'Relationship (optional)';
+
+  @override
+  String get convTip =>
+      'Tip: long-press a message to react, edit or delete it.';
+
+  @override
+  String get chatRoomTitle => 'The family room';
+
+  @override
+  String get chatRoomSubtitle =>
+      'A space of your own for the small and big everyday news.';
+
+  @override
+  String get chatStarterHello => 'Say hello';
+
+  @override
+  String get chatStarterPhoto => 'A photo';
+
+  @override
+  String get chatStarterVoice => 'A voice note';
+
+  @override
+  String chatRoomCount(Object messages, Object people) {
+    return '$messages messages · $people people wrote';
+  }
+
+  @override
+  String get inboxEmptyTitle => 'No message yet';
+
+  @override
+  String get inboxEmptyMessage =>
+      'It is quiet for now. Words meant for you will appear here on the day they are released, like a letter finally arriving.';
+
+  @override
+  String get adminSecurityTitle => 'Admin security';
+
+  @override
+  String get adminSecurityIntroTitle => 'Two-factor\nauthentication';
+
+  @override
+  String get adminSecurityIntroSubtitle =>
+      'Protect transmission decisions with a TOTP code.';
+
+  @override
+  String get adminSecurityStep1 =>
+      '1. Install an authenticator app (Aegis, 1Password, Google Authenticator…).';
+
+  @override
+  String get adminSecurityGenerate => 'Generate QR code';
+
+  @override
+  String get adminSecurityWarning =>
+      '⚠️ Without MFA, certificate approval/rejection decisions are blocked. Keep a backup code offline.';
 }

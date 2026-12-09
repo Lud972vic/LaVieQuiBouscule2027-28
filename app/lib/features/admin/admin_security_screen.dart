@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../ui/brand.dart';
 import '../transmission/legacy_admin_repository.dart';
 import 'admin_ui.dart';
@@ -140,7 +141,7 @@ class _AdminSecurityScreenState extends ConsumerState<AdminSecurityScreen> {
           child: SoftBackButton(fallbackLocation: '/profile'),
         ),
         leadingWidth: 64,
-        title: const Text('Sécurité admin'),
+        title: Text(AppLocalizations.of(context)!.adminSecurityTitle),
       ),
       body: AppBackground(
         child: SafeArea(
@@ -152,7 +153,7 @@ class _AdminSecurityScreenState extends ConsumerState<AdminSecurityScreen> {
                 eyebrow: 'Administration',
                 title: 'Double\nauthentification',
                 subtitle: admin
-                    ? 'Protégez les décisions de transmission par un code TOTP.'
+                    ? AppLocalizations.of(context)!.adminSecurityIntroSubtitle
                     : 'Cette page est réservée aux administrateurs.',
               ),
               const SizedBox(height: 18),
@@ -175,15 +176,14 @@ class _AdminSecurityScreenState extends ConsumerState<AdminSecurityScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text(
-                        '1. Installez une application d’authentification '
-                        '(Aegis, 1Password, Google Authenticator…).',
+                      Text(
+                        AppLocalizations.of(context)!.adminSecurityStep1,
                       ),
                       const SizedBox(height: 10),
                       FilledButton.icon(
                         onPressed: _busy ? null : _enroll,
                         icon: const Icon(Icons.qr_code_2_rounded),
-                        label: const Text('Générer le QR code'),
+                        label: Text(AppLocalizations.of(context)!.adminSecurityGenerate),
                       ),
                       if (_qrCode != null) ...[
                         const SizedBox(height: 16),
@@ -219,11 +219,10 @@ class _AdminSecurityScreenState extends ConsumerState<AdminSecurityScreen> {
                   ),
                 ),
                 const SizedBox(height: 14),
-                const SurfaceCard(
-                  padding: EdgeInsets.all(18),
+                SurfaceCard(
+                  padding: const EdgeInsets.all(18),
                   child: Text(
-                    '⚠️ Sans MFA, les décisions de validation/refus d’un acte '
-                    'sont bloquées. Gardez un code de secours hors ligne.',
+                    AppLocalizations.of(context)!.adminSecurityWarning,
                   ),
                 ),
               ],

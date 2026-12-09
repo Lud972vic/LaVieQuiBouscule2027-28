@@ -784,13 +784,12 @@ class _PrivacyNote extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.homePrivacy,
+                  l10n.homePrivacyTitle,
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  'Vos cercles sont privés. Personne en dehors des membres '
-                  'invités ne peut lire vos échanges.',
+                  l10n.homePrivacyBody,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: colors.onSurfaceVariant,
                     height: 1.45,

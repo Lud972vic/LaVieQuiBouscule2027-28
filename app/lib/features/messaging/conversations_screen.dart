@@ -332,8 +332,7 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              'Astuce : appuyez longuement sur un message pour y '
-                              'réagir, le modifier ou le supprimer.',
+                              AppLocalizations.of(context)!.convTip,
                               style: Theme.of(context).textTheme.bodySmall
                                   ?.copyWith(
                                     color: colors.onSurfaceVariant,
