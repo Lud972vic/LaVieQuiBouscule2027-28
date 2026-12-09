@@ -49,6 +49,7 @@ import '../../ui/brand.dart';
 import '../../ui/lively_icon.dart';
 import '../documents/document_composer_dialog.dart';
 import '../documents/document_preview_dialog.dart';
+import '../ai/ai_repository.dart';
 import '../ai/tts_button.dart';
 import '../premium/premium_gate.dart';
 import '../tours/guided_tour.dart';
@@ -3754,22 +3755,27 @@ class _DocumentMessageCard extends ConsumerWidget {
 
 /// Contenu de la modale document : en-tête (nom + actions en haut à
 /// droite, comme les autres médias), corps avec aperçu ou fiche.
-class _DocumentViewer extends StatefulWidget {
+class _DocumentViewer extends ConsumerStatefulWidget {
   const _DocumentViewer({required this.media, required this.onDownload});
 
   final MessageMedia media;
   final VoidCallback onDownload;
 
   @override
-  State<_DocumentViewer> createState() => _DocumentViewerState();
+  ConsumerState<_DocumentViewer> createState() => _DocumentViewerState();
 }
 
-class _DocumentViewerState extends State<_DocumentViewer> {
+class _DocumentViewerState extends ConsumerState<_DocumentViewer> {
   String? _textPreview;
   bool _loadingText = false;
   bool _textFailed = false;
 
   bool get _isImage => widget.media.kind == 'image';
+  bool get _isPdf {
+    final mime = widget.media.mimeType.toLowerCase();
+    return mime == 'application/pdf' ||
+        widget.media.fileName.toLowerCase().endsWith('.pdf');
+  }
   bool get _isText {
     final mime = widget.media.mimeType.toLowerCase();
     final name = widget.media.fileName.toLowerCase();
@@ -3816,6 +3822,19 @@ class _DocumentViewerState extends State<_DocumentViewer> {
     }
   }
 
+  /// Extrait le texte du PDF côté Edge Function, puis Kokoro le lit.
+  Future<String> _loadPdfText() async {
+    final response = await http.get(Uri.parse(widget.media.signedUrl));
+    if (response.statusCode != 200) {
+      throw StateError('Téléchargement du PDF impossible.');
+    }
+    return ref.read(aiRepositoryProvider).extractText(
+          bytes: response.bodyBytes,
+          filename: widget.media.fileName,
+          mime: widget.media.mimeType,
+        );
+  }
+
   Future<void> _openExternal() async {
     try {
       await launchUrl(
@@ -3851,6 +3870,11 @@ class _DocumentViewerState extends State<_DocumentViewer> {
               if (_textPreview != null)
                 TtsButton(
                   text: _textPreview!,
+                  label: 'Écouter',
+                )
+              else if (_isPdf)
+                TtsButton(
+                  textLoader: _loadPdfText,
                   label: 'Écouter',
                 ),
               IconButton(

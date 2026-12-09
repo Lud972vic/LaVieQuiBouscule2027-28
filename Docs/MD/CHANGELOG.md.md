@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.80 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`
+**Modification :** lecture audio des PDF et hub d’administration.
+**Contenu :**
+- Edge Function `ai-document-text` : extraction de texte PDF avec `unpdf`, fichiers texte, limite 20 000 caractères.
+- Bouton **Écouter** sur les PDF dans le chat : extraction puis Kokoro.
+- Route `/admin` : compteurs (membres, cercles, messages, actes, e-mails en alerte, Premium actifs) et accès aux outils.
+- RPC `admin_dashboard_stats()` protégée par `is_admin`.
+- Décision D-79 : le backend admin reste fondé sur des RPC `security definer` et des policies RLS ; aucune clé `service_role` dans l’app.
+**Statut :** validé localement, tests manuels à poursuivre.
+
+---
+
 ## Version 0.79 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `AGENTS.md`

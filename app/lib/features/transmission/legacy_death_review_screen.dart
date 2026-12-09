@@ -459,9 +459,9 @@ class LegacyAdminCard extends ConsumerWidget {
           SizedBox(
             width: double.infinity,
             child: FilledButton.tonalIcon(
-              onPressed: () => context.push('/admin/deaths'),
-              icon: const Icon(Icons.fact_check_outlined, size: 18),
-              label: const Text('Ouvrir la file de vérification'),
+              onPressed: () => context.push('/admin'),
+              icon: const Icon(Icons.admin_panel_settings_outlined, size: 18),
+              label: const Text('Ouvrir l’administration'),
             ),
           ),
         ],

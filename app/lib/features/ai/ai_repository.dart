@@ -46,6 +46,24 @@ class AiRepository {
     return data['answer'] as String? ?? '';
   }
 
+  Future<String> extractText({
+    required Uint8List bytes,
+    required String filename,
+    required String mime,
+  }) async {
+    final response = await _client.functions.invoke(
+      'ai-document-text',
+      body: {
+        'file_base64': _base64(bytes),
+        'filename': filename,
+        'mime': mime,
+      },
+    );
+    final data = (response.data as Map?)?.cast<String, dynamic>() ?? {};
+    if (data['error'] != null) throw StateError(data['error'] as String);
+    return data['text'] as String? ?? '';
+  }
+
   Future<Uint8List> speak(String text) async {
     final response = await _client.functions.invoke(
       'ai-speak',

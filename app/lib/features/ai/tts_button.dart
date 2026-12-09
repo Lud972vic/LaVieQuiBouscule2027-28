@@ -10,11 +10,14 @@ import 'ai_repository.dart';
 class TtsButton extends ConsumerStatefulWidget {
   const TtsButton({
     super.key,
-    required this.text,
+    this.text = '',
+    this.textLoader,
     this.label = 'Écouter',
-  });
+  }) : assert(text != '' || textLoader != null);
 
   final String text;
+  /// Extraction paresseuse (PDF) au moment du clic.
+  final Future<String> Function()? textLoader;
   final String label;
 
   @override
@@ -32,10 +35,14 @@ class _TtsButtonState extends ConsumerState<TtsButton> {
   }
 
   Future<void> _play() async {
-    final text = widget.text.trim();
-    if (text.isEmpty || _busy) return;
+    if (_busy) return;
     setState(() => _busy = true);
     try {
+      final text = (widget.text.trim().isEmpty
+              ? await widget.textLoader!()
+              : widget.text)
+          .trim();
+      if (text.isEmpty) throw StateError('Aucun texte lisible.');
       final bytes = await ref.read(aiRepositoryProvider).speak(text);
       await _player.play(BytesSource(bytes));
     } catch (error) {
@@ -58,7 +65,7 @@ class _TtsButtonState extends ConsumerState<TtsButton> {
   @override
   Widget build(BuildContext context) {
     return OutlinedButton.icon(
-      onPressed: widget.text.trim().isEmpty || _busy ? null : _play,
+      onPressed: _busy ? null : _play,
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(0, 42),
         padding: const EdgeInsets.symmetric(horizontal: 14),

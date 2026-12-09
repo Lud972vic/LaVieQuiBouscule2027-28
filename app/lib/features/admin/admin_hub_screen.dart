@@ -1,0 +1,174 @@
+/// Hub d'administration : compteurs et accès aux outils opérationnels.
+///
+/// Route : `/admin`. Réservée aux profils `is_admin`.
+library;
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../ui/brand.dart';
+import '../transmission/legacy_admin_repository.dart';
+import 'admin_dashboard_repository.dart';
+
+class AdminHubScreen extends ConsumerWidget {
+  const AdminHubScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final admin = ref.watch(isAdminProvider).value ?? false;
+    final stats = ref.watch(adminDashboardStatsProvider);
+
+    return Scaffold(
+      appBar: AppBar(
+        leading: const Padding(
+          padding: EdgeInsets.only(left: 8),
+          child: SoftBackButton(fallbackLocation: '/profile'),
+        ),
+        leadingWidth: 64,
+        title: const Text('Administration'),
+      ),
+      body: AppBackground(
+        child: SafeArea(
+          top: false,
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
+            children: [
+              const PageIntro(
+                eyebrow: 'Administration',
+                title: 'Piloter\nla plateforme',
+                subtitle:
+                    'Vue d’ensemble et accès aux outils de confiance, '
+                    'd’audit, d’e-mail et de sauvegarde.',
+              ),
+              const SizedBox(height: 16),
+              if (!admin)
+                const SurfaceCard(
+                  padding: EdgeInsets.all(18),
+                  child: Text('Cette section est réservée aux administrateurs.'),
+                )
+              else ...[
+                stats.when(
+                  loading: () => const LinearProgressIndicator(),
+                  error: (_, _) => const SurfaceCard(
+                    padding: EdgeInsets.all(16),
+                    child: Text('Compteurs indisponibles pour le moment.'),
+                  ),
+                  data: (data) => _StatsGrid(data: data),
+                ),
+                const SizedBox(height: 20),
+                _AdminTile(
+                  icon: Icons.fact_check_outlined,
+                  title: 'Actes de décès',
+                  subtitle: 'Vérifier, valider ou refuser un acte',
+                  route: '/admin/deaths',
+                ),
+                _AdminTile(
+                  icon: Icons.manage_accounts_outlined,
+                  title: 'Sécurité et MFA',
+                  subtitle: 'Double authentification administrateur',
+                  route: '/admin/security',
+                ),
+                _AdminTile(
+                  icon: Icons.receipt_long_outlined,
+                  title: 'Journal d’audit',
+                  subtitle: 'Consultations et décisions sensibles',
+                  route: '/admin/audit',
+                ),
+                _AdminTile(
+                  icon: Icons.outgoing_mail,
+                  title: 'Surveillance e-mail',
+                  subtitle: 'Livraison, rebonds et plaintes',
+                  route: '/admin/emails',
+                ),
+                _AdminTile(
+                  icon: Icons.backup_outlined,
+                  title: 'Sauvegarde locale',
+                  subtitle: 'Sauvegarder, vérifier et restaurer',
+                  route: '/admin/backup',
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StatsGrid extends StatelessWidget {
+  const _StatsGrid({required this.data});
+
+  final Map<String, dynamic> data;
+
+  @override
+  Widget build(BuildContext context) {
+    final items = [
+      ('Membres', data['profiles'], Icons.people_outline),
+      ('Cercles', data['circles'], Icons.groups_outlined),
+      ('Messages', data['messages'], Icons.chat_bubble_outline),
+      ('Actes à vérifier', data['pending_deaths'], Icons.fact_check_outlined),
+      ('E-mails en alerte', data['email_issues'], Icons.mark_email_unread_outlined),
+      ('Premium actifs', data['premium_active'], Icons.workspace_premium_outlined),
+    ];
+    return Wrap(
+      spacing: 10,
+      runSpacing: 10,
+      children: [
+        for (final item in items)
+          SizedBox(
+            width: 160,
+            child: SurfaceCard(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(item.$3, size: 20, color: Theme.of(context).colorScheme.primary),
+                  const SizedBox(height: 8),
+                  Text(
+                    '${item.$2 ?? 0}',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                  Text(
+                    item.$1,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _AdminTile extends StatelessWidget {
+  const _AdminTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.route,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final String route;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: SurfaceCard(
+        padding: EdgeInsets.zero,
+        child: ListTile(
+          onTap: () => context.push(route),
+          leading: Icon(icon),
+          title: Text(title),
+          subtitle: Text(subtitle),
+          trailing: const Icon(Icons.chevron_right),
+        ),
+      ),
+    );
+  }
+}

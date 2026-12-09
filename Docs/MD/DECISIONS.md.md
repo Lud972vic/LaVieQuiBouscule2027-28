@@ -1450,3 +1450,12 @@ Les ancres sont posées sur les éléments clés : accueil (en-tête, recherche,
 15. Boîte `contact@laviequibouscule.fr` : créer le domaine et la boîte avant toute diffusion publique de l'URL.
 16. GitHub Pages : activer la source GitHub Actions et vérifier l'URL publiée.
 17. Decap CMS : brancher les contenus éditoriaux après la validation de la vitrine.
+
+
+## D-79 — Backend admin et extraction PDF (9 décembre 2026)
+
+**Décision :** l’administration passe par des RPC `security definer` qui vérifient `is_admin`, et par les policies RLS existantes. L’application ne reçoit jamais de clé `service_role`. Les compteurs sont agrégés dans `admin_dashboard_stats()`.
+
+**PDF audio :** le PDF est téléchargé par le client, envoyé à `ai-document-text`, extrait avec `unpdf`, puis le texte est lu par Kokoro. Aucun fichier PDF n’est stocké côté Edge Function.
+
+**Pourquoi :** garder une surface d’attaque réduite et éviter de dupliquer les règles d’autorisation dans Flutter.

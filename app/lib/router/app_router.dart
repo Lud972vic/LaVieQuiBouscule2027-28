@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/providers.dart';
 import '../features/admin/admin_backup_screen.dart';
+import '../features/admin/admin_hub_screen.dart';
 import '../features/admin/admin_security_screen.dart';
 import '../features/ai/ai_assistant_screen.dart';
 import '../features/ai/faq_screen.dart';
@@ -179,6 +180,10 @@ final routerProvider = Provider<GoRouter>(
         GoRoute(
           path: '/transmission/mots/recus',
           builder: (context, state) => const LegacyInboxScreen(),
+        ),
+        GoRoute(
+          path: '/admin',
+          builder: (context, state) => const AdminHubScreen(),
         ),
         GoRoute(
           path: '/admin/deaths',
