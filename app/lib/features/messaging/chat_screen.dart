@@ -89,10 +89,12 @@ class ChatScreen extends ConsumerStatefulWidget {
     super.key,
     required this.conversationId,
     required this.title,
+    this.isDirect = false,
   });
 
   final String conversationId;
   final String title;
+  final bool isDirect;
 
   @override
   ConsumerState<ChatScreen> createState() => _ChatScreenState();
@@ -475,7 +477,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'Discussion familiale',
+                            widget.isDirect
+                                ? 'Discussion privée'
+                                : 'Discussion familiale',
                             style: Theme.of(sheetContext).textTheme.bodySmall
                                 ?.copyWith(color: colors.onSurfaceVariant),
                           ),
@@ -1695,6 +1699,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         titleSpacing: 0,
         title: _ChatHeader(
           title: widget.title,
+          isDirect: widget.isDirect,
           searching: _searching,
           searchController: _searchController,
           searchQuery: _searchQuery,
@@ -2088,6 +2093,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 class _ChatHeader extends StatelessWidget {
   const _ChatHeader({
     required this.title,
+    required this.isDirect,
     required this.searching,
     required this.searchController,
     required this.searchQuery,
@@ -2099,6 +2105,7 @@ class _ChatHeader extends StatelessWidget {
   });
 
   final String title;
+  final bool isDirect;
   final bool searching;
   final TextEditingController searchController;
   final String searchQuery;
@@ -2239,7 +2246,9 @@ class _ChatHeader extends StatelessWidget {
                               const SizedBox(width: 5),
                               Flexible(
                                 child: Text(
-                                  'Discussion familiale',
+                                  isDirect
+                                      ? 'Discussion privée'
+                                      : 'Discussion familiale',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: Theme.of(context).textTheme.labelSmall
@@ -3133,7 +3142,17 @@ class _Bubble extends StatelessWidget {
                       for (final r in message.reactions)
                         GestureDetector(
                           onTap: () => onReact(r.emoji),
-                          child: Container(
+                          child: TweenAnimationBuilder<double>(
+                            key: ValueKey('${r.emoji}-${r.count}-${r.mine}'),
+                            tween: Tween(
+                              begin: r.mine ? 0.82 : 0.94,
+                              end: 1,
+                            ),
+                            duration: const Duration(milliseconds: 220),
+                            curve: Curves.easeOutBack,
+                            builder: (context, scale, child) =>
+                                Transform.scale(scale: scale, child: child),
+                            child: Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 7,
                               vertical: 3,
@@ -3167,6 +3186,7 @@ class _Bubble extends StatelessWidget {
                             ),
                           ),
                         ),
+                      ),
                     ],
                   ),
                 ),

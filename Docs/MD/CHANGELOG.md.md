@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.83 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`
+**Modification :** passe de finition visuelle et micro-animations.
+**Contenu :**
+- Transitions de pages globales (fondu + glissement), respectant « réduire les animations ».
+- Navigation : icônes qui rebondissent, badges qui apparaissent en scale, rail animé.
+- Réactions du chat : apparition en scale.
+- Liste des discussions plus rapide (durée et délais réduits).
+- Sous-titre « Discussion privée » pour les conversations directes.
+**Statut :** `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 0.82 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `AGENTS.md`, `Docs/OPS/ADMIN.md`, `Docs/TEST/DEMO_TEST_PLAN.md`, `Docs/TEST/RECETTE_2026-12-09.md`

@@ -264,15 +264,17 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                           children: [
                             for (var i = 0; i < filtered.length; i++) ...[
                               FadeSlideIn(
+                                duration: const Duration(milliseconds: 320),
                                 delay: Duration(
-                                  milliseconds: 40 + (i > 7 ? 7 : i) * 45,
+                                  milliseconds: 20 + (i > 7 ? 7 : i) * 30,
                                 ),
                                 child: _ConversationTile(
                                   conversation: filtered[i],
                                   index: i,
                                   onTap: () => context.push(
                                     '/chat/${filtered[i].id}'
-                                    '?title=${Uri.encodeComponent(filtered[i].title)}',
+                                    '?title=${Uri.encodeComponent(filtered[i].title)}'
+                                    '${filtered[i].kind == 'direct' ? '&direct=1' : ''}',
                                   ),
                                 ),
                               ),

@@ -22,6 +22,8 @@ import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../ui/app_page_transitions.dart';
+
 /// Design system « La vie qui bouscule » — ivoire, vert profond, terracotta.
 /// Thème basé sur FlexColorScheme pour les sous-thèmes de composants,
 /// avec la palette et la typographie de la marque par-dessus.
@@ -162,6 +164,16 @@ class AppTheme {
       cardColor: scheme.surfaceContainerLowest,
       textTheme: textTheme,
       primaryTextTheme: textTheme,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: AppPageTransitionsBuilder(),
+          TargetPlatform.iOS: AppPageTransitionsBuilder(),
+          TargetPlatform.macOS: AppPageTransitionsBuilder(),
+          TargetPlatform.windows: AppPageTransitionsBuilder(),
+          TargetPlatform.linux: AppPageTransitionsBuilder(),
+          TargetPlatform.fuchsia: AppPageTransitionsBuilder(),
+        },
+      ),
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,

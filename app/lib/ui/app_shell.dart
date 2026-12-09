@@ -23,6 +23,7 @@ import '../features/tours/guided_tour.dart';
 import '../features/transmission/legacy_admin_repository.dart';
 import '../features/transmission/legacy_messages_repository.dart';
 import '../theme/app_theme.dart';
+import 'app_motion.dart';
 import 'brand.dart';
 import 'lively_icon.dart';
 
@@ -177,6 +178,7 @@ class AppShell extends ConsumerWidget {
               NavigationDestination(
                 icon: _NavIcon(
                   icon: destinations[i].icon,
+                  selected: i == index,
                   count: switch (i) {
                     2 => unreadMessages,
                     3 => unreadNotifications,
@@ -185,6 +187,7 @@ class AppShell extends ConsumerWidget {
                 ),
                 selectedIcon: _NavIcon(
                   icon: destinations[i].selectedIcon,
+                  selected: i == index,
                   count: switch (i) {
                     2 => unreadMessages,
                     3 => unreadNotifications,
@@ -202,45 +205,70 @@ class AppShell extends ConsumerWidget {
 }
 
 class _NavIcon extends StatelessWidget {
-  const _NavIcon({required this.icon, required this.count});
+  const _NavIcon({
+    required this.icon,
+    required this.count,
+    this.selected = false,
+  });
 
   final IconData icon;
   final int count;
+  final bool selected;
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        LivelyIcon(icon: icon, size: 23),
+        TweenAnimationBuilder<double>(
+          tween: Tween(begin: 1, end: selected ? 1.14 : 1),
+          duration: appMotion(context, const Duration(milliseconds: 220)),
+          curve: Curves.easeOutBack,
+          builder: (context, scale, child) =>
+              Transform.scale(scale: scale, child: child),
+          child: LivelyIcon(icon: icon, size: 23),
+        ),
         if (count > 0)
           Positioned(
             top: -5,
             right: -8,
             // Badge décoratif : ne pas bloquer le tap de la destination.
             child: IgnorePointer(
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 5,
-                  vertical: 1.5,
+              child: TweenAnimationBuilder<double>(
+                key: ValueKey(count),
+                tween: Tween(begin: 0.65, end: 1),
+                duration: appMotion(
+                  context,
+                  const Duration(milliseconds: 260),
                 ),
-                constraints: const BoxConstraints(minWidth: 17),
-                decoration: BoxDecoration(
-                  color: AppColors.terracotta,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(
-                    color: Theme.of(context).colorScheme.surfaceContainerLowest,
-                    width: 1.5,
+                curve: Curves.easeOutBack,
+                builder: (context, scale, child) =>
+                    Transform.scale(scale: scale, child: child),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 5,
+                    vertical: 1.5,
                   ),
-                ),
-                child: Text(
-                  count > 9 ? '9+' : '$count',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 9,
-                    fontWeight: FontWeight.w700,
-                    height: 1.2,
+                  constraints: const BoxConstraints(minWidth: 17),
+                  decoration: BoxDecoration(
+                    color: AppColors.terracotta,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.surfaceContainerLowest,
+                      width: 1.5,
+                    ),
+                  ),
+                  child: Text(
+                    count > 9 ? '9+' : '$count',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 9,
+                      fontWeight: FontWeight.w700,
+                      height: 1.2,
+                    ),
                   ),
                 ),
               ),
@@ -389,54 +417,81 @@ class _RailTile extends StatelessWidget {
     final foreground = selected ? colors.onPrimary : colors.onSurfaceVariant;
 
     return Material(
-      color: selected ? colors.primary : Colors.transparent,
+      color: Colors.transparent,
       borderRadius: BorderRadius.circular(15),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(15),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
-          child: Row(
-            children: [
-              Icon(
-                selected ? destination.selectedIcon : destination.icon,
-                size: 21,
-                color: foreground,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  destination.label,
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+      child: AnimatedContainer(
+        duration: appMotion(context, const Duration(milliseconds: 220)),
+        curve: Curves.easeOutCubic,
+        decoration: BoxDecoration(
+          color: selected ? colors.primary : Colors.transparent,
+          borderRadius: BorderRadius.circular(15),
+        ),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(15),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
+            child: Row(
+              children: [
+                TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 1, end: selected ? 1.12 : 1),
+                  duration: appMotion(
+                    context,
+                    const Duration(milliseconds: 220),
+                  ),
+                  curve: Curves.easeOutBack,
+                  builder: (context, scale, child) =>
+                      Transform.scale(scale: scale, child: child),
+                  child: Icon(
+                    selected ? destination.selectedIcon : destination.icon,
+                    size: 21,
                     color: foreground,
-                    fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
                   ),
                 ),
-              ),
-              if (count > 0)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 7,
-                    vertical: 2.5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: selected
-                        ? colors.onPrimary.withValues(alpha: 0.16)
-                        : colors.secondaryContainer,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
+                const SizedBox(width: 12),
+                Expanded(
                   child: Text(
-                    count > 99 ? '99+' : '$count',
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: selected
-                          ? colors.onPrimary
-                          : colors.onSecondaryContainer,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 10,
+                    destination.label,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: foreground,
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
                     ),
                   ),
                 ),
-            ],
+                if (count > 0)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 7,
+                      vertical: 2.5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: selected
+                          ? colors.onPrimary.withValues(alpha: 0.16)
+                          : colors.secondaryContainer,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: AnimatedSwitcher(
+                      duration: appMotion(
+                        context,
+                        const Duration(milliseconds: 220),
+                      ),
+                      transitionBuilder: (child, animation) =>
+                          ScaleTransition(scale: animation, child: child),
+                      child: Text(
+                        count > 99 ? '99+' : '$count',
+                        key: ValueKey(count),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: selected
+                              ? colors.onPrimary
+                              : colors.onSecondaryContainer,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 10,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

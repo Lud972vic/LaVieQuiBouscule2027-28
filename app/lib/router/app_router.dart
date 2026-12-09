@@ -242,6 +242,7 @@ final routerProvider = Provider<GoRouter>(
           builder: (context, state) => ChatScreen(
             conversationId: state.pathParameters['conversationId']!,
             title: state.uri.queryParameters['title'] ?? 'Discussion',
+            isDirect: state.uri.queryParameters['direct'] == '1',
           ),
         ),
       ],
