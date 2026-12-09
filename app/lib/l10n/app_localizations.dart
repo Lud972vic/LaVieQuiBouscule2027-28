@@ -1453,6 +1453,432 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Données de démonstration supprimées.'**
   String get demoPurged;
+
+  /// No description provided for @homePrivacyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un espace rien qu’à vous'**
+  String get homePrivacyTitle;
+
+  /// No description provided for @homePrivacyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos cercles sont privés. Personne en dehors des membres invités ne peut lire vos échanges.'**
+  String get homePrivacyBody;
+
+  /// No description provided for @conversationsEyebrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos échanges'**
+  String get conversationsEyebrow;
+
+  /// No description provided for @conversationsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Discussions'**
+  String get conversationsTitle;
+
+  /// No description provided for @conversationsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les conversations de vos cercles et vos échanges privés, réunis au même endroit.'**
+  String get conversationsSubtitle;
+
+  /// No description provided for @conversationsSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une discussion…'**
+  String get conversationsSearchHint;
+
+  /// No description provided for @notificationsEyebrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le fil'**
+  String get notificationsEyebrow;
+
+  /// No description provided for @notificationsUpToDateShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'À jour'**
+  String get notificationsUpToDateShort;
+
+  /// No description provided for @convFilterAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get convFilterAll;
+
+  /// No description provided for @convFilterCircles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cercles'**
+  String get convFilterCircles;
+
+  /// No description provided for @convFilterDirect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Privé'**
+  String get convFilterDirect;
+
+  /// No description provided for @convFilterMedia.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec médias'**
+  String get convFilterMedia;
+
+  /// No description provided for @convClearSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer la recherche'**
+  String get convClearSearch;
+
+  /// No description provided for @profileHeroSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre présence rassure, vos mots font du bien. Merci de faire vivre ce cercle.'**
+  String get profileHeroSubtitle;
+
+  /// No description provided for @inboxEyebrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le dernier message'**
+  String get inboxEyebrow;
+
+  /// No description provided for @inboxSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les mots qui vous sont confiés arriveront ici.'**
+  String get inboxSubtitle;
+
+  /// No description provided for @inboxButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir mes messages reçus'**
+  String get inboxButton;
+
+  /// No description provided for @profilePrivacyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos données restent les vôtres'**
+  String get profilePrivacyTitle;
+
+  /// No description provided for @profilePrivacyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune publicité, aucun revendeur. Vos informations servent uniquement à faire vivre vos cercles familiaux.'**
+  String get profilePrivacyBody;
+
+  /// No description provided for @brandTagline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les liens qui tiennent'**
+  String get brandTagline;
+
+  /// No description provided for @shellPrivacyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre vous'**
+  String get shellPrivacyTitle;
+
+  /// No description provided for @shellPrivacyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos cercles restent privés, sans publicité.'**
+  String get shellPrivacyBody;
+
+  /// No description provided for @profileDisplayNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom affiché'**
+  String get profileDisplayNameLabel;
+
+  /// No description provided for @profileDisplayNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le prénom que voient vos proches'**
+  String get profileDisplayNameHint;
+
+  /// No description provided for @profileSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get profileSave;
+
+  /// No description provided for @profilePrivateAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte privé'**
+  String get profilePrivateAccount;
+
+  /// No description provided for @profileNameMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez un nom à afficher.'**
+  String get profileNameMissing;
+
+  /// No description provided for @profileNameUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre nom est à jour.'**
+  String get profileNameUpdated;
+
+  /// No description provided for @profileAvatarUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo de profil mise à jour.'**
+  String get profileAvatarUpdated;
+
+  /// No description provided for @profileAvatarRemoved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo de profil supprimée.'**
+  String get profileAvatarRemoved;
+
+  /// No description provided for @profileSignOutTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter ?'**
+  String get profileSignOutTitle;
+
+  /// No description provided for @profileSignOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get profileSignOut;
+
+  /// No description provided for @profileNameLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre nom n’a pas pu être chargé. Vous pouvez le saisir à nouveau.'**
+  String get profileNameLoadError;
+
+  /// No description provided for @chatShortHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire…'**
+  String get chatShortHint;
+
+  /// No description provided for @chatAttachTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo, vidéo ou fichier'**
+  String get chatAttachTitle;
+
+  /// No description provided for @chatAttachSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Images, vidéos, audio et documents à joindre'**
+  String get chatAttachSubtitle;
+
+  /// No description provided for @chatDocumentAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Document ajouté au cercle et partagé dans la discussion.'**
+  String get chatDocumentAdded;
+
+  /// No description provided for @chatCaptionLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Légende (optionnel)'**
+  String get chatCaptionLabel;
+
+  /// No description provided for @chatReact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réagir'**
+  String get chatReact;
+
+  /// No description provided for @chatOneReaction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une seule réaction : en choisir une autre remplacera la vôtre.'**
+  String get chatOneReaction;
+
+  /// No description provided for @chatDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Précisions'**
+  String get chatDetails;
+
+  /// No description provided for @chatMediaJoined.
+  ///
+  /// In fr, this message translates to:
+  /// **'Média joint'**
+  String get chatMediaJoined;
+
+  /// No description provided for @chatLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement impossible. Réessayez.'**
+  String get chatLoadError;
+
+  /// No description provided for @chatSendError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoi impossible. Réessayez.'**
+  String get chatSendError;
+
+  /// No description provided for @chatDownloaded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargé.'**
+  String get chatDownloaded;
+
+  /// No description provided for @chatDownloadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléchargement impossible.'**
+  String get chatDownloadError;
+
+  /// No description provided for @chatReactionError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réaction impossible.'**
+  String get chatReactionError;
+
+  /// No description provided for @contactsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contacts de confiance'**
+  String get contactsTitle;
+
+  /// No description provided for @contactsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Deux parts du kit de continuité (A et B).'**
+  String get contactsSubtitle;
+
+  /// No description provided for @contactsDesignate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désigner'**
+  String get contactsDesignate;
+
+  /// No description provided for @contactsAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get contactsAccept;
+
+  /// No description provided for @contactsRefuse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get contactsRefuse;
+
+  /// No description provided for @contactsRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get contactsRemove;
+
+  /// No description provided for @chatPrivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Privé'**
+  String get chatPrivate;
+
+  /// No description provided for @chatWrote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ont écrit'**
+  String get chatWrote;
+
+  /// No description provided for @chatMediaCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médias'**
+  String get chatMediaCount;
+
+  /// No description provided for @chatWriteCircleDocument.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire un document du cercle'**
+  String get chatWriteCircleDocument;
+
+  /// No description provided for @chatMicDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès au micro refusé.'**
+  String get chatMicDenied;
+
+  /// No description provided for @chatCancelReply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la réponse'**
+  String get chatCancelReply;
+
+  /// No description provided for @chatDownloadPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Télécharger la photo'**
+  String get chatDownloadPhoto;
+
+  /// No description provided for @chatDownloadDocument.
+  ///
+  /// In fr, this message translates to:
+  /// **'Télécharger le document'**
+  String get chatDownloadDocument;
+
+  /// No description provided for @chatDownloadAudio.
+  ///
+  /// In fr, this message translates to:
+  /// **'Télécharger l’audio'**
+  String get chatDownloadAudio;
+
+  /// No description provided for @chatFullscreenVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire la vidéo en plein écran'**
+  String get chatFullscreenVideo;
+
+  /// No description provided for @chatDownloadVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Télécharger la vidéo'**
+  String get chatDownloadVideo;
+
+  /// No description provided for @chatCloseVideo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer la vidéo'**
+  String get chatCloseVideo;
+
+  /// No description provided for @chatPeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Période'**
+  String get chatPeriod;
+
+  /// No description provided for @chatNoType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun élément de type « {label} »'**
+  String chatNoType(Object label);
+
+  /// No description provided for @chatResetFilter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser le filtre'**
+  String get chatResetFilter;
+
+  /// No description provided for @chatPrivateSpace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace privé'**
+  String get chatPrivateSpace;
+
+  /// No description provided for @chatReadyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {title} » est prêt à accueillir vos premières nouvelles.'**
+  String chatReadyTitle(Object title);
+
+  /// No description provided for @chatReadySubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un bonjour, une photo, un vocal…'**
+  String get chatReadySubtitle;
 }
 
 class _AppLocalizationsDelegate

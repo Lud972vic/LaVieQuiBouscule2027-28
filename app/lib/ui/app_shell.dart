@@ -393,12 +393,12 @@ class _DesktopRail extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Entre vous',
+                      AppLocalizations.of(context)!.shellPrivacyTitle,
                       style: Theme.of(context).textTheme.titleSmall,
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      'Vos cercles restent privés, sans publicité.',
+                      AppLocalizations.of(context)!.shellPrivacyBody,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         color: colors.onSurfaceVariant,
                         height: 1.4,

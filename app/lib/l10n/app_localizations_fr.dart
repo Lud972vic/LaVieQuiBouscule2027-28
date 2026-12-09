@@ -755,4 +755,229 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get demoPurged => 'Données de démonstration supprimées.';
+
+  @override
+  String get homePrivacyTitle => 'Un espace rien qu’à vous';
+
+  @override
+  String get homePrivacyBody =>
+      'Vos cercles sont privés. Personne en dehors des membres invités ne peut lire vos échanges.';
+
+  @override
+  String get conversationsEyebrow => 'Vos échanges';
+
+  @override
+  String get conversationsTitle => 'Discussions';
+
+  @override
+  String get conversationsSubtitle =>
+      'Les conversations de vos cercles et vos échanges privés, réunis au même endroit.';
+
+  @override
+  String get conversationsSearchHint => 'Rechercher une discussion…';
+
+  @override
+  String get notificationsEyebrow => 'Le fil';
+
+  @override
+  String get notificationsUpToDateShort => 'À jour';
+
+  @override
+  String get convFilterAll => 'Tout';
+
+  @override
+  String get convFilterCircles => 'Cercles';
+
+  @override
+  String get convFilterDirect => 'Privé';
+
+  @override
+  String get convFilterMedia => 'Avec médias';
+
+  @override
+  String get convClearSearch => 'Effacer la recherche';
+
+  @override
+  String get profileHeroSubtitle =>
+      'Votre présence rassure, vos mots font du bien. Merci de faire vivre ce cercle.';
+
+  @override
+  String get inboxEyebrow => 'Le dernier message';
+
+  @override
+  String get inboxSubtitle => 'Les mots qui vous sont confiés arriveront ici.';
+
+  @override
+  String get inboxButton => 'Voir mes messages reçus';
+
+  @override
+  String get profilePrivacyTitle => 'Vos données restent les vôtres';
+
+  @override
+  String get profilePrivacyBody =>
+      'Aucune publicité, aucun revendeur. Vos informations servent uniquement à faire vivre vos cercles familiaux.';
+
+  @override
+  String get brandTagline => 'Les liens qui tiennent';
+
+  @override
+  String get shellPrivacyTitle => 'Entre vous';
+
+  @override
+  String get shellPrivacyBody => 'Vos cercles restent privés, sans publicité.';
+
+  @override
+  String get profileDisplayNameLabel => 'Nom affiché';
+
+  @override
+  String get profileDisplayNameHint => 'Le prénom que voient vos proches';
+
+  @override
+  String get profileSave => 'Enregistrer';
+
+  @override
+  String get profilePrivateAccount => 'Compte privé';
+
+  @override
+  String get profileNameMissing => 'Choisissez un nom à afficher.';
+
+  @override
+  String get profileNameUpdated => 'Votre nom est à jour.';
+
+  @override
+  String get profileAvatarUpdated => 'Photo de profil mise à jour.';
+
+  @override
+  String get profileAvatarRemoved => 'Photo de profil supprimée.';
+
+  @override
+  String get profileSignOutTitle => 'Se déconnecter ?';
+
+  @override
+  String get profileSignOut => 'Se déconnecter';
+
+  @override
+  String get profileNameLoadError =>
+      'Votre nom n’a pas pu être chargé. Vous pouvez le saisir à nouveau.';
+
+  @override
+  String get chatShortHint => 'Écrire…';
+
+  @override
+  String get chatAttachTitle => 'Photo, vidéo ou fichier';
+
+  @override
+  String get chatAttachSubtitle =>
+      'Images, vidéos, audio et documents à joindre';
+
+  @override
+  String get chatDocumentAdded =>
+      'Document ajouté au cercle et partagé dans la discussion.';
+
+  @override
+  String get chatCaptionLabel => 'Légende (optionnel)';
+
+  @override
+  String get chatReact => 'Réagir';
+
+  @override
+  String get chatOneReaction =>
+      'Une seule réaction : en choisir une autre remplacera la vôtre.';
+
+  @override
+  String get chatDetails => 'Précisions';
+
+  @override
+  String get chatMediaJoined => 'Média joint';
+
+  @override
+  String get chatLoadError => 'Chargement impossible. Réessayez.';
+
+  @override
+  String get chatSendError => 'Envoi impossible. Réessayez.';
+
+  @override
+  String get chatDownloaded => 'Téléchargé.';
+
+  @override
+  String get chatDownloadError => 'Téléchargement impossible.';
+
+  @override
+  String get chatReactionError => 'Réaction impossible.';
+
+  @override
+  String get contactsTitle => 'Contacts de confiance';
+
+  @override
+  String get contactsSubtitle => 'Deux parts du kit de continuité (A et B).';
+
+  @override
+  String get contactsDesignate => 'Désigner';
+
+  @override
+  String get contactsAccept => 'Accepter';
+
+  @override
+  String get contactsRefuse => 'Refuser';
+
+  @override
+  String get contactsRemove => 'Retirer';
+
+  @override
+  String get chatPrivate => 'Privé';
+
+  @override
+  String get chatWrote => 'Ont écrit';
+
+  @override
+  String get chatMediaCount => 'Médias';
+
+  @override
+  String get chatWriteCircleDocument => 'Écrire un document du cercle';
+
+  @override
+  String get chatMicDenied => 'Accès au micro refusé.';
+
+  @override
+  String get chatCancelReply => 'Annuler la réponse';
+
+  @override
+  String get chatDownloadPhoto => 'Télécharger la photo';
+
+  @override
+  String get chatDownloadDocument => 'Télécharger le document';
+
+  @override
+  String get chatDownloadAudio => 'Télécharger l’audio';
+
+  @override
+  String get chatFullscreenVideo => 'Lire la vidéo en plein écran';
+
+  @override
+  String get chatDownloadVideo => 'Télécharger la vidéo';
+
+  @override
+  String get chatCloseVideo => 'Fermer la vidéo';
+
+  @override
+  String get chatPeriod => 'Période';
+
+  @override
+  String chatNoType(Object label) {
+    return 'Aucun élément de type « $label »';
+  }
+
+  @override
+  String get chatResetFilter => 'Réinitialiser le filtre';
+
+  @override
+  String get chatPrivateSpace => 'Espace privé';
+
+  @override
+  String chatReadyTitle(Object title) {
+    return '« $title » est prêt à accueillir vos premières nouvelles.';
+  }
+
+  @override
+  String get chatReadySubtitle => 'Un bonjour, une photo, un vocal…';
 }

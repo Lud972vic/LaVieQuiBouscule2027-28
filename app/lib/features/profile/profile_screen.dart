@@ -82,7 +82,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final name = _nameController.text.trim();
     if (name.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Choisissez un nom à afficher.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.profileNameMissing)),
       );
       return;
     }
@@ -97,7 +97,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         _initialName = name;
       });
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Votre nom est à jour.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.profileNameUpdated)),
       );
     } catch (_) {
       if (mounted) {
@@ -230,7 +230,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       ref.invalidate(profileAvatarUrlProvider);
       setState(() => _avatarUrl = url);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Photo de profil mise à jour.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.profileAvatarUpdated)),
       );
     } catch (e) {
       debugPrint('Upload avatar impossible : $e');
@@ -254,7 +254,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       ref.invalidate(profileAvatarUrlProvider);
       setState(() => _avatarUrl = null);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Photo de profil supprimée.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.profileAvatarRemoved)),
       );
     } catch (_) {
       if (mounted) {
@@ -275,7 +275,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           Icons.logout_rounded,
           color: Theme.of(dialogContext).colorScheme.error,
         ),
-        title: const Text('Se déconnecter ?'),
+        title: Text(AppLocalizations.of(context)!.profileSignOutTitle),
         content: const Text(
           'Vous devrez saisir votre adresse e-mail et votre mot de passe '
           'pour retrouver vos cercles.',
@@ -291,7 +291,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               foregroundColor: Theme.of(dialogContext).colorScheme.onError,
             ),
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Se déconnecter'),
+            child: Text(AppLocalizations.of(context)!.profileSignOut),
           ),
         ],
       ),
@@ -380,10 +380,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               onChanged: (value) =>
                                   setState(() => _displayName = value),
                               onSubmitted: (_) => _save(),
-                              decoration: const InputDecoration(
-                                labelText: 'Nom affiché',
-                                hintText: 'Le prénom que voient vos proches',
-                                prefixIcon: Icon(
+                              decoration: InputDecoration(
+                                labelText: l10n.profileDisplayNameLabel,
+                                hintText: l10n.profileDisplayNameHint,
+                                prefixIcon: const Icon(
                                   Icons.badge_outlined,
                                 ),
                               ),
@@ -391,8 +391,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             if (_loadFailed) ...[
                               const SizedBox(height: 10),
                               Text(
-                                'Votre nom n’a pas pu être chargé. '
-                                'Vous pouvez le saisir à nouveau.',
+                                AppLocalizations.of(context)!.profileNameLoadError,
                                 style: Theme.of(context).textTheme.bodySmall
                                     ?.copyWith(color: colors.error),
                               ),
@@ -414,9 +413,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                           strokeWidth: 2,
                                         ),
                                       )
-                                    : const Text(
-                                        'Enregistrer',
-                                        key: ValueKey('idle'),
+                                    : Text(
+                                        l10n.profileSave,
+                                        key: const ValueKey('idle'),
                                       ),
                               ),
                             ),
@@ -724,8 +723,8 @@ class _ProfileHero extends StatelessWidget {
                   showTagline: true,
                 ),
               ),
-              const StatusPill(
-                label: 'Compte privé',
+              StatusPill(
+                label: AppLocalizations.of(context)!.profilePrivateAccount,
                 icon: Icons.lock_outline_rounded,
                 tone: PillTone.onDark,
               ),
@@ -805,8 +804,7 @@ class _ProfileHero extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           Text(
-            'Votre présence rassure, vos mots font du bien. '
-            'Merci de faire vivre ce cercle.',
+            AppLocalizations.of(context)!.profileHeroSubtitle,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: AppColors.ivoryStrong.withValues(alpha: 0.62),
               height: 1.5,
@@ -839,13 +837,12 @@ class _PrivacyCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Vos données restent les vôtres',
+                  AppLocalizations.of(context)!.profilePrivacyTitle,
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Aucune publicité, aucun revendeur. Vos informations '
-                  'servent uniquement à faire vivre vos cercles familiaux.',
+                  AppLocalizations.of(context)!.profilePrivacyBody,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: colors.onSurfaceVariant,
                     height: 1.45,

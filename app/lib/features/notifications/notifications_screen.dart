@@ -198,13 +198,15 @@ class _NotificationsScreenState
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 34),
               children: [
                 PageIntro(
-                  eyebrow: 'Le fil',
+                  eyebrow: AppLocalizations.of(context)!.notificationsEyebrow,
                   title: AppLocalizations.of(context)!.notificationsTitle,
                   subtitle:
-                      'Les nouvelles de vos cercles, au même endroit.',
+                      AppLocalizations.of(context)!.notificationsIntroSubtitle,
                   trailing: notifications.hasValue
                       ? StatusPill(
-                          label: unread == 0 ? 'À jour' : '$unread',
+                          label: unread == 0
+                              ? AppLocalizations.of(context)!.notificationsUpToDateShort
+                              : '$unread',
                           icon: unread == 0
                               ? Icons.check_circle_outline_rounded
                               : Icons.mark_email_unread_outlined,

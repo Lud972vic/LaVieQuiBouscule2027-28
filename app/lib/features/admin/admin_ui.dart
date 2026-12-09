@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../ui/brand.dart';
 import '../transmission/legacy_admin_repository.dart';
 
@@ -31,15 +32,14 @@ class AdminMfaBanner extends ConsumerWidget {
           children: [
             Icon(Icons.security_outlined, color: colors.primary),
             const SizedBox(width: 10),
-            const Expanded(
+            Expanded(
               child: Text(
-                'MFA requise : les listes admin restent vides tant que le '
-                'TOTP n’est pas activé.',
+                AppLocalizations.of(context)!.adminMfaRequired,
               ),
             ),
             TextButton(
               onPressed: () => context.push('/admin/security'),
-              child: const Text('Configurer'),
+              child: Text(AppLocalizations.of(context)!.adminConfigure),
             ),
           ],
         ),

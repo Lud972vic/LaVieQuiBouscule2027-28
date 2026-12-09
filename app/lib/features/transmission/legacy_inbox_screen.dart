@@ -225,7 +225,7 @@ class _InboxHero extends StatelessWidget {
                   hasMessages
                       ? '$count message${count > 1 ? 's' : ''} '
                             'vous attend${count > 1 ? 'ent' : ''}.'
-                      : 'Les mots qui vous sont confiés arriveront ici.',
+                      : AppLocalizations.of(context)!.inboxSubtitle,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: AppColors.muted,
                   ),
@@ -438,7 +438,7 @@ class LegacyInboxCard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'LE DERNIER MESSAGE',
+                      AppLocalizations.of(context)!.inboxEyebrow,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         color: colors.primary,
                         fontWeight: FontWeight.w700,
@@ -447,7 +447,7 @@ class LegacyInboxCard extends ConsumerWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Messages reçus',
+                      AppLocalizations.of(context)!.transmissionInbox,
                       style: Theme.of(context).textTheme.headlineSmall
                           ?.copyWith(
                             color: colors.onPrimaryContainer,
@@ -459,7 +459,7 @@ class LegacyInboxCard extends ConsumerWidget {
                       hasMessages
                           ? '$count message${count > 1 ? 's' : ''} '
                                 'vous attend${count > 1 ? 'ent' : ''}.'
-                          : 'Les mots qui vous sont confiés arriveront ici.',
+                          : AppLocalizations.of(context)!.inboxSubtitle,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: colors.onPrimaryContainer.withValues(
                           alpha: 0.78,
@@ -486,7 +486,7 @@ class LegacyInboxCard extends ConsumerWidget {
               label: Text(
                 hasMessages
                     ? 'Ouvrir mes messages reçus'
-                    : 'Voir mes messages reçus',
+                    : AppLocalizations.of(context)!.inboxButton,
               ),
             ),
           ),

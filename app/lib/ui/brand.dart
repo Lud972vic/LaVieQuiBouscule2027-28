@@ -14,6 +14,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import 'app_motion.dart';
 import 'particles.dart';
@@ -237,7 +238,7 @@ class BrandWordmark extends StatelessWidget {
             ),
             if (showTagline)
               Text(
-                'Les liens qui tiennent',
+                AppLocalizations.of(context)!.brandTagline,
                 style: Theme.of(
                   context,
                 ).textTheme.bodySmall?.copyWith(color: taglineColor),

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/providers.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
@@ -114,11 +115,10 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 34),
                   children: [
                     PageIntro(
-                      eyebrow: 'Vos échanges',
-                      title: 'Discussions',
+                      eyebrow: AppLocalizations.of(context)!.conversationsEyebrow,
+                      title: AppLocalizations.of(context)!.conversationsTitle,
                       subtitle:
-                          'Les conversations de vos cercles et vos échanges '
-                          'privés, réunis au même endroit.',
+                          AppLocalizations.of(context)!.conversationsSubtitle,
                       trailing: conversations.hasValue
                           ? StatusPill(
                               label: _conversationCount(
@@ -136,12 +136,12 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                         controller: _searchController,
                         textInputAction: TextInputAction.search,
                         decoration: InputDecoration(
-                          hintText: 'Rechercher une discussion…',
+                          hintText: AppLocalizations.of(context)!.conversationsSearchHint,
                           prefixIcon: const Icon(Icons.search_rounded),
                           suffixIcon: _query.isEmpty
                               ? null
                               : IconButton(
-                                  tooltip: 'Effacer la recherche',
+                                  tooltip: AppLocalizations.of(context)!.convClearSearch,
                                   icon: const Icon(Icons.close_rounded),
                                   onPressed: () {
                                     _searchController.clear();
@@ -161,7 +161,7 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                         runSpacing: 8,
                         children: [
                           _FilterChip(
-                            label: 'Tout',
+                            label: AppLocalizations.of(context)!.convFilterAll,
                             icon: Icons.all_inclusive_rounded,
                             selected: _filter == _ConversationFilter.all,
                             onTap: () => setState(
@@ -169,7 +169,7 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                             ),
                           ),
                           _FilterChip(
-                            label: 'Cercles',
+                            label: AppLocalizations.of(context)!.convFilterCircles,
                             icon: Icons.groups_outlined,
                             selected: _filter == _ConversationFilter.circles,
                             onTap: () => setState(
@@ -177,7 +177,7 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                             ),
                           ),
                           _FilterChip(
-                            label: 'Privé',
+                            label: AppLocalizations.of(context)!.convFilterDirect,
                             icon: Icons.person_outline_rounded,
                             selected: _filter == _ConversationFilter.direct,
                             onTap: () => setState(
@@ -185,7 +185,7 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                             ),
                           ),
                           _FilterChip(
-                            label: 'Avec médias',
+                            label: AppLocalizations.of(context)!.convFilterMedia,
                             icon: Icons.perm_media_outlined,
                             selected: _filter == _ConversationFilter.media,
                             onTap: () => setState(

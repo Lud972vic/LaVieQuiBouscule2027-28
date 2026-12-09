@@ -754,4 +754,230 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoPurged => 'Demo data deleted.';
+
+  @override
+  String get homePrivacyTitle => 'A space of your own';
+
+  @override
+  String get homePrivacyBody =>
+      'Your circles are private. Nobody outside invited members can read your conversations.';
+
+  @override
+  String get conversationsEyebrow => 'Your conversations';
+
+  @override
+  String get conversationsTitle => 'Chats';
+
+  @override
+  String get conversationsSubtitle =>
+      'Your circle conversations and private exchanges, all in one place.';
+
+  @override
+  String get conversationsSearchHint => 'Search a conversation…';
+
+  @override
+  String get notificationsEyebrow => 'The feed';
+
+  @override
+  String get notificationsUpToDateShort => 'Up to date';
+
+  @override
+  String get convFilterAll => 'All';
+
+  @override
+  String get convFilterCircles => 'Circles';
+
+  @override
+  String get convFilterDirect => 'Private';
+
+  @override
+  String get convFilterMedia => 'With media';
+
+  @override
+  String get convClearSearch => 'Clear search';
+
+  @override
+  String get profileHeroSubtitle =>
+      'Your presence is reassuring, your words do good. Thank you for keeping this circle alive.';
+
+  @override
+  String get inboxEyebrow => 'The latest message';
+
+  @override
+  String get inboxSubtitle => 'Words entrusted to you will arrive here.';
+
+  @override
+  String get inboxButton => 'View my received messages';
+
+  @override
+  String get profilePrivacyTitle => 'Your data stays yours';
+
+  @override
+  String get profilePrivacyBody =>
+      'No advertising, no resellers. Your information is only used to keep your family circles alive.';
+
+  @override
+  String get brandTagline => 'The ties that hold';
+
+  @override
+  String get shellPrivacyTitle => 'Between you';
+
+  @override
+  String get shellPrivacyBody =>
+      'Your circles stay private, with no advertising.';
+
+  @override
+  String get profileDisplayNameLabel => 'Display name';
+
+  @override
+  String get profileDisplayNameHint => 'The first name your loved ones see';
+
+  @override
+  String get profileSave => 'Save';
+
+  @override
+  String get profilePrivateAccount => 'Private account';
+
+  @override
+  String get profileNameMissing => 'Choose a display name.';
+
+  @override
+  String get profileNameUpdated => 'Your name is up to date.';
+
+  @override
+  String get profileAvatarUpdated => 'Profile photo updated.';
+
+  @override
+  String get profileAvatarRemoved => 'Profile photo removed.';
+
+  @override
+  String get profileSignOutTitle => 'Sign out?';
+
+  @override
+  String get profileSignOut => 'Sign out';
+
+  @override
+  String get profileNameLoadError =>
+      'Your name could not be loaded. You can enter it again.';
+
+  @override
+  String get chatShortHint => 'Write…';
+
+  @override
+  String get chatAttachTitle => 'Photo, video or file';
+
+  @override
+  String get chatAttachSubtitle =>
+      'Images, videos, audio and documents to attach';
+
+  @override
+  String get chatDocumentAdded =>
+      'Document added to the circle and shared in the conversation.';
+
+  @override
+  String get chatCaptionLabel => 'Caption (optional)';
+
+  @override
+  String get chatReact => 'React';
+
+  @override
+  String get chatOneReaction =>
+      'One reaction only: choosing another replaces yours.';
+
+  @override
+  String get chatDetails => 'Details';
+
+  @override
+  String get chatMediaJoined => 'Media attached';
+
+  @override
+  String get chatLoadError => 'Unable to load. Please try again.';
+
+  @override
+  String get chatSendError => 'Unable to send. Please try again.';
+
+  @override
+  String get chatDownloaded => 'Downloaded.';
+
+  @override
+  String get chatDownloadError => 'Download failed.';
+
+  @override
+  String get chatReactionError => 'Unable to react.';
+
+  @override
+  String get contactsTitle => 'Trusted contacts';
+
+  @override
+  String get contactsSubtitle => 'Two shares of the continuity kit (A and B).';
+
+  @override
+  String get contactsDesignate => 'Designate';
+
+  @override
+  String get contactsAccept => 'Accept';
+
+  @override
+  String get contactsRefuse => 'Decline';
+
+  @override
+  String get contactsRemove => 'Remove';
+
+  @override
+  String get chatPrivate => 'Private';
+
+  @override
+  String get chatWrote => 'Wrote';
+
+  @override
+  String get chatMediaCount => 'Media';
+
+  @override
+  String get chatWriteCircleDocument => 'Write a circle document';
+
+  @override
+  String get chatMicDenied => 'Microphone access denied.';
+
+  @override
+  String get chatCancelReply => 'Cancel reply';
+
+  @override
+  String get chatDownloadPhoto => 'Download photo';
+
+  @override
+  String get chatDownloadDocument => 'Download document';
+
+  @override
+  String get chatDownloadAudio => 'Download audio';
+
+  @override
+  String get chatFullscreenVideo => 'Play video fullscreen';
+
+  @override
+  String get chatDownloadVideo => 'Download video';
+
+  @override
+  String get chatCloseVideo => 'Close video';
+
+  @override
+  String get chatPeriod => 'Period';
+
+  @override
+  String chatNoType(Object label) {
+    return 'No “$label” item';
+  }
+
+  @override
+  String get chatResetFilter => 'Reset filter';
+
+  @override
+  String get chatPrivateSpace => 'Private space';
+
+  @override
+  String chatReadyTitle(Object title) {
+    return '“$title” is ready for your first news.';
+  }
+
+  @override
+  String get chatReadySubtitle => 'A hello, a photo, a voice note…';
 }

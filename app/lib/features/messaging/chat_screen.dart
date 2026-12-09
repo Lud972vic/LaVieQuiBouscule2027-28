@@ -334,7 +334,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       if (mounted) {
         setState(() => _loadingOlder = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Chargement impossible. Réessayez.')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.chatLoadError)),
         );
       }
     }
@@ -487,8 +487,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         ],
                       ),
                     ),
-                    const StatusPill(
-                      label: 'Privé',
+                    StatusPill(
+                      label: AppLocalizations.of(context)!.chatPrivate,
                       icon: Icons.lock_outline_rounded,
                       tone: PillTone.success,
                     ),
@@ -516,7 +516,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       child: _InfoStat(
                         icon: Icons.people_outline_rounded,
                         value: '$participants',
-                        label: 'Ont écrit',
+                        label: AppLocalizations.of(context)!.chatWrote,
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -524,7 +524,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       child: _InfoStat(
                         icon: Icons.photo_library_outlined,
                         value: '$mediaCount',
-                        label: 'Médias',
+                        label: AppLocalizations.of(context)!.chatMediaCount,
                       ),
                     ),
                   ],
@@ -568,7 +568,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                         _createDocument(circleId);
                       },
                       icon: const Icon(Icons.edit_note_rounded, size: 20),
-                      label: const Text('Écrire un document du cercle'),
+                      label: Text(AppLocalizations.of(context)!.chatWriteCircleDocument),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -631,7 +631,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Envoi impossible. Réessayez.')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.chatSendError)),
         );
       }
     } finally {
@@ -666,8 +666,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 ),
                 _AttachOption(
                   icon: Icons.photo_library_outlined,
-                  title: 'Photo, vidéo ou fichier',
-                  subtitle: 'Images, vidéos, audio et documents à joindre',
+                  title: AppLocalizations.of(context)!.chatAttachTitle,
+                  subtitle: AppLocalizations.of(context)!.chatAttachSubtitle,
                   onTap: () {
                     Navigator.pop(sheetContext);
                     _attach();
@@ -676,7 +676,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 if (circleId != null)
                   _AttachOption(
                     icon: Icons.edit_note_rounded,
-                    title: 'Écrire un document',
+                    title: AppLocalizations.of(context)!.chatWriteDocument,
                     subtitle:
                         'Titre, mise en forme… puis partage dans la discussion',
                     accent: colors.primary,
@@ -706,8 +706,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     ref.invalidate(chatMessagesProvider(widget.conversationId));
     _scrollToBottom();
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Document ajouté au cercle et partagé dans la discussion.'),
+      SnackBar(
+        content: Text(AppLocalizations.of(context)!.chatDocumentAdded),
       ),
     );
   }
@@ -833,8 +833,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 autofocus: true,
                 maxLines: 3,
                 minLines: 1,
-                decoration: const InputDecoration(
-                  labelText: 'Légende (optionnel)',
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.chatCaptionLabel,
                   hintText: 'Un petit mot pour vos proches…',
                 ),
                 onSubmitted: (_) =>
@@ -875,7 +875,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       if (!permitted) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Accès au micro refusé.')),
+            SnackBar(content: Text(AppLocalizations.of(context)!.chatMicDenied)),
           );
         }
         return;
@@ -1013,7 +1013,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Téléchargement impossible.')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.chatDownloadError)),
         );
       }
     }
@@ -1110,7 +1110,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               decoration: InputDecoration(
                 // Sur écran étroit, l'indicatif long se coupe mot à mot.
                 hintText: MediaQuery.sizeOf(context).width < 360
-                    ? 'Écrire…'
+                    ? AppLocalizations.of(context)!.chatShortHint
                     : (widget.isDirect
                           ? AppLocalizations.of(context)!.chatComposerPrivateHint
                           : AppLocalizations.of(context)!.chatComposerHint),
@@ -1382,7 +1382,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               controller: details,
               maxLength: 500,
               maxLines: 3,
-              decoration: const InputDecoration(labelText: 'Précisions'),
+              decoration: InputDecoration(labelText: AppLocalizations.of(context)!.chatDetails),
             ),
           ],
         ),
@@ -1515,7 +1515,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Réagir',
+                  AppLocalizations.of(context)!.chatReact,
                   style: Theme.of(sheetContext).textTheme.labelMedium
                       ?.copyWith(color: colors.onSurfaceVariant),
                 ),
@@ -2582,8 +2582,8 @@ class _ThreadIntro extends StatelessWidget {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      const StatusPill(
-                        label: 'Espace privé',
+                      StatusPill(
+                        label: AppLocalizations.of(context)!.chatPrivateSpace,
                         icon: Icons.lock_outline_rounded,
                         tone: PillTone.success,
                       ),
@@ -2605,7 +2605,7 @@ class _ThreadIntro extends StatelessWidget {
                       if (onDocument != null)
                         _StarterChip(
                           emoji: '✍️',
-                          label: 'Écrire un document',
+                          label: AppLocalizations.of(context)!.chatWriteDocument,
                           onTap: onDocument!,
                         ),
                     ],
@@ -2702,8 +2702,8 @@ class _EmptyThread extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                '« $title » est prêt à accueillir vos premières nouvelles. '
-                'Un bonjour, une photo, un vocal…',
+                '${AppLocalizations.of(context)!.chatReadyTitle(title)} '
+                '${AppLocalizations.of(context)!.chatReadySubtitle}',
                 style: Theme.of(context).textTheme.bodyMedium
                     ?.copyWith(color: colors.onSurfaceVariant, height: 1.55),
                 textAlign: TextAlign.center,
@@ -2732,7 +2732,7 @@ class _EmptyThread extends StatelessWidget {
                   if (onDocument != null)
                     _StarterChip(
                       emoji: '✍️',
-                      label: 'Écrire un document',
+                      label: AppLocalizations.of(context)!.chatWriteDocument,
                       onTap: onDocument!,
                     ),
                 ],
@@ -3483,7 +3483,7 @@ class _ReplyPreview extends StatelessWidget {
                 ),
               ),
               IconButton(
-                tooltip: 'Annuler la réponse',
+                tooltip: AppLocalizations.of(context)!.chatCancelReply,
                 icon: const Icon(Icons.close_rounded, size: 18),
                 onPressed: onClose,
                 visualDensity: VisualDensity.compact,
@@ -3691,7 +3691,7 @@ class _MediaContent extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               _MediaOverlayButton(
-                tooltip: 'Télécharger la photo',
+                tooltip: AppLocalizations.of(context)!.chatDownloadPhoto,
                 icon: Icons.download_rounded,
                 onTap: onDownload,
               ),
@@ -3719,7 +3719,7 @@ class _MediaContent extends StatelessWidget {
               child: Row(
                 children: [
                   IconButton.filledTonal(
-                    tooltip: 'Télécharger la photo',
+                    tooltip: AppLocalizations.of(context)!.chatDownloadPhoto,
                     icon: const Icon(Icons.download),
                     onPressed: () {
                       onDownload();
@@ -3991,7 +3991,7 @@ class _DocumentViewerState extends ConsumerState<_DocumentViewer> {
                   label: 'Écouter',
                 ),
               IconButton(
-                tooltip: 'Télécharger le document',
+                tooltip: AppLocalizations.of(context)!.chatDownloadDocument,
                 icon: const Icon(Icons.download_rounded),
                 onPressed: widget.onDownload,
               ),
@@ -4365,7 +4365,7 @@ class _AudioPlayerTileState extends State<_AudioPlayerTile> {
                 ),
               ),
               IconButton(
-                tooltip: 'Télécharger l’audio',
+                tooltip: AppLocalizations.of(context)!.chatDownloadAudio,
                 icon: const Icon(Icons.download_rounded, size: 18),
                 color: colors.primary,
                 visualDensity: VisualDensity.compact,
@@ -4524,7 +4524,7 @@ class _VideoPlayerTileState extends State<_VideoPlayerTile> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
-                  tooltip: 'Lire la vidéo en plein écran',
+                  tooltip: AppLocalizations.of(context)!.chatFullscreenVideo,
                   icon: const Icon(
                     Icons.fullscreen_rounded,
                     size: 18,
@@ -4533,7 +4533,7 @@ class _VideoPlayerTileState extends State<_VideoPlayerTile> {
                   onPressed: () => _openFullscreen(context),
                 ),
                 IconButton(
-                  tooltip: 'Télécharger la vidéo',
+                  tooltip: AppLocalizations.of(context)!.chatDownloadVideo,
                   icon: const Icon(Icons.download, size: 18, color: Colors.white),
                   onPressed: widget.onDownload,
                 ),
@@ -4653,7 +4653,7 @@ class _FullscreenVideoPlayerState extends State<_FullscreenVideoPlayer> {
                     ),
                   ),
                   IconButton.filledTonal(
-                    tooltip: 'Télécharger la vidéo',
+                    tooltip: AppLocalizations.of(context)!.chatDownloadVideo,
                     icon: const Icon(Icons.download),
                     onPressed: () {
                       widget.onDownload();
@@ -4662,7 +4662,7 @@ class _FullscreenVideoPlayerState extends State<_FullscreenVideoPlayer> {
                   ),
                   const SizedBox(width: 8),
                   IconButton.filledTonal(
-                    tooltip: 'Fermer la vidéo',
+                    tooltip: AppLocalizations.of(context)!.chatCloseVideo,
                     icon: const Icon(Icons.close),
                     onPressed: () => Navigator.pop(context),
                   ),
@@ -4861,7 +4861,7 @@ class _SearchFiltersBar extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         child: Row(
           children: [
-            _FilterGroupLabel(label: 'Période'),
+            _FilterGroupLabel(label: AppLocalizations.of(context)!.chatPeriod),
             _SearchChip(
               label: AppLocalizations.of(context)!.chatFilterAll,
               selected: periodFilter == 'all',
@@ -5009,7 +5009,7 @@ class _EmptyMediaFilter extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'Aucun élément de type « $label »',
+              AppLocalizations.of(context)!.chatNoType(label),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: colors.onSurface,
@@ -5020,7 +5020,7 @@ class _EmptyMediaFilter extends StatelessWidget {
             TextButton.icon(
               onPressed: onReset,
               icon: const Icon(Icons.restart_alt_rounded, size: 18),
-              label: const Text('Réinitialiser le filtre'),
+              label: Text(AppLocalizations.of(context)!.chatResetFilter),
             ),
           ],
         ),
