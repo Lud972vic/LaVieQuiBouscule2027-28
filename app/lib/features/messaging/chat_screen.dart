@@ -49,6 +49,7 @@ import '../../ui/brand.dart';
 import '../../ui/lively_icon.dart';
 import '../documents/document_composer_dialog.dart';
 import '../documents/document_preview_dialog.dart';
+import '../ai/tts_button.dart';
 import '../premium/premium_gate.dart';
 import '../tours/guided_tour.dart';
 import 'conversations_screen.dart';
@@ -3827,6 +3828,11 @@ class _DocumentViewerState extends State<_DocumentViewer> {
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
               ),
+              if (_textPreview != null)
+                TtsButton(
+                  text: _textPreview!,
+                  label: 'Écouter',
+                ),
               IconButton(
                 tooltip: 'Télécharger le document',
                 icon: const Icon(Icons.download_rounded),
