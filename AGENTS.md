@@ -110,7 +110,9 @@ Les ports 5432x sont réservés par Hyper-V sur cette machine ; la config locale
 utilise donc la plage 5532x (API 55321, base 55322, Studio 55323, Mailpit 55324).
 Si l'app ne charge rien, vérifie d'abord que `supabase start` tourne.
 
-### Reprise rapide (état au 5 décembre 2026)
+### Reprise rapide (état au 9 décembre 2026)
+
+> Stack arrêtée le 9 décembre : relancer Supabase, la stack IA et les fonctions avant de tester.
 
 ```bash
 # 1. Backend + app

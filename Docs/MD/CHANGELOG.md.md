@@ -1,5 +1,17 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.79 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `AGENTS.md`
+**Modification :** arrêt de la stack et point de reprise.
+**Contenu :**
+- Arrêt de Supabase, des Edge Functions, du serveur web et de la stack IA Docker (`LaVieQuiBousculeIA`).
+- Les volumes Ollama/Speaches/Kokoro et les modèles sont conservés.
+- Reprise : `supabase start`, `docker compose -f docker-compose.ai.yml up -d`, `supabase functions serve`, serveur web.
+**Statut :** pause.
+
+---
+
 ## Version 0.78 — 6 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md` (D-75), `supabase/migrations/20261242000000_faq.sql`, `20261243000000_faq_search_fix.sql`, `app/lib/features/ai/faq_*`, `ai-assistant`, `app_router.dart`
