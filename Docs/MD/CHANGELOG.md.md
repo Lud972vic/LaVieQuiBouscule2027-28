@@ -1,5 +1,18 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.90 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`
+**Modification :** i18n Souvenirs, Documents, Transmission et e-mails.
+**Contenu :**
+- Albums, Notre histoire et Documents : titres, filtres, actions et états vides traduits.
+- Transmission : liste, composeur et messages reçus traduits sur les surfaces principales.
+- E-mails de transmission : objet et corps bilingues selon `profiles.locale`.
+- PDF : contenu laissé dans la langue de l’auteur, sans libellé artificiel.
+**Statut :** `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 0.89 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`

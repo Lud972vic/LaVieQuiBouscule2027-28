@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../family/circle_detail_screen.dart' show circleNameProvider;
@@ -47,7 +48,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         icon: const Icon(Icons.photo_album_outlined, size: 34),
-        title: const Text('Nouvel album'),
+        title: Text(AppLocalizations.of(context)!.albumsNew),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -228,10 +229,10 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
           child: SoftBackButton(fallbackLocation: '/circles/${widget.circleId}'),
         ),
         leadingWidth: 64,
-        title: const Text('Souvenirs'),
+        title: Text(AppLocalizations.of(context)!.albumsTitle),
         actions: [
           IconButton(
-            tooltip: 'Exporter les souvenirs du cercle (ZIP)',
+            tooltip: AppLocalizations.of(context)!.albumsExport,
             onPressed: () => _exportCircle(context, ref),
             icon: const Icon(Icons.archive_outlined),
           ),
@@ -242,7 +243,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
         child: FloatingActionButton.extended(
         onPressed: () => _createAlbum(context, ref),
         icon: const Icon(Icons.add_photo_alternate_outlined),
-        label: const Text('Nouvel album'),
+        label: Text(AppLocalizations.of(context)!.albumsNew),
         ),
       ),
       body: AppBackground(
@@ -295,7 +296,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
                 Row(
                   children: [
                     ChoiceChip(
-                      label: const Text('Tous'),
+                      label: Text(AppLocalizations.of(context)!.albumsAll),
                       selected: !_favoritesOnly,
                       onSelected: (_) =>
                           setState(() => _favoritesOnly = false),
@@ -309,7 +310,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
                             ? Theme.of(context).colorScheme.error
                             : Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
-                      label: const Text('Favoris'),
+                      label: Text(AppLocalizations.of(context)!.albumsFavorites),
                       selected: _favoritesOnly,
                       onSelected: (value) =>
                           setState(() => _favoritesOnly = value),
@@ -363,7 +364,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
                           ),
                         ),
                         IconButton(
-                          tooltip: 'Ouvrir Notre histoire',
+                          tooltip: AppLocalizations.of(context)!.albumsOurStory,
                           onPressed: () =>
                               context.push('/circles/${widget.circleId}/story'),
                           icon: const Icon(Icons.arrow_forward_rounded),
@@ -375,7 +376,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
                 const SizedBox(height: 24),
                 SectionHeader(
                   eyebrow: 'Photos et vidéos',
-                  title: 'Albums',
+                  title: AppLocalizations.of(context)!.albumsSectionTitle,
                   trailing: albums.hasValue
                       ? StatusPill(
                           label: '${albums.value!.length}',
@@ -501,7 +502,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
                                       icon: visible[i].isFavorite
                                           ? Icons.favorite_rounded
                                           : Icons.favorite_border_rounded,
-                                      label: 'J’aime',
+                                      label: AppLocalizations.of(context)!.albumsLike,
                                       count: visible[i].favoriteCount,
                                       active: visible[i].isFavorite,
                                       activeColor: Theme.of(context)
@@ -516,7 +517,7 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
                                     const SizedBox(width: 6),
                                     _AlbumSocialPill(
                                       icon: Icons.chat_bubble_outline_rounded,
-                                      label: 'Commenter',
+                                      label: AppLocalizations.of(context)!.albumsComment,
                                       count: visible[i].commentCount,
                                       onTap: () => _openComments(
                                         context,

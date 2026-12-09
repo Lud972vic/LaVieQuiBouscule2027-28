@@ -12,6 +12,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
+
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
@@ -36,7 +38,7 @@ class LegacyInboxScreen extends ConsumerWidget {
           child: SoftBackButton(fallbackLocation: '/transmission/mots'),
         ),
         leadingWidth: 64,
-        title: const Text('Messages reçus'),
+        title: Text(AppLocalizations.of(context)!.transmissionInbox),
       ),
       body: _InboxBackground(
         child: SafeArea(

@@ -10,6 +10,8 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
+
 import '../../ui/brand.dart';
 import '../premium/premium_gate.dart';
 import 'legacy_media_menu.dart';
@@ -116,7 +118,7 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
           child: SoftBackButton(fallbackLocation: '/transmission/mots'),
         ),
         leadingWidth: 64,
-        title: const Text('Nouveau message'),
+        title: Text(AppLocalizations.of(context)!.transmissionComposerTitle),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 12),
@@ -143,9 +145,7 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
               PageIntro(
                 eyebrow: 'Transmission',
                 title: 'Un mot\npour demain',
-                subtitle:
-                    'Il sera remis à la date choisie, ou après votre décès. '
-                    'Le texte est chiffré avant d’être conservé.',
+                subtitle: AppLocalizations.of(context)!.transmissionComposerSubtitle,
               ),
               const SizedBox(height: 16),
               SurfaceCard(
@@ -240,15 +240,15 @@ class _LegacyComposerScreenState extends ConsumerState<LegacyComposerScreen> {
                     ),
                     const SizedBox(height: 10),
                     SegmentedButton<String>(
-                      segments: const [
+                      segments: [
                         ButtonSegment(
                           value: 'scheduled',
-                          label: Text('À une date'),
+                          label: Text(AppLocalizations.of(context)!.transmissionDate),
                           icon: Icon(Icons.event_outlined, size: 18),
                         ),
                         ButtonSegment(
                           value: 'on_death',
-                          label: Text('Au décès'),
+                          label: Text(AppLocalizations.of(context)!.transmissionDeath),
                           icon: Icon(Icons.spa_outlined, size: 18),
                         ),
                       ],

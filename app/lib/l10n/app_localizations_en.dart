@@ -370,4 +370,183 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatListen => 'Listen to this message';
+
+  @override
+  String get albumsTitle => 'Memories';
+
+  @override
+  String get albumsNew => 'New album';
+
+  @override
+  String get albumsIntroTitle => 'The circle’s\nalbums';
+
+  @override
+  String get albumsIntroSubtitle =>
+      'Photos and videos gathered by memory. Everyone in the circle can view and enrich the albums.';
+
+  @override
+  String get albumsSectionTitle => 'Albums';
+
+  @override
+  String get albumsAll => 'All';
+
+  @override
+  String get albumsFavorites => 'Favorites';
+
+  @override
+  String get albumsSearchHint => 'Search an album…';
+
+  @override
+  String get albumsEmpty => 'No album yet';
+
+  @override
+  String get albumsNoResult => 'No album found';
+
+  @override
+  String get albumsLike => 'Like';
+
+  @override
+  String get albumsComment => 'Comment';
+
+  @override
+  String get albumsOurStory => 'Open Our story';
+
+  @override
+  String get albumsExport => 'Export the circle’s memories (ZIP)';
+
+  @override
+  String get storyTitle => 'Our story';
+
+  @override
+  String get storyIntroTitle => 'Tell your\nstory';
+
+  @override
+  String get storyIntroSubtitle =>
+      'Stories, anecdotes and dated memories, year after year.';
+
+  @override
+  String get storyAdd => 'Add a memory';
+
+  @override
+  String get storyAll => 'All';
+
+  @override
+  String get storyFavorites => 'Favorites';
+
+  @override
+  String get storySearchHint => 'Search a memory…';
+
+  @override
+  String get storyEmpty => 'No memory yet';
+
+  @override
+  String get storyNoResult => 'No memory found';
+
+  @override
+  String get storyComments => 'Comments';
+
+  @override
+  String get storySend => 'Send';
+
+  @override
+  String get documentsTitle => 'Documents';
+
+  @override
+  String get documentsNew => 'New document';
+
+  @override
+  String get documentsIntroTitle => 'Write, tell,\nkeep';
+
+  @override
+  String get documentsIntroSubtitle =>
+      'The circle’s writings, in rich text and shareable in the chat.';
+
+  @override
+  String get documentsEmpty => 'No document yet';
+
+  @override
+  String get documentsSectionTitle => 'The circle’s writings';
+
+  @override
+  String documentsSectionSubtitle(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documents shared by members.',
+      one: '1 document shared by members.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get documentsShare => 'Share in the circle chat';
+
+  @override
+  String get documentsSave => 'Save';
+
+  @override
+  String get documentsDelete => 'Delete document';
+
+  @override
+  String get transmissionTitle => 'My words for tomorrow';
+
+  @override
+  String get transmissionWrite => 'Write';
+
+  @override
+  String get transmissionIntroTitle => 'Words\nfor later';
+
+  @override
+  String get transmissionIntroSubtitle =>
+      'Sealed messages, delivered on a chosen date or after your death.';
+
+  @override
+  String get transmissionEmpty => 'No message yet';
+
+  @override
+  String get transmissionEmptyMessage =>
+      'Your first message will be encrypted before storage and can be recovered on another device.';
+
+  @override
+  String get transmissionInbox => 'Received messages';
+
+  @override
+  String get transmissionContacts => 'Trusted contacts';
+
+  @override
+  String get transmissionKit => 'Continuity kit';
+
+  @override
+  String get transmissionComposerTitle => 'New message';
+
+  @override
+  String get transmissionComposerIntro => 'A word\nfor tomorrow';
+
+  @override
+  String get transmissionComposerSubtitle =>
+      'It will be delivered on the chosen date, or after your death. The text is encrypted before storage.';
+
+  @override
+  String get transmissionSeal => 'Seal';
+
+  @override
+  String get transmissionDate => 'On a date';
+
+  @override
+  String get transmissionDeath => 'On death';
+
+  @override
+  String get transmissionRecipients => 'Recipients';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonDelete => 'Delete';
+
+  @override
+  String get commonSave => 'Save';
 }

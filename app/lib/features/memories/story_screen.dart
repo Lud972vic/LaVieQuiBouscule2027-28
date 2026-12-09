@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/app_theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../premium/premium_gate.dart';
@@ -166,14 +167,14 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
           ),
         ),
         leadingWidth: 64,
-        title: const Text('Notre histoire'),
+        title: Text(AppLocalizations.of(context)!.storyTitle),
       ),
       floatingActionButton: TourAnchor(
         id: 'story_add',
         child: FloatingActionButton.extended(
         onPressed: _addMemory,
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Ajouter un souvenir'),
+        label: Text(AppLocalizations.of(context)!.storyAdd),
         ),
       ),
       body: AppBackground(
@@ -211,7 +212,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                       const SizedBox(height: 24),
                       EmptyState(
                         icon: Icons.auto_stories_outlined,
-                        title: 'Aucun souvenir pour l’instant',
+                        title: AppLocalizations.of(context)!.storyEmpty,
                         message:
                             'Ajoutez le premier récit familial avec le bouton '
                             'ci-dessous.',
@@ -254,7 +255,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                   children: [
                     PageIntro(
                       eyebrow: 'Mémoire familiale',
-                      title: 'Notre histoire',
+                      title: AppLocalizations.of(context)!.storyTitle,
                       subtitle:
                           '${filtered.length} souvenir'
                           '${filtered.length > 1 ? 's' : ''} '
@@ -290,7 +291,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                           Padding(
                             padding: const EdgeInsets.only(right: 6),
                             child: ChoiceChip(
-                              label: const Text('Toutes'),
+                              label: Text(AppLocalizations.of(context)!.storyAll),
                               selected: _yearFilter == null,
                               onSelected: (_) =>
                                   setState(() => _yearFilter = null),
@@ -308,7 +309,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                                         .colorScheme
                                         .onSurfaceVariant,
                               ),
-                              label: const Text('Favoris'),
+                              label: Text(AppLocalizations.of(context)!.storyFavorites),
                               selected: _favoritesOnly,
                               onSelected: (value) =>
                                   setState(() => _favoritesOnly = value),
@@ -331,7 +332,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                     if (filtered.isEmpty)
                       EmptyState(
                         icon: Icons.search_off_rounded,
-                        title: 'Aucun souvenir trouvé',
+                        title: AppLocalizations.of(context)!.storyNoResult,
                         message:
                             'Essayez un autre mot, une autre année, ou '
                             'désactivez le filtre « Favoris ».',
@@ -650,7 +651,7 @@ class _TimelineCard extends StatelessWidget {
                   icon: Icons.chat_bubble_outline_rounded,
                   label: memory.commentCount,
                   text: 'Commenter',
-                  tooltip: 'Commentaires',
+                  tooltip: AppLocalizations.of(context)!.storyComments,
                   onTap: onComments,
                 ),
               ],

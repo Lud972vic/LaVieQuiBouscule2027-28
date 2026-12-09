@@ -369,4 +369,183 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chatListen => 'Écouter ce message';
+
+  @override
+  String get albumsTitle => 'Souvenirs';
+
+  @override
+  String get albumsNew => 'Nouvel album';
+
+  @override
+  String get albumsIntroTitle => 'Les albums\ndu cercle';
+
+  @override
+  String get albumsIntroSubtitle =>
+      'Photos et vidéos réunies par souvenir. Tout le cercle peut consulter et enrichir les albums.';
+
+  @override
+  String get albumsSectionTitle => 'Albums';
+
+  @override
+  String get albumsAll => 'Tous';
+
+  @override
+  String get albumsFavorites => 'Favoris';
+
+  @override
+  String get albumsSearchHint => 'Rechercher un album…';
+
+  @override
+  String get albumsEmpty => 'Aucun album pour l’instant';
+
+  @override
+  String get albumsNoResult => 'Aucun album trouvé';
+
+  @override
+  String get albumsLike => 'J’aime';
+
+  @override
+  String get albumsComment => 'Commenter';
+
+  @override
+  String get albumsOurStory => 'Ouvrir Notre histoire';
+
+  @override
+  String get albumsExport => 'Exporter les souvenirs du cercle (ZIP)';
+
+  @override
+  String get storyTitle => 'Notre histoire';
+
+  @override
+  String get storyIntroTitle => 'Racontez\nvotre histoire';
+
+  @override
+  String get storyIntroSubtitle =>
+      'Récits, anecdotes et souvenirs datés, année après année.';
+
+  @override
+  String get storyAdd => 'Ajouter un souvenir';
+
+  @override
+  String get storyAll => 'Toutes';
+
+  @override
+  String get storyFavorites => 'Favoris';
+
+  @override
+  String get storySearchHint => 'Rechercher un souvenir…';
+
+  @override
+  String get storyEmpty => 'Aucun souvenir pour l’instant';
+
+  @override
+  String get storyNoResult => 'Aucun souvenir trouvé';
+
+  @override
+  String get storyComments => 'Commentaires';
+
+  @override
+  String get storySend => 'Envoyer';
+
+  @override
+  String get documentsTitle => 'Documents';
+
+  @override
+  String get documentsNew => 'Nouveau document';
+
+  @override
+  String get documentsIntroTitle => 'Racontez, écrivez,\nconservez';
+
+  @override
+  String get documentsIntroSubtitle =>
+      'Les écrits du cercle, en texte riche et partageables dans le chat.';
+
+  @override
+  String get documentsEmpty => 'Aucun document pour l’instant';
+
+  @override
+  String get documentsSectionTitle => 'Les écrits du cercle';
+
+  @override
+  String documentsSectionSubtitle(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count documents partagés par les membres.',
+      one: '1 document partagé par les membres.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get documentsShare => 'Partager dans le chat du cercle';
+
+  @override
+  String get documentsSave => 'Enregistrer';
+
+  @override
+  String get documentsDelete => 'Supprimer le document';
+
+  @override
+  String get transmissionTitle => 'Mes mots pour demain';
+
+  @override
+  String get transmissionWrite => 'Écrire';
+
+  @override
+  String get transmissionIntroTitle => 'Des mots\npour plus tard';
+
+  @override
+  String get transmissionIntroSubtitle =>
+      'Des messages scellés, remis à une date choisie ou après votre décès.';
+
+  @override
+  String get transmissionEmpty => 'Aucun message pour l’instant';
+
+  @override
+  String get transmissionEmptyMessage =>
+      'Votre premier message sera chiffré avant d’être conservé, et récupérable sur un autre appareil.';
+
+  @override
+  String get transmissionInbox => 'Messages reçus';
+
+  @override
+  String get transmissionContacts => 'Contacts de confiance';
+
+  @override
+  String get transmissionKit => 'Kit de continuité';
+
+  @override
+  String get transmissionComposerTitle => 'Nouveau message';
+
+  @override
+  String get transmissionComposerIntro => 'Un mot\npour demain';
+
+  @override
+  String get transmissionComposerSubtitle =>
+      'Il sera remis à la date choisie, ou après votre décès. Le texte est chiffré avant d’être conservé.';
+
+  @override
+  String get transmissionSeal => 'Sceller';
+
+  @override
+  String get transmissionDate => 'À une date';
+
+  @override
+  String get transmissionDeath => 'Au décès';
+
+  @override
+  String get transmissionRecipients => 'Destinataires';
+
+  @override
+  String get commonClose => 'Fermer';
+
+  @override
+  String get commonCancel => 'Annuler';
+
+  @override
+  String get commonDelete => 'Supprimer';
+
+  @override
+  String get commonSave => 'Enregistrer';
 }

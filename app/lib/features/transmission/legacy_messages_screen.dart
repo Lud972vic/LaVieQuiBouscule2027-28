@@ -9,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
+
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import 'legacy_document_export.dart';
@@ -123,7 +125,7 @@ class LegacyMessagesScreen extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Fermer'),
+            child: Text(AppLocalizations.of(context)!.commonClose),
           ),
         ],
       ),
@@ -222,14 +224,14 @@ class LegacyMessagesScreen extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Annuler'),
+            child: Text(AppLocalizations.of(context)!.commonCancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: Theme.of(dialogContext).colorScheme.error,
             ),
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Supprimer'),
+            child: Text(AppLocalizations.of(context)!.commonDelete),
           ),
         ],
       ),
@@ -304,7 +306,7 @@ class LegacyMessagesScreen extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Annuler'),
+            child: Text(AppLocalizations.of(context)!.commonCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
@@ -348,7 +350,7 @@ class LegacyMessagesScreen extends ConsumerWidget {
           child: SoftBackButton(fallbackLocation: '/profile'),
         ),
         leadingWidth: 64,
-        title: const Text('Mes mots pour demain'),
+        title: Text(AppLocalizations.of(context)!.transmissionTitle),
         actions: [
           IconButton(
             tooltip: 'Messages reçus',
@@ -362,7 +364,7 @@ class LegacyMessagesScreen extends ConsumerWidget {
         child: FloatingActionButton.extended(
         onPressed: () => context.push('/transmission/mots/nouveau'),
         icon: const Icon(Icons.edit_note_rounded),
-        label: const Text('Écrire'),
+        label: Text(AppLocalizations.of(context)!.transmissionWrite),
         ),
       ),
       body: AppBackground(
@@ -405,10 +407,8 @@ class LegacyMessagesScreen extends ConsumerWidget {
                       const SizedBox(height: 24),
                       EmptyState(
                         icon: Icons.mark_email_unread_outlined,
-                        title: 'Aucun message pour l’instant',
-                        message:
-                            'Votre premier message sera chiffré avant '
-                            'd’être conservé, et récupérable sur un autre appareil.',
+                        title: AppLocalizations.of(context)!.transmissionEmpty,
+                        message: AppLocalizations.of(context)!.transmissionEmptyMessage,
                         actionLabel: 'Écrire un message',
                         onAction: () =>
                             context.push('/transmission/mots/nouveau'),

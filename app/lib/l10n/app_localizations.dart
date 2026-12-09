@@ -727,6 +727,336 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Écouter ce message'**
   String get chatListen;
+
+  /// No description provided for @albumsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Souvenirs'**
+  String get albumsTitle;
+
+  /// No description provided for @albumsNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvel album'**
+  String get albumsNew;
+
+  /// No description provided for @albumsIntroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les albums\ndu cercle'**
+  String get albumsIntroTitle;
+
+  /// No description provided for @albumsIntroSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos et vidéos réunies par souvenir. Tout le cercle peut consulter et enrichir les albums.'**
+  String get albumsIntroSubtitle;
+
+  /// No description provided for @albumsSectionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Albums'**
+  String get albumsSectionTitle;
+
+  /// No description provided for @albumsAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous'**
+  String get albumsAll;
+
+  /// No description provided for @albumsFavorites.
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris'**
+  String get albumsFavorites;
+
+  /// No description provided for @albumsSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un album…'**
+  String get albumsSearchHint;
+
+  /// No description provided for @albumsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun album pour l’instant'**
+  String get albumsEmpty;
+
+  /// No description provided for @albumsNoResult.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun album trouvé'**
+  String get albumsNoResult;
+
+  /// No description provided for @albumsLike.
+  ///
+  /// In fr, this message translates to:
+  /// **'J’aime'**
+  String get albumsLike;
+
+  /// No description provided for @albumsComment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commenter'**
+  String get albumsComment;
+
+  /// No description provided for @albumsOurStory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir Notre histoire'**
+  String get albumsOurStory;
+
+  /// No description provided for @albumsExport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter les souvenirs du cercle (ZIP)'**
+  String get albumsExport;
+
+  /// No description provided for @storyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notre histoire'**
+  String get storyTitle;
+
+  /// No description provided for @storyIntroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Racontez\nvotre histoire'**
+  String get storyIntroTitle;
+
+  /// No description provided for @storyIntroSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récits, anecdotes et souvenirs datés, année après année.'**
+  String get storyIntroSubtitle;
+
+  /// No description provided for @storyAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un souvenir'**
+  String get storyAdd;
+
+  /// No description provided for @storyAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get storyAll;
+
+  /// No description provided for @storyFavorites.
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris'**
+  String get storyFavorites;
+
+  /// No description provided for @storySearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un souvenir…'**
+  String get storySearchHint;
+
+  /// No description provided for @storyEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun souvenir pour l’instant'**
+  String get storyEmpty;
+
+  /// No description provided for @storyNoResult.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun souvenir trouvé'**
+  String get storyNoResult;
+
+  /// No description provided for @storyComments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commentaires'**
+  String get storyComments;
+
+  /// No description provided for @storySend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get storySend;
+
+  /// No description provided for @documentsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Documents'**
+  String get documentsTitle;
+
+  /// No description provided for @documentsNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau document'**
+  String get documentsNew;
+
+  /// No description provided for @documentsIntroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Racontez, écrivez,\nconservez'**
+  String get documentsIntroTitle;
+
+  /// No description provided for @documentsIntroSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les écrits du cercle, en texte riche et partageables dans le chat.'**
+  String get documentsIntroSubtitle;
+
+  /// No description provided for @documentsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun document pour l’instant'**
+  String get documentsEmpty;
+
+  /// No description provided for @documentsSectionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les écrits du cercle'**
+  String get documentsSectionTitle;
+
+  /// No description provided for @documentsSectionSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 document partagé par les membres.} other{{count} documents partagés par les membres.}}'**
+  String documentsSectionSubtitle(num count);
+
+  /// No description provided for @documentsShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager dans le chat du cercle'**
+  String get documentsShare;
+
+  /// No description provided for @documentsSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get documentsSave;
+
+  /// No description provided for @documentsDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer le document'**
+  String get documentsDelete;
+
+  /// No description provided for @transmissionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes mots pour demain'**
+  String get transmissionTitle;
+
+  /// No description provided for @transmissionWrite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire'**
+  String get transmissionWrite;
+
+  /// No description provided for @transmissionIntroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des mots\npour plus tard'**
+  String get transmissionIntroTitle;
+
+  /// No description provided for @transmissionIntroSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des messages scellés, remis à une date choisie ou après votre décès.'**
+  String get transmissionIntroSubtitle;
+
+  /// No description provided for @transmissionEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun message pour l’instant'**
+  String get transmissionEmpty;
+
+  /// No description provided for @transmissionEmptyMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre premier message sera chiffré avant d’être conservé, et récupérable sur un autre appareil.'**
+  String get transmissionEmptyMessage;
+
+  /// No description provided for @transmissionInbox.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages reçus'**
+  String get transmissionInbox;
+
+  /// No description provided for @transmissionContacts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contacts de confiance'**
+  String get transmissionContacts;
+
+  /// No description provided for @transmissionKit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Kit de continuité'**
+  String get transmissionKit;
+
+  /// No description provided for @transmissionComposerTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau message'**
+  String get transmissionComposerTitle;
+
+  /// No description provided for @transmissionComposerIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un mot\npour demain'**
+  String get transmissionComposerIntro;
+
+  /// No description provided for @transmissionComposerSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il sera remis à la date choisie, ou après votre décès. Le texte est chiffré avant d’être conservé.'**
+  String get transmissionComposerSubtitle;
+
+  /// No description provided for @transmissionSeal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sceller'**
+  String get transmissionSeal;
+
+  /// No description provided for @transmissionDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'À une date'**
+  String get transmissionDate;
+
+  /// No description provided for @transmissionDeath.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au décès'**
+  String get transmissionDeath;
+
+  /// No description provided for @transmissionRecipients.
+  ///
+  /// In fr, this message translates to:
+  /// **'Destinataires'**
+  String get transmissionRecipients;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get commonClose;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get commonCancel;
+
+  /// No description provided for @commonDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get commonDelete;
+
+  /// No description provided for @commonSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get commonSave;
 }
 
 class _AppLocalizationsDelegate

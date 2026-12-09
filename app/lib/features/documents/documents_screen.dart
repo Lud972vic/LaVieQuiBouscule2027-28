@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../family/circle_detail_screen.dart';
@@ -28,12 +29,12 @@ class CircleDocumentsScreen extends ConsumerWidget {
           child: SoftBackButton(fallbackLocation: '/circles'),
         ),
         leadingWidth: 64,
-        title: Text(circleName.value ?? 'Documents'),
+        title: Text(circleName.value ?? AppLocalizations.of(context)!.documentsTitle),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push('/circles/$circleId/documents/new'),
         icon: const Icon(Icons.note_add_outlined),
-        label: const Text('Nouveau document'),
+        label: Text(AppLocalizations.of(context)!.documentsNew),
       ),
       body: AppBackground(
         child: SafeArea(
@@ -90,7 +91,7 @@ class CircleDocumentsScreen extends ConsumerWidget {
                   children: [
                     PageIntro(
                       eyebrow: 'Documents familiaux',
-                      title: 'Les écrits du cercle',
+                      title: AppLocalizations.of(context)!.documentsSectionTitle,
                       subtitle:
                           '${list.length} document${list.length > 1 ? 's' : ''} '
                           'partagé${list.length > 1 ? 's' : ''} par les membres.',
@@ -183,7 +184,7 @@ class _DocumentTile extends ConsumerWidget {
               ),
             ),
             IconButton(
-              tooltip: 'Partager dans le chat du cercle',
+              tooltip: AppLocalizations.of(context)!.documentsShare,
               onPressed: () => _share(context, ref),
               icon: const Icon(Icons.forum_outlined, size: 20),
             ),
