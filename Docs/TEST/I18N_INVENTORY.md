@@ -2,7 +2,7 @@
 
 Généré par `scripts/i18n-inventory.py`.
 
-- Occurrences détectées : **1015**
+- Occurrences détectées : **1008**
 - Fichiers concernés : **62**
 - Périmètre : chaînes littérales dans `app/lib`, hors fichiers générés `l10n/`.
 - Les contenus en base (FAQ, notifications, e-mails) sont listés séparément plus bas.
@@ -15,9 +15,9 @@ Généré par `scripts/i18n-inventory.py`.
 | `features/messaging/chat_screen.dart` | 73 |
 | `features/family/circle_detail_screen.dart` | 63 |
 | `features/transmission/legacy_messages_screen.dart` | 44 |
-| `features/family/circles_screen.dart` | 34 |
 | `features/transmission/legacy_death_review_screen.dart` | 34 |
 | `features/memories/story_screen.dart` | 32 |
+| `features/family/circles_screen.dart` | 31 |
 | `features/transmission/trusted_contacts_card.dart` | 30 |
 | `features/transmission/continuity_kit_pdf.dart` | 28 |
 | `features/transmission/continuity_kit_card.dart` | 26 |
@@ -45,7 +45,6 @@ Généré par `scripts/i18n-inventory.py`.
 | `features/transmission/legacy_inbox_screen.dart` | 12 |
 | `features/auth/auth_shell.dart` | 11 |
 | `features/memories/album_detail_screen.dart` | 10 |
-| `features/messaging/conversations_screen.dart` | 10 |
 | `features/search/global_search_screen.dart` | 10 |
 | `features/ai/faq_screen.dart` | 9 |
 | `features/admin/admin_alerts_screen.dart` | 8 |
@@ -53,6 +52,7 @@ Généré par `scripts/i18n-inventory.py`.
 | `features/ai/ai_assistant_screen.dart` | 7 |
 | `features/messaging/messaging_repository.dart` | 7 |
 | `features/demo/demo_tools_card.dart` | 6 |
+| `features/messaging/conversations_screen.dart` | 6 |
 | `features/search/global_search_repository.dart` | 6 |
 | `ui/brand.dart` | 6 |
 | `features/admin/admin_hub_screen.dart` | 5 |
@@ -423,42 +423,6 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 654 : `Si vous êtes en vie, confirmez-le sans attendre : vos messages`
 - ligne 655 : `seront libérés après le $date sans réponse.`
 
-### `features/family/circles_screen.dart`
-- ligne 71 : `Nouveau cercle`
-- ligne 77 : `Donnez-lui un nom qui rassemble : la famille, les cousins,`
-- ligne 78 : `les amis de toujours…`
-- ligne 91 : `Nom du cercle`
-- ligne 102 : `Annuler`
-- ligne 106 : `Créer`
-- ligne 125 : `Création impossible. Réessayez.`
-- ligne 148 : `Discussion indisponible : $e`
-- ligne 164 : `Renommer le cercle`
-- ligne 170 : `Nom du cercle`
-- ligne 178 : `Annuler`
-- ligne 182 : `Enregistrer`
-- ligne 198 : `Cercle renommé.`
-- ligne 203 : `Renommage impossible.`
-- ligne 222 : `Supprimer ce cercle ?`
-- ligne 224 : `« ${circle.name} » et tous ses contenus (messages, documents,`
-- ligne 225 : `photos) seront définitivement supprimés pour tous les membres.`
-- ligne 230 : `Annuler`
-- ligne 238 : `Supprimer`
-- ligne 251 : `Cercle supprimé.`
-- ligne 256 : `Suppression impossible.`
-- ligne 271 : `Quitter ce cercle ?`
-- ligne 273 : `Vous ne verrez plus les messages, les documents ni les membres`
-- ligne 274 : `de « ${circle.name} ». Le propriétaire devra vous réinviter`
-- ligne 275 : `pour revenir.`
-- ligne 280 : `Annuler`
-- ligne 297 : `Vous avez quitté « ${circle.name} ».`
-- ligne 306 : `Impossible de quitter le cercle.`
-- ligne 332 : `Nouveau cercle`
-- ligne 386 : `Impossible de charger vos cercles pour le moment.`
-- ligne 397 : `Réunissez vos proches dans un espace privé,`
-- ligne 398 : `puis invitez-les par e-mail. Tout commence ici.`
-- ligne 399 : `Créer mon premier cercle`
-- ligne 563 : `Ouvrir le cercle ${circle.name}`
-
 ### `features/transmission/legacy_death_review_screen.dart`
 - ligne 55 : `La grâce de 14 jours commencera pour ${review.ownerName}.`
 - ligne 56 : `Ses messages « au décès » seront libérés à l’échéance si elle`
@@ -528,6 +492,39 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 1234 : `Ajouter une photo`
 - ligne 1248 : `Annuler`
 - ligne 1267 : `Ajouter`
+
+### `features/family/circles_screen.dart`
+- ligne 71 : `Nouveau cercle`
+- ligne 77 : `Donnez-lui un nom qui rassemble : la famille, les cousins,`
+- ligne 78 : `les amis de toujours…`
+- ligne 91 : `Nom du cercle`
+- ligne 102 : `Annuler`
+- ligne 106 : `Créer`
+- ligne 125 : `Création impossible. Réessayez.`
+- ligne 148 : `Discussion indisponible : $e`
+- ligne 164 : `Renommer le cercle`
+- ligne 170 : `Nom du cercle`
+- ligne 178 : `Annuler`
+- ligne 182 : `Enregistrer`
+- ligne 198 : `Cercle renommé.`
+- ligne 203 : `Renommage impossible.`
+- ligne 222 : `Supprimer ce cercle ?`
+- ligne 224 : `« ${circle.name} » et tous ses contenus (messages, documents,`
+- ligne 225 : `photos) seront définitivement supprimés pour tous les membres.`
+- ligne 230 : `Annuler`
+- ligne 238 : `Supprimer`
+- ligne 251 : `Cercle supprimé.`
+- ligne 256 : `Suppression impossible.`
+- ligne 271 : `Quitter ce cercle ?`
+- ligne 273 : `Vous ne verrez plus les messages, les documents ni les membres`
+- ligne 274 : `de « ${circle.name} ». Le propriétaire devra vous réinviter`
+- ligne 275 : `pour revenir.`
+- ligne 280 : `Annuler`
+- ligne 297 : `Vous avez quitté « ${circle.name} ».`
+- ligne 306 : `Impossible de quitter le cercle.`
+- ligne 332 : `Nouveau cercle`
+- ligne 386 : `Impossible de charger vos cercles pour le moment.`
+- ligne 561 : `Ouvrir le cercle ${circle.name}`
 
 ### `features/transmission/trusted_contacts_card.dart`
 - ligne 59 : `Nom du contact`
@@ -1033,18 +1030,6 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 306 : `le bouton ci-dessous.`
 - ligne 307 : `Ajouter des médias`
 
-### `features/messaging/conversations_screen.dart`
-- ligne 85 : `Aucune`
-- ligne 234 : `Impossible de charger vos discussions pour le moment.`
-- ligne 273 : `Aucune discussion pour l’instant`
-- ligne 276 : `Ouvrez la discussion d’un cercle depuis`
-- ligne 277 : `son détail pour commencer à échanger.`
-- ligne 280 : `Voir mes cercles`
-- ligne 448 : `Ouvrir la discussion ${conversation.title}`
-- ligne 620 : `févr.`
-- ligne 621 : `août`
-- ligne 621 : `déc.`
-
 ### `features/search/global_search_screen.dart`
 - ligne 71 : `Souvenir`
 - ligne 94 : `Rechercher dans votre famille…`
@@ -1113,6 +1098,14 @@ Généré par `scripts/i18n-inventory.py`.
 - ligne 220 : `Mode démo : ${error.message}`
 - ligne 222 : `Mode démo indisponible. Vérifiez que Supabase local est démarré`
 - ligne 223 : `et que supabase/seed.sql a été appliqué.`
+
+### `features/messaging/conversations_screen.dart`
+- ligne 85 : `Aucune`
+- ligne 234 : `Impossible de charger vos discussions pour le moment.`
+- ligne 447 : `Ouvrir la discussion ${conversation.title}`
+- ligne 619 : `févr.`
+- ligne 620 : `août`
+- ligne 620 : `déc.`
 
 ### `features/search/global_search_repository.dart`
 - ligne 58 : `Discussion`

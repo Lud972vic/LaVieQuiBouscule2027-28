@@ -1530,4 +1530,21 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get premiumTrialLine =>
       '15 jours offerts, puis engagement 12 mois à partir de la fin de l’essai.';
+
+  @override
+  String get circlesCreateFirst => 'Créer mon premier cercle';
+
+  @override
+  String get circlesEmptyMessage =>
+      'Réunissez vos proches dans un espace privé, puis invitez-les par e-mail. Tout commence ici.';
+
+  @override
+  String get conversationsEmptyTitle => 'Aucune discussion pour l’instant';
+
+  @override
+  String get conversationsEmptyMessage =>
+      'Ouvrez la discussion d’un cercle depuis son détail pour commencer à échanger.';
+
+  @override
+  String get conversationsViewCircles => 'Voir mes cercles';
 }

@@ -1528,4 +1528,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get premiumTrialLine =>
       '15 days free, then a 12-month commitment from the end of the trial.';
+
+  @override
+  String get circlesCreateFirst => 'Create my first circle';
+
+  @override
+  String get circlesEmptyMessage =>
+      'Gather your loved ones in a private space, then invite them by email. It all starts here.';
+
+  @override
+  String get conversationsEmptyTitle => 'No conversation yet';
+
+  @override
+  String get conversationsEmptyMessage =>
+      'Open a circle conversation from its detail page to start talking.';
+
+  @override
+  String get conversationsViewCircles => 'View my circles';
 }

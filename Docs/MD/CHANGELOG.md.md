@@ -1,5 +1,17 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 1.01 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `Docs/TEST/I18N_INVENTORY.md`
+**Modification :** états vides Cercles et Discussions.
+**Contenu :**
+- Créer mon premier cercle.
+- Message d’accueil du premier cercle.
+- Aucune discussion, message et Voir mes cercles.
+**Statut :** `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 1.00 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `Docs/TEST/I18N_INVENTORY.md`

@@ -393,10 +393,8 @@ class CirclesScreen extends ConsumerWidget {
                           illustration:
                               'assets/illustrations/houses_owky.svg',
                           title: AppLocalizations.of(context)!.circlesEmptyTitle,
-                          message:
-                              'Réunissez vos proches dans un espace privé, '
-                              'puis invitez-les par e-mail. Tout commence ici.',
-                          actionLabel: 'Créer mon premier cercle',
+                          message: AppLocalizations.of(context)!.circlesEmptyMessage,
+                          actionLabel: AppLocalizations.of(context)!.circlesCreateFirst,
                           onAction: () => _createCircle(context, ref),
                         ),
                       );

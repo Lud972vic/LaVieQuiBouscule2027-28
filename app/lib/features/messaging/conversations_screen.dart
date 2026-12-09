@@ -270,14 +270,13 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                                   ? null
                                   : Icons.search_off_rounded,
                               title: noConversation
-                                  ? 'Aucune discussion pour l’instant'
+                                  ? AppLocalizations.of(context)!.conversationsEmptyTitle
                                   : AppLocalizations.of(context)!.conversationsNoResultTitle,
                               message: noConversation
-                                  ? 'Ouvrez la discussion d’un cercle depuis '
-                                        'son détail pour commencer à échanger.'
+                                  ? AppLocalizations.of(context)!.conversationsEmptyMessage
                                   : AppLocalizations.of(context)!.conversationsNoResultMessage,
                               actionLabel: noConversation
-                                  ? 'Voir mes cercles'
+                                  ? AppLocalizations.of(context)!.conversationsViewCircles
                                   : null,
                               onAction: noConversation
                                   // Branche du shell : `go` évite d'empiler

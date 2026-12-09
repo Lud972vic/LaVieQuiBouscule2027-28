@@ -452,5 +452,10 @@
   "premiumCanceledNotice": "Payment canceled. No amount was charged.",
   "premiumIntroSubtitle": "Your whole family space, transmission and memories together. €10 per month, 12-month commitment.",
   "premiumStripeNote": "Secure payment by Stripe. In test mode, no real card is charged.",
-  "premiumTrialLine": "15 days free, then a 12-month commitment from the end of the trial."
+  "premiumTrialLine": "15 days free, then a 12-month commitment from the end of the trial.",
+  "circlesCreateFirst": "Create my first circle",
+  "circlesEmptyMessage": "Gather your loved ones in a private space, then invite them by email. It all starts here.",
+  "conversationsEmptyTitle": "No conversation yet",
+  "conversationsEmptyMessage": "Open a circle conversation from its detail page to start talking.",
+  "conversationsViewCircles": "View my circles"
 }

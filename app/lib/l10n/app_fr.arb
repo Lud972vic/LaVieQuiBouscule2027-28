@@ -452,5 +452,10 @@
   "premiumCanceledNotice": "Paiement annulé. Aucun montant n’a été débité.",
   "premiumIntroSubtitle": "Tout l’espace familial, la transmission et les souvenirs réunis. 10 € par mois, engagement 12 mois.",
   "premiumStripeNote": "Paiement sécurisé par Stripe. En mode test, aucune carte réelle n’est débitée.",
-  "premiumTrialLine": "15 jours offerts, puis engagement 12 mois à partir de la fin de l’essai."
+  "premiumTrialLine": "15 jours offerts, puis engagement 12 mois à partir de la fin de l’essai.",
+  "circlesCreateFirst": "Créer mon premier cercle",
+  "circlesEmptyMessage": "Réunissez vos proches dans un espace privé, puis invitez-les par e-mail. Tout commence ici.",
+  "conversationsEmptyTitle": "Aucune discussion pour l’instant",
+  "conversationsEmptyMessage": "Ouvrez la discussion d’un cercle depuis son détail pour commencer à échanger.",
+  "conversationsViewCircles": "Voir mes cercles"
 }

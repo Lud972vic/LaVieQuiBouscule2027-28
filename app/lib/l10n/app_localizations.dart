@@ -2815,6 +2815,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'15 jours offerts, puis engagement 12 mois à partir de la fin de l’essai.'**
   String get premiumTrialLine;
+
+  /// No description provided for @circlesCreateFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer mon premier cercle'**
+  String get circlesCreateFirst;
+
+  /// No description provided for @circlesEmptyMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réunissez vos proches dans un espace privé, puis invitez-les par e-mail. Tout commence ici.'**
+  String get circlesEmptyMessage;
+
+  /// No description provided for @conversationsEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune discussion pour l’instant'**
+  String get conversationsEmptyTitle;
+
+  /// No description provided for @conversationsEmptyMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrez la discussion d’un cercle depuis son détail pour commencer à échanger.'**
+  String get conversationsEmptyMessage;
+
+  /// No description provided for @conversationsViewCircles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir mes cercles'**
+  String get conversationsViewCircles;
 }
 
 class _AppLocalizationsDelegate
