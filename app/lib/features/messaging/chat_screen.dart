@@ -3023,6 +3023,15 @@ class _Bubble extends StatelessWidget {
                       tooltip: 'Écouter ce message',
                       color: secondaryText,
                     ),
+                  if (message.isMine)
+                    IconButton(
+                      tooltip: 'Modifier ou supprimer',
+                      onPressed: onLongPress,
+                      visualDensity: VisualDensity.compact,
+                      iconSize: 16,
+                      color: secondaryText,
+                      icon: const Icon(Icons.more_horiz_rounded),
+                    ),
                   Text(
                     '${message.editedAt != null ? 'modifié · ' : ''}$stamp',
                     style: TextStyle(fontSize: 10, color: secondaryText),
