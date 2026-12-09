@@ -1,0 +1,76 @@
+/// Bouton de lecture audio Kokoro réutilisable (documents, réponses IA).
+library;
+
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'ai_repository.dart';
+
+class TtsButton extends ConsumerStatefulWidget {
+  const TtsButton({
+    super.key,
+    required this.text,
+    this.label = 'Écouter',
+  });
+
+  final String text;
+  final String label;
+
+  @override
+  ConsumerState<TtsButton> createState() => _TtsButtonState();
+}
+
+class _TtsButtonState extends ConsumerState<TtsButton> {
+  final _player = AudioPlayer();
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _player.dispose();
+    super.dispose();
+  }
+
+  Future<void> _play() async {
+    final text = widget.text.trim();
+    if (text.isEmpty || _busy) return;
+    setState(() => _busy = true);
+    try {
+      final bytes = await ref.read(aiRepositoryProvider).speak(text);
+      await _player.play(BytesSource(bytes));
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              error is StateError
+                  ? error.message
+                  : 'Lecture audio impossible.',
+            ),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton.icon(
+      onPressed: widget.text.trim().isEmpty || _busy ? null : _play,
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size(0, 42),
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+      ),
+      icon: _busy
+          ? const SizedBox(
+              width: 16,
+              height: 16,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : const Icon(Icons.volume_up_outlined, size: 18),
+      label: Text(widget.label),
+    );
+  }
+}

@@ -9,6 +9,7 @@ import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../ai/tts_button.dart';
 import 'documents_repository.dart';
 
 /// Ouvre la modale d'aperçu d'un [document] déjà chargé.
@@ -233,6 +234,10 @@ class _DocumentPreviewState extends State<_DocumentPreview> {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
+                  TtsButton(
+                    text: _controller.document.toPlainText(),
+                    label: 'Écouter',
+                  ),
                   TextButton(
                     onPressed: () => Navigator.pop(context),
                     child: const Text('Fermer'),
