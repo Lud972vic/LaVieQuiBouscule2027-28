@@ -140,7 +140,7 @@ class _AiAssistantScreenState extends ConsumerState<AiAssistantScreen> {
                       eyebrow: 'IA locale',
                       title: 'Un assistant\nsans cloud',
                       subtitle:
-                          'LM Studio et Whisper tournent sur votre serveur. '
+                          'Ollama, Whisper et Kokoro tournent sur votre serveur. '
                           'Vos souvenirs ne partent pas chez un fournisseur.',
                     ),
                     const SizedBox(height: 14),
@@ -287,7 +287,7 @@ class _HealthCard extends StatelessWidget {
       error: (_, _) => SurfaceCard(
         padding: const EdgeInsets.all(14),
         child: Text(
-          'Impossible de vérifier LM Studio/Whisper.',
+          'Impossible de vérifier l’IA locale.',
           style: TextStyle(color: colors.error),
         ),
       ),
@@ -297,7 +297,7 @@ class _HealthCard extends StatelessWidget {
             padding: EdgeInsets.all(14),
             child: Text(
               'IA locale désactivée. Activez-la dans app_settings '
-              '(ai_enabled = true) après avoir lancé LM Studio.',
+              '(ai_enabled = true) après avoir lancé la stack IA locale (Ollama).',
             ),
           );
         }
@@ -315,8 +315,8 @@ class _HealthCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   value.llm
-                      ? 'LM Studio répond${value.whisper ? ' · Whisper prêt' : ' · Whisper non configuré'}'
-                      : 'LM Studio ne répond pas sur le serveur local.',
+                      ? 'Ollama répond${value.whisper ? ' · Whisper prêt' : ' · Whisper non configuré'}'
+                      : 'Ollama ne répond pas sur le serveur local.',
                 ),
               ),
             ],
@@ -362,8 +362,8 @@ class AiAssistantCard extends ConsumerWidget {
                 Text(
                   health?.enabled == true
                       ? health!.llm
-                            ? 'LM Studio prêt · aucune donnée cloud'
-                            : 'LM Studio indisponible'
+                            ? 'Ollama prêt · aucune donnée cloud'
+                            : 'Ollama indisponible'
                       : 'IA locale désactivée',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: colors.onSurfaceVariant,

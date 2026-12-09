@@ -430,7 +430,10 @@ class _DynamicTourOverlayState extends State<DynamicTourOverlay> {
         : below
         ? rect.bottom + 14
         : rect.top - 230;
-    final top = rawTop.clamp(16.0, size.height - 250);
+    final top = rawTop.clamp(
+      16.0,
+      size.height > 360 ? size.height - 320 : 16.0,
+    );
     final left = rect == null
         ? (size.width - width) / 2
         : (rect.center.dx - width / 2).clamp(16.0, size.width - width - 16);
@@ -448,21 +451,28 @@ class _DynamicTourOverlayState extends State<DynamicTourOverlay> {
             left: left,
             top: top,
             width: width,
-            child: _TourCard(
-              page: widget.page,
-              step: step,
-              index: _step,
-              last: last,
-              onNext: () {
-                if (last) {
-                  Navigator.pop(context);
-                } else {
-                  setState(() => _step++);
-                }
-              },
-              onPrevious: _step == 0
-                  ? null
-                  : () => setState(() => _step--),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: size.height - top - 16,
+              ),
+              child: SingleChildScrollView(
+                child: _TourCard(
+                  page: widget.page,
+                  step: step,
+                  index: _step,
+                  last: last,
+                  onNext: () {
+                    if (last) {
+                      Navigator.pop(context);
+                    } else {
+                      setState(() => _step++);
+                    }
+                  },
+                  onPrevious: _step == 0
+                      ? null
+                      : () => setState(() => _step--),
+                ),
+              ),
             ),
           ),
         ],

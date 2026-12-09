@@ -10,22 +10,22 @@ declare
   v_case uuid;
   v_status text;
 begin
-  if public.is_premium('a0756936-c1de-46fa-819e-123a86a64164') is not true then
+  if public.is_premium('a0000000-0000-4000-8000-000000000002') is not true then
     raise exception 'Bob devrait être Premium';
   end if;
-  if public.is_premium('6c124e65-dae0-492b-94d8-f8b4c4e5d8ee') then
+  if public.is_premium('a0000000-0000-4000-8000-000000000003') then
     raise exception 'Alice devrait être gratuite';
   end if;
 
   -- Écriture gratuite bloquée.
   perform set_config(
     'request.jwt.claims',
-    '{"sub":"6c124e65-dae0-492b-94d8-f8b4c4e5d8ee","role":"authenticated"}',
+    '{"sub":"a0000000-0000-4000-8000-000000000003","role":"authenticated"}',
     true
   );
   begin
     insert into public.circles (name, created_by)
-    values ('AUTO TEST FREE', '6c124e65-dae0-492b-94d8-f8b4c4e5d8ee');
+    values ('AUTO TEST FREE', 'a0000000-0000-4000-8000-000000000003');
     raise exception 'Le gate Premium aurait dû bloquer';
   exception when sqlstate '42501' then
     null;
@@ -34,14 +34,14 @@ begin
   -- Quota 250 Go bloqué.
   perform set_config(
     'request.jwt.claims',
-    '{"sub":"a0756936-c1de-46fa-819e-123a86a64164","role":"authenticated"}',
+    '{"sub":"a0000000-0000-4000-8000-000000000002","role":"authenticated"}',
     true
   );
   begin
     insert into public.media_assets (
       owner_id, storage_path, kind, mime_type, size_bytes, file_name
     ) values (
-      'a0756936-c1de-46fa-819e-123a86a64164',
+      'a0000000-0000-4000-8000-000000000002',
       'auto/quota.bin', 'file', 'application/octet-stream',
       268435456001, 'quota.bin'
     );
@@ -54,7 +54,7 @@ begin
   insert into public.legacy_messages (
     author_id, title, content_envelope, delivery_mode, delivery_date, status, sealed_at
   ) values (
-    '6c124e65-dae0-492b-94d8-f8b4c4e5d8ee', 'AUTO TEST RELEASE',
+    'a0000000-0000-4000-8000-000000000003', 'AUTO TEST RELEASE',
     '{}'::jsonb, 'scheduled', current_date - 1, 'sealed', now()
   ) returning id into v_msg;
 
@@ -69,19 +69,19 @@ begin
   insert into public.legacy_messages (
     author_id, title, content_envelope, delivery_mode, delivery_date, status, sealed_at
   ) values (
-    '6c124e65-dae0-492b-94d8-f8b4c4e5d8ee', 'AUTO TEST SELF REVIEW',
+    'a0000000-0000-4000-8000-000000000003', 'AUTO TEST SELF REVIEW',
     '{}'::jsonb, 'on_death', current_date + 1, 'sealed', now()
   ) returning id into v_msg;
 
   insert into public.legacy_cases (
     message_id, case_type, status, death_certificate_path
   ) values (
-    v_msg, 'death', 'pending', '6c124e65-dae0-492b-94d8-f8b4c4e5d8ee/auto.pdf'
+    v_msg, 'death', 'pending', 'a0000000-0000-4000-8000-000000000003/auto.pdf'
   ) returning id into v_case;
 
   perform set_config(
     'request.jwt.claims',
-    '{"sub":"6c124e65-dae0-492b-94d8-f8b4c4e5d8ee","role":"authenticated","aal":"aal2"}',
+    '{"sub":"a0000000-0000-4000-8000-000000000003","role":"authenticated","aal":"aal2"}',
     true
   );
   begin

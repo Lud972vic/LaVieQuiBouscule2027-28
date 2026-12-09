@@ -259,7 +259,8 @@ Le projet est commenté pour un relecteur débutant. En modifiant un fichier :
 
 ## Back-office admin (D-80)
 
-- Compte local : `admin@laviequibouscule.fr` / `@dmin123` (seed local uniquement).
+- Compte local : `admin@laviequibouscule.fr` / `LAvIEQuibouscUk-*e²972` (seed local uniquement).
+- Comptes de recette : `ludovic@local.fr` / `Test1234!` et `aurore@local.fr` / `,Vgd5e~PV*tG38{6)`.
 - MFA/TOTP obligatoire : sans AAL2, toutes les RPC admin répondent `42501`.
 - TOTP activé dans `supabase/config.jsonc` (`auth.mfa.totp.enroll_enabled` et `verify_enabled`). Après modification, `supabase stop && supabase start`.
 - Session admin : 30 minutes maximum ; rate limit 120 actions/minute.

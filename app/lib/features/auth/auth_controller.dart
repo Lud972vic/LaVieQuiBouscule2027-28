@@ -4,6 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/providers.dart';
+import '../family/family_repository.dart';
+import '../family/invitations_screen.dart';
+import '../notifications/notifications_screen.dart';
 
 /// Contrôleur d'authentification : inscription, connexion, déconnexion.
 ///
@@ -25,8 +28,16 @@ class AuthController extends AsyncNotifier<void> {
 
   /// Connexion avec email + mot de passe. Lève une [AuthException] en cas
   /// d'identifiants invalides (message affiché tel quel dans l'écran).
-  Future<void> signIn({required String email, required String password}) {
-    return _client.auth.signInWithPassword(email: email, password: password);
+  Future<void> signIn({
+    required String email,
+    required String password,
+  }) async {
+    await _client.auth.signInWithPassword(email: email, password: password);
+    // Évite d'afficher les données de la session précédente (ou vides)
+    // jusqu'au prochain rechargement de l'application.
+    ref.invalidate(myCirclesProvider);
+    ref.invalidate(pendingInvitationsProvider);
+    ref.invalidate(unreadNotificationsCountProvider);
   }
 
   /// Inscription. `displayName` est transmis à Supabase via `data` puis

@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../ui/brand.dart';
 import '../transmission/legacy_admin_repository.dart';
+import 'admin_ui.dart';
 
 class AdminSecurityScreen extends ConsumerStatefulWidget {
   const AdminSecurityScreen({super.key});
@@ -108,6 +109,7 @@ class _AdminSecurityScreenState extends ConsumerState<AdminSecurityScreen> {
         code: _code.trim(),
       );
       await _refreshLevel();
+      ref.invalidate(adminAal2Provider);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Double authentification activée.')),

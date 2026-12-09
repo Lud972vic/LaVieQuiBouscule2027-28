@@ -408,7 +408,7 @@ class LegacyMessagesScreen extends ConsumerWidget {
                         title: 'Aucun message pour l’instant',
                         message:
                             'Votre premier message sera chiffré avant '
-                            'd’être conservé, et récupérable sur vos appareils.',
+                            'd’être conservé, et récupérable sur un autre appareil.',
                         actionLabel: 'Écrire un message',
                         onAction: () =>
                             context.push('/transmission/mots/nouveau'),
@@ -440,7 +440,7 @@ class LegacyMessagesScreen extends ConsumerWidget {
                                 '${list.length} message'
                                 '${list.length > 1 ? 's' : ''} conservé'
                                 '${list.length > 1 ? 's' : ''} et chiffré'
-                                '${list.length > 1 ? 's' : ''} sur vos appareils.',
+                                '${list.length > 1 ? 's' : ''} sur la plateforme.',
                           ),
                         ],
                       );

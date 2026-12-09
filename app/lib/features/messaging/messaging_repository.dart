@@ -164,12 +164,16 @@ class MessagingRepository {
     return (rows as List).map((row) {
       final kind = row['kind'] as String;
       final peerName = row['peer_name'] as String? ?? '';
+      final rawTitle = row['title'] as String?;
+      final title = kind == 'direct' && peerName.isNotEmpty
+          ? peerName
+          : (rawTitle ?? 'Discussion');
       final body = row['last_message_body'] as String?;
       final msgKind = row['last_message_kind'] as String?;
       return ConversationInfo(
         id: row['id'] as String,
         kind: kind,
-        title: row['title'] as String? ?? 'Discussion',
+        title: title,
         peerName: kind == 'direct' ? peerName : '',
         lastMessageAt: row['last_message_at'] == null
             ? null

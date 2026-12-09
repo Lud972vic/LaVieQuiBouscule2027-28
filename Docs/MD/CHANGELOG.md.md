@@ -1,5 +1,17 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.82 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `AGENTS.md`, `Docs/OPS/ADMIN.md`, `Docs/TEST/DEMO_TEST_PLAN.md`, `Docs/TEST/RECETTE_2026-12-09.md`
+**Modification :** reset complet, 3 comptes, données de recette, corrections issues des tests humains.
+**Contenu :**
+- Reset base + Storage, recréation Admin/Ludovic/Aurore.
+- 7 cercles, 53 messages, 12 médias, 10 documents, 5 albums, 10 souvenirs, 1 conversation privée, 1 message scellé.
+- Corrections : visite guidée mobile, suppression de message, titres des conversations privées, bandeau MFA, cache après reconnexion, copies PDF/IA, clic PDF, configuration IA du seed.
+**Statut :** testé dans l’interface, `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 0.81 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `Docs/OPS/ADMIN.md`

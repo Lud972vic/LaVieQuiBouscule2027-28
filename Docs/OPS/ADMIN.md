@@ -3,8 +3,10 @@
 ## Compte admin local
 
 - E-mail : `admin@laviequibouscule.fr`
-- Mot de passe : `@dmin123`
+- Mot de passe : `LAvIEQuibouscUk-*e²972`
 - ⚠️ Compte **local uniquement**, créé par `supabase/seed.sql`. Ne jamais le charger en production.
+
+Comptes de recette : `ludovic@local.fr` / `Test1234!` et `aurore@local.fr` / `,Vgd5e~PV*tG38{6)`.
 
 À la première connexion, enrôler la MFA/TOTP depuis **Profil → Sécurité admin**. Le TOTP est activé dans `supabase/config.jsonc` (`auth.mfa.totp.enroll_enabled = true`, `verify_enabled = true`). L’entrée **Admin** apparaît aussi dans la barre de navigation (mobile) et le rail (desktop) pour les profils `is_admin`.
 Sans AAL2, les RPC admin refusent l’accès (volontaire).

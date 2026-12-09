@@ -777,4 +777,81 @@ end;
 $$;
 
 revoke all on function public.demo_ensure_admin() from public;
-select public.demo_ensure_admin();
+
+-- Comptes de recette demandés : Admin, Ludovic, Aurore.
+-- ⚠️ LOCAL UNIQUEMENT.
+create or replace function public.demo_ensure_accounts()
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_user record;
+begin
+  for v_user in
+    select * from (values
+      ('a0000000-0000-4000-8000-000000000001'::uuid,
+       'admin@laviequibouscule.fr', 'LAvIEQuibouscUk-*e²972',
+       'Admin La Vie Qui Bouscule', true),
+      ('a0000000-0000-4000-8000-000000000002'::uuid,
+       'ludovic@local.fr', 'Test1234!', 'Ludovic', false),
+      ('a0000000-0000-4000-8000-000000000003'::uuid,
+       'aurore@local.fr', ',Vgd5e~PV*tG38{6)', 'Aurore', false)
+    ) as t(id, email, password, display_name, is_admin)
+  loop
+    insert into auth.users (
+      id, instance_id, aud, role, email, encrypted_password,
+      email_confirmed_at, raw_app_meta_data, raw_user_meta_data,
+      created_at, updated_at, is_sso_user, is_anonymous,
+      confirmation_token, recovery_token, email_change_token_new,
+      email_change, email_change_token_current, phone_change,
+      phone_change_token, reauthentication_token
+    ) values (
+      v_user.id, '00000000-0000-0000-0000-000000000000',
+      'authenticated', 'authenticated', v_user.email,
+      extensions.crypt(v_user.password, extensions.gen_salt('bf')),
+      now(), '{"provider":"email","providers":["email"]}'::jsonb,
+      jsonb_build_object('display_name', v_user.display_name),
+      now(), now(), false, false, '', '', '', '', '', '', '', ''
+    )
+    on conflict (id) do update set
+      email = excluded.email,
+      encrypted_password = excluded.encrypted_password,
+      email_confirmed_at = coalesce(auth.users.email_confirmed_at, now()),
+      updated_at = now();
+
+    insert into public.profiles (id, display_name, is_admin)
+    values (v_user.id, v_user.display_name, v_user.is_admin)
+    on conflict (id) do update set
+      display_name = excluded.display_name,
+      is_admin = excluded.is_admin;
+
+    insert into auth.identities (
+      provider_id, user_id, identity_data, provider,
+      last_sign_in_at, created_at, updated_at
+    ) values (
+      v_user.id::text, v_user.id,
+      jsonb_build_object(
+        'sub', v_user.id::text, 'email', v_user.email,
+        'email_verified', true, 'phone_verified', false
+      ),
+      'email', now(), now(), now()
+    )
+    on conflict do nothing;
+  end loop;
+end;
+$$;
+
+revoke all on function public.demo_ensure_accounts() from public;
+select public.demo_ensure_accounts();
+
+
+-- Configuration IA locale de recette (Ollama + Speaches + Kokoro).
+update public.app_settings set value = 'true' where key = 'ai_enabled';
+update public.app_settings set value = 'ollama' where key = 'ai_provider';
+update public.app_settings set value = 'http://ollama:11434' where key = 'ollama_url';
+update public.app_settings set value = 'qwen2.5:7b' where key = 'ollama_chat_model';
+update public.app_settings
+set value = 'http://speaches:8000/v1/audio/transcriptions'
+where key = 'whisper_url';

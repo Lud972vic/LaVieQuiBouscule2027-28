@@ -3562,47 +3562,50 @@ class _FileTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(10, 6, 4, 6),
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: colors.outlineVariant.withValues(alpha: 0.5),
+    return GestureDetector(
+      onTap: onOpen ?? onDownload,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(10, 6, 4, 6),
+        decoration: BoxDecoration(
+          color: colors.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: colors.outlineVariant.withValues(alpha: 0.5),
+          ),
         ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 20, color: colors.primary),
-          const SizedBox(width: 9),
-          Flexible(
-            child: Text(
-              fileName,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                fontSize: 13,
-                color: colors.onSurface,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 20, color: colors.primary),
+            const SizedBox(width: 9),
+            Flexible(
+              child: Text(
+                fileName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  fontSize: 13,
+                  color: colors.onSurface,
+                ),
               ),
             ),
-          ),
-          if (onOpen != null)
+            if (onOpen != null)
+              IconButton(
+                tooltip: openTooltip,
+                icon: const Icon(Icons.zoom_in_rounded, size: 18),
+                color: colors.primary,
+                visualDensity: VisualDensity.compact,
+                onPressed: onOpen,
+              ),
             IconButton(
-              tooltip: openTooltip,
-              icon: const Icon(Icons.zoom_in_rounded, size: 18),
+              tooltip: downloadTooltip,
+              icon: const Icon(Icons.download_rounded, size: 18),
               color: colors.primary,
               visualDensity: VisualDensity.compact,
-              onPressed: onOpen,
+              onPressed: onDownload,
             ),
-          IconButton(
-            tooltip: downloadTooltip,
-            icon: const Icon(Icons.download_rounded, size: 18),
-            color: colors.primary,
-            visualDensity: VisualDensity.compact,
-            onPressed: onDownload,
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

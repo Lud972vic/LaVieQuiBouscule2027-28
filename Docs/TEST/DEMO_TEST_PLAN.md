@@ -308,6 +308,8 @@ cd app && flutter run -d chrome
 
 ## Compte admin back-office
 
-- `admin@laviequibouscule.fr` / `@dmin123`
+- `admin@laviequibouscule.fr` / `LAvIEQuibouscUk-*e²972`
+- `ludovic@local.fr` / `Test1234!`
+- `aurore@local.fr` / `,Vgd5e~PV*tG38{6)`
 - Enrôler la MFA/TOTP avant toute action admin.
 - Tester : recherche, suspension, réactivation, reset MFA, promotion, essai offert, geste commercial, historique, signalement, masquage, export audit, alertes.
