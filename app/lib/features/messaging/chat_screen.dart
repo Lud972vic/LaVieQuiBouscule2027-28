@@ -3014,9 +3014,20 @@ class _Bubble extends StatelessWidget {
               // maximale de la bulle et laisse un grand vide à droite des
               // médias ou des messages courts.
               widthFactor: 1,
-              child: Text(
-                '${message.editedAt != null ? 'modifié · ' : ''}$stamp',
-                style: TextStyle(fontSize: 10, color: secondaryText),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (message.body != null && message.body!.isNotEmpty)
+                    TtsIconButton(
+                      text: message.body!,
+                      tooltip: 'Écouter ce message',
+                      color: secondaryText,
+                    ),
+                  Text(
+                    '${message.editedAt != null ? 'modifié · ' : ''}$stamp',
+                    style: TextStyle(fontSize: 10, color: secondaryText),
+                  ),
+                ],
               ),
             ),
             if (message.reactions.isNotEmpty)

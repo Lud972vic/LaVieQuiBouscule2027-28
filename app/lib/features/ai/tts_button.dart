@@ -74,3 +74,70 @@ class _TtsButtonState extends ConsumerState<TtsButton> {
     );
   }
 }
+
+class TtsIconButton extends ConsumerStatefulWidget {
+  const TtsIconButton({
+    super.key,
+    required this.text,
+    this.tooltip = 'Écouter',
+    this.color,
+  });
+
+  final String text;
+  final String tooltip;
+  final Color? color;
+
+  @override
+  ConsumerState<TtsIconButton> createState() => _TtsIconButtonState();
+}
+
+class _TtsIconButtonState extends ConsumerState<TtsIconButton> {
+  final _player = AudioPlayer();
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _player.dispose();
+    super.dispose();
+  }
+
+  Future<void> _play() async {
+    final text = widget.text.trim();
+    if (text.isEmpty || _busy) return;
+    setState(() => _busy = true);
+    try {
+      final bytes = await ref.read(aiRepositoryProvider).speak(text);
+      await _player.play(BytesSource(bytes));
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              error is StateError ? error.message : 'Lecture audio impossible.',
+            ),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: widget.tooltip,
+      onPressed: widget.text.trim().isEmpty || _busy ? null : _play,
+      visualDensity: VisualDensity.compact,
+      iconSize: 16,
+      color: widget.color,
+      icon: _busy
+          ? const SizedBox(
+              width: 14,
+              height: 14,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : const Icon(Icons.volume_up_outlined),
+    );
+  }
+}
