@@ -1,0 +1,44 @@
+name: lavie-ai
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: lavie_ollama
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    environment:
+      OLLAMA_KEEP_ALIVE: "30m"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    networks:
+      - supabase
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  speaches:
+    image: ghcr.io/speaches-ai/speaches:latest-cpu
+    container_name: lavie_speaches
+    restart: unless-stopped
+    volumes:
+      - speaches_data:/home/ubuntu/.cache/huggingface
+    ports:
+      - "8000:8000"
+    environment:
+      WHISPER__MODEL: "Systran/faster-whisper-small"
+      WHISPER__COMPUTE_TYPE: "int8"
+    networks:
+      - supabase
+
+networks:
+  supabase:
+    external: true
+    name: supabase_network_LaVieQuiBouscule
+
+volumes:
+  ollama_data:
+  speaches_data:
