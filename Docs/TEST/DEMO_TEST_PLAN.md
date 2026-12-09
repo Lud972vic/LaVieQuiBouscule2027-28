@@ -304,3 +304,10 @@ cd app && flutter run -d chrome
 - [ ] Vérifier qu’aucune donnée de démo ne subsiste.
 - [ ] Consigner les anomalies.
 - [ ] Mettre à jour ce fichier et `CHANGELOG.md`.
+
+
+## Compte admin back-office
+
+- `admin@laviequibouscule.fr` / `@dmin123`
+- Enrôler la MFA/TOTP avant toute action admin.
+- Tester : recherche, suspension, réactivation, reset MFA, promotion, essai offert, geste commercial, historique, signalement, masquage, export audit, alertes.

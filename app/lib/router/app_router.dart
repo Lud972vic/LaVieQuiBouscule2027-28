@@ -3,9 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/providers.dart';
+import '../features/admin/admin_alerts_screen.dart';
 import '../features/admin/admin_backup_screen.dart';
 import '../features/admin/admin_hub_screen.dart';
+import '../features/admin/admin_moderation_screen.dart';
 import '../features/admin/admin_security_screen.dart';
+import '../features/admin/admin_subscriptions_screen.dart';
+import '../features/admin/admin_users_screen.dart';
 import '../features/ai/ai_assistant_screen.dart';
 import '../features/ai/faq_screen.dart';
 import '../features/auth/login_screen.dart';
@@ -184,6 +188,22 @@ final routerProvider = Provider<GoRouter>(
         GoRoute(
           path: '/admin',
           builder: (context, state) => const AdminHubScreen(),
+        ),
+        GoRoute(
+          path: '/admin/users',
+          builder: (context, state) => const AdminUsersScreen(),
+        ),
+        GoRoute(
+          path: '/admin/subscriptions',
+          builder: (context, state) => const AdminSubscriptionsScreen(),
+        ),
+        GoRoute(
+          path: '/admin/moderation',
+          builder: (context, state) => const AdminModerationScreen(),
+        ),
+        GoRoute(
+          path: '/admin/alerts',
+          builder: (context, state) => const AdminAlertsScreen(),
         ),
         GoRoute(
           path: '/admin/deaths',

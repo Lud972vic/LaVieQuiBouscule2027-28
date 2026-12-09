@@ -721,3 +721,60 @@ grant execute on function public.demo_purge() to authenticated;
 revoke all on function public.demo_ensure_users() from public;
 revoke all on function public.demo_user_id(int) from public;
 revoke all on function public.demo_assert_local() from public;
+
+-- Compte administrateur local demandé pour la recette.
+-- ⚠️ LOCAL UNIQUEMENT : ne jamais charger ce seed en production.
+create or replace function public.demo_ensure_admin()
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_id uuid := 'a0000000-0000-4000-8000-000000000001';
+  v_email text := 'admin@laviequibouscule.fr';
+begin
+  insert into auth.users (
+    id, instance_id, aud, role, email, encrypted_password,
+    email_confirmed_at, raw_app_meta_data, raw_user_meta_data,
+    created_at, updated_at, is_sso_user, is_anonymous,
+    confirmation_token, recovery_token, email_change_token_new,
+    email_change, email_change_token_current, phone_change,
+    phone_change_token, reauthentication_token
+  ) values (
+    v_id, '00000000-0000-0000-0000-000000000000',
+    'authenticated', 'authenticated', v_email,
+    extensions.crypt('@dmin123', extensions.gen_salt('bf')),
+    now(), '{"provider":"email","providers":["email"]}'::jsonb,
+    jsonb_build_object('display_name', 'Admin La Vie Qui Bouscule'),
+    now(), now(), false, false, '', '', '', '', '', '', '', ''
+  )
+  on conflict (id) do update set
+    email = excluded.email,
+    encrypted_password = excluded.encrypted_password,
+    email_confirmed_at = coalesce(auth.users.email_confirmed_at, now()),
+    updated_at = now();
+
+  insert into public.profiles (id, display_name, is_admin)
+  values (v_id, 'Admin La Vie Qui Bouscule', true)
+  on conflict (id) do update set
+    display_name = excluded.display_name,
+    is_admin = true;
+
+  insert into auth.identities (
+    provider_id, user_id, identity_data, provider,
+    last_sign_in_at, created_at, updated_at
+  ) values (
+    v_id::text, v_id,
+    jsonb_build_object(
+      'sub', v_id::text, 'email', v_email,
+      'email_verified', true, 'phone_verified', false
+    ),
+    'email', now(), now(), now()
+  )
+  on conflict do nothing;
+end;
+$$;
+
+revoke all on function public.demo_ensure_admin() from public;
+select public.demo_ensure_admin();

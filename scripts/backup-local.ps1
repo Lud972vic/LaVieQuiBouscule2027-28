@@ -45,4 +45,19 @@ Get-ChildItem $OutDir -Filter "*.zip" |
   Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-$KeepDays) } |
   Remove-Item -Force
 
+# Trace la sauvegarde pour l'alerte admin « sauvegarde manquée ».
+try {
+  $db = docker ps --format "{{.Names}}" |
+    Where-Object { $_ -like "supabase_db_*" } |
+    Select-Object -First 1
+  if ($db) {
+    $size = (Get-Item $zip).Length
+    $path = $zip.Replace("\", "/").Replace("'", "''")
+    docker exec -i $db psql -U postgres -d postgres -c `
+      "insert into public.backup_runs (status, archive_path, size_bytes, finished_at) values ('success', '$path', $size, now());" | Out-Null
+  }
+} catch {
+  Write-Warning "Trace backup_runs impossible : $_"
+}
+
 Write-Host "OK Sauvegarde : $zip"

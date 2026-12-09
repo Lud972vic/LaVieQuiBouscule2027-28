@@ -255,3 +255,14 @@ Le projet est commenté pour un relecteur débutant. En modifiant un fichier :
 3. Erreur de permission/RLS → lire la migration SQL concernée dans
    `supabase/migrations/`.
 4. Logs utiles : `debugPrint` déjà présents dans les `catch` des écrans.
+
+
+## Back-office admin (D-80)
+
+- Compte local : `admin@laviequibouscule.fr` / `@dmin123` (seed local uniquement).
+- MFA/TOTP obligatoire : sans AAL2, toutes les RPC admin répondent `42501`.
+- Session admin : 30 minutes maximum ; rate limit 120 actions/minute.
+- Routes : `/admin`, `/admin/users`, `/admin/subscriptions`, `/admin/moderation`, `/admin/alerts`, `/admin/deaths`, `/admin/audit`, `/admin/emails`, `/admin/security`, `/admin/backup`.
+- Migration : `20261245000000_admin_backoffice.sql` et `20261246000000_admin_mfa_all.sql`.
+- Doc : `Docs/OPS/ADMIN.md`.
+- Ne jamais accorder `service_role` à l’app ; les RPC `security definer` vérifient `is_admin`.

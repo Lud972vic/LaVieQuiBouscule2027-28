@@ -1,5 +1,21 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.81 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`, `Docs/OPS/ADMIN.md`
+**Modification :** back-office administrateur complet.
+**Contenu :**
+- Gestion utilisateurs : recherche, suspension (bannissement Auth), réactivation, réinitialisation MFA, promotion/rétrogradation admin.
+- Abonnements : essai offert, geste commercial, historique (`subscription_events`).
+- Modération : signalement par les membres, file admin, masquage, suppression douce, audit.
+- Audit : journal append-only, export CSV, conservation sans purge applicative.
+- Sécurité : AAL2 obligatoire, session admin 30 min, rate limit 120 actions/min.
+- Alertes : actes en attente, e-mails en échec, signalements, sauvegardes anciennes.
+- Compte local `admin@laviequibouscule.fr` (mot de passe local uniquement).
+**Statut :** testé localement (smoke SQL, RPC, suspension, modération, build web).
+
+---
+
 ## Version 0.80 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `DECISIONS.md`, `AGENTS.md`

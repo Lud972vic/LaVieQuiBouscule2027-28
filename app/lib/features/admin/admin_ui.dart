@@ -1,0 +1,115 @@
+/// Composants partagés du back-office admin.
+library;
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../ui/brand.dart';
+import '../transmission/legacy_admin_repository.dart';
+
+class AdminPage extends ConsumerWidget {
+  const AdminPage({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.eyebrow,
+    required this.child,
+  });
+
+  final String title;
+  final String subtitle;
+  final String eyebrow;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final admin = ref.watch(isAdminProvider).value ?? false;
+    return Scaffold(
+      appBar: AppBar(
+        leading: const Padding(
+          padding: EdgeInsets.only(left: 8),
+          child: SoftBackButton(fallbackLocation: '/admin'),
+        ),
+        leadingWidth: 64,
+        title: Text(title),
+      ),
+      body: AppBackground(
+        child: SafeArea(
+          top: false,
+          child: admin
+              ? child
+              : ListView(
+                  padding: const EdgeInsets.all(20),
+                  children: [
+                    PageIntro(
+                      eyebrow: eyebrow,
+                      title: title,
+                      subtitle: subtitle,
+                    ),
+                    const SizedBox(height: 16),
+                    const SurfaceCard(
+                      padding: EdgeInsets.all(18),
+                      child: Text(
+                        'Cette section est réservée aux administrateurs.',
+                      ),
+                    ),
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+class AdminHeader extends StatelessWidget {
+  const AdminHeader({
+    super.key,
+    required this.eyebrow,
+    required this.title,
+    required this.subtitle,
+  });
+
+  final String eyebrow;
+  final String title;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    return PageIntro(eyebrow: eyebrow, title: title, subtitle: subtitle);
+  }
+}
+
+void adminSnack(BuildContext context, String message) {
+  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+}
+
+String adminError(Object error) {
+  if (error is PostgrestException) {
+    return error.message;
+  }
+  if (error is StateError) return error.message;
+  return 'Action impossible.';
+}
+
+String adminDate(dynamic value) {
+  if (value == null) return '—';
+  final date = DateTime.tryParse(value.toString());
+  if (date == null) return value.toString();
+  final local = date.toLocal();
+  return '${local.day.toString().padLeft(2, '0')}/'
+      '${local.month.toString().padLeft(2, '0')}/${local.year}';
+}
+
+class AdminEmpty extends StatelessWidget {
+  const AdminEmpty({super.key, required this.message});
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return SurfaceCard(
+      padding: const EdgeInsets.all(18),
+      child: Text(message),
+    );
+  }
+}

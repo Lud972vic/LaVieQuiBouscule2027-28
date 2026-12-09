@@ -1459,3 +1459,16 @@ Les ancres sont posées sur les éléments clés : accueil (en-tête, recherche,
 **PDF audio :** le PDF est téléchargé par le client, envoyé à `ai-document-text`, extrait avec `unpdf`, puis le texte est lu par Kokoro. Aucun fichier PDF n’est stocké côté Edge Function.
 
 **Pourquoi :** garder une surface d’attaque réduite et éviter de dupliquer les règles d’autorisation dans Flutter.
+
+
+## D-80 — Back-office admin complet (9 décembre 2026)
+
+**Décision :** toutes les RPC admin vérifient `is_admin`, `aal2` (TOTP), une session de moins de 30 minutes et un rate limit. Le rôle `service_role` est réservé aux tests serveur et aux scripts, jamais à Flutter.
+
+**Suspension :** `profiles.suspended_at` pour l’affichage et `auth.users.banned_until` pour bloquer réellement la connexion. Un trigger bloque aussi les écritures des sessions déjà ouvertes.
+
+**Modération :** les membres signalent via `report_content()` ; l’admin masque (`hidden_at`) ou supprime doucement (`deleted_at`). Les policies de lecture excluent le contenu masqué. Chaque décision est auditée.
+
+**Abonnements :** Stripe reste la source de vérité. Les essais et gestes commerciaux sont des écritures locales tracées (`granted_by`, `grant_reason`, `subscription_events`).
+
+**Audit :** `audit_logs` reste append-only ; aucune purge applicative. L’export CSV est la voie de conservation externe. En production, prévoir un archivage froid et une politique de rétention documentée.

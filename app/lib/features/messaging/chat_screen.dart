@@ -49,6 +49,7 @@ import '../../ui/brand.dart';
 import '../../ui/lively_icon.dart';
 import '../documents/document_composer_dialog.dart';
 import '../documents/document_preview_dialog.dart';
+import '../admin/admin_backoffice_repository.dart';
 import '../ai/ai_repository.dart';
 import '../ai/tts_button.dart';
 import '../premium/premium_gate.dart';
@@ -1355,6 +1356,67 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     }
   }
 
+  Future<void> _reportMessage(ChatMessage message) async {
+    final reason = TextEditingController();
+    final details = TextEditingController();
+    final accepted = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Signaler ce message'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: reason,
+              maxLength: 120,
+              decoration: const InputDecoration(labelText: 'Motif'),
+            ),
+            TextField(
+              controller: details,
+              maxLength: 500,
+              maxLines: 3,
+              decoration: const InputDecoration(labelText: 'Précisions'),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Signaler'),
+          ),
+        ],
+      ),
+    );
+    final text = reason.text.trim();
+    final more = details.text.trim();
+    reason.dispose();
+    details.dispose();
+    if (accepted != true || text.isEmpty) return;
+    try {
+      await ref.read(adminBackofficeRepositoryProvider).reportContent(
+            entityType: 'message',
+            entityId: message.id,
+            reason: text,
+            details: more.isEmpty ? null : more,
+          );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Signalement transmis.')),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Signalement impossible.')),
+        );
+      }
+    }
+  }
+
   void _onLongPress(ChatMessage message) {
     showModalBottomSheet<void>(
       context: context,
@@ -1577,6 +1639,22 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                     },
                   ),
                 ],
+                if (!message.isMine)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    leading: Icon(Icons.flag_outlined, color: colors.error),
+                    title: Text(
+                      'Signaler',
+                      style: TextStyle(color: colors.error),
+                    ),
+                    onTap: () {
+                      Navigator.pop(sheetContext);
+                      _reportMessage(message);
+                    },
+                  ),
               ],
             ),
           ),

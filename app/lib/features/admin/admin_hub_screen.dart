@@ -58,6 +58,30 @@ class AdminHubScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 20),
                 _AdminTile(
+                  icon: Icons.people_outline,
+                  title: 'Utilisateurs',
+                  subtitle: 'Rechercher, suspendre, rôles et MFA',
+                  route: '/admin/users',
+                ),
+                _AdminTile(
+                  icon: Icons.workspace_premium_outlined,
+                  title: 'Abonnements',
+                  subtitle: 'Essais, gestes commerciaux et historique',
+                  route: '/admin/subscriptions',
+                ),
+                _AdminTile(
+                  icon: Icons.flag_outlined,
+                  title: 'Modération',
+                  subtitle: 'Signalements, masquage et suppression',
+                  route: '/admin/moderation',
+                ),
+                _AdminTile(
+                  icon: Icons.notifications_active_outlined,
+                  title: 'Alertes',
+                  subtitle: 'Actes, e-mails, sauvegardes et export audit',
+                  route: '/admin/alerts',
+                ),
+                _AdminTile(
                   icon: Icons.fact_check_outlined,
                   title: 'Actes de décès',
                   subtitle: 'Vérifier, valider ou refuser un acte',
