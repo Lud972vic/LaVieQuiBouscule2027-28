@@ -20,6 +20,7 @@ import 'package:go_router/go_router.dart';
 import '../features/messaging/messaging_repository.dart';
 import '../features/notifications/notifications_screen.dart';
 import '../features/tours/guided_tour.dart';
+import '../features/transmission/legacy_admin_repository.dart';
 import '../features/transmission/legacy_messages_repository.dart';
 import '../theme/app_theme.dart';
 import 'brand.dart';
@@ -80,6 +81,13 @@ const _destinations = <_Destination>[
   ),
 ];
 
+const _adminDestination = _Destination(
+  path: '/admin',
+  label: 'Admin',
+  icon: Icons.admin_panel_settings_outlined,
+  selectedIcon: Icons.admin_panel_settings_rounded,
+);
+
 /// Navigation persistante : barre basse sur mobile, rail sur desktop.
 /// Les pages principales vivent dans un [StatefulShellRoute] : leur
 /// état de défilement est conservé en changeant d'onglet. Le chat et
@@ -109,6 +117,11 @@ class AppShell extends ConsumerWidget {
         ref.watch(navUnreadMessagesProvider).value ?? 0;
     final unreadNotifications =
         ref.watch(unreadNotificationsCountProvider).value ?? 0;
+    final isAdmin = ref.watch(isAdminProvider).value ?? false;
+    final destinations = [
+      ..._destinations,
+      if (isAdmin) _adminDestination,
+    ];
 
     if (wide) {
       return GuidedTourHost(
@@ -120,6 +133,7 @@ class AppShell extends ConsumerWidget {
               selectedIndex: index,
               unreadMessages: unreadMessages,
               unreadNotifications: unreadNotifications,
+              isAdmin: isAdmin,
               onSelect: (i) => _goTo(context, i),
             ),
             Expanded(child: shell),
@@ -146,17 +160,23 @@ class AppShell extends ConsumerWidget {
         ),
         child: NavigationBar(
           selectedIndex: index,
-          onDestinationSelected: (value) => _goTo(context, value),
+          onDestinationSelected: (value) {
+            if (value == _destinations.length) {
+              context.push('/admin');
+              return;
+            }
+            _goTo(context, value);
+          },
           height: 68,
           backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
           surfaceTintColor: Colors.transparent,
           indicatorColor: Theme.of(context).colorScheme.primaryContainer,
           labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
           destinations: [
-            for (var i = 0; i < _destinations.length; i++)
+            for (var i = 0; i < destinations.length; i++)
               NavigationDestination(
                 icon: _NavIcon(
-                  icon: _destinations[i].icon,
+                  icon: destinations[i].icon,
                   count: switch (i) {
                     2 => unreadMessages,
                     3 => unreadNotifications,
@@ -164,14 +184,14 @@ class AppShell extends ConsumerWidget {
                   },
                 ),
                 selectedIcon: _NavIcon(
-                  icon: _destinations[i].selectedIcon,
+                  icon: destinations[i].selectedIcon,
                   count: switch (i) {
                     2 => unreadMessages,
                     3 => unreadNotifications,
                     _ => 0,
                   },
                 ),
-                label: _destinations[i].label,
+                label: destinations[i].label,
               ),
           ],
         ),
@@ -236,12 +256,14 @@ class _DesktopRail extends StatelessWidget {
     required this.selectedIndex,
     required this.unreadMessages,
     required this.unreadNotifications,
+    required this.isAdmin,
     required this.onSelect,
   });
 
   final int selectedIndex;
   final int unreadMessages;
   final int unreadNotifications;
+  final bool isAdmin;
   final void Function(int index) onSelect;
 
   @override
@@ -287,6 +309,16 @@ class _DesktopRail extends StatelessWidget {
                       _ => 0,
                     },
                     onTap: () => onSelect(i),
+                  ),
+                ),
+              if (isAdmin)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 5),
+                  child: _RailTile(
+                    destination: _adminDestination,
+                    selected: false,
+                    count: 0,
+                    onTap: () => context.push('/admin'),
                   ),
                 ),
               const Spacer(),

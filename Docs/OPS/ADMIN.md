@@ -6,7 +6,7 @@
 - Mot de passe : `@dmin123`
 - ⚠️ Compte **local uniquement**, créé par `supabase/seed.sql`. Ne jamais le charger en production.
 
-À la première connexion, enrôler la MFA/TOTP depuis **Profil → Sécurité admin**.
+À la première connexion, enrôler la MFA/TOTP depuis **Profil → Sécurité admin**. L’entrée **Admin** apparaît aussi dans la barre de navigation (mobile) et le rail (desktop) pour les profils `is_admin`.
 Sans AAL2, les RPC admin refusent l’accès (volontaire).
 
 ## Ce que fait le back-office

@@ -12,6 +12,7 @@
 - Sécurité : AAL2 obligatoire, session admin 30 min, rate limit 120 actions/min.
 - Alertes : actes en attente, e-mails en échec, signalements, sauvegardes anciennes.
 - Compte local `admin@laviequibouscule.fr` (mot de passe local uniquement).
+- Entrée **Admin** dans la barre de navigation (mobile) et le rail (desktop), visible uniquement pour `is_admin`.
 **Statut :** testé localement (smoke SQL, RPC, suspension, modération, build web).
 
 ---
