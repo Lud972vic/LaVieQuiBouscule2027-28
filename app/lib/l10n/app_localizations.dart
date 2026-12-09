@@ -1057,6 +1057,348 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Enregistrer'**
   String get commonSave;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Premium'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un abonnement simple, pour une promesse durable.'**
+  String get premiumSubtitle;
+
+  /// No description provided for @premiumActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Premium actif'**
+  String get premiumActive;
+
+  /// No description provided for @premiumTrial.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essai Premium'**
+  String get premiumTrial;
+
+  /// No description provided for @premiumManage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérer mon abonnement'**
+  String get premiumManage;
+
+  /// No description provided for @premiumCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résilier'**
+  String get premiumCancel;
+
+  /// No description provided for @premiumStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer Premium'**
+  String get premiumStart;
+
+  /// No description provided for @premiumDiscover.
+  ///
+  /// In fr, this message translates to:
+  /// **'Découvrir'**
+  String get premiumDiscover;
+
+  /// No description provided for @premiumView.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir'**
+  String get premiumView;
+
+  /// No description provided for @adminTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Administration'**
+  String get adminTitle;
+
+  /// No description provided for @adminIntroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Piloter\nla plateforme'**
+  String get adminIntroTitle;
+
+  /// No description provided for @adminIntroSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vue d’ensemble et accès aux outils de confiance, d’audit, d’e-mail et de sauvegarde.'**
+  String get adminIntroSubtitle;
+
+  /// No description provided for @adminReserved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette section est réservée aux administrateurs.'**
+  String get adminReserved;
+
+  /// No description provided for @adminMfaRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'MFA requise : les listes admin restent vides tant que le TOTP n’est pas activé.'**
+  String get adminMfaRequired;
+
+  /// No description provided for @adminConfigure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Configurer'**
+  String get adminConfigure;
+
+  /// No description provided for @adminUsers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateurs'**
+  String get adminUsers;
+
+  /// No description provided for @adminUsersSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher, suspendre, rôles et MFA'**
+  String get adminUsersSubtitle;
+
+  /// No description provided for @adminSubscriptions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnements'**
+  String get adminSubscriptions;
+
+  /// No description provided for @adminSubsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essais, gestes commerciaux et historique'**
+  String get adminSubsSubtitle;
+
+  /// No description provided for @adminModeration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modération'**
+  String get adminModeration;
+
+  /// No description provided for @adminModerationSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signalements, masquage et suppression'**
+  String get adminModerationSubtitle;
+
+  /// No description provided for @adminAlerts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alertes'**
+  String get adminAlerts;
+
+  /// No description provided for @adminAlertsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actes, e-mails, sauvegardes et export audit'**
+  String get adminAlertsSubtitle;
+
+  /// No description provided for @adminDeaths.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actes de décès'**
+  String get adminDeaths;
+
+  /// No description provided for @adminDeathsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier, valider ou refuser un acte'**
+  String get adminDeathsSubtitle;
+
+  /// No description provided for @adminSecurity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sécurité et MFA'**
+  String get adminSecurity;
+
+  /// No description provided for @adminSecuritySubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Double authentification administrateur'**
+  String get adminSecuritySubtitle;
+
+  /// No description provided for @adminAudit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journal d’audit'**
+  String get adminAudit;
+
+  /// No description provided for @adminAuditSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consultations et décisions sensibles'**
+  String get adminAuditSubtitle;
+
+  /// No description provided for @adminEmails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Surveillance e-mail'**
+  String get adminEmails;
+
+  /// No description provided for @adminEmailsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison, rebonds et plaintes'**
+  String get adminEmailsSubtitle;
+
+  /// No description provided for @adminBackup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde locale'**
+  String get adminBackup;
+
+  /// No description provided for @adminBackupSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarder, vérifier et restaurer'**
+  String get adminBackupSubtitle;
+
+  /// No description provided for @faqTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'FAQ'**
+  String get faqTitle;
+
+  /// No description provided for @faqIntroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Questions\nfréquentes'**
+  String get faqIntroTitle;
+
+  /// No description provided for @faqIntroSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les réponses sur le projet, les comptes, les cercles, la transmission, Premium et la sécurité.'**
+  String get faqIntroSubtitle;
+
+  /// No description provided for @faqSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une question…'**
+  String get faqSearchHint;
+
+  /// No description provided for @faqNoResult.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune question trouvée.'**
+  String get faqNoResult;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsIntroSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les nouvelles de vos cercles, au même endroit.'**
+  String get notificationsIntroSubtitle;
+
+  /// No description provided for @notificationsMarkAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout lire'**
+  String get notificationsMarkAll;
+
+  /// No description provided for @notificationsUnread.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non lues'**
+  String get notificationsUnread;
+
+  /// No description provided for @notificationsAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get notificationsAll;
+
+  /// No description provided for @notificationsUpToDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous êtes à jour'**
+  String get notificationsUpToDate;
+
+  /// No description provided for @notificationsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune notification'**
+  String get notificationsEmpty;
+
+  /// No description provided for @notificationsEmptyUnread.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune notification non lue'**
+  String get notificationsEmptyUnread;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivant'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingTitle1.
+  ///
+  /// In fr, this message translates to:
+  /// **'La famille,\nau même endroit'**
+  String get onboardingTitle1;
+
+  /// No description provided for @onboardingTitle2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les histoires\nqui restent'**
+  String get onboardingTitle2;
+
+  /// No description provided for @onboardingTitle3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des mots\npour demain'**
+  String get onboardingTitle3;
+
+  /// No description provided for @tourSkip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer'**
+  String get tourSkip;
+
+  /// No description provided for @tourNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivant'**
+  String get tourNext;
+
+  /// No description provided for @tourPrevious.
+  ///
+  /// In fr, this message translates to:
+  /// **'Précédent'**
+  String get tourPrevious;
+
+  /// No description provided for @tourFinish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminer'**
+  String get tourFinish;
+
+  /// No description provided for @tourGuided.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visite guidée'**
+  String get tourGuided;
 }
 
 class _AppLocalizationsDelegate

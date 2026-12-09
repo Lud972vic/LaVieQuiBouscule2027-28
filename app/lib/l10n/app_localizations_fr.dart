@@ -548,4 +548,181 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get commonSave => 'Enregistrer';
+
+  @override
+  String get premiumTitle => 'Premium';
+
+  @override
+  String get premiumSubtitle =>
+      'Un abonnement simple, pour une promesse durable.';
+
+  @override
+  String get premiumActive => 'Premium actif';
+
+  @override
+  String get premiumTrial => 'Essai Premium';
+
+  @override
+  String get premiumManage => 'Gérer mon abonnement';
+
+  @override
+  String get premiumCancel => 'Résilier';
+
+  @override
+  String get premiumStart => 'Passer Premium';
+
+  @override
+  String get premiumDiscover => 'Découvrir';
+
+  @override
+  String get premiumView => 'Voir';
+
+  @override
+  String get adminTitle => 'Administration';
+
+  @override
+  String get adminIntroTitle => 'Piloter\nla plateforme';
+
+  @override
+  String get adminIntroSubtitle =>
+      'Vue d’ensemble et accès aux outils de confiance, d’audit, d’e-mail et de sauvegarde.';
+
+  @override
+  String get adminReserved => 'Cette section est réservée aux administrateurs.';
+
+  @override
+  String get adminMfaRequired =>
+      'MFA requise : les listes admin restent vides tant que le TOTP n’est pas activé.';
+
+  @override
+  String get adminConfigure => 'Configurer';
+
+  @override
+  String get adminUsers => 'Utilisateurs';
+
+  @override
+  String get adminUsersSubtitle => 'Rechercher, suspendre, rôles et MFA';
+
+  @override
+  String get adminSubscriptions => 'Abonnements';
+
+  @override
+  String get adminSubsSubtitle => 'Essais, gestes commerciaux et historique';
+
+  @override
+  String get adminModeration => 'Modération';
+
+  @override
+  String get adminModerationSubtitle => 'Signalements, masquage et suppression';
+
+  @override
+  String get adminAlerts => 'Alertes';
+
+  @override
+  String get adminAlertsSubtitle =>
+      'Actes, e-mails, sauvegardes et export audit';
+
+  @override
+  String get adminDeaths => 'Actes de décès';
+
+  @override
+  String get adminDeathsSubtitle => 'Vérifier, valider ou refuser un acte';
+
+  @override
+  String get adminSecurity => 'Sécurité et MFA';
+
+  @override
+  String get adminSecuritySubtitle => 'Double authentification administrateur';
+
+  @override
+  String get adminAudit => 'Journal d’audit';
+
+  @override
+  String get adminAuditSubtitle => 'Consultations et décisions sensibles';
+
+  @override
+  String get adminEmails => 'Surveillance e-mail';
+
+  @override
+  String get adminEmailsSubtitle => 'Livraison, rebonds et plaintes';
+
+  @override
+  String get adminBackup => 'Sauvegarde locale';
+
+  @override
+  String get adminBackupSubtitle => 'Sauvegarder, vérifier et restaurer';
+
+  @override
+  String get faqTitle => 'FAQ';
+
+  @override
+  String get faqIntroTitle => 'Questions\nfréquentes';
+
+  @override
+  String get faqIntroSubtitle =>
+      'Les réponses sur le projet, les comptes, les cercles, la transmission, Premium et la sécurité.';
+
+  @override
+  String get faqSearchHint => 'Rechercher une question…';
+
+  @override
+  String get faqNoResult => 'Aucune question trouvée.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsIntroSubtitle =>
+      'Les nouvelles de vos cercles, au même endroit.';
+
+  @override
+  String get notificationsMarkAll => 'Tout lire';
+
+  @override
+  String get notificationsUnread => 'Non lues';
+
+  @override
+  String get notificationsAll => 'Toutes';
+
+  @override
+  String get notificationsUpToDate => 'Vous êtes à jour';
+
+  @override
+  String get notificationsEmpty => 'Aucune notification';
+
+  @override
+  String get notificationsEmptyUnread => 'Aucune notification non lue';
+
+  @override
+  String get onboardingSkip => 'Passer';
+
+  @override
+  String get onboardingNext => 'Suivant';
+
+  @override
+  String get onboardingStart => 'Commencer';
+
+  @override
+  String get onboardingTitle1 => 'La famille,\nau même endroit';
+
+  @override
+  String get onboardingTitle2 => 'Les histoires\nqui restent';
+
+  @override
+  String get onboardingTitle3 => 'Des mots\npour demain';
+
+  @override
+  String get tourSkip => 'Passer';
+
+  @override
+  String get tourNext => 'Suivant';
+
+  @override
+  String get tourPrevious => 'Précédent';
+
+  @override
+  String get tourFinish => 'Terminer';
+
+  @override
+  String get tourGuided => 'Visite guidée';
 }

@@ -1,5 +1,18 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 0.91 — 9 décembre 2026
+
+**Documents :** `CHANGELOG.md`
+**Modification :** i18n Premium, Admin, FAQ, notifications et visites.
+**Contenu :**
+- Premium : titre, sous-titre et actions principales.
+- Admin : hub et titres des sections.
+- FAQ, notifications et onboarding : surfaces principales.
+- Visites guidées : boutons Passer / Suivant / Précédent / Terminer.
+**Statut :** `flutter analyze` OK, 23/23 tests, build web OK.
+
+---
+
 ## Version 0.90 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`

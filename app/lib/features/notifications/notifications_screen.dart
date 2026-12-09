@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
@@ -178,7 +179,7 @@ class _NotificationsScreenState
                   ? null
                   : () => _markAllRead(context, ref),
               icon: const Icon(Icons.done_all_rounded, size: 18),
-              label: const Text('Tout lire'),
+              label: Text(AppLocalizations.of(context)!.notificationsMarkAll),
             ),
           ),
         ],
@@ -198,7 +199,7 @@ class _NotificationsScreenState
               children: [
                 PageIntro(
                   eyebrow: 'Le fil',
-                  title: 'Notifications',
+                  title: AppLocalizations.of(context)!.notificationsTitle,
                   subtitle:
                       'Les nouvelles de vos cercles, au même endroit.',
                   trailing: notifications.hasValue
@@ -219,14 +220,14 @@ class _NotificationsScreenState
                   child: Row(
                     children: [
                       _FilterPill(
-                        label: 'Non lues',
+                        label: AppLocalizations.of(context)!.notificationsUnread,
                         count: unread,
                         selected: !_showAll,
                         onTap: () => setState(() => _showAll = false),
                       ),
                       const SizedBox(width: 8),
                       _FilterPill(
-                        label: 'Toutes',
+                        label: AppLocalizations.of(context)!.notificationsAll,
                         count: all.length,
                         selected: _showAll,
                         onTap: () => setState(() => _showAll = true),
@@ -255,7 +256,7 @@ class _NotificationsScreenState
                         return FadeSlideIn(
                           child: EmptyState(
                             icon: Icons.done_all_rounded,
-                            title: 'Vous êtes à jour',
+                            title: AppLocalizations.of(context)!.notificationsUpToDate,
                             message:
                                 'Toutes les notifications ont été lues. '
                                 'Consultez « Toutes » pour revoir '
@@ -268,7 +269,7 @@ class _NotificationsScreenState
                       return FadeSlideIn(
                         child: EmptyState(
                           icon: Icons.notifications_none_rounded,
-                          title: 'Aucune notification',
+                          title: AppLocalizations.of(context)!.notificationsEmpty,
                           message:
                               'Les nouveaux messages et invitations '
                               'apparaîtront ici.',

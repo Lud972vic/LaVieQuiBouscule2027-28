@@ -7,6 +7,7 @@ library;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import 'tour_repository.dart';
 
@@ -520,6 +521,7 @@ class _TourCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 12, 18, 16),
       decoration: BoxDecoration(
@@ -541,7 +543,7 @@ class _TourCard extends StatelessWidget {
           Row(
             children: [
               Text(
-                'VISITE GUIDÉE',
+                l10n.tourGuided.toUpperCase(),
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppColors.terracottaInk,
                   fontWeight: FontWeight.w700,
@@ -551,7 +553,7 @@ class _TourCard extends StatelessWidget {
               const Spacer(),
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Passer'),
+                child: Text(l10n.tourSkip),
               ),
             ],
           ),
@@ -618,12 +620,12 @@ class _TourCard extends StatelessWidget {
               if (onPrevious != null)
                 TextButton(
                   onPressed: onPrevious,
-                  child: const Text('Précédent'),
+                  child: Text(l10n.tourPrevious),
                 ),
               const Spacer(),
               FilledButton(
                 onPressed: onNext,
-                child: Text(last ? 'Terminer' : 'Suivant'),
+                child: Text(last ? l10n.tourFinish : l10n.tourNext),
               ),
             ],
           ),

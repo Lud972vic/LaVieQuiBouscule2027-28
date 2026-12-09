@@ -10,6 +10,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/providers.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import 'onboarding_repository.dart';
 
@@ -121,7 +122,7 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Passer'),
+                  child: Text(AppLocalizations.of(context)!.onboardingSkip),
                 ),
               ),
               SizedBox(

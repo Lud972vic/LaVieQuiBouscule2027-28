@@ -4,6 +4,7 @@ library;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../ui/brand.dart';
 import 'admin_backoffice_repository.dart';
 import 'admin_ui.dart';
@@ -118,15 +119,15 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
   @override
   Widget build(BuildContext context) {
     return AdminPage(
-      title: 'Utilisateurs',
+      title: AppLocalizations.of(context)!.adminUsers,
       eyebrow: 'Administration',
-      subtitle: 'Rechercher, suspendre, réactiver et gérer les rôles.',
+      subtitle: AppLocalizations.of(context)!.adminUsersSubtitle,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
         children: [
-          const AdminHeader(
+          AdminHeader(
             eyebrow: 'Administration',
-            title: 'Utilisateurs',
+            title: AppLocalizations.of(context)!.adminUsers,
             subtitle:
                 'Les actions sensibles sont auditées. La MFA (TOTP) et une '
                 'session de moins de 30 minutes sont obligatoires.',

@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../ui/brand.dart';
 import 'premium_repository.dart';
 import '../tours/guided_tour.dart';
@@ -142,7 +143,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
           child: SoftBackButton(fallbackLocation: '/profile'),
         ),
         leadingWidth: 64,
-        title: const Text('Premium'),
+        title: Text(AppLocalizations.of(context)!.premiumTitle),
       ),
       body: AppBackground(
         child: SafeArea(
@@ -178,9 +179,9 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                   ),
                   const SizedBox(height: 14),
                 ],
-                const PageIntro(
+                PageIntro(
                   eyebrow: 'Abonnement',
-                  title: 'Premium',
+                  title: AppLocalizations.of(context)!.premiumTitle,
                   subtitle:
                       'Tout l’espace familial, la transmission et les souvenirs '
                       'réunis. 10 € par mois, engagement 12 mois.',
@@ -274,7 +275,7 @@ class _OfferCard extends StatelessWidget {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.lock_outline_rounded, size: 18),
-              label: const Text('Passer Premium'),
+              label: Text(AppLocalizations.of(context)!.premiumStart),
             ),
           ),
         ],
@@ -360,7 +361,7 @@ class _ActiveCard extends StatelessWidget {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.manage_accounts_outlined, size: 18),
-              label: const Text('Gérer mon abonnement'),
+              label: Text(AppLocalizations.of(context)!.premiumManage),
             ),
           ),
           const SizedBox(height: 8),
@@ -534,7 +535,7 @@ class PremiumCard extends ConsumerWidget {
           ),
           TextButton(
             onPressed: () => context.push('/premium'),
-            child: Text(status?.isPremium == true ? 'Voir' : 'Découvrir'),
+            child: Text(status?.isPremium == true ? AppLocalizations.of(context)!.premiumView : AppLocalizations.of(context)!.premiumDiscover),
           ),
         ],
       ),

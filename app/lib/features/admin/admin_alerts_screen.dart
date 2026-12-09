@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../ui/brand.dart';
 import 'admin_backoffice_repository.dart';
 import 'admin_ui.dart';
@@ -88,15 +89,15 @@ class _AdminAlertsScreenState extends ConsumerState<AdminAlertsScreen> {
   Widget build(BuildContext context) {
     final alerts = _alerts;
     return AdminPage(
-      title: 'Alertes',
+      title: AppLocalizations.of(context)!.adminAlerts,
       eyebrow: 'Administration',
-      subtitle: 'Actes, e-mails, sauvegardes et signalements.',
+      subtitle: AppLocalizations.of(context)!.adminAlertsSubtitle,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
         children: [
-          const AdminHeader(
+          AdminHeader(
             eyebrow: 'Administration',
-            title: 'Alertes',
+            title: AppLocalizations.of(context)!.adminAlerts,
             subtitle:
                 'Les alertes sont calculées à la demande. Le journal d’audit '
                 'est append-only et exportable en CSV.',

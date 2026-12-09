@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../ui/brand.dart';
 import 'faq_repository.dart';
 
@@ -35,7 +36,7 @@ class _FaqScreenState extends ConsumerState<FaqScreen> {
           child: SoftBackButton(fallbackLocation: '/assistant'),
         ),
         leadingWidth: 64,
-        title: const Text('FAQ'),
+        title: Text(AppLocalizations.of(context)!.faqTitle),
         actions: [
           IconButton(
             tooltip: 'Demander à l’assistant',

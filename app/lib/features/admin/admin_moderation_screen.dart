@@ -4,6 +4,7 @@ library;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../ui/brand.dart';
 import 'admin_backoffice_repository.dart';
 import 'admin_ui.dart';
@@ -90,15 +91,15 @@ class _AdminModerationScreenState extends ConsumerState<AdminModerationScreen> {
   @override
   Widget build(BuildContext context) {
     return AdminPage(
-      title: 'Modération',
+      title: AppLocalizations.of(context)!.adminModeration,
       eyebrow: 'Administration',
-      subtitle: 'Traiter les signalements de messages et de documents.',
+      subtitle: AppLocalizations.of(context)!.adminModerationSubtitle,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
         children: [
-          const AdminHeader(
+          AdminHeader(
             eyebrow: 'Administration',
-            title: 'Modération',
+            title: AppLocalizations.of(context)!.adminModeration,
             subtitle:
                 'Masquer ou supprimer un contenu, ou classer le signalement. '
                 'Chaque décision est auditée.',

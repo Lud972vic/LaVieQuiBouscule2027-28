@@ -549,4 +549,180 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonSave => 'Save';
+
+  @override
+  String get premiumTitle => 'Premium';
+
+  @override
+  String get premiumSubtitle => 'A simple subscription for a lasting promise.';
+
+  @override
+  String get premiumActive => 'Premium active';
+
+  @override
+  String get premiumTrial => 'Premium trial';
+
+  @override
+  String get premiumManage => 'Manage my subscription';
+
+  @override
+  String get premiumCancel => 'Cancel';
+
+  @override
+  String get premiumStart => 'Go Premium';
+
+  @override
+  String get premiumDiscover => 'Discover';
+
+  @override
+  String get premiumView => 'View';
+
+  @override
+  String get adminTitle => 'Administration';
+
+  @override
+  String get adminIntroTitle => 'Run the\nplatform';
+
+  @override
+  String get adminIntroSubtitle =>
+      'Overview and access to trust, audit, email and backup tools.';
+
+  @override
+  String get adminReserved => 'This section is reserved for administrators.';
+
+  @override
+  String get adminMfaRequired =>
+      'MFA required: admin lists stay empty until TOTP is enabled.';
+
+  @override
+  String get adminConfigure => 'Set up';
+
+  @override
+  String get adminUsers => 'Users';
+
+  @override
+  String get adminUsersSubtitle => 'Search, suspend, roles and MFA';
+
+  @override
+  String get adminSubscriptions => 'Subscriptions';
+
+  @override
+  String get adminSubsSubtitle => 'Trials, commercial gestures and history';
+
+  @override
+  String get adminModeration => 'Moderation';
+
+  @override
+  String get adminModerationSubtitle => 'Reports, hiding and deletion';
+
+  @override
+  String get adminAlerts => 'Alerts';
+
+  @override
+  String get adminAlertsSubtitle =>
+      'Certificates, emails, backups and audit export';
+
+  @override
+  String get adminDeaths => 'Death certificates';
+
+  @override
+  String get adminDeathsSubtitle => 'Review, approve or reject a certificate';
+
+  @override
+  String get adminSecurity => 'Security and MFA';
+
+  @override
+  String get adminSecuritySubtitle => 'Administrator two-factor authentication';
+
+  @override
+  String get adminAudit => 'Audit log';
+
+  @override
+  String get adminAuditSubtitle => 'Sensitive views and decisions';
+
+  @override
+  String get adminEmails => 'Email monitoring';
+
+  @override
+  String get adminEmailsSubtitle => 'Delivery, bounces and complaints';
+
+  @override
+  String get adminBackup => 'Local backup';
+
+  @override
+  String get adminBackupSubtitle => 'Back up, verify and restore';
+
+  @override
+  String get faqTitle => 'FAQ';
+
+  @override
+  String get faqIntroTitle => 'Frequently\nasked questions';
+
+  @override
+  String get faqIntroSubtitle =>
+      'Answers about the project, accounts, circles, transmission, Premium and security.';
+
+  @override
+  String get faqSearchHint => 'Search a question…';
+
+  @override
+  String get faqNoResult => 'No question found.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsIntroSubtitle =>
+      'News from your circles, all in one place.';
+
+  @override
+  String get notificationsMarkAll => 'Mark all as read';
+
+  @override
+  String get notificationsUnread => 'Unread';
+
+  @override
+  String get notificationsAll => 'All';
+
+  @override
+  String get notificationsUpToDate => 'You are up to date';
+
+  @override
+  String get notificationsEmpty => 'No notification';
+
+  @override
+  String get notificationsEmptyUnread => 'No unread notification';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboardingTitle1 => 'Your family,\nin one place';
+
+  @override
+  String get onboardingTitle2 => 'Stories\nthat remain';
+
+  @override
+  String get onboardingTitle3 => 'Words\nfor tomorrow';
+
+  @override
+  String get tourSkip => 'Skip';
+
+  @override
+  String get tourNext => 'Next';
+
+  @override
+  String get tourPrevious => 'Previous';
+
+  @override
+  String get tourFinish => 'Finish';
+
+  @override
+  String get tourGuided => 'Guided tour';
 }

@@ -4,6 +4,7 @@ library;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../ui/brand.dart';
 import 'admin_backoffice_repository.dart';
 import 'admin_ui.dart';
@@ -179,15 +180,15 @@ class _AdminSubscriptionsScreenState
   @override
   Widget build(BuildContext context) {
     return AdminPage(
-      title: 'Abonnements',
+      title: AppLocalizations.of(context)!.adminSubscriptions,
       eyebrow: 'Administration',
-      subtitle: 'Essais offerts, gestes commerciaux et historique.',
+      subtitle: AppLocalizations.of(context)!.adminSubsSubtitle,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
         children: [
-          const AdminHeader(
+          AdminHeader(
             eyebrow: 'Administration',
-            title: 'Abonnements',
+            title: AppLocalizations.of(context)!.adminSubscriptions,
             subtitle:
                 'Le webhook Stripe reste la source de vérité. Les gestes '
                 'commerciaux sont tracés dans le journal d’audit.',

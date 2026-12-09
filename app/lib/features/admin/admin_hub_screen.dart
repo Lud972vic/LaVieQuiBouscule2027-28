@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../ui/brand.dart';
 import '../tours/guided_tour.dart';
 import '../transmission/legacy_admin_repository.dart';
@@ -19,6 +20,7 @@ class AdminHubScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final admin = ref.watch(isAdminProvider).value ?? false;
+    final l10n = AppLocalizations.of(context)!;
     final stats = ref.watch(adminDashboardStatsProvider);
 
     return GuidedTourHost(
@@ -30,7 +32,7 @@ class AdminHubScreen extends ConsumerWidget {
           child: SoftBackButton(fallbackLocation: '/profile'),
         ),
         leadingWidth: 64,
-        title: const Text('Administration'),
+        title: Text(l10n.adminTitle),
       ),
       body: AppBackground(
         child: SafeArea(
@@ -38,18 +40,16 @@ class AdminHubScreen extends ConsumerWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
             children: [
-              const PageIntro(
+              PageIntro(
                 eyebrow: 'Administration',
                 title: 'Piloter\nla plateforme',
-                subtitle:
-                    'Vue d’ensemble et accès aux outils de confiance, '
-                    'd’audit, d’e-mail et de sauvegarde.',
+                subtitle: l10n.adminIntroSubtitle,
               ),
               const SizedBox(height: 16),
               if (!admin)
-                const SurfaceCard(
-                  padding: EdgeInsets.all(18),
-                  child: Text('Cette section est réservée aux administrateurs.'),
+                SurfaceCard(
+                  padding: const EdgeInsets.all(18),
+                  child: Text(l10n.adminReserved),
                 )
               else ...[
                 const AdminMfaBanner(),
@@ -69,57 +69,57 @@ class AdminHubScreen extends ConsumerWidget {
                   id: 'admin_tools',
                   child: _AdminTile(
                     icon: Icons.people_outline,
-                    title: 'Utilisateurs',
-                    subtitle: 'Rechercher, suspendre, rôles et MFA',
+                    title: l10n.adminUsers,
+                    subtitle: l10n.adminUsersSubtitle,
                     route: '/admin/users',
                   ),
                 ),
                 _AdminTile(
                   icon: Icons.workspace_premium_outlined,
-                  title: 'Abonnements',
-                  subtitle: 'Essais, gestes commerciaux et historique',
+                  title: l10n.adminSubscriptions,
+                  subtitle: l10n.adminSubsSubtitle,
                   route: '/admin/subscriptions',
                 ),
                 _AdminTile(
                   icon: Icons.flag_outlined,
-                  title: 'Modération',
-                  subtitle: 'Signalements, masquage et suppression',
+                  title: l10n.adminModeration,
+                  subtitle: l10n.adminModerationSubtitle,
                   route: '/admin/moderation',
                 ),
                 _AdminTile(
                   icon: Icons.notifications_active_outlined,
-                  title: 'Alertes',
-                  subtitle: 'Actes, e-mails, sauvegardes et export audit',
+                  title: l10n.adminAlerts,
+                  subtitle: l10n.adminAlertsSubtitle,
                   route: '/admin/alerts',
                 ),
                 _AdminTile(
                   icon: Icons.fact_check_outlined,
-                  title: 'Actes de décès',
-                  subtitle: 'Vérifier, valider ou refuser un acte',
+                  title: l10n.adminDeaths,
+                  subtitle: l10n.adminDeathsSubtitle,
                   route: '/admin/deaths',
                 ),
                 _AdminTile(
                   icon: Icons.manage_accounts_outlined,
-                  title: 'Sécurité et MFA',
-                  subtitle: 'Double authentification administrateur',
+                  title: l10n.adminSecurity,
+                  subtitle: l10n.adminSecuritySubtitle,
                   route: '/admin/security',
                 ),
                 _AdminTile(
                   icon: Icons.receipt_long_outlined,
-                  title: 'Journal d’audit',
-                  subtitle: 'Consultations et décisions sensibles',
+                  title: l10n.adminAudit,
+                  subtitle: l10n.adminAuditSubtitle,
                   route: '/admin/audit',
                 ),
                 _AdminTile(
                   icon: Icons.outgoing_mail,
-                  title: 'Surveillance e-mail',
-                  subtitle: 'Livraison, rebonds et plaintes',
+                  title: l10n.adminEmails,
+                  subtitle: l10n.adminEmailsSubtitle,
                   route: '/admin/emails',
                 ),
                 _AdminTile(
                   icon: Icons.backup_outlined,
-                  title: 'Sauvegarde locale',
-                  subtitle: 'Sauvegarder, vérifier et restaurer',
+                  title: l10n.adminBackup,
+                  subtitle: l10n.adminBackupSubtitle,
                   route: '/admin/backup',
                 ),
               ],
