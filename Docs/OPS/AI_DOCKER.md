@@ -13,12 +13,12 @@ docker compose -f docker-compose.ai.yml up -d
 
 Télécharger un modèle de chat :
 ```bash
-docker exec lavie_ollama ollama pull qwen2.5:7b
+docker exec LaVieQuiBousculeIA-ollama ollama pull qwen2.5:7b
 ```
 
 Pour un modèle plus capable :
 ```bash
-docker exec lavie_ollama ollama pull qwen2.5:14b
+docker exec LaVieQuiBousculeIA-ollama ollama pull qwen2.5:14b
 ```
 
 Whisper télécharge son modèle au premier appel.
@@ -47,8 +47,8 @@ Nécessite ROCm, `/dev/kfd`, `/dev/dri` et le groupe `video`.
 Sur Windows, garder le CPU ou LM Studio natif pour l’iGPU.
 
 ## Volumes
-- `lavie-ai_ollama_data` : modèles Ollama.
-- `lavie-ai_speaches_data` : modèles Whisper.
+- `laviequibousculeia_ollama_data` : modèles Ollama.
+- `laviequibousculeia_speaches_data` : modèles Whisper.
 Ils survivent aux `docker compose down` (mais pas à `down -v`).
 
 ## Arrêt

@@ -1,9 +1,9 @@
-name: lavie-ai
+name: laviequibousculeia
 
 services:
   ollama:
     image: ollama/ollama:latest
-    container_name: lavie_ollama
+    container_name: LaVieQuiBousculeIA-ollama
     restart: unless-stopped
     volumes:
       - ollama_data:/root/.ollama
@@ -22,7 +22,7 @@ services:
 
   speaches:
     image: ghcr.io/speaches-ai/speaches:latest-cpu
-    container_name: lavie_speaches
+    container_name: LaVieQuiBousculeIA-speaches
     restart: unless-stopped
     volumes:
       - speaches_data:/home/ubuntu/.cache/huggingface
@@ -36,7 +36,7 @@ services:
 
   kokoro:
     image: ghcr.io/remsky/kokoro-fastapi-cpu:latest
-    container_name: lavie_kokoro
+    container_name: LaVieQuiBousculeIA-kokoro
     restart: unless-stopped
     ports:
       - "8880:8880"
@@ -50,4 +50,6 @@ networks:
 
 volumes:
   ollama_data:
+    name: LaVieQuiBousculeIA_ollama_data
   speaches_data:
+    name: LaVieQuiBousculeIA_speaches_data
