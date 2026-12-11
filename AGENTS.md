@@ -125,6 +125,10 @@ stripe listen --forward-to http://127.0.0.1:55321/functions/v1/stripe-webhook \
   --events checkout.session.completed,customer.subscription.created,customer.subscription.updated,customer.subscription.deleted,invoice.payment_failed
 ```
 
+Alternative : `powershell -ExecutionPolicy Bypass -File scripts/stripe-listen.ps1`
+relance `stripe listen`, récupère le nouveau `whsec_`, met à jour `.env` et
+redémarre `functions serve` (deux fenêtres s'ouvrent).
+
 - Les secrets Stripe sont dans `supabase/functions/.env` (ignoré par Git) :
   `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET`,
   `APP_URL`, `COMMITMENT_MONTHS=12`, `TRIAL_DAYS=15`.
