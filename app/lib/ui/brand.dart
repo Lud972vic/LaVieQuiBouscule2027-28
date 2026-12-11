@@ -317,7 +317,7 @@ class SurfaceCard extends StatelessWidget {
               ]
             : null,
       ),
-      child: child,
+      child: Material(type: MaterialType.transparency, child: child),
     );
   }
 }
