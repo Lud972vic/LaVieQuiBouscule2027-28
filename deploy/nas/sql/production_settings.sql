@@ -11,17 +11,21 @@
 
 \set ON_ERROR_STOP on
 
+-- La stack auto-hébergée n'active pas Vault automatiquement (contrairement
+-- à la CLI locale). Sans cette extension, get_legacy_key() et les e-mails
+-- Resend échouent silencieusement.
+create extension if not exists supabase_vault;
+
 \if :{?mail_from}
 \else
   \set mail_from 'La vie qui bouscule <noreply@laviequibouscule.fr>'
 \endif
 
-do $$
-begin
-  if :'nas_host' = '' then
-    raise exception 'Passer -v nas_host=NAS.synology.me';
-  end if;
-end $$;
+\if :{?nas_host}
+\else
+  \warn 'ERREUR: passer -v nas_host=NAS.synology.me'
+  \q
+\endif
 
 update public.app_settings
 set value = 'https://' || :'nas_host'

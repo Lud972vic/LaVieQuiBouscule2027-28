@@ -138,7 +138,7 @@ Le dépôt Supabase est un monorepo. Le script fait un clone « sparse » et ne
 garde que `docker/`, à une version figée :
 
 ```powershell
-pwsh deploy/nas/scripts/fetch-supabase-docker.ps1
+powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/fetch-supabase-docker.ps1
 ```
 
 Puis envoyer le dossier sur le NAS :
@@ -325,7 +325,7 @@ sudo docker exec -it supabase-db psql -U postgres -d postgres -c "select count(*
 ### 5.1 Construire (Windows)
 
 ```powershell
-pwsh deploy/nas/scripts/build-web.ps1 `
+powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/build-web.ps1 `
   -SupabaseUrl "https://NAS.synology.me/sb" `
   -SupabaseAnonKey "sb_publishable_..." `
   -StripePublishableKey "pk_live_..."
@@ -339,7 +339,7 @@ pwsh deploy/nas/scripts/build-web.ps1 `
 ### 5.2 Envoyer sur le NAS
 
 ```powershell
-pwsh deploy/nas/scripts/deploy-nas.ps1 `
+powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/deploy-nas.ps1 `
   -NasHost NAS.synology.me -NasUser admin
 ```
 
@@ -375,7 +375,18 @@ Attendu : `200` pour l'app, `{"name":"GoTrue",...}` pour l'auth.
 
 ### 6.1 Réglages applicatifs
 
-Toujours via le tunnel SSH :
+Le plus simple est d'exécuter le fichier **sur le NAS**, sans installer
+`psql` sur Windows :
+
+```bash
+cd /volume1/docker/laviequibouscule
+sudo docker exec -i supabase-db psql -U postgres -d postgres \
+  -v nas_host=NAS.synology.me \
+  -v mail_from='La vie qui bouscule <noreply@laviequibouscule.fr>' \
+  -f /dev/stdin < sql/production_settings.sql
+```
+
+Variante depuis Windows (si `psql` est installé), via le tunnel SSH :
 
 ```powershell
 psql "postgresql://postgres:MOT_DE_PASSE@127.0.0.1:5433/postgres" `
@@ -389,12 +400,9 @@ Cela règle `app_base_url`, `legacy_email_provider=resend`,
 
 ### 6.2 Clé Resend dans Vault
 
-```sql
-select vault.create_secret(
-  're_...',
-  'resend_api_key',
-  'Clé Resend production'
-);
+```bash
+sudo docker exec -i supabase-db psql -U postgres -d postgres -c \
+  "select vault.create_secret('re_...', 'resend_api_key', 'Clé Resend production');"
 ```
 
 Sans cette clé, les e-mails Resend sont silencieusement ignorés.
@@ -403,10 +411,9 @@ Sans cette clé, les e-mails Resend sont silencieusement ignorés.
 
 Créer le compte dans l'application, puis :
 
-```sql
-update public.profiles
-set is_admin = true
-where id = (select id from auth.users where email = 'ADMIN@EXEMPLE.FR');
+```bash
+sudo docker exec -i supabase-db psql -U postgres -d postgres -c \
+  "update public.profiles set is_admin = true where id = (select id from auth.users where email = 'ADMIN@EXEMPLE.FR');"
 ```
 
 `is_admin` ouvre la revue des actes de décès et le journal d'audit. Ne
@@ -489,8 +496,8 @@ Conservation : 14 jours par défaut (`KEEP_DAYS`).
 ### 8.1 Application seule
 
 ```powershell
-pwsh deploy/nas/scripts/build-web.ps1 -SupabaseUrl ... -SupabaseAnonKey ...
-pwsh deploy/nas/scripts/deploy-nas.ps1 -NasHost ... -NasUser ...
+powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/build-web.ps1 -SupabaseUrl ... -SupabaseAnonKey ...
+powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/deploy-nas.ps1 -NasHost ... -NasUser ...
 ```
 
 Puis redémarrer `lvqb-web`.

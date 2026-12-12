@@ -7,7 +7,7 @@
 #   - OpenSSH client sur Windows (ssh, scp, tar)
 #
 # Exemple :
-#   pwsh deploy/nas/scripts/deploy-nas.ps1 `
+#   powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/deploy-nas.ps1 `
 #     -NasHost NAS.synology.me -NasUser admin
 #
 # Le script n'envoie JAMAIS le fichier supabase/.env (secrets).

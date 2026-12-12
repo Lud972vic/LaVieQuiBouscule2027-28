@@ -5,8 +5,8 @@
 # (sans les blobs inutiles) pour ne récupérer que docker/.
 #
 # Exemple :
-#   pwsh deploy/nas/scripts/fetch-supabase-docker.ps1
-#   pwsh deploy/nas/scripts/fetch-supabase-docker.ps1 -OutDir deploy/nas/supabase
+#   powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/fetch-supabase-docker.ps1
+#   powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/fetch-supabase-docker.ps1 -OutDir deploy/nas/supabase
 #
 # Puis envoyer le dossier sur le NAS (File Station ou scp) dans
 # /volume1/docker/laviequibouscule/supabase.

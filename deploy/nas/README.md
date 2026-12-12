@@ -19,16 +19,16 @@ contient uniquement les fichiers à copier sur le NAS.
 
 ```powershell
 # 1. Récupérer Supabase (une fois)
-pwsh deploy/nas/scripts/fetch-supabase-docker.ps1
+powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/fetch-supabase-docker.ps1
 scp -r deploy/nas/supabase admin@NAS.synology.me:/volume1/docker/laviequibouscule/
 
 # 2. Construire l'app
-pwsh deploy/nas/scripts/build-web.ps1 `
+powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/build-web.ps1 `
   -SupabaseUrl "https://NAS.synology.me/sb" `
   -SupabaseAnonKey "sb_publishable_..."
 
 # 3. Envoyer
-pwsh deploy/nas/scripts/deploy-nas.ps1 -NasHost NAS.synology.me -NasUser admin
+powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/deploy-nas.ps1 -NasHost NAS.synology.me -NasUser admin
 ```
 
 Puis, sur le NAS : générer `.env`, démarrer la stack, appliquer les

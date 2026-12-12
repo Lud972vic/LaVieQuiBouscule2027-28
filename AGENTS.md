@@ -253,10 +253,10 @@ le DDNS Synology et Let's Encrypt. **Seul le port 443 est exposé.**
   proxifie Supabase sous `/sb` (pas de CORS, pas de port supplémentaire).
 - Build production :
   ```powershell
-  pwsh deploy/nas/scripts/build-web.ps1 `
+  powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/build-web.ps1 `
     -SupabaseUrl "https://<nas>.synology.me/sb" `
     -SupabaseAnonKey "sb_publishable_..."
-  pwsh deploy/nas/scripts/deploy-nas.ps1 -NasHost <nas>.synology.me -NasUser admin
+  powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/deploy-nas.ps1 -NasHost <nas>.synology.me -NasUser admin
   ```
 - Ne jamais envoyer `supabase/.env` ni `supabase/functions/.env` sur un
   dépôt ou dans une archive partagée. `JWT_SECRET` et `VAULT_ENC_KEY` sont

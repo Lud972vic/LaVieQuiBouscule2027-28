@@ -3,7 +3,7 @@
 # résultat dans deploy/nas/web (servi par le nginx du NAS).
 #
 # Exemple :
-#   pwsh deploy/nas/scripts/build-web.ps1 `
+#   powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/build-web.ps1 `
 #     -SupabaseUrl "https://NAS.synology.me/sb" `
 #     -SupabaseAnonKey "sb_publishable_..." `
 #     -StripePublishableKey "pk_live_..."
@@ -89,4 +89,4 @@ Write-Host ("Taille    : {0:N1} Mo" -f $size)
 Write-Host "URL API   : $SupabaseUrl"
 Write-Host ""
 Write-Host "Étape suivante :" -ForegroundColor Yellow
-Write-Host "  pwsh deploy/nas/scripts/deploy-nas.ps1 -NasHost NAS.synology.me -NasUser admin"
+Write-Host "  powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/deploy-nas.ps1 -NasHost NAS.synology.me -NasUser admin"
