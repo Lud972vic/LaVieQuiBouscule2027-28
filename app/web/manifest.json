@@ -1,11 +1,11 @@
 {
-    "name": "lavie_quibouscule",
-    "short_name": "lavie_quibouscule",
+    "name": "La vie qui bouscule",
+    "short_name": "La vie qui bouscule",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F7F4EE",
+    "theme_color": "#263F39",
+    "description": "L'espace privé des souvenirs de famille — pour les transmettre, pas pour les perdre.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

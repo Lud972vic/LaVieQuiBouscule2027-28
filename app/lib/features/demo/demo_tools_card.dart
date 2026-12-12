@@ -31,9 +31,7 @@ class DemoToolsCard extends ConsumerStatefulWidget {
 class _DemoToolsCardState extends ConsumerState<DemoToolsCard> {
   bool _busy = false;
 
-  bool get _isLocal =>
-      AppConfig.supabaseUrl.contains('127.0.0.1') ||
-      AppConfig.supabaseUrl.contains('localhost');
+  bool get _isLocal => AppConfig.isLocalDev;
 
   @override
   Widget build(BuildContext context) {

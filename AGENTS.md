@@ -190,7 +190,7 @@ Règles à respecter :
 |---|---|---|
 | `display_name` envoyé à l'inscription | `auth_controller.dart` | Lu par le trigger SQL `handle_new_user` — renommer des deux côtés |
 | Liste inversée du chat | `chat_screen.dart` (`reverse: true`) | Offset 0 = bas ; la pagination « messages anciens » en dépend |
-| `AppConfig.supabaseUrl/Key` | `config/app_config.dart` | Clés locales de dev ; prod = variables d'environnement, jamais `service_role` |
+| `AppConfig.supabaseUrl/Key` | `config/app_config.dart` | Valeurs locales par défaut ; en production, injectées par `--dart-define` (`SUPABASE_URL`, `SUPABASE_ANON_KEY`) ; jamais `service_role` |
 | RPC au lieu de requêtes directes | repositories | `create_circle`, `my_pending_invitations`, `get_or_create_*` existent car la RLS bloquerait l'équivalent direct |
 | URLs signées médias | `messaging_repository._mapMessage` | Bucket `media` privé, URLs valable 1 h |
 | `mounted` après chaque `await` | tous les écrans | Sans lui, `setState` sur un widget détruit = crash |
@@ -240,6 +240,33 @@ Règles à respecter :
 | Runbooks | `Docs/OPS/RUNBOOKS.md` | Procédures Stripe, Resend, Supabase, restauration, admin compromis, IA, rotation des secrets. À mettre à jour après chaque incident |
 | Alertes e-mail | migration `20261239000000_email_alerts.sql` | Rebond/plainte/échec → notification in-app aux admins. Le webhook Resend doit être configuré |
 | Export audit | `legacy_audit_screen.dart`, `admin_audit_logs()` | Export CSV des 500 dernières entrées. La rétention/archivage long terme reste à définir |
+
+## Déploiement production (NAS Synology, D-84)
+
+Depuis le 12 décembre 2026, l'application et Supabase sont auto-hébergés sur
+un NAS Synology DS218+ (10 Go de RAM, Container Manager, DSM 7.2), derrière
+le DDNS Synology et Let's Encrypt. **Seul le port 443 est exposé.**
+
+- Runbook complet : `Docs/OPS/NAS_SYNOLOGY.md`.
+- Kit : `deploy/nas/` (compose override, nginx, SQL, scripts).
+- L'app et l'API partagent l'origine `https://<nas>.synology.me` : nginx
+  proxifie Supabase sous `/sb` (pas de CORS, pas de port supplémentaire).
+- Build production :
+  ```powershell
+  pwsh deploy/nas/scripts/build-web.ps1 `
+    -SupabaseUrl "https://<nas>.synology.me/sb" `
+    -SupabaseAnonKey "sb_publishable_..."
+  pwsh deploy/nas/scripts/deploy-nas.ps1 -NasHost <nas>.synology.me -NasUser admin
+  ```
+- Ne jamais envoyer `supabase/.env` ni `supabase/functions/.env` sur un
+  dépôt ou dans une archive partagée. `JWT_SECRET` et `VAULT_ENC_KEY` sont
+  irremplaçables : les sauvegarder hors du NAS.
+- Sauvegarde quotidienne : `deploy/nas/scripts/backup-nas.sh` (dump +
+  Storage + `.env`, rétention 14 j). Tester une restauration par trimestre.
+- Les outils de démo restent locaux : `AppConfig.isLocalDev` est faux en
+  production, et `seed.sql` n'est jamais chargé.
+- LM Studio n'est pas sur le NAS : `ai_enabled=false` par défaut. Pour
+  l'activer, pointer `lmstudio_url` vers l'IP LAN du poste concerné.
 
 ## Commentaire du code
 

@@ -1,0 +1,52 @@
+# =====================================================================
+# Override Docker Compose — application web « La vie qui bouscule »
+#
+# À utiliser avec le docker-compose.yml officiel de Supabase :
+#
+#   cd /volume1/docker/laviequibouscule/supabase
+#   sudo docker compose -f docker-compose.yml \
+#                       -f /volume1/docker/laviequibouscule/docker-compose.app.yml \
+#                       up -d
+#
+# Le service `web` rejoint le réseau du projet Supabase et peut donc
+# joindre `api-gw:8000` et `functions:9000` par leur nom de service.
+#
+# LVQB_ROOT est défini dans supabase/.env (racine du déploiement).
+# =====================================================================
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: lvqb-web
+    restart: unless-stopped
+    ports:
+      # Accessible uniquement depuis le NAS (reverse proxy Synology).
+      # Ne jamais publier ce port sur Internet.
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ${LVQB_ROOT}/web:/usr/share/nginx/html:ro
+      - ${LVQB_ROOT}/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      api-gw:
+        condition: service_started
+      functions:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # Secrets propres à l'application, lus par les Edge Functions.
+  # Les valeurs sont dans supabase/.env (jamais commitées).
+  functions:
+    environment:
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+      STRIPE_PRICE_ID: ${STRIPE_PRICE_ID}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
+      STRIPE_PORTAL_CONFIGURATION_ID: ${STRIPE_PORTAL_CONFIGURATION_ID}
+      APP_URL: ${APP_URL}
+      COMMITMENT_MONTHS: ${COMMITMENT_MONTHS:-12}
+      TRIAL_DAYS: ${TRIAL_DAYS:-15}
+      RESEND_WEBHOOK_SECRET: ${RESEND_WEBHOOK_SECRET}

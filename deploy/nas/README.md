@@ -1,0 +1,39 @@
+# Déploiement NAS Synology — kit
+
+La procédure complète est dans
+[`Docs/OPS/NAS_SYNOLOGY.md`](../../Docs/OPS/NAS_SYNOLOGY.md). Ce dossier
+contient uniquement les fichiers à copier sur le NAS.
+
+| Fichier | Rôle |
+|---|---|
+| `docker-compose.app.yml` | Ajoute le conteneur nginx `lvqb-web` et les secrets des Edge Functions |
+| `nginx/default.conf` | Sert Flutter, proxifie Supabase sous `/sb` et les webhooks |
+| `env.production.example` | Valeurs à reporter dans `supabase/.env` (jamais les secrets générés) |
+| `sql/production_settings.sql` | Réglages `app_settings` après migrations |
+| `scripts/build-web.ps1` | Build Flutter web avec `--dart-define` |
+| `scripts/deploy-nas.ps1` | Envoie le build + nginx + fonctions sur le NAS |
+| `scripts/fetch-supabase-docker.ps1` | Récupère le dossier Docker officiel à une version figée |
+| `scripts/backup-nas.sh` | Sauvegarde quotidienne (base + storage + `.env`) |
+
+## Ordre rapide
+
+```powershell
+# 1. Récupérer Supabase (une fois)
+pwsh deploy/nas/scripts/fetch-supabase-docker.ps1
+scp -r deploy/nas/supabase admin@NAS.synology.me:/volume1/docker/laviequibouscule/
+
+# 2. Construire l'app
+pwsh deploy/nas/scripts/build-web.ps1 `
+  -SupabaseUrl "https://NAS.synology.me/sb" `
+  -SupabaseAnonKey "sb_publishable_..."
+
+# 3. Envoyer
+pwsh deploy/nas/scripts/deploy-nas.ps1 -NasHost NAS.synology.me -NasUser admin
+```
+
+Puis, sur le NAS : générer `.env`, démarrer la stack, appliquer les
+migrations, redémarrer `lvqb-web`. Voir le runbook pour les commandes
+exactes et les vérifications.
+
+> Ne jamais envoyer `supabase/.env` ni `supabase/functions/.env` : ils
+> contiennent les secrets de production.

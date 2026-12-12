@@ -1477,3 +1477,35 @@ Les ancres sont posées sur les éléments clés : accueil (en-tête, recherche,
 ## D-82 — Internationalisation FR/EN (9 décembre 2026)
 
 **Décision :** l’application utilise `flutter_localizations`, `intl` et des fichiers ARB. La langue est stockée dans `profiles.locale` et appliquée par `localeProvider`. Le français reste la langue de référence ; l’anglais est la première traduction. Les fichiers ES/PT seront ajoutés sans changer l’architecture. Les emails, PDF, notifications, FAQ et visites guidées seront traduits écran par écran.
+
+
+## D-83 — Pas de WAF auto-hébergé pour l’instant (9 décembre 2026)
+
+**Décision :** BunkerWeb est écarté pour le développement local et la recette. La protection repose sur Cloudflare devant le domaine (TLS, DDoS, règles de base), un reverse proxy simple type Caddy/Traefik si un service est exposé, les limites natives de Supabase (Auth, quotas Storage) et les tests RLS négatifs en CI. La sécurité des données reste en base : un WAF ne remplace ni les policies RLS ni les RPC `security definer`.
+
+**Réévaluation :** le sujet est rouvert uniquement si Supabase est auto-hébergé et exposé publiquement sur un VPS. À ce moment-là : démarrage en détection seule (ModSecurity/CRS), exclusion de `/functions/v1/stripe-webhook`, autorisation des WebSockets Realtime, récupération de l’IP client réelle et relèvement des limites d’upload.
+
+**Pourquoi :** un WAF auto-hébergé coûte 8 Go de RAM et 2 vCPU, ajoute un point de panne devant l’app, le webhook Stripe et les e-mails, et demande une maintenance de faux positifs (JSON français, RPC) sans bénéfice tant que l’API n’est pas exposée par nos propres serveurs. Un WAF mal réglé donne surtout un faux sentiment de sécurité.
+
+**NAS Synology :** utilisable comme environnement de recette (x86_64, Container Manager, 8–16 Go de RAM, SSD pour Postgres), avec TLS des deux côtés et un tunnel public (Cloudflare Tunnel) pour le webhook Stripe. Aucune donnée réelle, conformément à la checklist de mise en production.
+
+## D-84 — Auto-hébergement de production sur NAS Synology (12 décembre 2026)
+
+**Décision :** l'application et son backend Supabase sont auto-hébergés sur le NAS Synology DS218+ (10 Go de RAM, Container Manager, DSM 7.2), derrière le DDNS Synology et un certificat Let's Encrypt. L'app et l'API partagent l'origine `https://<nas>.synology.me` : nginx sert le build Flutter et proxifie Supabase sous `/sb`. Seul le port 443 est exposé. Cette décision remplace D-15 (Supabase Cloud UE) pour l'application et lève la restriction « aucune donnée réelle » de D-83 pour le NAS, sous réserve des conditions ci-dessous.
+
+**Conditions non négociables :**
+
+1. Sauvegardes 3-2-1 : dump PostgreSQL, fichiers Storage et `.env` ; une copie hors du NAS ; test de restauration trimestriel.
+2. `JWT_SECRET` et `VAULT_ENC_KEY` sauvegardés hors du NAS (gestionnaire de mots de passe / disque chiffré). Sans eux, les sessions et les messages différés chiffrés sont irrécupérables.
+3. Aucun port 5432, 6543, 8000 ou 8080 exposé sur Internet. Seul 443 est redirigé.
+4. Images Docker figées et testées ; sauvegarde avant toute montée de version majeure de PostgreSQL.
+5. Le NAS est un point unique de panne : RPO/RTO documentés, onduleur recommandé, surveillance de l'espace disque.
+6. La validation juridique (CGV, droit de rétractation, DPIA, audit indépendant) reste bloquante avant toute ouverture commerciale.
+7. Les e-mails de production passent par Resend avec un domaine vérifié ; Mailpit reste réservé au local.
+8. L'IA reste désactivée tant qu'un serveur LM Studio/Whisper n'est pas joignable sur le réseau local.
+
+**Justification :** souveraineté et maîtrise des coûts, cohérentes avec la promesse de confidentialité du produit ; les souvenirs familiaux ne dépendent pas d'un fournisseur cloud.
+
+**Limites :** CPU 2 cœurs, pas de redondance matérielle ni de PITR managé, maintenance et sécurité à la charge du porteur. Le NAS ne remplace ni l'audit de sécurité indépendant ni les tests d'intrusion prévus par la checklist de mise en production.
+
+**Statut :** validée par le porteur de projet le 12 décembre 2026 ; implémentation via `deploy/nas/` et `Docs/OPS/NAS_SYNOLOGY.md`.

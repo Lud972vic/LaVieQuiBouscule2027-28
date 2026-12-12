@@ -40,3 +40,10 @@ yarn-error.log*
 
 # Sauvegardes locales générées par scripts/backup-local.ps1
 backups/
+
+# Déploiement NAS : dossier Supabase téléchargé, build web, secrets
+deploy/nas/.env
+deploy/nas/supabase/
+deploy/nas/web/
+deploy/nas/functions/
+deploy/nas/backups/
