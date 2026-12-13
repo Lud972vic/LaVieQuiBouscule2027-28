@@ -1,5 +1,33 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 1.06 — 12 décembre 2026
+
+**Documents :** `Docs/OPS/RECAP_DEPLOIEMENT_NAS.md`, `Docs/OPS/NAS_SYNOLOGY.md`
+**Modification :** mise en ligne réelle sur le NAS Synology.
+**Contenu :**
+- Application et Supabase en ligne sur `https://laviequibouscule.i234.me`.
+- 60 migrations appliquées, réglages `app_settings` de production.
+- Compte propriétaire Premium et admin (grant de test).
+- Corrections : `imgproxy`, `supavisor`, volume `db/data`, JSON `JWT_JWKS`.
+- Point ouvert : acceptation d'invitation par un compte gratuit.
+**Statut :** inscription et connexion OK ; invitations gratuites à corriger.
+
+---
+
+## Version 1.05 — 12 décembre 2026
+
+**Documents :** `DECISIONS.md` (D-84), `AGENTS.md`, `Docs/OPS/NAS_SYNOLOGY.md`, `deploy/nas/`
+**Modification :** déploiement auto-hébergé sur NAS Synology.
+**Contenu :**
+- Décision D-84 : production sur DS218+ (10 Go), Supabase auto-hébergé, TLS Let's Encrypt.
+- `AppConfig` configurable par `--dart-define` (`SUPABASE_URL`, `SUPABASE_ANON_KEY`).
+- Kit `deploy/nas/` : compose override, nginx `/sb`, SQL de production, scripts de build, d'envoi et de sauvegarde.
+- Runbook complet : `Docs/OPS/NAS_SYNOLOGY.md`.
+- Manifeste web et titre de l'application mis à jour.
+**Statut :** `flutter analyze` OK, 23/23 tests, build web de production OK. Déploiement NAS à exécuter.
+
+---
+
 ## Version 1.04 — 9 décembre 2026
 
 **Documents :** `CHANGELOG.md`, `AGENTS.md`

@@ -8,7 +8,7 @@
 #
 # Exemple :
 #   powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/deploy-nas.ps1 `
-#     -NasHost NAS.synology.me -NasUser admin
+#     -NasHost NAS.synology.me -NasUser admin -SshPort 922
 #
 # Le script n'envoie JAMAIS le fichier supabase/.env (secrets).
 # =====================================================================
@@ -23,6 +23,9 @@ param(
     [string]$NasPath = "/volume1/docker/laviequibouscule",
 
     [string]$WebDir = "deploy/nas/web",
+
+    # Port SSH du NAS (DSM → Terminal & SNMP → Port). 22 par défaut.
+    [int]$SshPort = 22,
 
     [switch]$Restart
 )
@@ -54,13 +57,17 @@ finally {
     Pop-Location
 }
 
-Write-Host "==> Copie vers ${NasUser}@${NasHost}:/tmp/lvqb-deploy.tgz" -ForegroundColor Cyan
-scp $archive "${NasUser}@${NasHost}:/tmp/lvqb-deploy.tgz"
-if ($LASTEXITCODE -ne 0) { throw "scp a échoué (SSH activé ? mot de passe correct ?)." }
+$sshTarget = "${NasUser}@${NasHost}"
+$sshOpts = @("-p", "$SshPort")
+$scpOpts = @("-P", "$SshPort")
+
+Write-Host "==> Copie vers ${sshTarget}:/tmp/lvqb-deploy.tgz (port $SshPort)" -ForegroundColor Cyan
+scp @scpOpts $archive "${sshTarget}:/tmp/lvqb-deploy.tgz"
+if ($LASTEXITCODE -ne 0) { throw "scp a échoué (SSH activé ? port $SshPort ? mot de passe correct ?)." }
 
 Write-Host "==> Extraction dans $NasPath" -ForegroundColor Cyan
 $remote = "set -e; mkdir -p '$NasPath'; tar -xzf /tmp/lvqb-deploy.tgz -C '$NasPath'; rm -f /tmp/lvqb-deploy.tgz; mkdir -p '$NasPath/supabase/volumes/functions'; cp -r '$NasPath/functions/.' '$NasPath/supabase/volumes/functions/'; ls -la '$NasPath'"
-ssh "${NasUser}@${NasHost}" $remote
+ssh @sshOpts $sshTarget $remote
 if ($LASTEXITCODE -ne 0) { throw "L'extraction distante a échoué." }
 
 Remove-Item $archive -Force
@@ -68,12 +75,12 @@ Remove-Item $archive -Force
 if ($Restart) {
     Write-Host "==> Redémarrage du conteneur web" -ForegroundColor Cyan
     $restart = "cd '$NasPath/supabase' && sudo docker compose -f docker-compose.yml -f '$NasPath/docker-compose.app.yml' up -d web"
-    ssh -t "${NasUser}@${NasHost}" $restart
+    ssh @sshOpts -t $sshTarget $restart
     if ($LASTEXITCODE -ne 0) { throw "Le redémarrage a échoué (sudo ? droits Docker ?)." }
 }
 else {
     Write-Host ""
     Write-Host "Fichiers envoyés. Redémarrer le conteneur lvqb-web :" -ForegroundColor Yellow
     Write-Host "  - Container Manager → Conteneur lvqb-web → Action → Redémarrer"
-    Write-Host "  - ou : ssh ${NasUser}@${NasHost} `"cd $NasPath/supabase && sudo docker compose -f docker-compose.yml -f $NasPath/docker-compose.app.yml up -d web`""
+    Write-Host "  - ou : ssh -p $SshPort ${sshTarget} `"cd $NasPath/supabase && sudo docker compose -f docker-compose.yml -f $NasPath/docker-compose.app.yml up -d web`""
 }

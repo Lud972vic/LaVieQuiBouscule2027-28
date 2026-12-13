@@ -53,6 +53,11 @@ Les fichiers Storage ne sont pas dans le dump SQL : sauvegarder aussi le bucket
 - Vault : sauvegarder les secrets séparément, jamais dans le dump applicatif.
 - Documenter le RPO/RTO cible dans le registre des traitements.
 
+### NAS auto-hébergé (D-84)
+- Sauvegardes : `deploy/nas/scripts/backup-nas.sh` (dump + Storage + `.env`).
+- Procédure complète, dépannage et restauration : `Docs/OPS/NAS_SYNOLOGY.md`.
+- Le NAS est un point unique de panne : une copie hors site est obligatoire.
+
 ## 5. Compromission admin
 
 1. Retirer `is_admin` :

@@ -50,3 +50,15 @@ services:
       COMMITMENT_MONTHS: ${COMMITMENT_MONTHS:-12}
       TRIAL_DAYS: ${TRIAL_DAYS:-15}
       RESEND_WEBHOOK_SECRET: ${RESEND_WEBHOOK_SECRET}
+
+  # Le compose officiel limite chaque fichier à 50 Mo. Insuffisant pour
+  # les vidéos de famille : 1 Go par fichier (le quota Premium de 250 Go
+  # reste appliqué par le trigger storage_quota).
+  storage:
+    environment:
+      FILE_SIZE_LIMIT: ${STORAGE_FILE_SIZE_LIMIT:-1073741824}
+
+  # Mémoire partagée PostgreSQL : les exports et les tris volumineux
+  # peuvent dépasser les 64 Mo par défaut.
+  db:
+    shm_size: 256mb

@@ -34,9 +34,13 @@ La **Phase 7 — Transmission** est en cours :
   sans annulation libre, résiliation encadrée et **écritures réservées
   aux comptes Premium** (trigger serveur + upsell).
 
-Restent à faire : la validation juridique des CGV/du droit de
-rétractation, la surveillance de la délivrabilité Resend, l'audit des
-consultations d'actes et le déploiement de production.
+La mise en service du NAS est faite : l'application est en ligne sur
+`https://laviequibouscule.i234.me` (récapitulatif réel :
+`Docs/OPS/RECAP_DEPLOIEMENT_NAS.md`). Restent à faire : **corriger
+l'acceptation d'invitation d'un compte gratuit**, brancher Resend et
+Stripe, planifier les sauvegardes, la validation juridique des CGV/du
+droit de rétractation, la surveillance de la délivrabilité Resend et
+l'audit des consultations d'actes.
 
 Plan de recette : `Docs/TEST/DEMO_TEST_PLAN.md`.
 
@@ -183,6 +187,9 @@ Règles à respecter :
   La redirection login ↔ app passe par `refreshListenable` + `redirect`.
 - **Providers `autoDispose`** : ils se recalculent quand plus personne
   ne les écoute. `ref.invalidate(provider)` = « recharge cette donnée ».
+- **CRUD complet** : tout objet créé (album, souvenir, commentaire,
+  document…) doit pouvoir être modifié et supprimé par son auteur ou un
+  responsable, avec confirmation avant suppression.
 
 ## Points sensibles (ne pas modifier à l'aveugle)
 
@@ -223,6 +230,7 @@ Règles à respecter :
 | Test du kit | migration `20261225000000_continuity_kit_test.sql`, `continuity_kit_card.dart` | Les parts sont collées puis comparées à la clé courante ; ne jamais stocker les parts. `record_continuity_kit_test()` n'enregistre que la date et le compteur |
 | Onboarding | migration `20261226000000_onboarding.sql`, `onboarding_intro.dart` | Affiché une seule fois par profil ; ne doit jamais bloquer l'accueil si le chargement échoue |
 | Premium / Stripe | migrations `20261227000000_premium_stripe.sql`, `20261227001000_premium_status_fix.sql`, `20261228000000_premium_trial.sql`, `supabase/functions/` | Le webhook est la seule source de vérité. La clé publique peut être côté app ; `sk_test_…` et `whsec_…` restent dans `supabase/functions/.env` (ignoré). `stripe-webhook` doit avoir `verify_jwt = false` (signature Stripe), sinon Stripe reçoit 401. Essai 15 j via `TRIAL_DAYS`, engagement calculé à partir de `trial_end` |
+| Invitation d'un compte gratuit | migration `20261230000000_premium_write_gate.sql`, RPC `accept_invitation` | Le trigger `premium_write_gate` sur `invitations` bloque l'UPDATE d'acceptation pour un compte gratuit : l'app affiche « Action impossible. Réessayez. » et la transaction est annulée. Correctif à décider avant les tests avec des amis |
 | Visites guidées | migration `20261229000000_guided_tours.sql`, `app/lib/features/tours/` | `GuidedTourHost` affiche une visite par page si `tours_enabled` et si la page n'est pas dans `tour_seen_pages`. `DynamicTourOverlay` spotlight les `TourAnchor` ; sans ancre, carte centrée. La carte profil permet de désactiver et rejouer. Ajouter une page = entrée `TourCatalog` + `TourAnchor` |
 | Résiliation Premium | `supabase/functions/cancel-subscription`, `premium_screen.dart` | Autorisée pendant l'essai ou après `commitment_end` ; refus 403 avant. Ne pas se fier au portail Stripe seul : la règle est dans l'Edge Function |
 | Droits Premium | migration `20261230000000_premium_write_gate.sql`, `premium_gate.dart` | Trigger `enforce_premium_write()` sur les tables de contenu. Gratuit = lecture/profil/invitation. Toute nouvelle table d'écriture doit être ajoutée au trigger. La démo locale utilise `app.bypass_premium` |
@@ -240,23 +248,29 @@ Règles à respecter :
 | Runbooks | `Docs/OPS/RUNBOOKS.md` | Procédures Stripe, Resend, Supabase, restauration, admin compromis, IA, rotation des secrets. À mettre à jour après chaque incident |
 | Alertes e-mail | migration `20261239000000_email_alerts.sql` | Rebond/plainte/échec → notification in-app aux admins. Le webhook Resend doit être configuré |
 | Export audit | `legacy_audit_screen.dart`, `admin_audit_logs()` | Export CSV des 500 dernières entrées. La rétention/archivage long terme reste à définir |
+| Notifications d'invitation | migrations `20261253000000_invitation_notify.sql`, `20261254000000_invitation_accept_bypass.sql` | Trigger `invitations_notify` : type `invitation` + e-mail via `notify_legacy_email`. Le token ne doit jamais partir par e-mail ; sans compte, seul l'e-mail d'inscription part. Accepter/refuser reste gratuit (D-65) : les RPC activent `app.bypass_premium` |
 
 ## Déploiement production (NAS Synology, D-84)
 
 Depuis le 12 décembre 2026, l'application et Supabase sont auto-hébergés sur
 un NAS Synology DS218+ (10 Go de RAM, Container Manager, DSM 7.2), derrière
-le DDNS Synology et Let's Encrypt. **Seul le port 443 est exposé.**
+le DDNS `laviequibouscule.i234.me` et Let's Encrypt. **Seul le port 443 est
+exposé.** L'application est en ligne : `https://laviequibouscule.i234.me`.
 
+- Récapitulatif réel : `Docs/OPS/RECAP_DEPLOIEMENT_NAS.md`.
 - Runbook complet : `Docs/OPS/NAS_SYNOLOGY.md`.
 - Kit : `deploy/nas/` (compose override, nginx, SQL, scripts).
-- L'app et l'API partagent l'origine `https://<nas>.synology.me` : nginx
-  proxifie Supabase sous `/sb` (pas de CORS, pas de port supplémentaire).
+- Adressage : SSH/SCP sur l'IP LAN `192.168.1.6` (port 922) ; le DDNS sert
+  uniquement à l'app/API. Le SSH n'est jamais exposé sur Internet.
+- L'app et l'API partagent l'origine `https://laviequibouscule.i234.me` :
+  nginx proxifie Supabase sous `/sb` (pas de CORS, pas de port
+  supplémentaire).
 - Build production :
   ```powershell
   powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/build-web.ps1 `
-    -SupabaseUrl "https://<nas>.synology.me/sb" `
+    -SupabaseUrl "https://laviequibouscule.i234.me/sb" `
     -SupabaseAnonKey "sb_publishable_..."
-  powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/deploy-nas.ps1 -NasHost <nas>.synology.me -NasUser admin
+  powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/deploy-nas.ps1 -NasHost 192.168.1.6 -NasUser Lud972vic -SshPort 922
   ```
 - Ne jamais envoyer `supabase/.env` ni `supabase/functions/.env` sur un
   dépôt ou dans une archive partagée. `JWT_SECRET` et `VAULT_ENC_KEY` sont
@@ -267,6 +281,26 @@ le DDNS Synology et Let's Encrypt. **Seul le port 443 est exposé.**
   production, et `seed.sql` n'est jamais chargé.
 - LM Studio n'est pas sur le NAS : `ai_enabled=false` par défaut. Pour
   l'activer, pointer `lmstudio_url` vers l'IP LAN du poste concerné.
+
+### Avant d'inviter des amis
+
+1. **Invitation d'un compte gratuit bloquée.** `accept_invitation` met à
+   jour `public.invitations`, mais le trigger `premium_write_gate`
+   (`20261230000000_premium_write_gate.sql`) exige Premium sur
+   `INSERT`/`UPDATE`. Un invité gratuit reçoit « Un abonnement Premium est
+   requis », l'app affiche « Action impossible. Réessayez. », et la
+   transaction est annulée (aucun membre ajouté). Correctif à décider :
+   bypass ciblé dans la RPC, retrait de `invitations` du trigger, ou
+   exception pour l'invité qui répond à sa propre invitation.
+2. **Gratuit = lecture seule.** Les comptes de test doivent recevoir
+   Premium (`subscriptions.status = 'active'` avec `current_period_end`
+   futur) ou la politique doit être ajustée. Le compte propriétaire
+   `ludovic@laviequibouscule.i234.me` est `is_admin = true` et Premium
+   jusqu'au 12 décembre 2027 (grant de test).
+3. **Inscription ouverte.** `ENABLE_EMAIL_AUTOCONFIRM=true` et
+   `DISABLE_SIGNUP=false`. Acceptable pour un test privé ; avant
+   l'ouverture publique, configurer Resend et fermer l'inscription ou la
+   limiter aux invitations.
 
 ## Commentaire du code
 

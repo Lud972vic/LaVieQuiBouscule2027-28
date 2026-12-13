@@ -29,6 +29,21 @@ param(
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+function Test-ServiceRoleJwt([string]$Key) {
+    $parts = $Key.Split(".")
+    if ($parts.Count -ne 3) { return $false }
+    $payload = $parts[1].Replace("-", "+").Replace("_", "/")
+    switch ($payload.Length % 4) {
+        2 { $payload += "==" }
+        3 { $payload += "=" }
+    }
+    try {
+        $json = [System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($payload))
+        return $json -match '"role"\s*:\s*"service_role"'
+    }
+    catch { return $false }
+}
+
 $repoRoot = Resolve-Path (Join-Path $PSScriptRoot "..\..\..")
 $appDir = Join-Path $repoRoot "app"
 
@@ -36,7 +51,9 @@ if (-not $SupabaseUrl.StartsWith("https://")) {
     Write-Warning "SUPABASE_URL n'est pas en HTTPS : le micro et les messages vocaux ne fonctionneront pas dans le navigateur."
 }
 
-if ($SupabaseAnonKey -match "service_role" -or $SupabaseAnonKey.StartsWith("sb_secret_")) {
+if ($SupabaseAnonKey -match "service_role" -or
+    $SupabaseAnonKey.StartsWith("sb_secret_") -or
+    (Test-ServiceRoleJwt $SupabaseAnonKey)) {
     throw "Refus : la clé fournie ressemble à une clé service_role/secret. Utiliser la clé publique (anon/publishable)."
 }
 
@@ -89,4 +106,4 @@ Write-Host ("Taille    : {0:N1} Mo" -f $size)
 Write-Host "URL API   : $SupabaseUrl"
 Write-Host ""
 Write-Host "Étape suivante :" -ForegroundColor Yellow
-Write-Host "  powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/deploy-nas.ps1 -NasHost NAS.synology.me -NasUser admin"
+Write-Host "  powershell -ExecutionPolicy Bypass -File deploy/nas/scripts/deploy-nas.ps1 -NasHost NAS.synology.me -NasUser admin -SshPort 22"

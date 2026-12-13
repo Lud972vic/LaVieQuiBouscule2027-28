@@ -47,6 +47,7 @@ deploy/nas/supabase/
 deploy/nas/web/
 deploy/nas/functions/
 deploy/nas/backups/
+deploy/nas/*.zip
 
 # Médias familiaux locaux (non versionnés)
 Médias/
