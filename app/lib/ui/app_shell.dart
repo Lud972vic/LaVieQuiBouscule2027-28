@@ -17,6 +17,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/family/family_repository.dart';
+import '../features/family/invitations_screen.dart';
 import '../features/messaging/messaging_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../features/notifications/notifications_screen.dart';
@@ -52,6 +54,8 @@ class _Destination {
   String labelFor(AppLocalizations l10n) => switch (path) {
     '/' => l10n.navHome,
     '/circles' => l10n.navCircles,
+    '/invitations' => l10n.navInvitations,
+    '/invite' => l10n.navInvite,
     '/conversations' => l10n.navDiscussions,
     '/notifications' => l10n.navNotifications,
     '/profile' => l10n.navProfile,
@@ -72,6 +76,18 @@ const _destinations = <_Destination>[
     label: 'Cercles',
     icon: Icons.groups_outlined,
     selectedIcon: Icons.groups_rounded,
+  ),
+  _Destination(
+    path: '/invitations',
+    label: 'Invitations',
+    icon: Icons.mail_outline_rounded,
+    selectedIcon: Icons.mail_rounded,
+  ),
+  _Destination(
+    path: '/invite',
+    label: 'Inviter',
+    icon: Icons.person_add_alt_1_outlined,
+    selectedIcon: Icons.person_add_alt_1_rounded,
   ),
   _Destination(
     path: '/conversations',
@@ -99,6 +115,28 @@ const _adminDestination = _Destination(
   icon: Icons.admin_panel_settings_outlined,
   selectedIcon: Icons.admin_panel_settings_rounded,
 );
+
+String? _firstName(String? displayName) {
+  final name = displayName?.trim();
+  if (name == null || name.isEmpty) return null;
+  final first = name.split(RegExp(r'\s+')).first;
+  return '${first.characters.first.toUpperCase()}'
+      '${first.substring(1).toLowerCase()}';
+}
+
+String _navLabel(
+  BuildContext context,
+  _Destination destination, {
+  String? firstName,
+}) {
+  final label = destination.labelFor(AppLocalizations.of(context)!);
+  if (destination.path == '/profile' &&
+      firstName != null &&
+      firstName.isNotEmpty) {
+    return firstName;
+  }
+  return label;
+}
 
 /// Navigation persistante : barre basse sur mobile, rail sur desktop.
 /// Les pages principales vivent dans un [StatefulShellRoute] : leur
@@ -129,7 +167,10 @@ class AppShell extends ConsumerWidget {
         ref.watch(navUnreadMessagesProvider).value ?? 0;
     final unreadNotifications =
         ref.watch(unreadNotificationsCountProvider).value ?? 0;
+    final pendingInvitations =
+        ref.watch(pendingInvitationsProvider).value?.length ?? 0;
     final isAdmin = ref.watch(isAdminProvider).value ?? false;
+    final firstName = _firstName(ref.watch(displayNameProvider).value);
     final destinations = [
       ..._destinations,
       if (isAdmin) _adminDestination,
@@ -145,7 +186,9 @@ class AppShell extends ConsumerWidget {
               selectedIndex: index,
               unreadMessages: unreadMessages,
               unreadNotifications: unreadNotifications,
+              pendingInvitations: pendingInvitations,
               isAdmin: isAdmin,
+              firstName: firstName,
               onSelect: (i) => _goTo(context, i),
             ),
             Expanded(child: shell),
@@ -191,8 +234,9 @@ class AppShell extends ConsumerWidget {
                   icon: destinations[i].icon,
                   selected: i == index,
                   count: switch (i) {
-                    2 => unreadMessages,
-                    3 => unreadNotifications,
+                    2 => pendingInvitations,
+                    4 => unreadMessages,
+                    5 => unreadNotifications,
                     _ => 0,
                   },
                 ),
@@ -200,13 +244,16 @@ class AppShell extends ConsumerWidget {
                   icon: destinations[i].selectedIcon,
                   selected: i == index,
                   count: switch (i) {
-                    2 => unreadMessages,
-                    3 => unreadNotifications,
+                    2 => pendingInvitations,
+                    4 => unreadMessages,
+                    5 => unreadNotifications,
                     _ => 0,
                   },
                 ),
-                label: destinations[i].labelFor(
-                  AppLocalizations.of(context)!,
+                label: _navLabel(
+                  context,
+                  destinations[i],
+                  firstName: firstName,
                 ),
               ),
           ],
@@ -297,14 +344,18 @@ class _DesktopRail extends StatelessWidget {
     required this.selectedIndex,
     required this.unreadMessages,
     required this.unreadNotifications,
+    required this.pendingInvitations,
     required this.isAdmin,
+    required this.firstName,
     required this.onSelect,
   });
 
   final int selectedIndex;
   final int unreadMessages;
   final int unreadNotifications;
+  final int pendingInvitations;
   final bool isAdmin;
+  final String? firstName;
   final void Function(int index) onSelect;
 
   @override
@@ -348,14 +399,36 @@ class _DesktopRail extends StatelessWidget {
                   child: _RailTile(
                     destination: _destinations[i],
                     selected: i == selectedIndex,
+                    firstName: firstName,
                     count: switch (i) {
-                      2 => unreadMessages,
-                      3 => unreadNotifications,
+                      2 => pendingInvitations,
+                      4 => unreadMessages,
+                      5 => unreadNotifications,
                       _ => 0,
                     },
                     onTap: () => onSelect(i),
                   ),
                 ),
+              const SizedBox(height: 10),
+              Divider(
+                height: 1,
+                color: colors.outlineVariant.withValues(alpha: 0.6),
+              ),
+              const SizedBox(height: 10),
+              _RailSubLink(
+                icon: Icons.mark_email_unread_outlined,
+                title: 'Transmission',
+                subtitle: 'Contacts, kit et messages pour demain',
+                onTap: () => context.go('/transmission'),
+              ),
+              const SizedBox(height: 4),
+              _RailSubLink(
+                icon: Icons.tune_rounded,
+                title: 'Préférences',
+                subtitle: 'Compte, Premium, langue',
+                onTap: () => context.go('/preferences'),
+              ),
+              const SizedBox(height: 10),
               if (isAdmin)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 5),
@@ -415,18 +488,84 @@ class _DesktopRail extends StatelessWidget {
   }
 }
 
+class _RailSubLink extends StatelessWidget {
+  const _RailSubLink({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+    this.subtitle,
+  });
+
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+          child: Row(
+            children: [
+              Icon(icon, size: 20, color: colors.onSurfaceVariant),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                    if (subtitle != null)
+                      Text(
+                        subtitle!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: colors.outline,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 18,
+                color: colors.outline,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _RailTile extends StatelessWidget {
   const _RailTile({
     required this.destination,
     required this.selected,
     required this.count,
     required this.onTap,
+    this.firstName,
   });
 
   final _Destination destination;
   final bool selected;
   final int count;
   final VoidCallback onTap;
+  final String? firstName;
 
   @override
   Widget build(BuildContext context) {
@@ -468,7 +607,7 @@ class _RailTile extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    destination.labelFor(AppLocalizations.of(context)!),
+                    _navLabel(context, destination, firstName: firstName),
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       color: foreground,
                       fontWeight: selected ? FontWeight.w700 : FontWeight.w600,

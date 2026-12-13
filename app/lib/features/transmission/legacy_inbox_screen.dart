@@ -20,11 +20,28 @@ import '../../ui/brand.dart';
 import 'legacy_document_export.dart';
 import 'legacy_messages_repository.dart';
 
-class LegacyInboxScreen extends ConsumerWidget {
+class LegacyInboxScreen extends ConsumerStatefulWidget {
   const LegacyInboxScreen({super.key});
 
+  static String _dateLabel(DateTime date) =>
+      '${date.day.toString().padLeft(2, '0')}/'
+      '${date.month.toString().padLeft(2, '0')}/${date.year}';
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LegacyInboxScreen> createState() => _LegacyInboxScreenState();
+}
+
+class _LegacyInboxScreenState extends ConsumerState<LegacyInboxScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(receivedLegacyMessagesProvider);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final messages = ref.watch(receivedLegacyMessagesProvider);
 
     return Scaffold(
@@ -104,9 +121,6 @@ class LegacyInboxScreen extends ConsumerWidget {
     );
   }
 
-  static String _dateLabel(DateTime date) =>
-      '${date.day.toString().padLeft(2, '0')}/'
-      '${date.month.toString().padLeft(2, '0')}/${date.year}';
 }
 
 class _InboxBackground extends StatelessWidget {

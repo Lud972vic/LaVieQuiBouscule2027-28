@@ -111,6 +111,7 @@ class MemoryInfo {
     this.favoriteCount = 0,
     this.isFavorite = false,
     this.commentCount = 0,
+    this.isMine = false,
   });
 
   final String id;
@@ -120,6 +121,32 @@ class MemoryInfo {
   final DateTime? memoryDate;
   final DateTime createdAt;
   final MemoryMedia? media;
+  final int favoriteCount;
+  final bool isFavorite;
+  final int commentCount;
+  final bool isMine;
+}
+
+/// Média partagé dans un album du cercle (entrée automatique de la timeline).
+class CircleMedia {
+  const CircleMedia({
+    required this.mediaAssetId,
+    required this.albumId,
+    required this.albumTitle,
+    required this.caption,
+    required this.createdAt,
+    required this.media,
+    this.favoriteCount = 0,
+    this.isFavorite = false,
+    this.commentCount = 0,
+  });
+
+  final String mediaAssetId;
+  final String albumId;
+  final String albumTitle;
+  final String? caption;
+  final DateTime createdAt;
+  final MemoryMedia media;
   final int favoriteCount;
   final bool isFavorite;
   final int commentCount;
@@ -191,6 +218,29 @@ class MemoriesRepository {
         .select('id')
         .single();
     return row['id'] as String;
+  }
+
+  Future<void> renameAlbum({
+    required String albumId,
+    required String title,
+  }) async {
+    await _client
+        .from('albums')
+        .update({'title': title.trim()})
+        .eq('id', albumId);
+  }
+
+  Future<void> updateAlbumDetails({
+    required String albumId,
+    required String title,
+    String? description,
+  }) async {
+    await _client.from('albums').update({
+      'title': title.trim(),
+      'description': (description?.trim().isEmpty ?? true)
+          ? null
+          : description!.trim(),
+    }).eq('id', albumId);
   }
 
   Future<void> deleteAlbum(String albumId) async {
@@ -318,6 +368,16 @@ class MemoriesRepository {
     });
   }
 
+  Future<void> updateAlbumComment({
+    required String commentId,
+    required String body,
+  }) async {
+    await _client
+        .from('album_comments')
+        .update({'body': body.trim()})
+        .eq('id', commentId);
+  }
+
   Future<void> deleteAlbumComment(String commentId) async {
     await _client.from('album_comments').delete().eq('id', commentId);
   }
@@ -328,7 +388,7 @@ class MemoriesRepository {
     final rows = await _client
         .from('memories')
         .select(
-          'id, circle_id, title, story, memory_date, created_at, '
+          'id, circle_id, title, story, memory_date, created_at, created_by, '
           'memory_favorites(user_id), memory_comments(count), '
           'media:media_assets!memories_media_asset_id_fkey('
           'kind, mime_type, file_name, storage_path, '
@@ -368,6 +428,7 @@ class MemoriesRepository {
         commentCount: comments.isEmpty
             ? 0
             : ((comments.first as Map)['count'] as int? ?? 0),
+        isMine: row['created_by'] == _uid,
         media: media == null
             ? null
             : MemoryMedia(
@@ -378,6 +439,61 @@ class MemoriesRepository {
                 signedUrl: signed[path] ?? '',
                 ownerName: profile?['display_name'] as String?,
               ),
+      );
+    }).toList();
+  }
+
+  /// Médias de tous les albums du cercle, pour la timeline automatique.
+  Future<List<CircleMedia>> fetchCircleMedia(String circleId) async {
+    final rows = await _client
+        .from('album_items')
+        .select(
+          'media_asset_id, caption, created_at, album_id, '
+          'albums!inner(circle_id, title, album_favorites(user_id), '
+          'album_comments(count)), '
+          'media:media_assets!album_items_media_asset_id_fkey('
+          'kind, mime_type, file_name, storage_path, '
+          'profiles!media_assets_owner_id_fkey(display_name))',
+        )
+        .eq('albums.circle_id', circleId)
+        .order('created_at', ascending: false);
+
+    final paths = <String>[];
+    for (final row in rows) {
+      final media = row['media'] as Map<String, dynamic>?;
+      if (media != null) paths.add(media['storage_path'] as String);
+    }
+    final signed = await _signPaths(paths);
+
+    return (rows as List).map((raw) {
+      final row = raw as Map<String, dynamic>;
+      final media = row['media'] as Map<String, dynamic>?;
+      final album = row['albums'] as Map<String, dynamic>?;
+      final profile = media?['profiles'] as Map<String, dynamic>?;
+      final path = media?['storage_path'] as String? ?? '';
+      final favorites = album?['album_favorites'] as List? ?? const [];
+      final comments = album?['album_comments'] as List? ?? const [];
+      return CircleMedia(
+        mediaAssetId: row['media_asset_id'] as String,
+        albumId: row['album_id'] as String,
+        albumTitle: album?['title'] as String? ?? 'Album',
+        caption: row['caption'] as String?,
+        createdAt: DateTime.parse(row['created_at'] as String),
+        favoriteCount: favorites.length,
+        isFavorite: favorites.any(
+          (favorite) => (favorite as Map)['user_id'] == _uid,
+        ),
+        commentCount: comments.isEmpty
+            ? 0
+            : ((comments.first as Map)['count'] as int? ?? 0),
+        media: MemoryMedia(
+          kind: media?['kind'] as String? ?? 'file',
+          mimeType: media?['mime_type'] as String? ?? '',
+          fileName: media?['file_name'] as String? ?? 'fichier',
+          storagePath: path,
+          signedUrl: signed[path] ?? '',
+          ownerName: profile?['display_name'] as String?,
+        ),
       );
     }).toList();
   }
@@ -402,6 +518,19 @@ class MemoriesRepository {
         .select('id')
         .single();
     return row['id'] as String;
+  }
+
+  Future<void> updateMemory({
+    required String memoryId,
+    required String title,
+    String? story,
+    DateTime? memoryDate,
+  }) async {
+    await _client.from('memories').update({
+      'title': title.trim(),
+      'story': (story?.trim().isEmpty ?? true) ? null : story!.trim(),
+      'memory_date': memoryDate?.toIso8601String().split('T').first,
+    }).eq('id', memoryId);
   }
 
   Future<void> deleteMemory(String memoryId) async {
@@ -463,6 +592,16 @@ class MemoriesRepository {
       'author_id': _uid,
       'body': body.trim(),
     });
+  }
+
+  Future<void> updateMemoryComment({
+    required String commentId,
+    required String body,
+  }) async {
+    await _client
+        .from('memory_comments')
+        .update({'body': body.trim()})
+        .eq('id', commentId);
   }
 
   Future<void> deleteMemoryComment(String commentId) async {
@@ -549,6 +688,12 @@ final memoriesProvider = FutureProvider.autoDispose
     .family<List<MemoryInfo>, String>(
       (ref, circleId) =>
           ref.watch(memoriesRepositoryProvider).fetchMemories(circleId),
+    );
+
+final circleMediaProvider = FutureProvider.autoDispose
+    .family<List<CircleMedia>, String>(
+      (ref, circleId) =>
+          ref.watch(memoriesRepositoryProvider).fetchCircleMedia(circleId),
     );
 
 final memoryCommentsProvider = FutureProvider.autoDispose

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -15,6 +17,7 @@ import '../notifications/notifications_screen.dart';
 import '../onboarding/onboarding_intro.dart';
 import '../premium/premium_read_only_banner.dart';
 import '../tours/guided_tour.dart';
+import '../transmission/legacy_admin_repository.dart';
 
 /// Écran d'accueil : tableau de bord chaleureux de la famille.
 ///
@@ -75,7 +78,6 @@ class HomeScreen extends ConsumerWidget {
                     child: _HeroHeader(
                     firstName: firstName,
                     avatarUrl: avatarUrl,
-                    dateLabel: _frenchDate(now),
                     greeting: now.hour >= 18 ? l10n.homeGoodEvening : l10n.homeGoodMorning,
                     circleCount: circleCount,
                     pendingCount: pendingCount,
@@ -106,11 +108,6 @@ class HomeScreen extends ConsumerWidget {
                   child: SectionHeader(
                     eyebrow: l10n.homeEyebrow,
                     title: l10n.homeSectionTitle,
-                    trailing: StatusPill(
-                      label: l10n.homeCirclesCount(circleCount),
-                      icon: Icons.groups_outlined,
-                      tone: PillTone.success,
-                    ),
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -212,14 +209,16 @@ class HomeScreen extends ConsumerWidget {
                     );
                   },
                 ),
-                const SizedBox(height: 22),
-                FadeSlideIn(
-                  delay: const Duration(milliseconds: 460),
-                  child: const TourAnchor(
-                    id: 'home_demo',
-                    child: DemoToolsCard(),
+                if (ref.watch(isAdminProvider).value ?? false) ...[
+                  const SizedBox(height: 22),
+                  FadeSlideIn(
+                    delay: const Duration(milliseconds: 460),
+                    child: const TourAnchor(
+                      id: 'home_demo',
+                      child: DemoToolsCard(),
+                    ),
                   ),
-                ),
+                ],
                 const SizedBox(height: 18),
                 FadeSlideIn(
                   delay: const Duration(milliseconds: 480),
@@ -278,11 +277,51 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
+class _LiveDateLabel extends StatefulWidget {
+  const _LiveDateLabel();
+
+  @override
+  State<_LiveDateLabel> createState() => _LiveDateLabelState();
+}
+
+class _LiveDateLabelState extends State<_LiveDateLabel> {
+  late DateTime _now;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _now = DateTime.now();
+    _timer = Timer.periodic(const Duration(seconds: 20), (_) {
+      if (mounted) setState(() => _now = DateTime.now());
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final time = '${_now.hour.toString().padLeft(2, '0')}:'
+        '${_now.minute.toString().padLeft(2, '0')}';
+    return Text(
+      '${HomeScreen._frenchDate(_now).toUpperCase()} · $time',
+      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+        color: AppColors.terracottaSoft,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 1.8,
+      ),
+    );
+  }
+}
+
 class _HeroHeader extends StatelessWidget {
   const _HeroHeader({
     required this.firstName,
     required this.avatarUrl,
-    required this.dateLabel,
     required this.greeting,
     required this.circleCount,
     required this.pendingCount,
@@ -294,7 +333,6 @@ class _HeroHeader extends StatelessWidget {
 
   final String firstName;
   final String? avatarUrl;
-  final String dateLabel;
   final String greeting;
   final int circleCount;
   final int pendingCount;
@@ -422,14 +460,7 @@ class _HeroHeader extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 30),
-                  Text(
-                    dateLabel.toUpperCase(),
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AppColors.terracottaSoft,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.8,
-                    ),
-                  ),
+                  const _LiveDateLabel(),
                   const SizedBox(height: 8),
                   Text(
                     '$greeting, $firstName',

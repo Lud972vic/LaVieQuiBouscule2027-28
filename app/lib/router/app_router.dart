@@ -19,6 +19,7 @@ import '../features/documents/documents_screen.dart';
 import '../features/family/circle_detail_screen.dart';
 import '../features/family/circles_screen.dart';
 import '../features/family/invitations_screen.dart';
+import '../features/family/invite_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/memories/album_detail_screen.dart';
 import '../features/memories/albums_screen.dart';
@@ -27,6 +28,7 @@ import '../features/messaging/chat_screen.dart';
 import '../features/messaging/conversations_screen.dart';
 import '../features/notifications/notifications_screen.dart';
 import '../features/premium/premium_screen.dart';
+import '../features/profile/preferences_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/search/global_search_screen.dart';
 import '../features/transmission/legacy_audit_screen.dart';
@@ -35,6 +37,7 @@ import '../features/transmission/legacy_death_review_screen.dart';
 import '../features/transmission/legacy_email_monitor_screen.dart';
 import '../features/transmission/legacy_inbox_screen.dart';
 import '../features/transmission/legacy_messages_screen.dart';
+import '../features/transmission/transmission_screen.dart';
 import '../ui/app_shell.dart';
 
 /// Routeur de l'application avec garde d'authentification :
@@ -134,9 +137,21 @@ final routerProvider = Provider<GoRouter>(
                     circleId: state.pathParameters['circleId']!,
                   ),
                 ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
                 GoRoute(
                   path: '/invitations',
                   builder: (context, state) => const InvitationsScreen(),
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: '/invite',
+                  builder: (context, state) => const InviteScreen(),
                 ),
               ],
             ),
@@ -161,6 +176,14 @@ final routerProvider = Provider<GoRouter>(
                 GoRoute(
                   path: '/profile',
                   builder: (context, state) => const ProfileScreen(),
+                ),
+                GoRoute(
+                  path: '/preferences',
+                  builder: (context, state) => const PreferencesScreen(),
+                ),
+                GoRoute(
+                  path: '/transmission',
+                  builder: (context, state) => const TransmissionScreen(),
                 ),
               ],
             ),

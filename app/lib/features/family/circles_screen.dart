@@ -48,7 +48,7 @@ class CirclesScreen extends ConsumerWidget {
   Future<void> _createCircle(BuildContext context, WidgetRef ref) async {
     if (!await ensurePremium(context, ref)) return;
     if (!context.mounted) return;
-    final controller = TextEditingController();
+    var draft = '';
     final name = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -83,7 +83,6 @@ class CirclesScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 16),
             TextField(
-              controller: controller,
               autofocus: true,
               textCapitalization: TextCapitalization.sentences,
               textInputAction: TextInputAction.done,
@@ -92,6 +91,7 @@ class CirclesScreen extends ConsumerWidget {
                 hintText: 'Ex. Famille Martin',
                 prefixIcon: Icon(Icons.edit_outlined),
               ),
+              onChanged: (value) => draft = value,
               onSubmitted: (value) => Navigator.pop(dialogContext, value),
             ),
           ],
@@ -102,13 +102,12 @@ class CirclesScreen extends ConsumerWidget {
             child: const Text('Annuler'),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, controller.text),
+            onPressed: () => Navigator.pop(dialogContext, draft),
             child: const Text('Créer'),
           ),
         ],
       ),
     );
-    controller.dispose();
 
     if (name == null || name.trim().isEmpty || !context.mounted) return;
 
@@ -157,20 +156,21 @@ class CirclesScreen extends ConsumerWidget {
     WidgetRef ref,
     MyCircle circle,
   ) async {
-    final controller = TextEditingController(text: circle.name);
+    var draft = circle.name;
     final name = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Renommer le cercle'),
-        content: TextField(
-          controller: controller,
+        content: TextFormField(
+          initialValue: circle.name,
           autofocus: true,
           textCapitalization: TextCapitalization.sentences,
           decoration: const InputDecoration(
             labelText: 'Nom du cercle',
             prefixIcon: Icon(Icons.edit_outlined),
           ),
-          onSubmitted: (value) => Navigator.pop(dialogContext, value),
+          onChanged: (value) => draft = value,
+          onFieldSubmitted: (value) => Navigator.pop(dialogContext, value),
         ),
         actions: [
           TextButton(
@@ -178,13 +178,12 @@ class CirclesScreen extends ConsumerWidget {
             child: const Text('Annuler'),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, controller.text),
+            onPressed: () => Navigator.pop(dialogContext, draft),
             child: const Text('Enregistrer'),
           ),
         ],
       ),
     );
-    controller.dispose();
     if (name == null || name.trim().isEmpty || !context.mounted) return;
 
     try {

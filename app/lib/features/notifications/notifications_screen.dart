@@ -141,6 +141,8 @@ class _NotificationsScreenState
     } else if (notification.type == 'legacy_contact_check' &&
         context.mounted) {
       context.push('/profile');
+    } else if (notification.type == 'invitation' && context.mounted) {
+      context.go('/invitations');
     } else if (notification.conversationId != null && context.mounted) {
       context.push('/chat/${notification.conversationId}');
     }

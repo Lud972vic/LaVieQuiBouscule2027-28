@@ -113,6 +113,18 @@ abstract class AppLocalizations {
   /// **'Cercles'**
   String get navCircles;
 
+  /// No description provided for @navInvitations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitations'**
+  String get navInvitations;
+
+  /// No description provided for @navInvite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inviter'**
+  String get navInvite;
+
   /// No description provided for @navDiscussions.
   ///
   /// In fr, this message translates to:

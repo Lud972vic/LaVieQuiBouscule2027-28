@@ -8,6 +8,7 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/app_theme.dart';
@@ -16,7 +17,22 @@ import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../premium/premium_gate.dart';
 import '../tours/guided_tour.dart';
+import 'album_comments_sheet.dart';
 import 'memories_repository.dart';
+
+class _StoryEntry {
+  _StoryEntry.fromMemory(MemoryInfo value) : memory = value, media = null;
+  _StoryEntry.fromMedia(CircleMedia value) : memory = null, media = value;
+
+  final MemoryInfo? memory;
+  final CircleMedia? media;
+
+  DateTime get date =>
+      memory?.memoryDate ?? memory?.createdAt ?? media!.createdAt;
+  String get title => memory?.title ?? media!.albumTitle;
+  String? get text => memory?.story ?? media!.caption;
+  MemoryMedia? get image => memory?.media ?? media!.media;
+}
 
 class StoryScreen extends ConsumerStatefulWidget {
   const StoryScreen({super.key, required this.circleId});
@@ -112,6 +128,93 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
     }
   }
 
+  Future<void> _editMemory(MemoryInfo memory) async {
+    var title = memory.title;
+    var story = memory.story ?? '';
+    var date = memory.memoryDate;
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (dialogContext, setDialogState) => AlertDialog(
+          title: const Text('Modifier le souvenir'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextFormField(
+                initialValue: memory.title,
+                autofocus: true,
+                decoration: const InputDecoration(labelText: 'Titre'),
+                onChanged: (value) => title = value,
+              ),
+              const SizedBox(height: 10),
+              TextFormField(
+                initialValue: memory.story ?? '',
+                maxLines: 3,
+                decoration: const InputDecoration(
+                  labelText: 'Récit (facultatif)',
+                ),
+                onChanged: (value) => story = value,
+              ),
+              const SizedBox(height: 10),
+              OutlinedButton.icon(
+                onPressed: () async {
+                  final picked = await showDatePicker(
+                    context: dialogContext,
+                    initialDate: date ?? DateTime.now(),
+                    firstDate: DateTime(1900),
+                    lastDate: DateTime.now(),
+                  );
+                  if (picked != null) {
+                    setDialogState(() => date = picked);
+                  }
+                },
+                icon: const Icon(Icons.event_outlined),
+                label: Text(
+                  date == null
+                      ? 'Choisir une date'
+                      : '${date!.day.toString().padLeft(2, '0')}/'
+                          '${date!.month.toString().padLeft(2, '0')}/'
+                          '${date!.year}',
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Annuler'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: const Text('Enregistrer'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (saved != true || title.trim().isEmpty || !mounted) return;
+    try {
+      await ref.read(memoriesRepositoryProvider).updateMemory(
+            memoryId: memory.id,
+            title: title,
+            story: story,
+            memoryDate: date,
+          );
+      ref.invalidate(memoriesProvider(widget.circleId));
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Souvenir modifié.')),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Modification impossible.')),
+        );
+      }
+    }
+  }
+
   void _openMemory(MemoryInfo memory) {
     showDialog<void>(
       context: context,
@@ -143,6 +246,42 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
     }
   }
 
+  Future<void> _toggleMediaFavorite(CircleMedia media) async {
+    if (!await ensurePremium(context, ref)) return;
+    if (!mounted) return;
+    try {
+      await ref
+          .read(memoriesRepositoryProvider)
+          .toggleAlbumFavorite(media.albumId);
+      ref.invalidate(circleMediaProvider(widget.circleId));
+      ref.invalidate(albumsProvider(widget.circleId));
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Favori impossible.')),
+        );
+      }
+    }
+  }
+
+  void _openMediaComments(CircleMedia media) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => AlbumCommentsSheet(
+        albumId: media.albumId,
+        circleId: widget.circleId,
+        title: media.albumTitle,
+      ),
+    ).then((_) {
+      if (mounted) {
+        ref.invalidate(circleMediaProvider(widget.circleId));
+        ref.invalidate(albumsProvider(widget.circleId));
+      }
+    });
+  }
+
   void _openComments(MemoryInfo memory) {
     showModalBottomSheet<void>(
       context: context,
@@ -157,6 +296,9 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
   @override
   Widget build(BuildContext context) {
     final memories = ref.watch(memoriesProvider(widget.circleId));
+    final sharedMedia =
+        ref.watch(circleMediaProvider(widget.circleId)).value ??
+            const <CircleMedia>[];
 
     return Scaffold(
       appBar: AppBar(
@@ -197,7 +339,19 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                 ),
               ),
               data: (list) {
-                if (list.isEmpty) {
+                final entries = <_StoryEntry>[
+                  for (final memory in list) _StoryEntry.fromMemory(memory),
+                  for (final media in sharedMedia) _StoryEntry.fromMedia(media),
+                ]..sort((a, b) {
+                    final byDate = b.date.compareTo(a.date);
+                    if (byDate != 0) return byDate;
+                    final aCreated =
+                        a.memory?.createdAt ?? a.media!.createdAt;
+                    final bCreated =
+                        b.memory?.createdAt ?? b.media!.createdAt;
+                    return bCreated.compareTo(aCreated);
+                  });
+                if (entries.isEmpty) {
                   return ListView(
                     physics: const AlwaysScrollableScrollPhysics(),
                     padding: const EdgeInsets.all(20),
@@ -221,26 +375,37 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                   );
                 }
 
-                final years = list
-                    .map((m) => (m.memoryDate ?? m.createdAt).year)
+                final years = entries
+                    .map((entry) => entry.date.year)
                     .toSet()
                     .toList()
                   ..sort((a, b) => b.compareTo(a));
-                final filtered = list.where((memory) {
-                  final date = memory.memoryDate ?? memory.createdAt;
+                final query = _query.trim().toLowerCase();
+                final filtered = entries.where((entry) {
                   final yearOk =
-                      _yearFilter == null || date.year == _yearFilter;
-                  final favoriteOk = !_favoritesOnly || memory.isFavorite;
-                  final query = _query.trim().toLowerCase();
+                      _yearFilter == null || entry.date.year == _yearFilter;
+                  final favoriteOk =
+                      !_favoritesOnly || (entry.memory?.isFavorite ?? false);
                   final textOk = query.isEmpty ||
-                      memory.title.toLowerCase().contains(query) ||
-                      (memory.story?.toLowerCase().contains(query) ?? false);
+                      entry.title.toLowerCase().contains(query) ||
+                      (entry.text?.toLowerCase().contains(query) ?? false) ||
+                      (entry.media?.albumTitle.toLowerCase().contains(query) ??
+                          false);
                   return yearOk && favoriteOk && textOk;
                 }).toList();
-                final groups = <int, List<MemoryInfo>>{};
-                for (final memory in filtered) {
-                  final year = (memory.memoryDate ?? memory.createdAt).year;
-                  groups.putIfAbsent(year, () => []).add(memory);
+                final groups = <int, List<_StoryEntry>>{};
+                for (final entry in filtered) {
+                  groups.putIfAbsent(entry.date.year, () => []).add(entry);
+                }
+                final daySides = <String, bool>{};
+                var side = true;
+                for (final entry in filtered) {
+                  final key =
+                      '${entry.date.year}-${entry.date.month}-${entry.date.day}';
+                  if (!daySides.containsKey(key)) {
+                    daySides[key] = side;
+                    side = !side;
+                  }
                 }
                 final groupYears = groups.keys.toList()
                   ..sort((a, b) => b.compareTo(a));
@@ -255,10 +420,10 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                       eyebrow: AppLocalizations.of(context)!.storyEyebrow,
                       title: AppLocalizations.of(context)!.storyTitle,
                       subtitle:
-                          '${filtered.length} souvenir'
+                          '${filtered.length} entrée'
                           '${filtered.length > 1 ? 's' : ''} '
-                          'affiché${filtered.length > 1 ? 's' : ''} sur '
-                          '${list.length}.',
+                          'affichée${filtered.length > 1 ? 's' : ''} sur '
+                          '${entries.length}.',
                     ),
                     const SizedBox(height: 12),
                     TextField(
@@ -340,17 +505,43 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                         count: groups[year]!.length,
                       ),
                       const SizedBox(height: 6),
-                      for (final memory in groups[year]!) ...[
-                        _TimelineEntry(
-                          memory: memory,
-                          wide: wide,
-                          alignRight: entryIndex.isEven,
-                          delay: Duration(milliseconds: 40 * (entryIndex++)),
-                          onTap: () => _openMemory(memory),
-                          onDelete: () => _delete(memory),
-                          onFavorite: () => _toggleFavorite(memory),
-                          onComments: () => _openComments(memory),
-                        ),
+                      for (final entry in groups[year]!) ...[
+                        if (entry.memory != null)
+                          _TimelineEntry(
+                            memory: entry.memory!,
+                            wide: wide,
+                            alignRight: daySides[
+                                    '${entry.date.year}-${entry.date.month}-${entry.date.day}'] ??
+                                true,
+                            delay: Duration(
+                              milliseconds: 40 * (entryIndex++),
+                            ),
+                            onTap: () => _openMemory(entry.memory!),
+                            onDelete: () => _delete(entry.memory!),
+                            onFavorite: () => _toggleFavorite(entry.memory!),
+                            onComments: () => _openComments(entry.memory!),
+                            onEdit: () => _editMemory(entry.memory!),
+                          )
+                        else
+                          _MediaTimelineEntry(
+                            media: entry.media!,
+                            wide: wide,
+                            alignRight: daySides[
+                                    '${entry.date.year}-${entry.date.month}-${entry.date.day}'] ??
+                                true,
+                            delay: Duration(
+                              milliseconds: 40 * (entryIndex++),
+                            ),
+                            onFavorite: () =>
+                                _toggleMediaFavorite(entry.media!),
+                            onComments: () =>
+                                _openMediaComments(entry.media!),
+                            onTap: () => context.push(
+                              '/circles/${widget.circleId}/albums/'
+                              '${entry.media!.albumId}'
+                              '?title=${Uri.encodeComponent(entry.media!.albumTitle)}',
+                            ),
+                          ),
                       ],
                       const SizedBox(height: 10),
                     ],
@@ -410,6 +601,7 @@ class _TimelineEntry extends StatelessWidget {
     required this.onDelete,
     required this.onFavorite,
     required this.onComments,
+    required this.onEdit,
   });
 
   final MemoryInfo memory;
@@ -420,6 +612,7 @@ class _TimelineEntry extends StatelessWidget {
   final VoidCallback onDelete;
   final VoidCallback onFavorite;
   final VoidCallback onComments;
+  final VoidCallback onEdit;
 
   Widget _line() {
     return Container(
@@ -468,6 +661,216 @@ class _TimelineEntry extends StatelessWidget {
           onDelete: onDelete,
           onFavorite: onFavorite,
           onComments: onComments,
+          onEdit: onEdit,
+        ),
+      ),
+    );
+
+    if (!wide) {
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              width: 30,
+              child: Column(
+                children: [
+                  const SizedBox(height: 5),
+                  _dot(),
+                  Expanded(child: _line()),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(child: card),
+          ],
+        ),
+      );
+    }
+
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: alignRight ? const SizedBox.shrink() : card),
+          SizedBox(
+            width: 44,
+            child: Column(
+              children: [
+                const SizedBox(height: 5),
+                _dot(),
+                Expanded(child: _line()),
+              ],
+            ),
+          ),
+          Expanded(child: alignRight ? card : const SizedBox.shrink()),
+        ],
+      ),
+    );
+  }
+}
+
+class _MediaTimelineEntry extends StatelessWidget {
+  const _MediaTimelineEntry({
+    required this.media,
+    required this.wide,
+    required this.alignRight,
+    required this.delay,
+    required this.onTap,
+    required this.onFavorite,
+    required this.onComments,
+  });
+
+  final CircleMedia media;
+  final bool wide;
+  final bool alignRight;
+  final Duration delay;
+  final VoidCallback onTap;
+  final VoidCallback onFavorite;
+  final VoidCallback onComments;
+
+  String get _dateLabel {
+    final date = media.createdAt;
+    return '${date.day.toString().padLeft(2, '0')}/'
+        '${date.month.toString().padLeft(2, '0')}/${date.year}';
+  }
+
+  Widget _line() {
+    return Container(
+      width: 2,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            AppColors.sage,
+            AppColors.terracotta.withValues(alpha: 0.5),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _dot() {
+    return Container(
+      width: 14,
+      height: 14,
+      decoration: BoxDecoration(
+        color: AppColors.sage,
+        shape: BoxShape.circle,
+        border: Border.all(color: AppColors.ivoryStrong, width: 3),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.sage.withValues(alpha: 0.3),
+            blurRadius: 8,
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final card = Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: FadeSlideIn(
+        delay: delay,
+        offset: Offset(alignRight ? 0.03 : -0.03, 0.02),
+        child: PressableScale(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(22),
+          child: SurfaceCard(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    StatusPill(
+                      label: _dateLabel,
+                      icon: Icons.event_outlined,
+                      tone: PillTone.accent,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        media.albumTitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.right,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: colors.outline,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                if (media.media.isImage && media.media.signedUrl.isNotEmpty)
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.network(
+                      media.media.signedUrl,
+                      height: 150,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                    ),
+                  )
+                else
+                  Container(
+                    height: 84,
+                    width: double.infinity,
+                    color: colors.surfaceContainerHigh,
+                    child: const Icon(Icons.videocam_outlined, size: 36),
+                  ),
+                if (media.caption != null) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    media.caption!,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                      height: 1.5,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 6),
+                Text(
+                  'Partagé par ${media.media.ownerName ?? 'un proche'} · '
+                  'Ouvrir l’album',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: colors.outline,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    _MediaSocialPill(
+                      icon: media.isFavorite
+                          ? Icons.favorite_rounded
+                          : Icons.favorite_border_rounded,
+                      label: 'J’aime',
+                      count: media.favoriteCount,
+                      active: media.isFavorite,
+                      activeColor: colors.error,
+                      onTap: onFavorite,
+                    ),
+                    _MediaSocialPill(
+                      icon: Icons.chat_bubble_outline_rounded,
+                      label: 'Commenter',
+                      count: media.commentCount,
+                      onTap: onComments,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -523,6 +926,7 @@ class _TimelineCard extends StatelessWidget {
     required this.onDelete,
     required this.onFavorite,
     required this.onComments,
+    required this.onEdit,
   });
 
   final MemoryInfo memory;
@@ -530,6 +934,7 @@ class _TimelineCard extends StatelessWidget {
   final VoidCallback onDelete;
   final VoidCallback onFavorite;
   final VoidCallback onComments;
+  final VoidCallback onEdit;
 
   String get _dateLabel {
     final date = memory.memoryDate ?? memory.createdAt;
@@ -562,9 +967,20 @@ class _TimelineCard extends StatelessWidget {
                   tooltip: 'Actions du souvenir',
                   icon: const Icon(Icons.more_horiz_rounded, size: 20),
                   onSelected: (value) {
+                    if (value == 'edit') onEdit();
                     if (value == 'delete') onDelete();
                   },
                   itemBuilder: (_) => const [
+                    PopupMenuItem(
+                      value: 'edit',
+                      child: Row(
+                        children: [
+                          Icon(Icons.edit_outlined, size: 19),
+                          SizedBox(width: 10),
+                          Text('Modifier'),
+                        ],
+                      ),
+                    ),
                     PopupMenuItem(
                       value: 'delete',
                       child: Row(
@@ -929,6 +1345,48 @@ class _CommentsSheetState extends ConsumerState<_CommentsSheet> {
     }
   }
 
+  Future<void> _editComment(MemoryComment comment) async {
+    var body = comment.body;
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Modifier le commentaire'),
+        content: TextFormField(
+          initialValue: comment.body,
+          autofocus: true,
+          minLines: 1,
+          maxLines: 4,
+          decoration: const InputDecoration(labelText: 'Commentaire'),
+          onChanged: (value) => body = value,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Enregistrer'),
+          ),
+        ],
+      ),
+    );
+    if (saved != true || body.trim().isEmpty || !mounted) return;
+    try {
+      await ref.read(memoriesRepositoryProvider).updateMemoryComment(
+            commentId: comment.id,
+            body: body,
+          );
+      ref.invalidate(memoryCommentsProvider(widget.memory.id));
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Modification impossible.')),
+        );
+      }
+    }
+  }
+
   String _time(DateTime date) {
     final local = date.toLocal();
     return '${local.day.toString().padLeft(2, '0')}/'
@@ -1043,7 +1501,17 @@ class _CommentsSheetState extends ConsumerState<_CommentsSheet> {
                                           ?.copyWith(color: colors.outline),
                                     ),
                                     const Spacer(),
-                                    if (comment.isMine)
+                                    if (comment.isMine) ...[
+                                      IconButton(
+                                        tooltip: 'Modifier le commentaire',
+                                        visualDensity: VisualDensity.compact,
+                                        onPressed: () => _editComment(comment),
+                                        icon: Icon(
+                                          Icons.edit_outlined,
+                                          size: 17,
+                                          color: colors.primary,
+                                        ),
+                                      ),
                                       IconButton(
                                         tooltip: 'Supprimer le commentaire',
                                         visualDensity: VisualDensity.compact,
@@ -1055,6 +1523,7 @@ class _CommentsSheetState extends ConsumerState<_CommentsSheet> {
                                           color: colors.error,
                                         ),
                                       ),
+                                    ],
                                   ],
                                 ),
                                 Text(
@@ -1267,6 +1736,61 @@ class _MemoryDialogState extends State<_MemoryDialog> {
           child: const Text('Ajouter'),
         ),
       ],
+    );
+  }
+}
+
+class _MediaSocialPill extends StatelessWidget {
+  const _MediaSocialPill({
+    required this.icon,
+    required this.label,
+    required this.count,
+    required this.onTap,
+    this.active = false,
+    this.activeColor,
+  });
+
+  final IconData icon;
+  final String label;
+  final int count;
+  final VoidCallback onTap;
+  final bool active;
+  final Color? activeColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final tone =
+        active ? (activeColor ?? colors.primary) : colors.onSurfaceVariant;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(999),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        decoration: BoxDecoration(
+          color: active
+              ? tone.withValues(alpha: 0.12)
+              : colors.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 16, color: tone),
+            const SizedBox(width: 5),
+            Text(
+              count > 0 ? '$label · $count' : label,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: tone,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

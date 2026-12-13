@@ -17,6 +17,7 @@ import '../family/circle_detail_screen.dart' show circleNameProvider;
 import '../premium/premium_gate.dart';
 import '../tours/guided_tour.dart';
 import 'circle_export_service.dart';
+import 'album_comments_sheet.dart';
 import 'memories_repository.dart';
 
 class AlbumsScreen extends ConsumerStatefulWidget {
@@ -42,8 +43,8 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
   Future<void> _createAlbum(BuildContext context, WidgetRef ref) async {
     if (!await ensurePremium(context, ref)) return;
     if (!context.mounted) return;
-    final titleController = TextEditingController();
-    final descriptionController = TextEditingController();
+    var title = '';
+    var description = '';
     final created = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -53,7 +54,6 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
-              controller: titleController,
               autofocus: true,
               textCapitalization: TextCapitalization.sentences,
               decoration: const InputDecoration(
@@ -61,15 +61,16 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
                 hintText: 'Ex. Vacances 2026',
                 prefixIcon: Icon(Icons.title_rounded),
               ),
+              onChanged: (value) => title = value,
             ),
             const SizedBox(height: 10),
             TextField(
-              controller: descriptionController,
               maxLines: 2,
               decoration: const InputDecoration(
                 labelText: 'Description (facultatif)',
                 prefixIcon: Icon(Icons.notes_rounded),
               ),
+              onChanged: (value) => description = value,
             ),
           ],
         ),
@@ -79,16 +80,12 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
             child: const Text('Annuler'),
           ),
           FilledButton(
-            onPressed: () =>
-                Navigator.pop(dialogContext, titleController.text),
+            onPressed: () => Navigator.pop(dialogContext, title),
             child: Text(AppLocalizations.of(context)!.albumsCreate),
           ),
         ],
       ),
     );
-    final description = descriptionController.text;
-    titleController.dispose();
-    descriptionController.dispose();
     if (created == null || created.trim().isEmpty || !context.mounted) return;
 
     try {
@@ -139,10 +136,130 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) => _AlbumCommentsSheet(album: album),
+      builder: (_) => AlbumCommentsSheet(
+        albumId: album.id,
+        circleId: album.circleId,
+        title: album.title,
+      ),
     ).then((_) {
       ref.invalidate(albumsProvider(album.circleId));
     });
+  }
+
+  Future<void> _renameAlbum(
+    BuildContext context,
+    WidgetRef ref,
+    AlbumInfo album,
+  ) async {
+    var title = album.title;
+    var description = album.description ?? '';
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: const Icon(Icons.edit_outlined, size: 30),
+        title: const Text('Modifier l’album'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextFormField(
+              initialValue: album.title,
+              autofocus: true,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: const InputDecoration(
+                labelText: 'Titre de l’album',
+                prefixIcon: Icon(Icons.title_rounded),
+              ),
+              onChanged: (value) => title = value,
+            ),
+            const SizedBox(height: 10),
+            TextFormField(
+              initialValue: album.description ?? '',
+              maxLines: 2,
+              decoration: const InputDecoration(
+                labelText: 'Description (facultatif)',
+                prefixIcon: Icon(Icons.notes_rounded),
+              ),
+              onChanged: (value) => description = value,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Enregistrer'),
+          ),
+        ],
+      ),
+    );
+    if (saved != true || title.trim().isEmpty || !context.mounted) return;
+    try {
+      await ref.read(memoriesRepositoryProvider).updateAlbumDetails(
+            albumId: album.id,
+            title: title,
+            description: description,
+          );
+      ref.invalidate(albumsProvider(album.circleId));
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Album modifié.')),
+        );
+      }
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Modification impossible.')),
+        );
+      }
+    }
+  }
+
+  Future<void> _deleteAlbum(
+    BuildContext context,
+    WidgetRef ref,
+    AlbumInfo album,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: const Icon(Icons.delete_outline_rounded, size: 34),
+        title: const Text('Supprimer l’album ?'),
+        content: Text(
+          '« ${album.title} » sera supprimé. Les fichiers restent dans le '
+          'stockage du cercle.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Supprimer'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    try {
+      await ref.read(memoriesRepositoryProvider).deleteAlbum(album.id);
+      ref.invalidate(albumsProvider(album.circleId));
+      ref.invalidate(circleStorageProvider(album.circleId));
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Album supprimé.')),
+        );
+      }
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Suppression impossible.')),
+        );
+      }
+    }
   }
 
   Future<void> _exportCircle(BuildContext context, WidgetRef ref) async {
@@ -482,6 +599,40 @@ class _AlbumsScreenState extends ConsumerState<AlbumsScreen> {
                                         ],
                                       ),
                                     ),
+                                    PopupMenuButton<String>(
+                                      tooltip: 'Actions de l’album',
+                                      icon: Icon(
+                                        Icons.more_vert_rounded,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .outline,
+                                      ),
+                                      onSelected: (value) {
+                                        if (value == 'rename') {
+                                          _renameAlbum(
+                                            context,
+                                            ref,
+                                            visible[i],
+                                          );
+                                        } else if (value == 'delete') {
+                                          _deleteAlbum(
+                                            context,
+                                            ref,
+                                            visible[i],
+                                          );
+                                        }
+                                      },
+                                      itemBuilder: (_) => const [
+                                        PopupMenuItem(
+                                          value: 'rename',
+                                          child: Text('Modifier l’album'),
+                                        ),
+                                        PopupMenuItem(
+                                          value: 'delete',
+                                          child: Text('Supprimer l’album'),
+                                        ),
+                                      ],
+                                    ),
                                     Icon(
                                       Icons.chevron_right_rounded,
                                       color: Theme.of(context)
@@ -606,244 +757,6 @@ class _AlbumSocialPill extends StatelessWidget {
 }
 
 /// Commentaires d'un album, dans une feuille modale.
-class _AlbumCommentsSheet extends ConsumerStatefulWidget {
-  const _AlbumCommentsSheet({required this.album});
-
-  final AlbumInfo album;
-
-  @override
-  ConsumerState<_AlbumCommentsSheet> createState() =>
-      _AlbumCommentsSheetState();
-}
-
-class _AlbumCommentsSheetState extends ConsumerState<_AlbumCommentsSheet> {
-  final _controller = TextEditingController();
-  bool _sending = false;
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  Future<void> _send() async {
-    final body = _controller.text.trim();
-    if (body.isEmpty || _sending) return;
-    if (!await ensurePremium(context, ref)) return;
-    if (!mounted) return;
-    setState(() => _sending = true);
-    try {
-      await ref.read(memoriesRepositoryProvider).addAlbumComment(
-            albumId: widget.album.id,
-            body: body,
-          );
-      _controller.clear();
-      ref.invalidate(albumCommentsProvider(widget.album.id));
-      ref.invalidate(albumsProvider(widget.album.circleId));
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Commentaire impossible.')),
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _sending = false);
-    }
-  }
-
-  Future<void> _delete(MemoryComment comment) async {
-    try {
-      await ref.read(memoriesRepositoryProvider).deleteAlbumComment(comment.id);
-      ref.invalidate(albumCommentsProvider(widget.album.id));
-      ref.invalidate(albumsProvider(widget.album.circleId));
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Suppression impossible.')),
-        );
-      }
-    }
-  }
-
-  String _time(DateTime date) {
-    final local = date.toLocal();
-    return '${local.day.toString().padLeft(2, '0')}/'
-        '${local.month.toString().padLeft(2, '0')} · '
-        '${local.hour.toString().padLeft(2, '0')}:'
-        '${local.minute.toString().padLeft(2, '0')}';
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final comments = ref.watch(albumCommentsProvider(widget.album.id));
-    final colors = Theme.of(context).colorScheme;
-    final height = MediaQuery.sizeOf(context).height * 0.72;
-
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SizedBox(
-        height: height,
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(18, 0, 8, 8),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.chat_bubble_outline_rounded,
-                    size: 20,
-                    color: colors.primary,
-                  ),
-                  const SizedBox(width: 9),
-                  Expanded(
-                    child: Text(
-                      'Commentaires · ${widget.album.title}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: 'Fermer',
-                    onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.close_rounded),
-                  ),
-                ],
-              ),
-            ),
-            Divider(height: 1, color: colors.outlineVariant),
-            Expanded(
-              child: comments.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (_, _) => Center(
-                  child: Text(
-                    'Impossible de charger les commentaires.',
-                    style: TextStyle(color: colors.onSurfaceVariant),
-                  ),
-                ),
-                data: (list) {
-                  if (list.isEmpty) {
-                    return Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: Text(
-                          AppLocalizations.of(context)!.albumsBeFirst,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(color: colors.onSurfaceVariant),
-                        ),
-                      ),
-                    );
-                  }
-                  return ListView.separated(
-                    padding: const EdgeInsets.all(16),
-                    itemCount: list.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 12),
-                    itemBuilder: (context, index) {
-                      final comment = list[index];
-                      return Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          UserAvatar(
-                            name: comment.authorName,
-                            imageUrl: comment.authorAvatarUrl,
-                            size: 34,
-                            seed: comment.authorName.hashCode,
-                            circular: true,
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Flexible(
-                                      child: Text(
-                                        comment.authorName,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleSmall,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Text(
-                                      _time(comment.createdAt),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall
-                                          ?.copyWith(color: colors.outline),
-                                    ),
-                                    const Spacer(),
-                                    if (comment.isMine)
-                                      IconButton(
-                                        tooltip: 'Supprimer le commentaire',
-                                        visualDensity: VisualDensity.compact,
-                                        onPressed: () => _delete(comment),
-                                        icon: Icon(
-                                          Icons.delete_outline_rounded,
-                                          size: 17,
-                                          color: colors.error,
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                                Text(
-                                  comment.body,
-                                  style: Theme.of(context).textTheme.bodyMedium
-                                      ?.copyWith(height: 1.45),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  );
-                },
-              ),
-            ),
-            Divider(height: 1, color: colors.outlineVariant),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _controller,
-                      minLines: 1,
-                      maxLines: 3,
-                      textCapitalization: TextCapitalization.sentences,
-                      decoration: InputDecoration(
-                        hintText: AppLocalizations.of(context)!.albumsCommentHint,
-                        isDense: true,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  IconButton.filled(
-                    tooltip: 'Envoyer',
-                    onPressed: _sending ? null : _send,
-                    icon: _sending
-                        ? const SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.send_rounded, size: 19),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 /// Modale bloquante affichant l'étape d'export en cours.
 class _ExportProgressDialog extends StatelessWidget {
   const _ExportProgressDialog({required this.progress});

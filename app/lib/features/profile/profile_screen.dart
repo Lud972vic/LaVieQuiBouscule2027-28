@@ -1,8 +1,9 @@
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show AuthException, UserAttributes;
 
-import '../../core/locale_controller.dart';
 import '../../core/providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
@@ -16,6 +17,7 @@ import '../ai/ai_assistant_screen.dart' show AiAssistantCard;
 import '../premium/premium_screen.dart' show PremiumCard;
 import '../tours/guided_tour.dart';
 import '../tours/tours_card.dart';
+import 'language_card.dart';
 import '../transmission/continuity_kit_card.dart';
 import '../transmission/legacy_death_review_screen.dart' show LegacyAdminCard;
 import '../transmission/legacy_admin_repository.dart' show isAdminProvider;
@@ -47,13 +49,19 @@ class ProfileScreen extends ConsumerStatefulWidget {
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   final _nameController = TextEditingController();
+  final _emailController = TextEditingController();
   bool _loading = true;
   bool _saving = false;
+  bool _emailSaving = false;
   bool _loadFailed = false;
   bool _avatarBusy = false;
   String _displayName = '';
   String _initialName = '';
+  String _initialEmail = '';
+  String? _emailError;
   String? _avatarUrl;
+
+  static final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
   @override
   void initState() {
@@ -65,10 +73,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     try {
       final profile = await ref.read(familyRepositoryProvider).fetchProfile();
       if (!mounted) return;
+      final email = ref.read(currentUserProvider)?.email ?? '';
       _nameController.text = profile.displayName;
+      _emailController.text = email;
       setState(() {
         _displayName = profile.displayName;
         _initialName = profile.displayName;
+        _initialEmail = email;
         _avatarUrl = profile.avatarUrl;
       });
     } catch (_) {
@@ -107,6 +118,41 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       }
     } finally {
       if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _saveEmail() async {
+    final email = _emailController.text.trim().toLowerCase();
+    if (!_emailPattern.hasMatch(email)) {
+      setState(() => _emailError = 'Adresse e-mail invalide.');
+      return;
+    }
+    if (email == _initialEmail.toLowerCase()) return;
+    setState(() {
+      _emailSaving = true;
+      _emailError = null;
+    });
+    try {
+      await ref
+          .read(supabaseClientProvider)
+          .auth
+          .updateUser(UserAttributes(email: email));
+      if (!mounted) return;
+      setState(() => _initialEmail = email);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Demande enregistrée. Un e-mail de confirmation peut être '
+            'nécessaire pour finaliser le changement d’adresse.',
+          ),
+        ),
+      );
+    } on AuthException catch (error) {
+      if (mounted) setState(() => _emailError = error.message);
+    } catch (_) {
+      if (mounted) setState(() => _emailError = 'Modification impossible.');
+    } finally {
+      if (mounted) setState(() => _emailSaving = false);
     }
   }
 
@@ -304,6 +350,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   @override
   void dispose() {
     _nameController.dispose();
+    _emailController.dispose();
     super.dispose();
   }
 
@@ -436,49 +483,49 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       delay: const Duration(milliseconds: 200),
                       child: SurfaceCard(
                         padding: const EdgeInsets.all(18),
-                        child: Row(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Container(
-                              width: 46,
-                              height: 46,
-                              decoration: BoxDecoration(
-                                color: colors.primaryContainer,
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: Icon(
-                                Icons.mail_outline_rounded,
-                                color: colors.onPrimaryContainer,
-                              ),
-                            ),
-                            const SizedBox(width: 13),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    user?.email ?? 'Adresse inconnue',
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.titleMedium,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  const SizedBox(height: 3),
-                                  Text(
-                                    l10n.profileEmailPrivate,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodySmall
-                                        ?.copyWith(
-                                          color: colors.onSurfaceVariant,
-                                        ),
-                                  ),
-                                ],
+                            TextField(
+                              controller: _emailController,
+                              keyboardType: TextInputType.emailAddress,
+                              autocorrect: false,
+                              onChanged: (_) =>
+                                  setState(() => _emailError = null),
+                              decoration: InputDecoration(
+                                labelText: l10n.profileAccountTitle,
+                                prefixIcon: const Icon(
+                                  Icons.mail_outline_rounded,
+                                ),
+                                errorText: _emailError,
                               ),
                             ),
-                            Icon(
-                              Icons.lock_outline_rounded,
-                              size: 18,
-                              color: colors.outline,
+                            const SizedBox(height: 8),
+                            Text(
+                              l10n.profileEmailPrivate,
+                              style: Theme.of(context).textTheme.bodySmall
+                                  ?.copyWith(
+                                    color: colors.onSurfaceVariant,
+                                  ),
+                            ),
+                            const SizedBox(height: 12),
+                            FilledButton(
+                              onPressed: _emailSaving ||
+                                      _emailController.text
+                                              .trim()
+                                              .toLowerCase() ==
+                                          _initialEmail.toLowerCase()
+                                  ? null
+                                  : _saveEmail,
+                              child: _emailSaving
+                                  ? const SizedBox(
+                                      width: 18,
+                                      height: 18,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                      ),
+                                    )
+                                  : const Text('Enregistrer l’adresse'),
                             ),
                           ],
                         ),
@@ -518,7 +565,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               SizedBox(height: 12),
                               ToursCard(),
                               SizedBox(height: 12),
-                              _LanguageCard(),
+                              LanguageCard(),
                             ],
                           ),
                           if (isAdmin) ...[
@@ -557,65 +604,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   ],
                 ),
         ),
-      ),
-    );
-  }
-}
-
-class _LanguageCard extends ConsumerWidget {
-  const _LanguageCard();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final locale = ref.watch(localeProvider).value ?? const Locale('fr');
-    return SurfaceCard(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(Icons.translate_rounded, size: 20),
-              const SizedBox(width: 10),
-              Text(
-                l10n.languageTitle,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(
-            l10n.languageSubtitle,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 12),
-          SegmentedButton<String>(
-            segments: [
-              ButtonSegment(
-                value: 'fr',
-                label: Text(l10n.languageFrench),
-              ),
-              ButtonSegment(
-                value: 'en',
-                label: Text(l10n.languageEnglish),
-              ),
-            ],
-            selected: {locale.languageCode},
-            onSelectionChanged: (selection) async {
-              await ref
-                  .read(localeProvider.notifier)
-                  .setLocale(Locale(selection.first));
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.languageSaved)),
-                );
-              }
-            },
-          ),
-        ],
       ),
     );
   }

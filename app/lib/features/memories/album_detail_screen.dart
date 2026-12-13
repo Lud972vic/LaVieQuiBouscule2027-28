@@ -3,6 +3,7 @@
 /// Route : `/circles/:circleId/albums/:albumId?title=...`.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -10,6 +11,7 @@ import 'package:archive/archive.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:file_saver/file_saver.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
@@ -36,6 +38,13 @@ class AlbumDetailScreen extends ConsumerStatefulWidget {
 
 class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
   bool _busy = false;
+  late String _title;
+
+  @override
+  void initState() {
+    super.initState();
+    _title = widget.title;
+  }
 
   Future<void> _addMedia() async {
     if (_busy) return;
@@ -167,79 +176,106 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
     }
   }
 
-  void _preview(AlbumItem item) {
+  void _openViewer(List<AlbumItem> items, int index) {
     showDialog<void>(
       context: context,
-      builder: (dialogContext) => Dialog(
-        insetPadding: const EdgeInsets.all(20),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 620, maxHeight: 620),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 10, 6, 4),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        item.media.fileName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: 'Retirer de l’album',
-                      onPressed: () {
-                        Navigator.pop(dialogContext);
-                        _remove(item);
-                      },
-                      icon: Icon(
-                        Icons.delete_outline_rounded,
-                        color: Theme.of(context).colorScheme.error,
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: 'Fermer',
-                      onPressed: () => Navigator.pop(dialogContext),
-                      icon: const Icon(Icons.close_rounded),
-                    ),
-                  ],
-                ),
-              ),
-              if (item.media.isImage)
-                Flexible(
-                  child: InteractiveViewer(
-                    maxScale: 6,
-                    child: Image.network(
-                      item.media.signedUrl,
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                )
-              else
-                Padding(
-                  padding: const EdgeInsets.all(28),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.videocam_outlined, size: 56),
-                      const SizedBox(height: 10),
-                      Text(item.media.fileName),
-                    ],
-                  ),
-                ),
-              if (item.caption != null)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-                  child: Text(item.caption!),
-                ),
-            ],
-          ),
-        ),
+      barrierColor: Colors.black87,
+      builder: (_) => _AlbumViewer(
+        items: items,
+        initialIndex: index,
+        albumTitle: _title,
+        onRemove: _remove,
       ),
     );
+  }
+
+  Future<void> _renameAlbum() async {
+    var title = _title;
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: const Icon(Icons.edit_outlined, size: 30),
+        title: const Text('Modifier l’album'),
+        content: TextFormField(
+          initialValue: _title,
+          autofocus: true,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: const InputDecoration(
+            labelText: 'Titre de l’album',
+            prefixIcon: Icon(Icons.title_rounded),
+          ),
+          onChanged: (value) => title = value,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Enregistrer'),
+          ),
+        ],
+      ),
+    );
+    if (saved != true || title.trim().isEmpty || !mounted) return;
+    try {
+      await ref.read(memoriesRepositoryProvider).renameAlbum(
+            albumId: widget.albumId,
+            title: title,
+          );
+      ref.invalidate(albumsProvider(widget.circleId));
+      if (mounted) setState(() => _title = title.trim());
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Album modifié.')),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Modification impossible.')),
+        );
+      }
+    }
+  }
+
+  Future<void> _deleteAlbum() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: const Icon(Icons.delete_outline_rounded, size: 34),
+        title: const Text('Supprimer l’album ?'),
+        content: Text(
+          '« $_title » sera supprimé. Les fichiers restent dans le stockage '
+          'du cercle.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Supprimer'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    try {
+      await ref.read(memoriesRepositoryProvider).deleteAlbum(widget.albumId);
+      ref.invalidate(albumsProvider(widget.circleId));
+      ref.invalidate(circleStorageProvider(widget.circleId));
+      if (!mounted) return;
+      context.go('/circles/${widget.circleId}/albums');
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Suppression impossible.')),
+        );
+      }
+    }
   }
 
   @override
@@ -255,7 +291,7 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
           ),
         ),
         leadingWidth: 64,
-        title: Text(widget.title),
+        title: Text(_title),
         actions: [
           IconButton(
             tooltip: 'Exporter l’album en ZIP',
@@ -263,6 +299,23 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
                 ? null
                 : () => _export(items.value!),
             icon: const Icon(Icons.archive_outlined),
+          ),
+          PopupMenuButton<String>(
+            tooltip: 'Actions de l’album',
+            onSelected: (value) {
+              if (value == 'rename') _renameAlbum();
+              if (value == 'delete') _deleteAlbum();
+            },
+            itemBuilder: (_) => const [
+              PopupMenuItem(
+                value: 'rename',
+                child: Text('Modifier l’album'),
+              ),
+              PopupMenuItem(
+                value: 'delete',
+                child: Text('Supprimer l’album'),
+              ),
+            ],
           ),
         ],
       ),
@@ -324,7 +377,7 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
                   return FadeSlideIn(
                     delay: Duration(milliseconds: 30 * index),
                     child: GestureDetector(
-                      onTap: () => _preview(item),
+                      onTap: () => _openViewer(list, index),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(16),
                         child: Stack(
@@ -379,6 +432,222 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
               );
             },
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AlbumViewer extends StatefulWidget {
+  const _AlbumViewer({
+    required this.items,
+    required this.initialIndex,
+    required this.albumTitle,
+    required this.onRemove,
+  });
+
+  final List<AlbumItem> items;
+  final int initialIndex;
+  final String albumTitle;
+  final Future<void> Function(AlbumItem item) onRemove;
+
+  @override
+  State<_AlbumViewer> createState() => _AlbumViewerState();
+}
+
+class _AlbumViewerState extends State<_AlbumViewer> {
+  late final PageController _controller;
+  late int _index;
+  bool _playing = false;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _index = widget.initialIndex;
+    _controller = PageController(initialPage: _index);
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _goTo(int index) {
+    if (index < 0 || index >= widget.items.length) return;
+    _controller.animateToPage(
+      index,
+      duration: const Duration(milliseconds: 450),
+      curve: Curves.easeInOutCubic,
+    );
+  }
+
+  void _togglePlay() {
+    setState(() => _playing = !_playing);
+    _timer?.cancel();
+    if (!_playing) return;
+    _timer = Timer.periodic(const Duration(seconds: 4), (_) {
+      if (!mounted || !_controller.hasClients) return;
+      final next = (_index + 1) % widget.items.length;
+      if (next == 0) {
+        _controller.jumpToPage(0);
+      } else {
+        _goTo(next);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final item = widget.items[_index];
+    return Dialog.fullscreen(
+      backgroundColor: Colors.black,
+      child: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 8, 4),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      widget.albumTitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    '${_index + 1} / ${widget.items.length}',
+                    style: const TextStyle(color: Colors.white70),
+                  ),
+                  IconButton(
+                    tooltip: 'Retirer de l’album',
+                    onPressed: () async {
+                      final navigator = Navigator.of(context);
+                      await widget.onRemove(item);
+                      if (mounted) navigator.pop();
+                    },
+                    icon: const Icon(
+                      Icons.delete_outline_rounded,
+                      color: Colors.white70,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Fermer',
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.close_rounded, color: Colors.white),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: PageView.builder(
+                controller: _controller,
+                itemCount: widget.items.length,
+                onPageChanged: (value) => setState(() => _index = value),
+                itemBuilder: (context, index) {
+                  final current = widget.items[index];
+                  return AnimatedBuilder(
+                    animation: _controller,
+                    builder: (context, child) {
+                      var delta = 0.0;
+                      if (_controller.hasClients &&
+                          _controller.position.haveDimensions) {
+                        delta =
+                            ((_controller.page ?? _index.toDouble()) - index)
+                                .abs();
+                      }
+                      final clamped = delta.clamp(0.0, 1.0);
+                      return Opacity(
+                        opacity: (1 - clamped * 0.55).clamp(0.35, 1.0),
+                        child: Transform.scale(
+                          scale: 1 - clamped * 0.12,
+                          child: child,
+                        ),
+                      );
+                    },
+                    child: current.media.isImage
+                        ? Center(
+                            child: Image.network(
+                              current.media.signedUrl,
+                              fit: BoxFit.contain,
+                            ),
+                          )
+                        : Center(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.videocam_outlined,
+                                  size: 64,
+                                  color: Colors.white54,
+                                ),
+                                const SizedBox(height: 12),
+                                Text(
+                                  current.media.fileName,
+                                  style: const TextStyle(color: Colors.white70),
+                                ),
+                              ],
+                            ),
+                          ),
+                  );
+                },
+              ),
+            ),
+            if (item.caption != null)
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+                child: Text(
+                  item.caption!,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.white70),
+                ),
+              ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton(
+                    tooltip: 'Précédent',
+                    onPressed: _index == 0 ? null : () => _goTo(_index - 1),
+                    icon: const Icon(
+                      Icons.chevron_left_rounded,
+                      color: Colors.white,
+                      size: 32,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton.filledTonal(
+                    tooltip: _playing ? 'Pause' : 'Diaporama',
+                    onPressed: _togglePlay,
+                    icon: Icon(
+                      _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton(
+                    tooltip: 'Suivant',
+                    onPressed: _index == widget.items.length - 1
+                        ? null
+                        : () => _goTo(_index + 1),
+                    icon: const Icon(
+                      Icons.chevron_right_rounded,
+                      color: Colors.white,
+                      size: 32,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -19,6 +19,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navCircles => 'Circles';
 
   @override
+  String get navInvitations => 'Invitations';
+
+  @override
+  String get navInvite => 'Invite';
+
+  @override
   String get navDiscussions => 'Chats';
 
   @override

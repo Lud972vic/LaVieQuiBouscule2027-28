@@ -8,6 +8,8 @@ import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../../ui/hover_shine.dart';
+import '../documents/documents_repository.dart';
+import '../memories/memories_repository.dart';
 import '../messaging/messaging_repository.dart';
 import 'circles_screen.dart';
 import 'family_repository.dart';
@@ -515,6 +517,7 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
                     FadeSlideIn(
                       delay: const Duration(milliseconds: 80),
                       child: _DocumentsCard(
+                        circleId: widget.circleId,
                         onOpen: () => context.push(
                           '/circles/${widget.circleId}/documents',
                         ),
@@ -524,6 +527,7 @@ class _CircleDetailScreenState extends ConsumerState<CircleDetailScreen> {
                     FadeSlideIn(
                       delay: const Duration(milliseconds: 90),
                       child: _MemoriesCard(
+                        circleId: widget.circleId,
                         onAlbums: () => context.push(
                           '/circles/${widget.circleId}/albums',
                         ),
@@ -763,15 +767,26 @@ class _ConversationCard extends StatelessWidget {
 }
 
 /// Carte d'accès aux souvenirs du cercle (Phase 4).
-class _MemoriesCard extends StatelessWidget {
-  const _MemoriesCard({required this.onAlbums, required this.onStory});
+class _MemoriesCard extends ConsumerWidget {
+  const _MemoriesCard({
+    required this.circleId,
+    required this.onAlbums,
+    required this.onStory,
+  });
 
+  final String circleId;
   final VoidCallback onAlbums;
   final VoidCallback onStory;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
+    final albumCount = ref.watch(albumsProvider(circleId)).value?.length;
+    final memories = ref.watch(memoriesProvider(circleId));
+    final media = ref.watch(circleMediaProvider(circleId));
+    final storyCount = memories.hasValue && media.hasValue
+        ? memories.value!.length + media.value!.length
+        : null;
     return SurfaceCard(
       padding: const EdgeInsets.all(18),
       child: Column(
@@ -829,7 +844,9 @@ class _MemoriesCard extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                   ),
                   icon: const Icon(Icons.photo_album_outlined, size: 18),
-                  label: const Text('Albums'),
+                  label: Text(
+                    albumCount == null ? 'Albums' : 'Albums · $albumCount',
+                  ),
                 ),
               ),
               const SizedBox(width: 8),
@@ -841,7 +858,11 @@ class _MemoriesCard extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                   ),
                   icon: const Icon(Icons.auto_stories_outlined, size: 18),
-                  label: const Text('Notre histoire'),
+                  label: Text(
+                    storyCount == null
+                        ? 'Notre histoire'
+                        : 'Notre histoire · $storyCount',
+                  ),
                 ),
               ),
             ],
@@ -853,14 +874,16 @@ class _MemoriesCard extends StatelessWidget {
 }
 
 /// Carte d'accès aux documents familiaux du cercle (textes riches Quill).
-class _DocumentsCard extends StatelessWidget {
-  const _DocumentsCard({required this.onOpen});
+class _DocumentsCard extends ConsumerWidget {
+  const _DocumentsCard({required this.circleId, required this.onOpen});
 
+  final String circleId;
   final VoidCallback onOpen;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
+    final count = ref.watch(circleDocumentsProvider(circleId)).value?.length;
     return PressableScale(
       onTap: onOpen,
       child: SurfaceCard(
@@ -901,6 +924,13 @@ class _DocumentsCard extends StatelessWidget {
                 ],
               ),
             ),
+            if (count != null)
+              StatusPill(
+                label: '$count',
+                icon: Icons.description_outlined,
+                tone: PillTone.neutral,
+              ),
+            const SizedBox(width: 6),
             Icon(Icons.chevron_right_rounded, color: colors.outline),
           ],
         ),
