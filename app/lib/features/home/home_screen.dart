@@ -356,6 +356,7 @@ class _HeroHeader extends StatelessWidget {
           ],
         ),
         borderRadius: BorderRadius.circular(30),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
         boxShadow: [
           BoxShadow(
             color: AppColors.greenDeep.withValues(alpha: 0.24),

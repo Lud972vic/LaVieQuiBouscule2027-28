@@ -307,15 +307,13 @@ class SurfaceCard extends StatelessWidget {
                   ? Colors.white.withValues(alpha: 0.10)
                   : colors.outlineVariant.withValues(alpha: 0.55)),
         ),
-        boxShadow: elevated
-            ? [
-                BoxShadow(
-                  color: colors.shadow.withValues(alpha: 0.07),
-                  blurRadius: 24,
-                  offset: const Offset(0, 10),
-                ),
-              ]
-            : null,
+        boxShadow: [
+          BoxShadow(
+            color: colors.shadow.withValues(alpha: elevated ? 0.07 : 0.035),
+            blurRadius: elevated ? 24 : 16,
+            offset: Offset(0, elevated ? 10 : 6),
+          ),
+        ],
       ),
       child: Material(type: MaterialType.transparency, child: child),
     );
@@ -354,10 +352,11 @@ class StatusPill extends StatelessWidget {
     };
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5.5),
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: foreground.withValues(alpha: 0.08)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

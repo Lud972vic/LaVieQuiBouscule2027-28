@@ -222,11 +222,11 @@ class AppShell extends ConsumerWidget {
             }
             _goTo(context, value);
           },
-          height: 68,
+          height: 70,
           backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
           surfaceTintColor: Colors.transparent,
           indicatorColor: Theme.of(context).colorScheme.primaryContainer,
-          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+          labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
           destinations: [
             for (var i = 0; i < destinations.length; i++)
               NavigationDestination(
@@ -579,8 +579,27 @@ class _RailTile extends StatelessWidget {
         duration: appMotion(context, const Duration(milliseconds: 220)),
         curve: Curves.easeOutCubic,
         decoration: BoxDecoration(
-          color: selected ? colors.primary : Colors.transparent,
+          gradient: selected
+              ? LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    colors.primary,
+                    colors.primary.withValues(alpha: 0.88),
+                  ],
+                )
+              : null,
+          color: selected ? null : Colors.transparent,
           borderRadius: BorderRadius.circular(15),
+          boxShadow: selected
+              ? [
+                  BoxShadow(
+                    color: colors.primary.withValues(alpha: 0.18),
+                    blurRadius: 14,
+                    offset: const Offset(0, 6),
+                  ),
+                ]
+              : null,
         ),
         child: InkWell(
           onTap: onTap,
