@@ -249,32 +249,6 @@ class HomeScreen extends ConsumerWidget {
         '${value.substring(1).toLowerCase()}';
   }
 
-  static String _frenchDate(DateTime date) {
-    const days = [
-      'lundi',
-      'mardi',
-      'mercredi',
-      'jeudi',
-      'vendredi',
-      'samedi',
-      'dimanche',
-    ];
-    const months = [
-      'janvier',
-      'février',
-      'mars',
-      'avril',
-      'mai',
-      'juin',
-      'juillet',
-      'août',
-      'septembre',
-      'octobre',
-      'novembre',
-      'décembre',
-    ];
-    return '${days[date.weekday - 1]} ${date.day} ${months[date.month - 1]}';
-  }
 }
 
 class _LiveDateLabel extends StatefulWidget {
@@ -303,12 +277,67 @@ class _LiveDateLabelState extends State<_LiveDateLabel> {
     super.dispose();
   }
 
+  String _dateLabel() {
+    final isEnglish =
+        Localizations.localeOf(context).languageCode == 'en';
+    const daysFr = [
+      'lundi',
+      'mardi',
+      'mercredi',
+      'jeudi',
+      'vendredi',
+      'samedi',
+      'dimanche',
+    ];
+    const monthsFr = [
+      'janvier',
+      'février',
+      'mars',
+      'avril',
+      'mai',
+      'juin',
+      'juillet',
+      'août',
+      'septembre',
+      'octobre',
+      'novembre',
+      'décembre',
+    ];
+    const daysEn = [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday',
+    ];
+    const monthsEn = [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ];
+    final days = isEnglish ? daysEn : daysFr;
+    final months = isEnglish ? monthsEn : monthsFr;
+    return '${days[_now.weekday - 1]} ${_now.day} '
+        '${months[_now.month - 1]}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final time = '${_now.hour.toString().padLeft(2, '0')}:'
         '${_now.minute.toString().padLeft(2, '0')}';
     return Text(
-      '${HomeScreen._frenchDate(_now).toUpperCase()} · $time',
+      '${_dateLabel().toUpperCase()} · $time',
       style: Theme.of(context).textTheme.labelSmall?.copyWith(
         color: AppColors.terracottaSoft,
         fontWeight: FontWeight.w700,
@@ -423,11 +452,13 @@ class _HeroHeader extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const Expanded(
+                      Expanded(
                         child: BrandWordmark(
                           onDark: true,
                           markSize: 38,
                           showTagline: true,
+                          showLabels:
+                              MediaQuery.sizeOf(context).width >= 480,
                         ),
                       ),
                       TourAnchor(

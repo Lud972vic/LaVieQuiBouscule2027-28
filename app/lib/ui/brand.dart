@@ -203,12 +203,14 @@ class BrandWordmark extends StatelessWidget {
     this.onDark = false,
     this.markSize = 40,
     this.showTagline = false,
+    this.showLabels = true,
     this.onTap,
   });
 
   final bool onDark;
   final double markSize;
   final bool showTagline;
+  final bool showLabels;
   final VoidCallback? onTap;
 
   @override
@@ -219,17 +221,16 @@ class BrandWordmark extends StatelessWidget {
         ? AppColors.ivoryStrong.withValues(alpha: 0.65)
         : colors.onSurfaceVariant;
 
-    final content = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        BrandMark(size: markSize, onDark: onDark),
-        const SizedBox(width: 12),
-        Column(
+    final content = LayoutBuilder(
+      builder: (context, constraints) {
+        final labels = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               'La vie qui bouscule',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 color: titleColor,
                 fontSize: 16,
@@ -239,13 +240,28 @@ class BrandWordmark extends StatelessWidget {
             if (showTagline)
               Text(
                 AppLocalizations.of(context)!.brandTagline,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: Theme.of(
                   context,
                 ).textTheme.bodySmall?.copyWith(color: taglineColor),
               ),
           ],
-        ),
-      ],
+        );
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            BrandMark(size: markSize, onDark: onDark),
+            if (showLabels) ...[
+              const SizedBox(width: 12),
+              if (constraints.hasBoundedWidth)
+                Flexible(child: labels)
+              else
+                labels,
+            ],
+          ],
+        );
+      },
     );
 
     if (onTap == null) return content;
