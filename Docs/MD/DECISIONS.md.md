@@ -1,7 +1,7 @@
 # REGISTRE DES DÉCISIONS — LA VIE QUI BOUSCULE
 
-**Version :** 0.33
-**Date :** 4 décembre 2026
+**Version :** 0.34
+**Date :** 12 décembre 2026
 **Statut :** décisions validées par le propriétaire du projet, sauf mention contraire.
 **Règle :** une décision validée ne peut être modifiée sans justification écrite et accord explicite du propriétaire.
 
@@ -1509,3 +1509,13 @@ Les ancres sont posées sur les éléments clés : accueil (en-tête, recherche,
 **Limites :** CPU 2 cœurs, pas de redondance matérielle ni de PITR managé, maintenance et sécurité à la charge du porteur. Le NAS ne remplace ni l'audit de sécurité indépendant ni les tests d'intrusion prévus par la checklist de mise en production.
 
 **Statut :** validée par le porteur de projet le 12 décembre 2026 ; implémentation via `deploy/nas/` et `Docs/OPS/NAS_SYNOLOGY.md`.
+
+## D-85 — Notification et e-mail d'invitation (13 décembre 2026)
+
+**Décision :** une invitation crée une notification in-app de type `invitation` pour l'invité s'il possède déjà un compte, et un e-mail part par le circuit existant (Mailpit en local, Resend en production). Si l'adresse n'a pas encore de compte, seul l'e-mail d'invitation est envoyé, avec un lien vers l'inscription ; l'invitation reste ensuite visible dans « Invitations » (RPC `my_pending_invitations`, correspondance par e-mail). L'acceptation se fait exclusivement dans l'application : le token d'invitation ne part jamais par e-mail.
+
+**Pourquoi :** l'invitation existait en base mais restait invisible pour l'invité (aucune notification, aucun e-mail). Le type `invitation` était déjà prévu côté UI (icône) mais n'était jamais produit.
+
+**Portée :** migration `20261253000000_invitation_notify.sql`, trigger `invitations_notify`, extension de `notify_legacy_email` (chemin `/invitations`), navigation de la notification vers l'écran Invitations. Aucun changement de policy RLS : la notification est créée par une fonction `security definer` et reste lisible par son destinataire uniquement.
+
+**Statut :** implémentée localement, testée avec Mailpit ; à valider en recette.
