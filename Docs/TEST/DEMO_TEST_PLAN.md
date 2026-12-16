@@ -117,14 +117,20 @@ cd app && flutter run -d chrome
 
 ## 5. Onboarding et visites
 
-- [ ] Nouveau compte : onboarding 3 écrans.
-- [ ] « Passer » ne bloque pas l’accueil.
-- [ ] Visite automatique à la première page.
-- [ ] Spotlight sur l’élément réel.
-- [ ] Suivant / Précédent / Passer.
-- [ ] Désactiver « Visites automatiques ».
-- [ ] Rejouer une visite depuis **Profil → Visites guidées**.
-- [ ] Réinitialiser `tour_seen_pages` pour revoir l’auto.
+- [x] Nouveau compte : onboarding 3 écrans.
+- [x] « Passer » ne bloque pas l’accueil.
+- [x] Visite automatique à la première page.
+- [x] Spotlight sur l’élément réel.
+- [x] Suivant / Précédent / Passer.
+- [x] Désactiver « Visites automatiques ».
+- [x] Rejouer une visite depuis **Profil → Visites guidées**.
+- [x] Réinitialiser `tour_seen_pages` pour revoir l’auto.
+
+> **Recette du 16/12/2026** : 8/8 validés sur un compte neuf.
+> L'onboarding et les visites s'affichent correctement (textes sur canvas,
+> non exposés en accessibilité) ; le rejeu se fait depuis la carte
+> « Visites guidées » de l'écran Préférences (chips = cases à cocher
+> sémantiques).
 
 ## 6. Cercles et rôles
 
