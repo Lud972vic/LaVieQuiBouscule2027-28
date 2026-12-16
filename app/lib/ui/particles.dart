@@ -11,6 +11,7 @@ library;
 
 import 'dart:math' as math;
 
+import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
@@ -22,9 +23,9 @@ import 'app_motion.dart';
 class ParticlesField extends StatefulWidget {
   const ParticlesField({
     super.key,
-    this.count = 42,
+    this.count = 28,
     this.color = AppColors.ivoryStrong,
-    this.maxDistance = 95,
+    this.maxDistance = 85,
     this.opacity = 0.4,
   });
 
@@ -39,18 +40,24 @@ class ParticlesField extends StatefulWidget {
 
 class _ParticlesFieldState extends State<ParticlesField>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
+  late final Ticker _ticker;
   final _particles = <_Particle>[];
   Size _size = Size.zero;
   bool _started = false;
+  Duration _lastTick = Duration.zero;
+  double _dt = 1 / 30;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 30),
-    );
+    _ticker = createTicker(_onTick);
+  }
+
+  void _onTick(Duration elapsed) {
+    if (elapsed - _lastTick < const Duration(milliseconds: 32)) return;
+    _dt = (elapsed - _lastTick).inMicroseconds / 1000000;
+    _lastTick = elapsed;
+    if (mounted) setState(() {});
   }
 
   @override
@@ -58,16 +65,14 @@ class _ParticlesFieldState extends State<ParticlesField>
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    if (appReducesMotion(context)) {
-      _controller.value = 0.5;
-    } else {
-      _controller.repeat();
+    if (!appReducesMotion(context)) {
+      _ticker.start();
     }
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _ticker.dispose();
     super.dispose();
   }
 
@@ -85,25 +90,19 @@ class _ParticlesFieldState extends State<ParticlesField>
       builder: (context, constraints) {
         _size = Size(constraints.maxWidth, constraints.maxHeight);
         _seed(_size);
-        return AnimatedBuilder(
-          animation: _controller,
-          builder: (context, _) {
-            // Pas de temps fixe par frame : la dérive reste douce
-            // quel que soit le taux de rafraîchissement.
-            const dt = 1 / 60;
-            for (final p in _particles) {
-              p.step(_size, dt);
-            }
-            return CustomPaint(
-              painter: _ParticlesPainter(
-                particles: _particles,
-                color: widget.color,
-                maxDistance: widget.maxDistance,
-                opacity: widget.opacity,
-              ),
-              size: _size,
-            );
-          },
+        for (final p in _particles) {
+          p.step(_size, _dt);
+        }
+        return RepaintBoundary(
+          child: CustomPaint(
+            painter: _ParticlesPainter(
+              particles: _particles,
+              color: widget.color,
+              maxDistance: widget.maxDistance,
+              opacity: widget.opacity,
+            ),
+            size: _size,
+          ),
         );
       },
     );

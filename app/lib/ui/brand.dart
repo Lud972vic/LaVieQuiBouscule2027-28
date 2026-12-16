@@ -48,33 +48,45 @@ class AppBackground extends StatelessWidget {
       child: ClipRect(
         child: Stack(
           children: [
-            if (showGlow) ...[
-              Positioned(
-                top: -130,
-                right: -100,
-                child: _Glow(
-                  size: 320,
-                  color: colors.secondary.withValues(alpha: 0.12),
-                ),
-              ),
-              Positioned(
-                bottom: -150,
-                left: -120,
-                child: _Glow(
-                  size: 360,
-                  color: colors.primary.withValues(alpha: 0.09),
-                ),
-              ),
-            ],
-            // Particules discrètes aux couleurs du thème, derrière le
-            // contenu et sans intercepter les gestes.
             Positioned.fill(
-              child: IgnorePointer(
-                child: ParticlesField(
-                  count: 30,
-                  color: colors.primary,
-                  maxDistance: 80,
-                  opacity: 0.30,
+              child: RepaintBoundary(
+                child: IgnorePointer(
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      if (showGlow) ...[
+                        Positioned(
+                          top: -130,
+                          right: -100,
+                          child: _Glow(
+                            size: 320,
+                            color:
+                                colors.secondary.withValues(alpha: 0.12),
+                          ),
+                        ),
+                        Positioned(
+                          bottom: -150,
+                          left: -120,
+                          child: _Glow(
+                            size: 360,
+                            color: colors.primary.withValues(alpha: 0.09),
+                          ),
+                        ),
+                      ],
+                      // Particules discrètes aux couleurs du thème,
+                      // derrière le contenu et sans intercepter les gestes.
+                      Positioned.fill(
+                        child: RepaintBoundary(
+                          child: ParticlesField(
+                            count: 22,
+                            color: colors.primary,
+                            maxDistance: 72,
+                            opacity: 0.30,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

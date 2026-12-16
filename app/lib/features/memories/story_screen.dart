@@ -521,6 +521,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                             onFavorite: () => _toggleFavorite(entry.memory!),
                             onComments: () => _openComments(entry.memory!),
                             onEdit: () => _editMemory(entry.memory!),
+                            animate: entryIndex <= 10,
                           )
                         else
                           _MediaTimelineEntry(
@@ -541,6 +542,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                               '${entry.media!.albumId}'
                               '?title=${Uri.encodeComponent(entry.media!.albumTitle)}',
                             ),
+                            animate: entryIndex <= 10,
                           ),
                       ],
                       const SizedBox(height: 10),
@@ -602,6 +604,7 @@ class _TimelineEntry extends StatelessWidget {
     required this.onFavorite,
     required this.onComments,
     required this.onEdit,
+    this.animate = true,
   });
 
   final MemoryInfo memory;
@@ -613,6 +616,7 @@ class _TimelineEntry extends StatelessWidget {
   final VoidCallback onFavorite;
   final VoidCallback onComments;
   final VoidCallback onEdit;
+  final bool animate;
 
   Widget _line() {
     return Container(
@@ -650,20 +654,23 @@ class _TimelineEntry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final content = _TimelineCard(
+      memory: memory,
+      onTap: onTap,
+      onDelete: onDelete,
+      onFavorite: onFavorite,
+      onComments: onComments,
+      onEdit: onEdit,
+    );
     final card = Padding(
       padding: const EdgeInsets.only(bottom: 16),
-      child: FadeSlideIn(
-        delay: delay,
-        offset: Offset(alignRight ? 0.03 : -0.03, 0.02),
-        child: _TimelineCard(
-          memory: memory,
-          onTap: onTap,
-          onDelete: onDelete,
-          onFavorite: onFavorite,
-          onComments: onComments,
-          onEdit: onEdit,
-        ),
-      ),
+      child: animate
+          ? FadeSlideIn(
+              delay: delay,
+              offset: Offset(alignRight ? 0.03 : -0.03, 0.02),
+              child: content,
+            )
+          : content,
     );
 
     if (!wide) {
@@ -719,6 +726,7 @@ class _MediaTimelineEntry extends StatelessWidget {
     required this.onTap,
     required this.onFavorite,
     required this.onComments,
+    this.animate = true,
   });
 
   final CircleMedia media;
@@ -728,6 +736,7 @@ class _MediaTimelineEntry extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onFavorite;
   final VoidCallback onComments;
+  final bool animate;
 
   String get _dateLabel {
     final date = media.createdAt;
@@ -775,7 +784,10 @@ class _MediaTimelineEntry extends StatelessWidget {
     final card = Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: FadeSlideIn(
-        delay: delay,
+        delay: animate ? delay : Duration.zero,
+        duration: animate
+            ? const Duration(milliseconds: 420)
+            : const Duration(milliseconds: 1),
         offset: Offset(alignRight ? 0.03 : -0.03, 0.02),
         child: PressableScale(
           onTap: onTap,
