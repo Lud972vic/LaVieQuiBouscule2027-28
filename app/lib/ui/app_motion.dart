@@ -190,6 +190,7 @@ class _PressableScaleState extends State<PressableScale> {
     return Semantics(
       button: enabled,
       label: widget.semanticLabel,
+      onTap: enabled ? widget.onTap : null,
       child: FocusableActionDetector(
         enabled: enabled,
         onShowFocusHighlight: (value) {

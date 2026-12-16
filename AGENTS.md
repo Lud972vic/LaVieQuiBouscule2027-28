@@ -200,6 +200,7 @@ Règles à respecter :
 | `AppConfig.supabaseUrl/Key` | `config/app_config.dart` | Valeurs locales par défaut ; en production, injectées par `--dart-define` (`SUPABASE_URL`, `SUPABASE_ANON_KEY`) ; jamais `service_role` |
 | RPC au lieu de requêtes directes | repositories | `create_circle`, `my_pending_invitations`, `get_or_create_*` existent car la RLS bloquerait l'équivalent direct |
 | URLs signées médias | `messaging_repository._mapMessage` | Bucket `media` privé, URLs valable 1 h |
+| Cartes `PressableScale` | `ui/app_motion.dart` | Le `Semantics` doit exposer `onTap`, sinon les cartes ne sont pas activables en mode accessibilité (lecteurs d’écran). |
 | `mounted` après chaque `await` | tous les écrans | Sans lui, `setState` sur un widget détruit = crash |
 | Codecs audio du vocal | `chat_screen._encoderCandidates` | webm/mp4/wav selon le navigateur — ne pas retirer les fallbacks |
 | Délégués Quill + locale `fr` | `main.dart` | Sans `FlutterQuillLocalizations.delegate`, l'éditeur de documents plante au premier rendu |

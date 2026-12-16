@@ -241,12 +241,22 @@ cd app && flutter run -d chrome
 
 ## 10. Recherche globale
 
-- [ ] Chercher un message.
-- [ ] Chercher un document.
-- [ ] Chercher un souvenir.
-- [ ] Chercher un album.
-- [ ] Vérifier qu’un non-membre ne voit pas les résultats.
-- [ ] Vérifier le lien direct vers le contenu.
+- [x] Chercher un message.
+- [x] Chercher un document.
+- [x] Chercher un souvenir.
+- [x] Chercher un album.
+- [x] Vérifier qu’un non-membre ne voit pas les résultats.
+- [x] Vérifier le lien direct vers le contenu.
+
+> **Recette du 16/12/2026** : 6/6 validés.
+> Un terme unique remonte les quatre types (message, document, souvenir,
+> album). Un non-membre obtient « Aucun résultat ». Chaque résultat ouvre
+> le bon contenu : chat, éditeur de document, Notre histoire, album.
+> Note : après le clic, l’URL reste `/#/search` (push go_router) ; le
+> contenu s’ouvre mais le lien n’est pas partageable tel quel — à vérifier
+> si le partage de lien est attendu.
+> Correctif d’accessibilité : `PressableScale` expose désormais `onTap`
+> à la sémantique, les cartes sont activables par un lecteur d’écran.
 
 ## 11. Contacts de confiance et kit
 
