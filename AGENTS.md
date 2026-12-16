@@ -216,7 +216,7 @@ Règles à respecter :
 | Export d'album | `album_detail_screen.dart` | ZIP construit côté client (archive + file_saver) ; les URL signées expirent en 1 h |
 | Favoris/commentaires souvenirs | migration `20261213000000_memory_social.sql` | Un favori par `(memory_id, user_id)` ; un commentaire n'est supprimable que par son auteur |
 | Favoris/commentaires albums | migration `20261214000000_album_social.sql` | Un favori par `(album_id, user_id)` ; mêmes règles de suppression des commentaires |
-| Export complet du cercle | `circle_export_service.dart` | Construit le ZIP côté client (médias via URL signées) ; inclut le chat en `chat/chat.html` ; peut être long et volumineux |
+| Export complet du cercle | `circle_export_service.dart` | Construit le ZIP côté client (médias via URL signées) ; inclut le chat en `chat/chat.html` ; peut être long et volumineux. Les noms de médias doivent conserver leur extension (`_safeFileName`), sinon les `<video>`/`<audio>` du HTML ne se lisent pas. |
 | Contacts de confiance | migration `20261215000000_trusted_contacts_acceptance.sql` | Deux parts A/B ; désignation/acceptation via RPC ; un contact rattaché à un compte doit accepter |
 | Messages différés | `legacy_messages_repository.dart`, `legacy_messages_screen.dart` | Contenu **XChaCha20-Poly1305** (nonce 24 octets) dans `content_envelope` ; clé Vault via `get_legacy_key` (plateforme, **pas E2E**) ; AES-GCM encore accepté en lecture ; INSERT brouillon puis UPDATE scellé (RLS) |
 | Pièces jointes différées | migration `20261217000000_legacy_attachments.sql`, `legacy_media` | Fichiers chiffrés XChaCha20 dans le bucket privé `legacy-media`, enveloppe par fichier dans `legacy_message_attachments` ; déchiffrement à la demande |

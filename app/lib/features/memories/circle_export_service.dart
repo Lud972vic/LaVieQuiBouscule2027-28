@@ -72,7 +72,7 @@ class CircleExportService {
         final item = items[j];
         final bytes = await _download(item.media.signedUrl);
         if (bytes == null) continue;
-        final name = '${_pad(j + 1)}-${_safe(item.media.fileName)}';
+        final name = '${_pad(j + 1)}-${_safeFileName(item.media.fileName)}';
         archive.addFile(
           ArchiveFile('albums/$albumFolder/$name', bytes.length, bytes),
         );
@@ -270,7 +270,7 @@ footer{margin-top:30px;color:#55605B;font-size:12px;text-align:center}
       if (media != null) {
         final bytes = await _download(media.signedUrl);
         if (bytes != null) {
-          final name = '${_pad(i + 1)}-${_safe(media.fileName)}';
+          final name = '${_pad(i + 1)}-${_safeFileName(media.fileName)}';
           archive.addFile(
             ArchiveFile('chat/media/$name', bytes.length, bytes),
           );
@@ -362,6 +362,18 @@ footer{margin-top:30px;color:#55605B;font-size:12px;text-align:center}
         .replaceAll(RegExp(r'[^\wÀ-ÿ\- ]+'), '')
         .replaceAll(RegExp(r'\s+'), '_');
     return cleaned.isEmpty ? 'sans_titre' : cleaned;
+  }
+
+  /// Nettoie un nom de fichier en conservant son extension.
+  String _safeFileName(String value) {
+    final dot = value.lastIndexOf('.');
+    if (dot <= 0 || dot == value.length - 1) return _safe(value);
+    final base = _safe(value.substring(0, dot));
+    final ext = value
+        .substring(dot + 1)
+        .replaceAll(RegExp(r'[^\w]+'), '')
+        .toLowerCase();
+    return ext.isEmpty ? base : '$base.$ext';
   }
 
   String _pad(int value) => value.toString().padLeft(2, '0');

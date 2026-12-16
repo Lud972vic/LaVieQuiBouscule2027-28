@@ -207,23 +207,37 @@ cd app && flutter run -d chrome
 
 ## 9. Souvenirs / albums
 
-- [ ] Créer un album.
-- [ ] Ajouter photo/vidéo.
-- [ ] Ouvrir un média.
-- [ ] Retirer un média.
-- [ ] Aimer un album.
-- [ ] Commenter un album.
-- [ ] Supprimer son commentaire.
-- [ ] Rechercher un album.
-- [ ] Filtrer « Favoris ».
-- [ ] Exporter un album en ZIP.
-- [ ] Exporter le cercle complet (albums, souvenirs, documents, chat HTML).
-- [ ] Vérifier les vidéos/audios intégrés dans le HTML.
-- [ ] Créer un souvenir daté.
-- [ ] Vérifier la timeline par année.
-- [ ] Filtrer par année / favoris / recherche.
-- [ ] Aimer et commenter un souvenir.
-- [ ] Compte gratuit : création/commentaire/favori bloqués.
+- [x] Créer un album.
+- [x] Ajouter photo/vidéo.
+- [x] Ouvrir un média.
+- [x] Retirer un média.
+- [x] Aimer un album.
+- [x] Commenter un album.
+- [x] Supprimer son commentaire.
+- [x] Rechercher un album.
+- [x] Filtrer « Favoris ».
+- [x] Exporter un album en ZIP.
+- [x] Exporter le cercle complet (albums, souvenirs, documents, chat HTML).
+- [x] Vérifier les vidéos/audios intégrés dans le HTML.
+- [x] Créer un souvenir daté.
+- [x] Vérifier la timeline par année.
+- [x] Filtrer par année / favoris / recherche.
+- [x] Aimer et commenter un souvenir.
+- [x] Compte gratuit : création/commentaire/favori bloqués.
+
+> **Recette du 16/12/2026** : 17/17 validés.
+> Album créé via l’UI, 2 photos + 1 vidéo ajoutées par le sélecteur de
+> fichiers ; visionneuse (suivant/précédent, diaporama) et retrait d’un
+> média. Like, commentaire et suppression du commentaire. Recherche et
+> filtre « Favoris ». Exports : album ZIP (médias + `album.json`) et
+> cercle complet (albums, souvenirs, documents, `chat/chat.html`), avec
+> `<video>`/`<audio>` qui se chargent (`readyState` 4). Timeline par année
+> (2024/2025/2026) et filtres année/favoris/recherche. Compte gratuit :
+> upsell à la création, et refus `42501` pour album, commentaire, favori,
+> souvenir et leurs actions sociales.
+> Correctif de recette : les noms de médias du ZIP du cercle conservent
+> désormais leur extension (`04-note.wav`, `05-clip.mp4`) pour la lecture
+> du HTML hors Chrome.
 
 ## 10. Recherche globale
 
