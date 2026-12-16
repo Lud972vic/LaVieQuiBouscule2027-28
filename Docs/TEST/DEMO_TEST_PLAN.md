@@ -135,16 +135,24 @@ cd app && flutter run -d chrome
 
 ## 6. Cercles et rôles
 
-- [ ] Créer un cercle (Premium).
-- [ ] Créer un cercle avec un compte gratuit → upsell Premium.
-- [ ] Inviter un membre.
-- [ ] Accepter une invitation.
-- [ ] Refuser une invitation.
-- [ ] Renommer un cercle (owner/admin).
-- [ ] Quitter un cercle (membre).
-- [ ] Retirer un membre (owner/admin).
-- [ ] Vérifier qu’un membre retiré perd l’accès au chat.
-- [ ] Tester les rôles owner / admin / member / guest.
+- [x] Créer un cercle (Premium).
+- [x] Créer un cercle avec un compte gratuit → upsell Premium.
+- [x] Inviter un membre.
+- [x] Accepter une invitation.
+- [x] Refuser une invitation.
+- [x] Renommer un cercle (owner/admin).
+- [x] Quitter un cercle (membre).
+- [x] Retirer un membre (owner/admin).
+- [x] Vérifier qu’un membre retiré perd l’accès au chat.
+- [x] Tester les rôles owner / admin / member / guest.
+
+> **Recette du 16/12/2026** : 10/10 validés.
+> Précisions : le renommage par un **admin gratuit** est bloqué par le
+> verrou Premium (D-65) ; un admin Premium renomme bien. Un membre ou un
+> invité qui tente de renommer reçoit `200` mais **0 ligne modifiée** (RLS).
+> Le rôle `guest` peut écrire dans le chat : aucune restriction lecture
+> seule n’est appliquée en base — à confirmer comme comportement voulu.
+> Le retrait coupe bien l’accès au salon (0 conversation, message `403`).
 
 ## 7. Discussion
 
