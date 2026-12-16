@@ -188,16 +188,19 @@ cd app && flutter run -d chrome
 - [x] Modifier et enregistrer.
 - [x] Partager dans le chat.
 - [x] Vérifier que le message contient une référence, pas une copie.
-- [ ] Télécharger en PDF.
-- [ ] Vérifier le rendu PDF (accents, titres, listes).
+- [x] Télécharger en PDF.
+- [x] Vérifier le rendu PDF (accents, titres, listes).
 
-> **Recette du 16/12/2026** : 5/7 validés.
+> **Recette du 16/12/2026** : 7/7 validés.
 > Delta vérifié : gras, italique, liste à puces, citation (`blockquote`)
 > et lien. Partage : message avec `document_id`, `body` NULL (référence,
-> pas copie). **Export PDF absent pour les documents de cercle** : le
-> moteur `quill_pdf.dart` existe mais n’est branché que sur les documents
-> de transmission (`legacy_document_export.dart`). À implémenter si
-> souhaité, puis rejouer les deux cases PDF.
+> pas copie).
+> **Export PDF livré** : bouton « Télécharger en PDF » dans l’éditeur,
+> polices Lato embarquées (`assets/fonts`) pour les accents et les puces,
+> nom de fichier conservant les accents (`Rapport_été_2026.pdf`). Rendu
+> visuel contrôlé : titre, accents, puces, citation, lien. Limite connue :
+> le texte extrait par `pdftotext` reste mal encodé (copier-coller et
+> recherche), sans impact sur le rendu — à améliorer plus tard.
 > Note technique : la saisie automatisée de l’éditeur Quill nécessite
 > d’ouvrir l’éditeur hors couche d’accessibilité Flutter (particularité
 > de l’automatisation, sans impact utilisateur).

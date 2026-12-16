@@ -10,6 +10,7 @@ library;
 
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
@@ -24,10 +25,26 @@ Future<Uint8List?> tryQuillJsonToPdf(
   final markdown = tryQuillJsonToMarkdown(source);
   if (markdown == null) return null;
 
+  final theme = pw.ThemeData.withFont(
+    base: pw.Font.ttf(
+      await rootBundle.load('assets/fonts/Lato-Regular.ttf'),
+    ),
+    bold: pw.Font.ttf(
+      await rootBundle.load('assets/fonts/Lato-Bold.ttf'),
+    ),
+    italic: pw.Font.ttf(
+      await rootBundle.load('assets/fonts/Lato-Italic.ttf'),
+    ),
+    boldItalic: pw.Font.ttf(
+      await rootBundle.load('assets/fonts/Lato-BoldItalic.ttf'),
+    ),
+  );
+
   final document = pw.Document(
     title: title,
     author: 'La vie qui bouscule',
     creator: 'La vie qui bouscule',
+    theme: theme,
   );
 
   document.addPage(

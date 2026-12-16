@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:file_saver/file_saver.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../ui/brand.dart';
 import 'documents_repository.dart';
+import 'quill_pdf.dart';
 
 /// Éditeur de document familial (texte riche via flutter_quill).
 ///
@@ -229,6 +231,33 @@ class _DocumentEditorScreenState
     }
   }
 
+  Future<void> _exportPdf() async {
+    final title = _titleController.text.trim().isEmpty
+        ? 'Document'
+        : _titleController.text.trim();
+    try {
+      final source = jsonEncode(_quillController.document.toDelta().toJson());
+      final pdf = await tryQuillJsonToPdf(source, title: title);
+      if (pdf == null) {
+        throw const FormatException('Delta invalide');
+      }
+      await FileSaver.instance.saveFile(
+        name: title
+            .replaceAll(RegExp(r'[\\/:*?"<>|]'), '')
+            .replaceAll(' ', '_'),
+        bytes: pdf,
+        fileExtension: 'pdf',
+        mimeType: MimeType.pdf,
+      );
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Export PDF impossible.')),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -244,6 +273,11 @@ class _DocumentEditorScreenState
           _documentId == null ? 'Nouveau document' : 'Modifier le document',
         ),
         actions: [
+          IconButton(
+            tooltip: 'Télécharger en PDF',
+            onPressed: _saving || _loading ? null : _exportPdf,
+            icon: const Icon(Icons.picture_as_pdf_outlined),
+          ),
           IconButton(
             tooltip: 'Partager dans le chat du cercle',
             onPressed: _saving || _loading ? null : _share,

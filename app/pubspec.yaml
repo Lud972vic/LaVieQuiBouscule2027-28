@@ -90,6 +90,8 @@ flutter:
 
   assets:
     - assets/illustrations/
+    # Polices embarquées pour l'export PDF (accents et puces).
+    - assets/fonts/
     # Jeu de données de démonstration (photos, vidéos, textes).
     - assets/demo/
 
