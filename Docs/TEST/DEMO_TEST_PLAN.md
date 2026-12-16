@@ -183,13 +183,24 @@ cd app && flutter run -d chrome
 
 ## 8. Documents
 
-- [ ] Créer un document Quill.
-- [ ] Mettre en forme : titre, gras, italique, liste, citation, lien.
-- [ ] Modifier et enregistrer.
-- [ ] Partager dans le chat.
-- [ ] Vérifier que le message contient une référence, pas une copie.
+- [x] Créer un document Quill.
+- [x] Mettre en forme : titre, gras, italique, liste, citation, lien.
+- [x] Modifier et enregistrer.
+- [x] Partager dans le chat.
+- [x] Vérifier que le message contient une référence, pas une copie.
 - [ ] Télécharger en PDF.
 - [ ] Vérifier le rendu PDF (accents, titres, listes).
+
+> **Recette du 16/12/2026** : 5/7 validés.
+> Delta vérifié : gras, italique, liste à puces, citation (`blockquote`)
+> et lien. Partage : message avec `document_id`, `body` NULL (référence,
+> pas copie). **Export PDF absent pour les documents de cercle** : le
+> moteur `quill_pdf.dart` existe mais n’est branché que sur les documents
+> de transmission (`legacy_document_export.dart`). À implémenter si
+> souhaité, puis rejouer les deux cases PDF.
+> Note technique : la saisie automatisée de l’éditeur Quill nécessite
+> d’ouvrir l’éditeur hors couche d’accessibilité Flutter (particularité
+> de l’automatisation, sans impact utilisateur).
 
 ## 9. Souvenirs / albums
 
