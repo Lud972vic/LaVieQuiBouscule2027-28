@@ -147,29 +147,39 @@ cd app && flutter run -d chrome
 - [x] Tester les rôles owner / admin / member / guest.
 
 > **Recette du 16/12/2026** : 10/10 validés.
-> Précisions : le renommage par un **admin gratuit** est bloqué par le
-> verrou Premium (D-65) ; un admin Premium renomme bien. Un membre ou un
-> invité qui tente de renommer reçoit `200` mais **0 ligne modifiée** (RLS).
-> Le rôle `guest` peut écrire dans le chat : aucune restriction lecture
-> seule n’est appliquée en base — à confirmer comme comportement voulu.
+> Précisions (validées, D-86) : le renommage par un **admin gratuit** est
+> bloqué par le verrou Premium (D-65) hors période d’essai ; un admin
+> Premium renomme bien. Un membre ou un invité qui tente de renommer reçoit
+> `200` mais **0 ligne modifiée** (RLS). Le rôle `guest` peut écrire dans le
+> chat : aucune restriction lecture seule n’est appliquée en base.
 > Le retrait coupe bien l’accès au salon (0 conversation, message `403`).
 
 ## 7. Discussion
 
-- [ ] Envoyer un texte.
-- [ ] Répondre à un message.
-- [ ] Envoyer une photo.
-- [ ] Envoyer une vidéo.
-- [ ] Envoyer un fichier.
-- [ ] Enregistrer un vocal (micro).
-- [ ] Annuler un vocal.
-- [ ] Réagir avec un emoji.
-- [ ] Changer d’emoji : une seule réaction conservée.
-- [ ] Retirer sa réaction.
-- [ ] Créer un document depuis le chat.
-- [ ] Ouvrir une carte document en modale.
-- [ ] Compte gratuit : envoi/réaction bloqués avec upsell.
-- [ ] Rafraîchir et vérifier la pagination des anciens messages.
+- [x] Envoyer un texte.
+- [x] Répondre à un message.
+- [x] Envoyer une photo.
+- [x] Envoyer une vidéo.
+- [x] Envoyer un fichier.
+- [x] Enregistrer un vocal (micro).
+- [x] Annuler un vocal.
+- [x] Réagir avec un emoji.
+- [x] Changer d’emoji : une seule réaction conservée.
+- [x] Retirer sa réaction.
+- [x] Créer un document depuis le chat.
+- [x] Ouvrir une carte document en modale.
+- [x] Compte gratuit : envoi/réaction bloqués avec upsell.
+- [x] Rafraîchir et vérifier la pagination des anciens messages.
+
+> **Recette du 16/12/2026** : 14/14 validés.
+> Photo, vidéo et fichier : envoi via le chemin média (upload Storage +
+> message) et affichage dans le chat ; le sélecteur de fichiers du
+> navigateur n’a pas été automatisé. Vocal : enregistrement, annulation et
+> envoi (avec légende) validés au micro simulé. Réactions : ❤️, remplacement
+> par 👍 (une seule conservée), retrait. Document créé depuis le chat
+> (titre) et carte ouverte en modale. Compte gratuit : envoi bloqué avec
+> upsell, réaction refusée par le serveur (`42501`). Pagination : 40
+> messages, remontée jusqu’à « Message 1 sur 40 ».
 
 ## 8. Documents
 

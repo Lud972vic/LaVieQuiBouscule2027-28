@@ -1519,3 +1519,16 @@ Les ancres sont posées sur les éléments clés : accueil (en-tête, recherche,
 **Portée :** migration `20261253000000_invitation_notify.sql`, trigger `invitations_notify`, extension de `notify_legacy_email` (chemin `/invitations`), navigation de la notification vers l'écran Invitations. Aucun changement de policy RLS : la notification est créée par une fonction `security definer` et reste lisible par son destinataire uniquement.
 
 **Statut :** implémentée localement, testée avec Mailpit ; à valider en recette.
+
+## D-86 — Gestion des cercles : admin non Premium et rôle invité (16 décembre 2026)
+
+**Décision :** deux comportements observés en recette sont validés tels quels.
+
+1. **Le verrou Premium s'applique aussi à la gestion des cercles.** Un administrateur dont le compte est gratuit (hors période d'essai Premium) ne peut pas renommer un cercle : la mise à jour est refusée par le trigger `premium_write_gate` (D-65). Pendant la période d'essai, l'admin dispose des écritures Premium et peut donc renommer. À la fin de l'essai, un admin doit être Premium pour modérer le cercle.
+2. **Le rôle `guest` n'est pas en lecture seule.** Un invité peut écrire dans le chat du cercle (sous réserve du même verrou Premium pour un compte gratuit). Aucune policy de lecture seule n'est ajoutée pour l'instant.
+
+**Pourquoi :** recette du 16 décembre 2026 (section 6) — les deux comportements ont été constatés puis validés par le porteur de projet. Ils découlent des policies et triggers existants, sans changement de code.
+
+**Portée :** aucune migration. Si un invité strictement lecture seule devient nécessaire, ajouter une policy dédiée sur `messages` (et les réactions) plutôt que modifier le rôle `guest` global.
+
+**Statut :** validée le 16 décembre 2026.
