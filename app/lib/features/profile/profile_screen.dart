@@ -739,25 +739,29 @@ class _ProfileHero extends StatelessWidget {
                       shape: const CircleBorder(),
                       elevation: 3,
                       shadowColor: AppColors.greenDeep.withValues(alpha: 0.4),
-                      child: InkWell(
-                        onTap: avatarBusy ? null : onEditAvatar,
-                        customBorder: const CircleBorder(),
-                        child: SizedBox(
-                          width: 30,
-                          height: 30,
-                          child: avatarBusy
-                              ? const Padding(
-                                  padding: EdgeInsets.all(7),
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
+                      child: Semantics(
+                        button: true,
+                        label: 'Changer la photo de profil',
+                        child: InkWell(
+                          onTap: avatarBusy ? null : onEditAvatar,
+                          customBorder: const CircleBorder(),
+                          child: SizedBox(
+                            width: 30,
+                            height: 30,
+                            child: avatarBusy
+                                ? const Padding(
+                                    padding: EdgeInsets.all(7),
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                : const Icon(
+                                    Icons.photo_camera_rounded,
+                                    size: 15,
                                     color: Colors.white,
                                   ),
-                                )
-                              : const Icon(
-                                  Icons.photo_camera_rounded,
-                                  size: 15,
-                                  color: Colors.white,
-                                ),
+                          ),
                         ),
                       ),
                     ),

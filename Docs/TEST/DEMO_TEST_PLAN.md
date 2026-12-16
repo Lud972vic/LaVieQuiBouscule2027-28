@@ -56,7 +56,7 @@ sauvegarde/restauration, visuel et accessibilité. Détail :
 
 | Rôle | E-mail | Mot de passe | Particularité |
 |---|---|---|---|
-| Admin site | `Lud972vic@laviequibouscule.fr` | `LAvIEQuibouscUk-*e²972` | `is_admin`, MFA à enrôler |
+| Admin site | `admin@laviequibouscule.fr` | `LAvIEQuibouscUk-*e²972` | `is_admin`, MFA à enrôler |
 | Premium actif | `bob@local.fr` | `Demo1234!` | abonnement actif, portail Stripe |
 | Essai Premium | `demo.camille@laviequibouscule.test` | `Demo1234!` | `trialing`, engagement 12 mois |
 | Gratuit | `demo.nina@laviequibouscule.test` | `Demo1234!` | lecture seule |
@@ -98,15 +98,22 @@ cd app && flutter run -d chrome
 
 ## 4. Authentification et profil
 
-- [ ] Connexion admin.
-- [ ] Déconnexion / reconnexion.
-- [ ] Modifier le nom affiché.
-- [ ] Changer la photo de profil.
-- [ ] Vérifier l’e-mail affiché.
+- [x] Connexion admin.
+- [x] Déconnexion / reconnexion.
+- [x] Modifier le nom affiché.
+- [x] Changer la photo de profil.
+- [x] Vérifier l’e-mail affiché.
 - [ ] Mot de passe oublié (Mailpit).
-- [ ] Compte sans MFA : décisions admin bloquées.
-- [ ] Enrôler TOTP dans **Profil → Sécurité admin**.
-- [ ] Après TOTP, une décision admin demande `aal2`.
+- [x] Compte sans MFA : décisions admin bloquées.
+- [x] Enrôler TOTP dans **Profil → Sécurité admin**.
+- [x] Après TOTP, une décision admin demande `aal2`.
+
+> **Recette du 16/12/2026** : 8/9 validés.
+> « Mot de passe oublié » n'existe pas encore dans l'interface (aucun lien
+> sur l'écran de connexion) — à implémenter.
+> TOTP testé sur un compte admin temporaire (le compte admin de recette a
+> déjà un facteur vérifié) : enrôlement, QR/secret, passage `aal2` et
+> blocage sans MFA confirmés (`42501 Double authentification admin requise`).
 
 ## 5. Onboarding et visites
 
