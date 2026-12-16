@@ -130,6 +130,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginError => 'Unable to sign in. Please try again.';
 
   @override
+  String get loginForgotPassword => 'Forgot password?';
+
+  @override
+  String get forgotPasswordTitle => 'Forgot password';
+
+  @override
+  String get forgotPasswordBody =>
+      'Enter your account email. We’ll send you a link to choose a new password.';
+
+  @override
+  String get forgotPasswordSend => 'Send link';
+
+  @override
+  String get forgotPasswordSent =>
+      'If an account exists for this address, an email has been sent.';
+
+  @override
+  String get forgotPasswordInvalidEmail => 'Invalid email address.';
+
+  @override
+  String get resetPasswordTitle => 'New password';
+
+  @override
+  String get resetPasswordIntro => 'Choose a new password for your account.';
+
+  @override
+  String get resetPasswordNew => 'New password';
+
+  @override
+  String get resetPasswordConfirm => 'Confirm password';
+
+  @override
+  String get resetPasswordSave => 'Save password';
+
+  @override
+  String get resetPasswordMismatch => 'Passwords do not match.';
+
+  @override
+  String get resetPasswordTooShort => 'At least 8 characters.';
+
+  @override
+  String get resetPasswordSuccess => 'Password updated. Please sign in again.';
+
+  @override
+  String get resetPasswordInvalidLink =>
+      'Invalid or expired link. Request a new one.';
+
+  @override
+  String get resetPasswordBackToLogin => 'Back to sign in';
+
+  @override
   String get signupEyebrow => 'Welcome';
 
   @override

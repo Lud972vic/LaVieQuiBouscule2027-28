@@ -103,14 +103,15 @@ cd app && flutter run -d chrome
 - [x] Modifier le nom affiché.
 - [x] Changer la photo de profil.
 - [x] Vérifier l’e-mail affiché.
-- [ ] Mot de passe oublié (Mailpit).
+- [x] Mot de passe oublié (Mailpit).
 - [x] Compte sans MFA : décisions admin bloquées.
 - [x] Enrôler TOTP dans **Profil → Sécurité admin**.
 - [x] Après TOTP, une décision admin demande `aal2`.
 
-> **Recette du 16/12/2026** : 8/9 validés.
-> « Mot de passe oublié » n'existe pas encore dans l'interface (aucun lien
-> sur l'écran de connexion) — à implémenter.
+> **Recette du 16/12/2026** : 9/9 validés.
+> « Mot de passe oublié » livré et testé : lien sur la connexion, e-mail
+> Mailpit, écran de nouveau mot de passe (code PKCE ou jetons), et étape
+> TOTP si la MFA est activée (élévation `aal2` avant la mise à jour).
 > TOTP testé sur un compte admin temporaire (le compte admin de recette a
 > déjà un facteur vérifié) : enrôlement, QR/secret, passage `aal2` et
 > blocage sans MFA confirmés (`42501 Double authentification admin requise`).

@@ -323,6 +323,102 @@ abstract class AppLocalizations {
   /// **'Connexion impossible. Réessayez.'**
   String get loginError;
 
+  /// No description provided for @loginForgotPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié ?'**
+  String get loginForgotPassword;
+
+  /// No description provided for @forgotPasswordTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié'**
+  String get forgotPasswordTitle;
+
+  /// No description provided for @forgotPasswordBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez l’adresse de votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de passe.'**
+  String get forgotPasswordBody;
+
+  /// No description provided for @forgotPasswordSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer le lien'**
+  String get forgotPasswordSend;
+
+  /// No description provided for @forgotPasswordSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si un compte existe pour cette adresse, un e-mail a été envoyé.'**
+  String get forgotPasswordSent;
+
+  /// No description provided for @forgotPasswordInvalidEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail invalide.'**
+  String get forgotPasswordInvalidEmail;
+
+  /// No description provided for @resetPasswordTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau mot de passe'**
+  String get resetPasswordTitle;
+
+  /// No description provided for @resetPasswordIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez un nouveau mot de passe pour votre compte.'**
+  String get resetPasswordIntro;
+
+  /// No description provided for @resetPasswordNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau mot de passe'**
+  String get resetPasswordNew;
+
+  /// No description provided for @resetPasswordConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer le mot de passe'**
+  String get resetPasswordConfirm;
+
+  /// No description provided for @resetPasswordSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer le mot de passe'**
+  String get resetPasswordSave;
+
+  /// No description provided for @resetPasswordMismatch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les mots de passe ne correspondent pas.'**
+  String get resetPasswordMismatch;
+
+  /// No description provided for @resetPasswordTooShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'8 caractères minimum.'**
+  String get resetPasswordTooShort;
+
+  /// No description provided for @resetPasswordSuccess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe mis à jour. Reconnectez-vous.'**
+  String get resetPasswordSuccess;
+
+  /// No description provided for @resetPasswordInvalidLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien invalide ou expiré. Demandez un nouveau lien.'**
+  String get resetPasswordInvalidLink;
+
+  /// No description provided for @resetPasswordBackToLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour à la connexion'**
+  String get resetPasswordBackToLogin;
+
   /// No description provided for @signupEyebrow.
   ///
   /// In fr, this message translates to:

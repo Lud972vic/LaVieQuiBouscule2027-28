@@ -130,6 +130,59 @@ class AppLocalizationsFr extends AppLocalizations {
   String get loginError => 'Connexion impossible. Réessayez.';
 
   @override
+  String get loginForgotPassword => 'Mot de passe oublié ?';
+
+  @override
+  String get forgotPasswordTitle => 'Mot de passe oublié';
+
+  @override
+  String get forgotPasswordBody =>
+      'Saisissez l’adresse de votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de passe.';
+
+  @override
+  String get forgotPasswordSend => 'Envoyer le lien';
+
+  @override
+  String get forgotPasswordSent =>
+      'Si un compte existe pour cette adresse, un e-mail a été envoyé.';
+
+  @override
+  String get forgotPasswordInvalidEmail => 'Adresse e-mail invalide.';
+
+  @override
+  String get resetPasswordTitle => 'Nouveau mot de passe';
+
+  @override
+  String get resetPasswordIntro =>
+      'Choisissez un nouveau mot de passe pour votre compte.';
+
+  @override
+  String get resetPasswordNew => 'Nouveau mot de passe';
+
+  @override
+  String get resetPasswordConfirm => 'Confirmer le mot de passe';
+
+  @override
+  String get resetPasswordSave => 'Enregistrer le mot de passe';
+
+  @override
+  String get resetPasswordMismatch => 'Les mots de passe ne correspondent pas.';
+
+  @override
+  String get resetPasswordTooShort => '8 caractères minimum.';
+
+  @override
+  String get resetPasswordSuccess =>
+      'Mot de passe mis à jour. Reconnectez-vous.';
+
+  @override
+  String get resetPasswordInvalidLink =>
+      'Lien invalide ou expiré. Demandez un nouveau lien.';
+
+  @override
+  String get resetPasswordBackToLogin => 'Retour à la connexion';
+
+  @override
   String get signupEyebrow => 'Bienvenue';
 
   @override

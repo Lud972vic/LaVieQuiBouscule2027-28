@@ -13,6 +13,7 @@ import '../features/admin/admin_users_screen.dart';
 import '../features/ai/ai_assistant_screen.dart';
 import '../features/ai/faq_screen.dart';
 import '../features/auth/login_screen.dart';
+import '../features/auth/reset_password_screen.dart';
 import '../features/auth/signup_screen.dart';
 import '../features/documents/document_editor_screen.dart';
 import '../features/documents/documents_screen.dart';
@@ -72,10 +73,11 @@ final routerProvider = Provider<GoRouter>(
       initialLocation: '/',
       redirect: (context, state) {
         final loggedIn = ref.read(authStateProvider).value != null;
+        final onResetPage = state.matchedLocation == '/reset-password';
         final onAuthPage = state.matchedLocation == '/login' ||
             state.matchedLocation == '/signup';
 
-        if (!loggedIn && !onAuthPage) return '/login';
+        if (!loggedIn && !onAuthPage && !onResetPage) return '/login';
         if (loggedIn && onAuthPage) return '/';
         return null;
       },
@@ -190,6 +192,10 @@ final routerProvider = Provider<GoRouter>(
           ],
         ),
         GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+        GoRoute(
+          path: '/reset-password',
+          builder: (context, state) => const ResetPasswordScreen(),
+        ),
         GoRoute(
             path: '/signup', builder: (context, state) => const SignupScreen()),
         GoRoute(
