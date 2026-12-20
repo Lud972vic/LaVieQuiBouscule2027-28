@@ -46,7 +46,14 @@ $storage = docker ps --format "{{.Names}}" |
 if ($storage) {
   Write-Host "> Copie Storage ($storage)"
   try {
-    docker cp "${storage}:/mnt" (Join-Path $work "storage")
+    # Selon la version, les fichiers sont sous /mnt/stub/stub ou /mnt.
+    $storageRoot = "/mnt/stub/stub"
+    docker exec $storage test -d $storageRoot 2>$null
+    if ($LASTEXITCODE -eq 0) {
+      docker cp "${storage}:$storageRoot/." (Join-Path $work "storage")
+    } else {
+      docker cp "${storage}:/mnt" (Join-Path $work "storage")
+    }
   } catch {
     Write-Warning "Copie Storage impossible : $_"
   }

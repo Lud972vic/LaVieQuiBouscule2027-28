@@ -156,7 +156,7 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
                             return FadeSlideIn(
                               delay: Duration(milliseconds: 25 * index),
                               child: PressableScale(
-                                onTap: () => context.push(hit.route),
+                                onTap: () => context.go(hit.route),
                                 child: SurfaceCard(
                                   padding: const EdgeInsets.all(14),
                                   child: Row(

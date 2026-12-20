@@ -204,6 +204,8 @@ cd app && flutter run -d chrome
 > Note technique : la saisie automatisée de l’éditeur Quill nécessite
 > d’ouvrir l’éditeur hors couche d’accessibilité Flutter (particularité
 > de l’automatisation, sans impact utilisateur).
+> Correctif : un lien direct vers un album charge désormais son titre par
+> l’ID (plus de « Album » générique).
 
 ## 9. Souvenirs / albums
 
@@ -252,9 +254,9 @@ cd app && flutter run -d chrome
 > Un terme unique remonte les quatre types (message, document, souvenir,
 > album). Un non-membre obtient « Aucun résultat ». Chaque résultat ouvre
 > le bon contenu : chat, éditeur de document, Notre histoire, album.
-> Note : après le clic, l’URL reste `/#/search` (push go_router) ; le
-> contenu s’ouvre mais le lien n’est pas partageable tel quel — à vérifier
-> si le partage de lien est attendu.
+> Correctif : la navigation utilise désormais `context.go` ; l’URL devient
+> `/chat/...`, `/documents/...`, `/story` ou `/albums/...` et le lien est
+> partageable/rechargeable.
 > Correctif d’accessibilité : `PressableScale` expose désormais `onTap`
 > à la sémantique, les cartes sont activables par un lecteur d’écran.
 
@@ -429,20 +431,31 @@ cd app && flutter run -d chrome
 > `admin_alerts` : `last_backup_at` renseigné, `backup_stale=false`.
 > Task Scheduler : tâche créée (03:30), exécutée à la demande (dernier
 > résultat 0), nouveau ZIP + ligne `backup_runs`, puis supprimée.
-> Note : le Storage est copié sous `storage/stub/stub/...` (arborescence
-> du conteneur) ; vérifier le remappage lors d’une restauration réelle.
+> Correctif : le script copie la racine réelle du Storage ; le ZIP contient
+> désormais `storage/media/`, `storage/legacy-media/`, etc. (plus de
+> `stub/stub`).
 
 ## 18. Sécurité / RLS
 
-- [ ] Non-membre : pas d’accès au cercle/chat/documents.
-- [ ] Non-destinataire : pas d’accès aux messages reçus.
-- [ ] Non-admin : pas d’accès à `/admin/*`.
-- [ ] Gratuit : écritures refusées côté base.
-- [ ] Admin non MFA : décision refusée.
-- [ ] Admin propriétaire : auto-review refusée.
-- [ ] Tester les URL signées expirées.
-- [ ] Vérifier `audit_logs` immuable.
-- [ ] Vérifier qu’aucun secret n’est dans le dépôt.
+- [x] Non-membre : pas d’accès au cercle/chat/documents.
+- [x] Non-destinataire : pas d’accès aux messages reçus.
+- [x] Non-admin : pas d’accès à `/admin/*`.
+- [x] Gratuit : écritures refusées côté base.
+- [x] Admin non MFA : décision refusée.
+- [x] Admin propriétaire : auto-review refusée.
+- [x] Tester les URL signées expirées.
+- [x] Vérifier `audit_logs` immuable.
+- [x] Vérifier qu’aucun secret n’est dans le dépôt.
+
+> **Recette du 20/12/2026** : 9/9 validés.
+> Non-membre : 0 ligne sur circles, messages, documents, albums,
+> souvenirs et médias. Destinataire 200 / non-destinataire 400. Non-admin
+> 403. Compte gratuit : lecture 200, écritures 403 (`42501`). Admin sans
+> MFA : 403/400. Auto-revue : 400. URL signée : 200 puis **400 après
+> expiration**. `audit_logs` : UPDATE/DELETE refusés (append-only) et
+> lecture limitée à `actor_id = auth.uid()`. Secrets : aucun `.env` suivi
+> (seulement `.env.example`), fichiers sensibles ignorés, aucun
+> `sk_live`/`sk_test`/`whsec`/`re_` dans le code suivi.
 
 ## 19. Responsive / accessibilité
 

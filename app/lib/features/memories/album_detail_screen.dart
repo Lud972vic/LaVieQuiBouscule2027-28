@@ -44,6 +44,25 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
   void initState() {
     super.initState();
     _title = widget.title;
+    if (_title.trim().isEmpty || _title == 'Album') {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _loadAlbumTitle());
+    }
+  }
+
+  Future<void> _loadAlbumTitle() async {
+    try {
+      final albums = await ref
+          .read(memoriesRepositoryProvider)
+          .fetchAlbums(widget.circleId);
+      for (final album in albums) {
+        if (album.id == widget.albumId) {
+          if (mounted) setState(() => _title = album.title);
+          return;
+        }
+      }
+    } catch (_) {
+      // Le titre reste « Album » si l'album n'est pas accessible.
+    }
   }
 
   Future<void> _addMedia() async {

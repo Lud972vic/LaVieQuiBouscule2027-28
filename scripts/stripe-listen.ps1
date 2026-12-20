@@ -28,7 +28,12 @@ if (-not $stripe) {
   ) | Where-Object { Test-Path $_ } | Select-Object -First 1
 }
 if (-not $stripe) { throw "Stripe CLI introuvable : installe-le ou ajoute-le au PATH." }
-if (-not (Get-Command supabase -ErrorAction SilentlyContinue)) { throw "Supabase CLI introuvable dans le PATH." }
+$supabaseCmd = if (Get-Command supabase -ErrorAction SilentlyContinue) {
+  "supabase"
+} else {
+  # Le CLI n'est pas toujours dans le PATH (FlyEnv) : repli sur npx.
+  "npx --yes supabase@latest"
+}
 if (-not (Test-Path $envFile)) { throw "Fichier introuvable : $envFile" }
 
 $apiKey = (Get-Content $envFile | Where-Object { $_ -match "^STRIPE_SECRET_KEY=" }) -replace "^STRIPE_SECRET_KEY=", ""
@@ -79,7 +84,7 @@ if ($lines -match "^STRIPE_WEBHOOK_SECRET=") {
 
 Write-Host "> Redemarrage des Edge Functions"
 Start-Process -FilePath "powershell.exe" `
-  -ArgumentList "-NoExit -NoProfile -Command `"Set-Location '$root'; supabase functions serve --env-file 'supabase/functions/.env'`"" `
+  -ArgumentList "-NoExit -NoProfile -Command `"Set-Location '$root'; $supabaseCmd functions serve --env-file 'supabase/functions/.env'`"" `
   -WindowStyle Minimized | Out-Null
 
 Start-Sleep -Seconds 5
