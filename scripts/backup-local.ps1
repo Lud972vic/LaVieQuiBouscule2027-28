@@ -20,7 +20,24 @@ $work = Join-Path $OutDir $stamp
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 
 Write-Host "> Dump Postgres"
-supabase db dump -f (Join-Path $work "database.sql")
+$dumpFile = Join-Path $work "database.sql"
+$dataFile = Join-Path $work "data.sql"
+
+function Invoke-SupabaseDump([string[]]$DumpArgs) {
+  if (Get-Command supabase -ErrorAction SilentlyContinue) {
+    & supabase @DumpArgs
+  } else {
+    # Le CLI n'est pas toujours dans le PATH (FlyEnv) : repli sur npx.
+    & npx --yes supabase@latest @DumpArgs
+  }
+}
+
+Invoke-SupabaseDump @("db", "dump", "-f", $dumpFile)
+Invoke-SupabaseDump @("db", "dump", "--data-only", "--schema", "public,auth", "-f", $dataFile)
+if (Test-Path $dataFile) {
+  Get-Content $dataFile | Add-Content $dumpFile
+  Remove-Item $dataFile
+}
 
 $storage = docker ps --format "{{.Names}}" |
   Where-Object { $_ -like "supabase_storage_*" } |

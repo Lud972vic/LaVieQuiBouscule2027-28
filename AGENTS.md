@@ -205,6 +205,7 @@ Règles à respecter :
 | Codecs audio du vocal | `chat_screen._encoderCandidates` | webm/mp4/wav selon le navigateur — ne pas retirer les fallbacks |
 | Délégués Quill + locale `fr` | `main.dart` | Sans `FlutterQuillLocalizations.delegate`, l'éditeur de documents plante au premier rendu |
 | JSON Delta des documents | `documents_repository.dart`, `document_editor_screen.dart` | Stocké en JSONB `{"ops": [...]}` ; `Document.fromJson` attend la **liste** `ops`, pas la map |
+| Sauvegarde locale | `scripts/backup-local.ps1` | Dumper schéma + données (`--data-only --schema public,auth`) et prévoir le repli `npx` ; sinon le ZIP ne contient que le schéma et l’auth. |
 | Quota IA | `ai-assistant`, `ai-transcribe` | Vérifier l’`error` retourné par `consume_ai_quota` (supabase-js ne lève pas) ; sinon le quota n’est pas appliqué. |
 | Types d’e-mails | `notify_legacy_email` | Toute redéfinition doit conserver la liste complète (décès, activité, kit, invitation) ; sinon des e-mails disparaissent silencieusement. |
 | Export PDF des documents | `quill_pdf.dart`, `pdf_text.dart`, `assets/fonts` | Polices Lato embarquées pour les accents et les puces ; le texte extrait reste mal encodé (ToUnicode). Ne pas retirer les polices sans rejouer le rendu PDF. |

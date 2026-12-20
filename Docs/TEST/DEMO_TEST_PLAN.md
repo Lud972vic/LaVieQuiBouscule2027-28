@@ -409,14 +409,28 @@ cd app && flutter run -d chrome
 
 ## 17. Sauvegarde / restauration
 
-- [ ] Lancer `scripts/backup-local.ps1`.
-- [ ] Vérifier le ZIP : `database.sql` + `storage/`.
-- [ ] Vérifier les `INSERT INTO`.
-- [ ] Restaurer dans `restore_test`.
-- [ ] Vérifier les compteurs.
-- [ ] Supprimer `restore_test`.
-- [ ] Vérifier `/admin/backup`.
-- [ ] Planifier Task Scheduler.
+- [x] Lancer `scripts/backup-local.ps1`.
+- [x] Vérifier le ZIP : `database.sql` + `storage/`.
+- [x] Vérifier les `INSERT INTO`.
+- [x] Restaurer dans `restore_test`.
+- [x] Vérifier les compteurs.
+- [x] Supprimer `restore_test`.
+- [x] Vérifier `/admin/backup`.
+- [x] Planifier Task Scheduler.
+
+> **Recette du 20/12/2026** : 8/8 validés.
+> Script corrigé : repli `npx` si le CLI n’est pas dans le PATH, et dump
+> **schéma + données** (`--data-only --schema public,auth`) ; sans cela
+> le ZIP ne contenait que le schéma et l’auth. Le ZIP contient
+> `database.sql` + `storage/`, avec les données en `INSERT INTO`
+> (`"public"."profiles"`, etc.). Restauration dans `restore_test` :
+> profils 17, cercles 10, messages 51, messages différés 2, médias 18,
+> identiques à la source ; base supprimée. `/admin/backup` et
+> `admin_alerts` : `last_backup_at` renseigné, `backup_stale=false`.
+> Task Scheduler : tâche créée (03:30), exécutée à la demande (dernier
+> résultat 0), nouveau ZIP + ligne `backup_runs`, puis supprimée.
+> Note : le Storage est copié sous `storage/stub/stub/...` (arborescence
+> du conteneur) ; vérifier le remappage lors d’une restauration réelle.
 
 ## 18. Sécurité / RLS
 
