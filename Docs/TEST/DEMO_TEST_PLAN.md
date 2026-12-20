@@ -285,15 +285,26 @@ cd app && flutter run -d chrome
 
 ## 12. Messages différés
 
-- [ ] Créer un message à date fixe.
-- [ ] Créer un message « au décès ».
-- [ ] Ajouter un fichier, une photo, une vidéo, un audio, un document Quill.
-- [ ] Vérifier le chiffrement XChaCha20.
-- [ ] Supprimer définitivement un message.
-- [ ] Vérifier que la suppression nettoie les pièces jointes.
-- [ ] Libérer un message à date fixe (`release_due_legacy_messages`).
-- [ ] Vérifier la boîte **Messages reçus**.
-- [ ] Vérifier le refus pour un non-destinataire.
+- [x] Créer un message à date fixe.
+- [x] Créer un message « au décès ».
+- [x] Ajouter un fichier, une photo, une vidéo, un audio, un document Quill.
+- [x] Vérifier le chiffrement XChaCha20.
+- [x] Supprimer définitivement un message.
+- [x] Vérifier que la suppression nettoie les pièces jointes.
+- [x] Libérer un message à date fixe (`release_due_legacy_messages`).
+- [x] Vérifier la boîte **Messages reçus**.
+- [x] Vérifier le refus pour un non-destinataire.
+
+> **Recette du 20/12/2026** : 9/9 validés.
+> Messages à date fixe et « au décès » scellés ; pièces jointes fichier,
+> photo, vidéo, audio et document Quill (`.quill.json`). Chiffrement
+> **XChaCha20-Poly1305** : enveloppes `alg`, `nonce`, `cipher`, `mac` ;
+> aucun texte en clair dans `content_envelope` ni dans le bucket
+> `legacy-media`. Suppression définitive : message et pièces jointes à 0,
+> fichier Storage supprimé. Libération : `release_due_legacy_messages()`
+> → `released`, notifications aux deux destinataires ; la boîte
+> « Messages reçus » de R1 déchiffre le contenu ; R3 (non-destinataire)
+> ne voit rien et reçoit `400 Message non accessible`.
 
 ## 13. Décès, revue et audit
 
