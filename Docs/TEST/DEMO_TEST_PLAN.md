@@ -359,17 +359,29 @@ cd app && flutter run -d chrome
 
 ## 15. Premium
 
-- [ ] Compte gratuit : lecture seule + bandeau.
-- [ ] Passer Premium : essai 15 jours.
-- [ ] Vérifier `trialing` et engagement à la fin de l’essai.
-- [ ] Payer avec `4242 4242 4242 4242`.
-- [ ] Vérifier `active` après webhook.
-- [ ] Vérifier le quota 250 Go (upload dépassant).
-- [ ] Portail Stripe : moyen de paiement/factures, annulation désactivée.
-- [ ] Annuler l’essai : actif jusqu’à la fin, pas de débit.
-- [ ] Résiliation avant 12 mois : refus 403.
-- [ ] Résiliation après échéance : programmée.
-- [ ] Vérifier l’accès Premium aux écritures.
+- [x] Compte gratuit : lecture seule + bandeau.
+- [x] Passer Premium : essai 15 jours.
+- [x] Vérifier `trialing` et engagement à la fin de l’essai.
+- [x] Payer avec `4242 4242 4242 4242`.
+- [x] Vérifier `active` après webhook.
+- [x] Vérifier le quota 250 Go (upload dépassant).
+- [x] Portail Stripe : moyen de paiement/factures, annulation désactivée.
+- [x] Annuler l’essai : actif jusqu’à la fin, pas de débit.
+- [x] Résiliation avant 12 mois : refus 403.
+- [x] Résiliation après échéance : programmée.
+- [x] Vérifier l’accès Premium aux écritures.
+
+> **Recette du 20/12/2026** : 11/11 validés.
+> Compte gratuit : bandeau lecture seule. Checkout avec `4242` : essai
+> 15 jours, statut `trialing`, `trial_end` au 04/01/2027, engagement
+> 12 mois après l’essai. Fin d’essai (Stripe) → webhook → `active`.
+> Quota 250 Go : dépassement refusé (`500`, message dédié). Portail :
+> Wallet/Historique disponibles, **annulation absente**. Annulation
+> d’essai : `trialing` + `cancel_at_period_end`, facture **0 €**.
+> Résiliation avant 12 mois : `403` avec la date d’échéance ; après
+> échéance : programmée. Écritures Premium : création de cercle `200`.
+> Note : Checkout automatisé avec la carte de test 4242 ; les
+> abonnements et clients Stripe de test ont été supprimés.
 
 ## 16. IA locale
 
