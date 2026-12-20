@@ -337,14 +337,25 @@ cd app && flutter run -d chrome
 
 ## 14. Activité et e-mails
 
-- [ ] Simuler 30 jours → notification + e-mail.
-- [ ] Simuler 60 jours → second rappel.
-- [ ] Simuler 90 jours → contact de confiance prévenu.
-- [ ] Ouvrir l’app remet le compteur à zéro.
-- [ ] Vérifier Mailpit.
-- [ ] Passer en Resend et vérifier le webhook.
-- [ ] Vérifier `/admin/emails` : livrés, rebonds, plaintes.
-- [ ] Vérifier l’alerte admin sur rebond/plainte.
+- [x] Simuler 30 jours → notification + e-mail.
+- [x] Simuler 60 jours → second rappel.
+- [x] Simuler 90 jours → contact de confiance prévenu.
+- [x] Ouvrir l’app remet le compteur à zéro.
+- [x] Vérifier Mailpit.
+- [x] Passer en Resend et vérifier le webhook.
+- [x] Vérifier `/admin/emails` : livrés, rebonds, plaintes.
+- [x] Vérifier l’alerte admin sur rebond/plainte.
+
+> **Recette du 20/12/2026** : 8/8 validés.
+> 30 j : notification + e-mail « Comment allez-vous ? » ; 60 j :
+> « Toujours là ? » ; 90 j : contact prévenu « Prenez des nouvelles de … ».
+> Ouvrir l’app remet `last_stage` à 0 et aucun nouveau rappel ne part.
+> Mailpit : les trois e-mails sont reçus. Fournisseur basculé en
+> `resend` ; webhook signé Svix : livré, rebond et plainte → `200`,
+> signature invalide → `400`. `/admin/emails` : total 6 (2 livrés,
+> 2 rebonds, 2 plaintes). `admin_alerts()` remonte `email_issues = 4`.
+> Note : le secret webhook de test est dans `supabase/functions/.env`
+> (ignoré) ; en production, utiliser le secret Resend.
 
 ## 15. Premium
 
