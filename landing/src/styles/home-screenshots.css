@@ -93,16 +93,14 @@
 .dev-mobile-head h3 { margin: .2rem 0 .4rem; color: #264a3c; font-size: 1.5rem; }
 .dev-mobile-head p { margin: 0; color: #5d685f; font-size: .86rem; line-height: 1.55; }
 .dev-phones {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 1.2rem;
-  overflow-x: auto;
   padding: .4rem .2rem 1rem;
-  scroll-snap-type: x mandatory;
 }
 .phone {
-  flex: 0 0 220px;
+  width: 100%;
   margin: 0;
-  scroll-snap-align: start;
   padding: .45rem;
   border: 7px solid #1e2d26;
   border-radius: 2rem;
@@ -138,6 +136,15 @@
   font-size: .74rem;
   font-weight: 600;
 }
-@media (max-width: 560px) {
-  .phone { flex-basis: 78vw; }
+@media (max-width: 700px) {
+  .dev-phones {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .phone {
+    flex: 0 0 78vw;
+    width: auto;
+    scroll-snap-align: start;
+  }
 }
