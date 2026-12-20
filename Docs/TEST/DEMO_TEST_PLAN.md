@@ -308,18 +308,32 @@ cd app && flutter run -d chrome
 
 ## 13. Décès, revue et audit
 
-- [ ] Un contact dépose un acte (PDF/JPG/PNG) + autorité/référence/date.
-- [ ] Vérifier le statut `pending`.
-- [ ] Vérifier la notification propriétaire.
-- [ ] Admin sans MFA : décision bloquée.
-- [ ] Admin avec TOTP : peut ouvrir l’acte.
-- [ ] Vérifier l’audit `legacy_certificate.view`.
-- [ ] Valider → `grace` 14 jours.
-- [ ] Refuser → `cancelled` + motif.
-- [ ] Propriétaire « Je suis en vie » → dossiers annulés.
-- [ ] Simuler la fin de grâce → messages libérés.
-- [ ] Vérifier les notifications et e-mails.
-- [ ] Vérifier qu’un admin ne peut pas traiter son propre dossier.
+- [x] Un contact dépose un acte (PDF/JPG/PNG) + autorité/référence/date.
+- [x] Vérifier le statut `pending`.
+- [x] Vérifier la notification propriétaire.
+- [x] Admin sans MFA : décision bloquée.
+- [x] Admin avec TOTP : peut ouvrir l’acte.
+- [x] Vérifier l’audit `legacy_certificate.view`.
+- [x] Valider → `grace` 14 jours.
+- [x] Refuser → `cancelled` + motif.
+- [x] Propriétaire « Je suis en vie » → dossiers annulés.
+- [x] Simuler la fin de grâce → messages libérés.
+- [x] Vérifier les notifications et e-mails.
+- [x] Vérifier qu’un admin ne peut pas traiter son propre dossier.
+
+> **Recette du 20/12/2026** : 12/12 validés.
+> Acte déposé par le contact (autorité, référence, date) → dossiers
+> `pending` + notification propriétaire. Admin sans MFA : `400` aal2 ;
+> admin avec TOTP : liste, ouverture de l’acte (200), audit
+> `legacy_certificate.view`, validation → `grace` 14 jours, puis
+> libération des messages à la fin de la grâce. Refus → `cancelled` avec
+> motif. « Je suis en vie » annule les dossiers **en grâce** (l’UI ne le
+> propose que dans ce cas). Auto-revue admin : `400 Un administrateur ne
+> peut pas traiter son propre dossier`.
+> **Correctif** : migration `20261256000000_email_types_fix.sql` — la
+> migration d’invitation avait réduit la liste des types d’e-mails et
+> supprimé silencieusement les e-mails « acte déposé », « refusé » et
+> « revue ». La liste complète est rétablie et les trois e-mails repartent.
 
 ## 14. Activité et e-mails
 

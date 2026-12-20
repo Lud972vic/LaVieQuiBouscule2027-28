@@ -205,6 +205,7 @@ Règles à respecter :
 | Codecs audio du vocal | `chat_screen._encoderCandidates` | webm/mp4/wav selon le navigateur — ne pas retirer les fallbacks |
 | Délégués Quill + locale `fr` | `main.dart` | Sans `FlutterQuillLocalizations.delegate`, l'éditeur de documents plante au premier rendu |
 | JSON Delta des documents | `documents_repository.dart`, `document_editor_screen.dart` | Stocké en JSONB `{"ops": [...]}` ; `Document.fromJson` attend la **liste** `ops`, pas la map |
+| Types d’e-mails | `notify_legacy_email` | Toute redéfinition doit conserver la liste complète (décès, activité, kit, invitation) ; sinon des e-mails disparaissent silencieusement. |
 | Export PDF des documents | `quill_pdf.dart`, `pdf_text.dart`, `assets/fonts` | Polices Lato embarquées pour les accents et les puces ; le texte extrait reste mal encodé (ToUnicode). Ne pas retirer les polices sans rejouer le rendu PDF. |
 | Partage document → chat | migration `20261208000000_document_chat.sql` | Le message ne stocke qu'un `document_id` ; le trigger refuse un partage hors du cercle ou en privé — ne pas le contourner |
 | Une réaction par utilisateur | migrations `20261209000000_circle_moderation.sql` et `20261210000000_reaction_rpc.sql` | Clé primaire `(message_id, user_id)` ; `toggleReaction` appelle la RPC `set_message_reaction` (remplacement atomique) |
