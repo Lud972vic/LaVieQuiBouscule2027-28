@@ -385,13 +385,27 @@ cd app && flutter run -d chrome
 
 ## 16. IA locale
 
-- [ ] LM Studio chargé, `/v1/models` répond.
-- [ ] `/assistant` : carte santé « LM Studio prêt ».
-- [ ] Poser une question simple.
-- [ ] Vérifier qu’aucune requête cloud n’est faite.
-- [ ] Quota IA : 50 requêtes/jour.
-- [ ] Whisper non configuré : transcription indisponible.
-- [ ] Désactiver `ai_enabled` : message clair.
+- [x] LM Studio chargé, `/v1/models` répond.
+- [x] `/assistant` : carte santé « LM Studio prêt ».
+- [x] Poser une question simple.
+- [x] Vérifier qu’aucune requête cloud n’est faite.
+- [x] Quota IA : 50 requêtes/jour.
+- [x] Whisper non configuré : transcription indisponible.
+- [x] Désactiver `ai_enabled` : message clair.
+
+> **Recette du 20/12/2026** : 7/7 validés.
+> Le fournisseur local est **Ollama** (`qwen2.5:7b`) et non LM Studio :
+> `/api/tags` répond, la carte santé affiche « Ollama répond · Whisper
+> prêt ». Question simple répondue. Aucune requête cloud : l’assistant
+> n’appelle que l’URL Ollama locale et l’UI indique « sans cloud ».
+> Quota 50/jour : `429 Quota IA quotidien atteint` (après correctif).
+> Whisper non configuré : `503 Whisper local n’est pas configuré`.
+> `ai_enabled=false` : santé `enabled:false` et assistant
+> `503 L’IA locale est désactivée`.
+> **Correctif** : `consume_ai_quota` était appelé sans vérifier l’erreur
+> retournée par supabase-js (qui ne lève pas), donc le quota n’était pas
+> appliqué dans `ai-assistant` et `ai-transcribe`. L’erreur est désormais
+> contrôlée et renvoyée en `429`.
 
 ## 17. Sauvegarde / restauration
 

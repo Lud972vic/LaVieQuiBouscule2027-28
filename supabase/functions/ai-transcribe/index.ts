@@ -38,10 +38,9 @@ serve(async (req) => {
     const { data: userData } = await userClient.auth.getUser();
     if (!userData.user) return json({ error: "Non authentifié" }, 401);
 
-    try {
-      await userClient.rpc("consume_ai_quota");
-    } catch (error) {
-      const message = String(error);
+    const { error: quotaError } = await userClient.rpc("consume_ai_quota");
+    if (quotaError) {
+      const message = String(quotaError.message ?? quotaError);
       return json(
         { error: message.includes("Quota") ? "Quota IA quotidien atteint." : "Quota IA indisponible." },
         message.includes("Quota") ? 429 : 500,
