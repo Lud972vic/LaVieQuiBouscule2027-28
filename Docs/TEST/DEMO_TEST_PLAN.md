@@ -260,17 +260,28 @@ cd app && flutter run -d chrome
 
 ## 11. Contacts de confiance et kit
 
-- [ ] Désigner un contact A (compte existant).
-- [ ] Désigner un contact B.
-- [ ] Accepter l’invitation côté contact.
-- [ ] Refuser une désignation.
-- [ ] Remplacer un contact.
-- [ ] Générer le kit : 2 PDF + 1 ZIP.
-- [ ] Vérifier que les deux parts sont différentes.
-- [ ] Tester le kit avec les codes A/B.
-- [ ] Vérifier le compteur et la date du dernier test.
-- [ ] Régénérer : ancienne version révoquée.
-- [ ] Vérifier le rappel annuel (`legacy_kit_test_due`).
+- [x] Désigner un contact A (compte existant).
+- [x] Désigner un contact B.
+- [x] Accepter l’invitation côté contact.
+- [x] Refuser une désignation.
+- [x] Remplacer un contact.
+- [x] Générer le kit : 2 PDF + 1 ZIP.
+- [x] Vérifier que les deux parts sont différentes.
+- [x] Tester le kit avec les codes A/B.
+- [x] Vérifier le compteur et la date du dernier test.
+- [x] Régénérer : ancienne version révoquée.
+- [x] Vérifier le rappel annuel (`legacy_kit_test_due`).
+
+> **Recette du 20/12/2026** : 11/11 validés.
+> Contacts A/B désignés puis acceptés ; contact C refusé (`declined`,
+> inactif) ; remplacement d’une part puis restauration. Kit généré :
+> 2 PDF (mêmes tailles, **SHA différents**) + ZIP (`manifest.enc` +
+> `LISEZ-MOI.txt`, aucun contenu en clair). Test avec les codes Base64
+> A/B : succès, `test_count = 1` et `last_tested_at` renseigné.
+> Régénération : version 1 `revoked`, version 2 `active`. Rappel annuel :
+> `check_continuity_kit_tests()` crée une notification
+> `legacy_kit_test_due` et renseigne `last_test_reminder_at` ; un second
+> passage immédiat ne crée pas de doublon.
 
 ## 12. Messages différés
 
