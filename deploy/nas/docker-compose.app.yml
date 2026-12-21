@@ -38,10 +38,17 @@ services:
       retries: 3
       start_period: 10s
 
+  # Longueur minimale du mot de passe côté serveur. Le client exige
+  # déjà 8 caractères ; sans cette variable GoTrue accepte 6.
+  auth:
+    environment:
+      GOTRUE_PASSWORD_MIN_LENGTH: ${PASSWORD_MIN_LENGTH:-8}
+
   # Secrets propres à l'application, lus par les Edge Functions.
   # Les valeurs sont dans supabase/.env (jamais commitées).
   functions:
     environment:
+      APP_ORIGIN: ${APP_ORIGIN:-https://laviequibouscule.i234.me}
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
       STRIPE_PRICE_ID: ${STRIPE_PRICE_ID}
       STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}

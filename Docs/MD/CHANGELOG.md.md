@@ -1,5 +1,26 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 1.08 — 21 décembre 2026
+
+**Documents :** `Docs/OPS/AUDIT_SECURITE_2026-12-21.md`, `AGENTS.md`
+**Modification :** audit de sécurité interne, tests d'attaque et test de charge.
+**Contenu :**
+- **Critique corrigée** : escalade `is_admin`/suspension par `PATCH` ou
+  `INSERT` sur `profiles` (trigger `profiles_privileges_guard`).
+- **Critique corrigée** : `demo_ensure_admin/accounts/users` exécutables
+  par `anon` (révoquées + garde local).
+- **Élevée** : rate-limit Nginx sur l'authentification, mot de passe
+  serveur à 8 caractères, `umask 077` sur les sauvegardes.
+- **Moyenne** : helpers RPC non fuyants, CORS configurable par
+  `APP_ORIGIN`, CSP WebSocket restreint.
+- Matrice d'attaque 27/30, charge locale mesurée (REST 3 026 req/s à
+  20 VU, p95 9,5 ms).
+- Reste avant production : autoconfirm/signup, rotation du mot de passe
+  admin, chiffrement des sauvegardes, test TLS/ports NAS, pentest.
+**Statut :** correctifs appliqués en local ; à redéployer sur le NAS.
+
+---
+
 ## Version 1.07 — 21 décembre 2026
 
 **Documents :** `Docs/TEST/DEMO_TEST_PLAN.md`, `AGENTS.md`

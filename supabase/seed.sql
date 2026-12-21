@@ -63,6 +63,9 @@ as $$
 declare
   v_user record;
 begin
+  if current_user not in ('postgres', 'supabase_admin') then
+    perform public.demo_assert_local();
+  end if;
   for v_user in
     select * from (values
       (1,  'demo.bot@laviequibouscule.test',      'Démo Bot'),
@@ -718,7 +721,7 @@ grant execute on function public.demo_seed(jsonb, jsonb) to authenticated;
 revoke all on function public.demo_purge() from public;
 grant execute on function public.demo_purge() to authenticated;
 
-revoke all on function public.demo_ensure_users() from public;
+revoke all on function public.demo_ensure_users() from public, anon, authenticated;
 revoke all on function public.demo_user_id(int) from public;
 revoke all on function public.demo_assert_local() from public;
 
@@ -734,6 +737,9 @@ declare
   v_id uuid := 'a0000000-0000-4000-8000-000000000001';
   v_email text := 'admin@laviequibouscule.fr';
 begin
+  if current_user not in ('postgres', 'supabase_admin') then
+    perform public.demo_assert_local();
+  end if;
   insert into auth.users (
     id, instance_id, aud, role, email, encrypted_password,
     email_confirmed_at, raw_app_meta_data, raw_user_meta_data,
@@ -776,7 +782,7 @@ begin
 end;
 $$;
 
-revoke all on function public.demo_ensure_admin() from public;
+revoke all on function public.demo_ensure_admin() from public, anon, authenticated;
 
 -- Comptes de recette demandés : Admin, Ludovic, Aurore.
 -- ⚠️ LOCAL UNIQUEMENT.
@@ -789,6 +795,9 @@ as $$
 declare
   v_user record;
 begin
+  if current_user not in ('postgres', 'supabase_admin') then
+    perform public.demo_assert_local();
+  end if;
   for v_user in
     select * from (values
       ('a0000000-0000-4000-8000-000000000001'::uuid,
@@ -843,7 +852,7 @@ begin
 end;
 $$;
 
-revoke all on function public.demo_ensure_accounts() from public;
+revoke all on function public.demo_ensure_accounts() from public, anon, authenticated;
 select public.demo_ensure_accounts();
 
 

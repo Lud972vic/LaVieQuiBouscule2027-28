@@ -15,6 +15,10 @@
 
 set -eu
 
+# Les archives contiennent la base, les médias et les secrets (.env) :
+# aucun autre compte du NAS ne doit pouvoir les lire.
+umask 077
+
 ROOT="${LVQB_ROOT:-/volume1/docker/laviequibouscule}"
 BACKUP_DIR="${ROOT}/backups"
 KEEP_DAYS="${KEEP_DAYS:-14}"
