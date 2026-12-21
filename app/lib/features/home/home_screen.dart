@@ -645,7 +645,7 @@ class _HeroIconButton extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
                 constraints: const BoxConstraints(minWidth: 18),
                 decoration: BoxDecoration(
-                  color: AppColors.terracotta,
+                  color: AppColors.terracottaInk,
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(
                     color: AppColors.greenDeep,

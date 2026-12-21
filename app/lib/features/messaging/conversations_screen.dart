@@ -555,7 +555,7 @@ class _ConversationTile extends StatelessWidget {
                                 vertical: 3,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.terracotta,
+                                color: AppColors.terracottaInk,
                                 borderRadius: BorderRadius.circular(999),
                                 boxShadow: [
                                   BoxShadow(

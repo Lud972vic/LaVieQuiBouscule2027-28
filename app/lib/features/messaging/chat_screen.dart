@@ -3658,6 +3658,7 @@ class _MediaContent extends StatelessWidget {
       children: [
         _AdaptiveImage(
           url: media.signedUrl,
+          semanticsLabel: AppLocalizations.of(context)!.chatOpenPhoto,
           maxWidth: 300,
           maxHeight: 340,
           onTap: () => _openZoom(context),
@@ -4142,6 +4143,7 @@ class _MediaOverlayButton extends StatelessWidget {
 class _AdaptiveImage extends StatefulWidget {
   const _AdaptiveImage({
     required this.url,
+    required this.semanticsLabel,
     required this.maxWidth,
     required this.maxHeight,
     required this.onTap,
@@ -4150,6 +4152,7 @@ class _AdaptiveImage extends StatefulWidget {
   });
 
   final String url;
+  final String semanticsLabel;
   final double maxWidth;
   final double maxHeight;
   final VoidCallback onTap;
@@ -4209,17 +4212,22 @@ class _AdaptiveImageState extends State<_AdaptiveImage> {
     final width = intrinsic.width * scale;
     final height = intrinsic.height * scale;
 
-    return GestureDetector(
-      onTap: widget.onTap,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(12),
-        child: Image.network(
-          widget.url,
-          width: width,
-          height: height,
-          fit: BoxFit.cover,
-          gaplessPlayback: true,
-          errorBuilder: (_, _, _) => widget.errorWidget,
+    return Semantics(
+      label: widget.semanticsLabel,
+      button: true,
+      image: true,
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: Image.network(
+            widget.url,
+            width: width,
+            height: height,
+            fit: BoxFit.cover,
+            gaplessPlayback: true,
+            errorBuilder: (_, _, _) => widget.errorWidget,
+          ),
         ),
       ),
     );

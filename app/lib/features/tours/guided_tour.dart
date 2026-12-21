@@ -617,7 +617,7 @@ class _DynamicTourOverlayState extends State<DynamicTourOverlay> {
     final rect = _targetRect();
     final step = widget.page.steps[_step];
     final last = _step == widget.page.steps.length - 1;
-    final width = size.width < 420 ? size.width - 28 : 380.0;
+    final width = size.width < 420 ? size.width - 32 : 380.0;
     final below = rect == null || rect.bottom + 250 < size.height;
     final rawTop = rect == null
         ? (size.height - 250) / 2

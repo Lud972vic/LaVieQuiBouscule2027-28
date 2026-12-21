@@ -459,21 +459,61 @@ cd app && flutter run -d chrome
 
 ## 19. Responsive / accessibilité
 
-- [ ] Mobile étroit (360 px).
-- [ ] Desktop large (> 1000 px).
-- [ ] Navigation clavier.
-- [ ] Contraste des textes.
-- [ ] Lecteur d’écran sur les boutons principaux.
-- [ ] Zoom navigateur 200 %.
-- [ ] Visites guidées sur mobile/desktop.
+- [x] Mobile étroit (360 px).
+- [x] Desktop large (> 1000 px).
+- [x] Navigation clavier.
+- [x] Contraste des textes.
+- [x] Lecteur d’écran sur les boutons principaux.
+- [x] Zoom navigateur 200 %.
+- [x] Visites guidées sur mobile/desktop.
+
+> **Recette du 21/12/2026** : 7/7 validés.
+> **Responsive** : 8 écrans (accueil, cercles, discussion, album,
+> histoire, profil, transmission, assistant) sans débordement
+> horizontal à **360**, **1440** et **1920 px** (`scrollWidth =
+> innerWidth`). Zoom 200 % simulé en 720×450 : aucun débordement.
+> **Clavier** : connexion — e-mail → mot de passe → afficher → mot de
+> passe oublié → se connecter → créer un compte ; accueil — Tab 11
+> atteint « Cercles », Entrée ouvre `/#/circles`.
+> **Contraste** : vert 10,33:1 ; texte doux 5,96:1 ; terracotta encre
+> 6,57:1 ; charbon 13,14:1 ; ivoire/vert profond 12,72:1 ; blanc sur
+> terracotta encre 7,22:1. Le terracotta pur (2,96:1) reste décoratif
+> (points, icônes), jamais utilisé pour du texte.
+> **Lecteur d’écran** : 0 bouton sans libellé sur l’accueil (24),
+> la discussion (23), Premium (2) et la connexion (4).
+> **Visites** : 3 étapes à 360 px et 1440 px, « Suivant » avance.
+
+> **Anomalies corrigées pendant la recette** :
+> 1. Carte de visite guidée invisible à 360 px : largeur 332 px
+>    laissait une plage `clamp(16, 12)` invalide → largeur
+>    `size.width - 32` (marge garantie de 16 px).
+> 2. Badges de compteur : blanc 9-10 px sur terracotta = 3,25:1
+>    (échec AA) → fond `terracottaInk` = 7,22:1 (barre latérale,
+>    accueil, cercles, discussions).
+> 3. Vignette photo de discussion sans libellé → `Semantics`
+>    « Agrandir la photo » (clé `chatOpenPhoto`, FR/EN).
 
 ## 20. Fin de recette
 
-- [ ] Purger la démo.
-- [ ] Vérifier que les comptes et réglages restent.
-- [ ] Vérifier qu’aucune donnée de démo ne subsiste.
-- [ ] Consigner les anomalies.
-- [ ] Mettre à jour ce fichier et `CHANGELOG.md`.
+- [x] Purger la démo.
+- [x] Vérifier que les comptes et réglages restent.
+- [x] Vérifier qu’aucune donnée de démo ne subsiste.
+- [x] Consigner les anomalies.
+- [x] Mettre à jour ce fichier et `CHANGELOG.md`.
+
+> **Recette du 21/12/2026** : 5/5 validés.
+> **Purge** : `demo_purge()` exécutée pour `demo.paul` → 7 cercles et
+> 84 notifications supprimés. Résidus d’anciennes démos sous le compte
+> admin nettoyés : 12 objets Storage + 12 `media_assets` + 8
+> notifications.
+> **Comptes et réglages** : `auth.users` = 17 et `app_settings` = 21
+> avant/après ; `demo.paul` se connecte toujours (200).
+> **Aucune donnée de démo** : 0 objet `*/demo/*`, 0 `media_assets` de
+> démo, 0 notification de démo, 0 cercle du bot. Les 3 cercles,
+> 11 messages, 1 album, 2 souvenirs, 3 documents et 6 médias restants
+> appartiennent aux comptes réels (`ludovic`, `aurore`).
+> **Anomalies** : consignées ci-dessus (section 19) et dans
+> `Docs/MD/CHANGELOG.md.md` (version 1.07).
 
 
 ## Compte admin back-office

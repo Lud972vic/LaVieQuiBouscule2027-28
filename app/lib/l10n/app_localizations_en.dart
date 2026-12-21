@@ -1002,6 +1002,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatDownloadPhoto => 'Download photo';
 
   @override
+  String get chatOpenPhoto => 'Open photo';
+
+  @override
   String get chatDownloadDocument => 'Download document';
 
   @override

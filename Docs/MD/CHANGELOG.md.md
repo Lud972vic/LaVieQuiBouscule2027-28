@@ -1,5 +1,26 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 1.07 — 21 décembre 2026
+
+**Documents :** `Docs/TEST/DEMO_TEST_PLAN.md`, `AGENTS.md`
+**Modification :** recette de sécurité, responsive/accessibilité et fin de recette.
+**Contenu :**
+- Section 18 — Sécurité/RLS : 9/9 (isolation non-membre, non-destinataire,
+  non-admin, verrou Premium, MFA admin, auto-revue, URL signée expirée,
+  `audit_logs` immuable, aucun secret versionné).
+- Section 19 — Responsive/accessibilité : 7/7 (360/1440/1920 px, zoom 200 %,
+  clavier, contrastes AA, lecteur d’écran, visites guidées).
+- Section 20 — Fin de recette : 5/5 (purge démo, comptes/réglages conservés,
+  aucune donnée de démo, anomalies consignées).
+- Correctifs : carte de visite guidée à 360 px, badges de compteur
+  (contraste AA), vignette photo de discussion annonçable.
+- Petites améliorations : titre d’album en lien direct, URL de recherche
+  partageable, racine Storage des sauvegardes, repli `npx` Stripe.
+**Statut :** sections 0 à 20 validées ; reste la mise en production NAS et
+la validation juridique.
+
+---
+
 ## Version 1.06 — 12 décembre 2026
 
 **Documents :** `Docs/OPS/RECAP_DEPLOIEMENT_NAS.md`, `Docs/OPS/NAS_SYNOLOGY.md`

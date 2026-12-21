@@ -821,7 +821,7 @@ class _ChatButton extends StatelessWidget {
                 ),
                 constraints: const BoxConstraints(minWidth: 17),
                 decoration: BoxDecoration(
-                  color: AppColors.terracotta,
+                  color: AppColors.terracottaInk,
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(
                     color: colors.surfaceContainerLowest,

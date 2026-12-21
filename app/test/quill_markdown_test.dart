@@ -12,6 +12,8 @@ import 'package:lavie_quibouscule/features/documents/quill_markdown.dart';
 import 'package:lavie_quibouscule/features/transmission/legacy_document_export.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('Delta Quill converti en Markdown avec mise en forme', () {
     final source = jsonEncode({
       'ops': [

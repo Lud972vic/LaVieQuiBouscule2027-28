@@ -1919,6 +1919,12 @@ abstract class AppLocalizations {
   /// **'Télécharger la photo'**
   String get chatDownloadPhoto;
 
+  /// No description provided for @chatOpenPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Agrandir la photo'**
+  String get chatOpenPhoto;
+
   /// No description provided for @chatDownloadDocument.
   ///
   /// In fr, this message translates to:

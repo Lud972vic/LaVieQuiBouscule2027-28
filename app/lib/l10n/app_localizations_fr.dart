@@ -1004,6 +1004,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chatDownloadPhoto => 'Télécharger la photo';
 
   @override
+  String get chatOpenPhoto => 'Agrandir la photo';
+
+  @override
   String get chatDownloadDocument => 'Télécharger le document';
 
   @override

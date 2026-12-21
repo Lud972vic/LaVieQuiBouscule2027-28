@@ -304,6 +304,7 @@
   "chatMicDenied": "Accès au micro refusé.",
   "chatCancelReply": "Annuler la réponse",
   "chatDownloadPhoto": "Télécharger la photo",
+  "chatOpenPhoto": "Agrandir la photo",
   "chatDownloadDocument": "Télécharger le document",
   "chatDownloadAudio": "Télécharger l’audio",
   "chatFullscreenVideo": "Lire la vidéo en plein écran",
