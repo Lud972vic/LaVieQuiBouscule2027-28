@@ -78,7 +78,9 @@ begin
       (8,  'demo.suzanne@laviequibouscule.test',  'Suzanne Le Gall'),
       (9,  'demo.antoine@laviequibouscule.test',  'Antoine Le Gall'),
       (10, 'demo.nina@laviequibouscule.test',     'Nina Bernard'),
-      (11, 'demo.hugo@laviequibouscule.test',     'Hugo Bernard')
+      (11, 'demo.hugo@laviequibouscule.test',     'Hugo Bernard'),
+      (12, 'demo.emma@laviequibouscule.test',     'Emma Martin'),
+      (13, 'demo.henri@laviequibouscule.test',    'Henri Martin')
     ) as t(idx, email, display_name)
   loop
     insert into auth.users (
@@ -207,6 +209,13 @@ begin
     );
   get diagnostics v_direct = row_count;
 
+  -- Messages différés de démonstration (dont le message délivré d'Henri).
+  delete from public.legacy_messages
+  where author_id in (
+    select id from auth.users
+    where email like 'demo.%@laviequibouscule.test'
+  );
+
   delete from public.circles where created_by = v_bot;
   get diagnostics v_circles = row_count;
 
@@ -263,10 +272,12 @@ declare
   v_circle record;
   v_invite record;
   v_circle_id uuid;
+  v_martin_id uuid;
   v_conv_id uuid;
   v_doc_id uuid;
   v_doc_ids uuid[];
   v_msg_id uuid;
+  v_reply_to uuid;
   v_member uuid;
   v_author uuid;
   v_author_name text;
@@ -274,6 +285,7 @@ declare
   v_bodies text[];
 
   v_i int;
+  v_j int;
   v_messages int := 0;
   v_documents int := 0;
   v_notifications int := 0;
@@ -281,6 +293,9 @@ declare
   v_circles_created int := 0;
 
   v_media_count int;
+  v_photo_ids uuid[] := '{}';
+  v_video_ids uuid[] := '{}';
+  v_photo_count int;
   v_doc_count int;
   v_album_id uuid;
   v_memory_id uuid;
@@ -310,8 +325,14 @@ begin
     )
     returning id into v_asset_id;
     v_asset_ids := array_append(v_asset_ids, v_asset_id);
+    if coalesce(v_media_item ->> 'kind', '') = 'video' then
+      v_video_ids := array_append(v_video_ids, v_asset_id);
+    else
+      v_photo_ids := array_append(v_photo_ids, v_asset_id);
+    end if;
   end loop;
   v_media_count := coalesce(array_length(v_asset_ids, 1), 0);
+  v_photo_count := coalesce(array_length(v_photo_ids, 1), 0);
 
   v_bodies := array[
     'Bonjour à tous, heureux de vous retrouver ici !',
@@ -327,11 +348,13 @@ begin
   -- ---------- 5 familles complètes ----------
   for v_circle in
     select * from (values
-      (1, 'Famille Martin',       'owner',  array[2,3]::int[],          array[0,1]::int[],  array[0,10]::int[]),
+      (1, 'Famille Martin',       'owner',  array[2,3,12,4,13]::int[],  array[0,1]::int[],  array[0,10]::int[]),
       (2, 'Les Dupont',           'admin',  array[4,5]::int[],          array[2,3]::int[],  array[1,5]::int[]),
       (3, 'Cousins de Bretagne',  'member', array[6,7,8]::int[],        array[4,5]::int[],  array[2,11]::int[]),
       (4, 'La tribu des vacances','admin',  array[9,10]::int[],         array[6,7]::int[],  array[3,10]::int[]),
-      (5, 'Famille élargie',      'member', array[2,4,6,8,10]::int[],   array[8,9]::int[],  array[8,9]::int[])
+      (5, 'Famille élargie',      'member', array[2,4,6,8,10]::int[],   array[8,9]::int[],  array[8,9]::int[]),
+      (6, 'Les Martin de Bretagne','member', array[12,2]::int[],         array[0,1]::int[],  array[0,1]::int[]),
+      (7, 'Noël chez mamie',      'member', array[3,12,4]::int[],       array[2,3]::int[],  array[4,5]::int[])
     ) as t(idx, name, my_role, member_idxs, text_idxs, media_idxs)
   loop
     insert into public.circles (name, created_by)
@@ -419,6 +442,8 @@ begin
     );
 
     -- Deux souvenirs datés dans « Notre histoire ».
+    -- La famille Martin a ses cinq souvenirs scriptés plus bas.
+    if v_circle.idx <> 1 then
     for v_i in 1..2 loop
       insert into public.memories (
         circle_id, title, story, memory_date, media_asset_id, created_by
@@ -453,6 +478,7 @@ begin
         'Quel beau souvenir, merci pour le partage !'
       );
     end loop;
+    end if;
 
     -- Messages : texte, un média, un document partagé, réactions.
     for v_i in 1..8 loop
@@ -537,6 +563,120 @@ begin
       end if;
     end loop;
 
+    -- ---------- Histoire phare : la famille Martin ----------
+    -- Un fil émotionnel sur trois générations, avec photos, vidéo,
+    -- réactions et réponses. C'est la vitrine du mode démonstration.
+    if v_circle.idx = 1 then
+      v_reply_to := null;
+
+      insert into public.messages (conversation_id, author_id, kind, body, created_at)
+      values (
+        v_conv_id, public.demo_user_id(12), 'text',
+        'Ce matin, j''ai retrouvé une photo de papy Henri dans le tiroir de la cuisine. Il avait ce sourire quand il préparait le café.',
+        now() - interval '5 hours'
+      ) returning id into v_msg_id;
+      v_reply_to := v_msg_id;
+
+      insert into public.messages (conversation_id, author_id, kind, body, reply_to_id, created_at)
+      values (
+        v_conv_id, public.demo_user_id(2), 'text',
+        'Oh… celle avec son vieux pull bleu ? Je l''aimais tellement.',
+        v_reply_to, now() - interval '4 hours 50 minutes'
+      ) returning id into v_msg_id;
+      insert into public.message_reactions (message_id, user_id, emoji)
+      values (v_msg_id, public.demo_user_id(12), '❤️')
+      on conflict do nothing;
+
+      insert into public.messages (conversation_id, author_id, kind, body, created_at)
+      values (
+        v_conv_id, public.demo_user_id(12), 'text',
+        'Oui. J''ai eu un pincement au cœur. On pourrait la mettre dans l''album « Les étés chez mamie » ?',
+        now() - interval '4 hours 40 minutes'
+      ) returning id into v_msg_id;
+
+      insert into public.messages (conversation_id, author_id, kind, body, media_asset_id, created_at)
+      values (
+        v_conv_id, public.demo_user_id(2),
+        case when coalesce(array_length(v_photo_ids, 1), 0) > 0 then 'media' else 'text' end,
+        'Déjà fait. J''ai ajouté la photo de l''album de famille.',
+        case when coalesce(array_length(v_photo_ids, 1), 0) > 0 then v_photo_ids[1] else null end,
+        now() - interval '4 hours 30 minutes'
+      ) returning id into v_msg_id;
+      insert into public.message_reactions (message_id, user_id, emoji)
+      values (v_msg_id, public.demo_user_id(12), '🥲')
+      on conflict do nothing;
+
+      insert into public.messages (conversation_id, author_id, kind, body, created_at)
+      values (
+        v_conv_id, public.demo_user_id(3), 'text',
+        'Vous vous souvenez de la tarte aux pommes ? Il disait toujours qu''il en avait fait une « pour la route ».',
+        now() - interval '4 hours 20 minutes'
+      ) returning id into v_msg_id;
+
+      insert into public.messages (conversation_id, author_id, kind, body, created_at)
+      values (
+        v_conv_id, public.demo_user_id(4), 'text',
+        'Il en faisait trois. Une pour la route, une pour le retour, et une pour le chien.',
+        now() - interval '4 hours 10 minutes'
+      ) returning id into v_msg_id;
+      insert into public.message_reactions (message_id, user_id, emoji)
+      values (v_msg_id, public.demo_user_id(3), '😂')
+      on conflict do nothing;
+      insert into public.message_reactions (message_id, user_id, emoji)
+      values (v_msg_id, public.demo_user_id(12), '😂')
+      on conflict do nothing;
+
+      insert into public.messages (conversation_id, author_id, kind, body, created_at)
+      values (
+        v_conv_id, public.demo_user_id(2), 'text',
+        'Je propose qu''on refasse sa tarte dimanche. Emma, tu viens avec les enfants ?',
+        now() - interval '3 hours'
+      ) returning id into v_msg_id;
+
+      insert into public.messages (conversation_id, author_id, kind, body, created_at)
+      values (
+        v_conv_id, public.demo_user_id(12), 'text',
+        'Oui. Et je lirai la lettre qu''il m''a laissée. C''est encore difficile, mais ça me fait du bien.',
+        now() - interval '2 hours 45 minutes'
+      ) returning id into v_msg_id;
+      insert into public.message_reactions (message_id, user_id, emoji)
+      values (v_msg_id, public.demo_user_id(2), '🙏')
+      on conflict do nothing;
+      insert into public.message_reactions (message_id, user_id, emoji)
+      values (v_msg_id, public.demo_user_id(3), '❤️')
+      on conflict do nothing;
+
+      insert into public.messages (conversation_id, author_id, kind, body, created_at)
+      values (
+        v_conv_id, public.demo_user_id(4), 'text',
+        'On ne le perd pas tant qu''on en parle. Il serait fier de vous voir réunis.',
+        now() - interval '2 hours 30 minutes'
+      ) returning id into v_msg_id;
+
+      insert into public.messages (conversation_id, author_id, kind, body, media_asset_id, created_at)
+      values (
+        v_conv_id, public.demo_user_id(12),
+        case when coalesce(array_length(v_video_ids, 1), 0) > 0 then 'media' else 'text' end,
+        'La vidéo du dernier Noël. On entend encore son rire au fond.',
+        case when coalesce(array_length(v_video_ids, 1), 0) > 0 then v_video_ids[1] else null end,
+        now() - interval '2 hours'
+      ) returning id into v_msg_id;
+      insert into public.message_reactions (message_id, user_id, emoji)
+      values (v_msg_id, public.demo_user_id(2), '❤️')
+      on conflict do nothing;
+
+      v_messages := v_messages + 11;
+      v_notifications := v_notifications + 1;
+      insert into public.notifications (user_id, type, title, body, payload, created_at)
+      values (
+        v_uid, 'message', 'Emma Martin',
+        'La vidéo du dernier Noël. On entend encore son rire au fond.',
+        jsonb_build_object('demo', true, 'conversation_id', v_conv_id,
+          'message_id', v_msg_id, 'circle_name', v_circle.name),
+        now() - interval '2 hours'
+      );
+    end if;
+
     -- Une conversation privée de démonstration avec deux profils.
     if v_circle.idx in (1, 2) then
       v_member := public.demo_user_id(v_circle.member_idxs[1]);
@@ -561,6 +701,168 @@ begin
       end loop;
     end if;
   end loop;
+
+  -- ---------- La famille Martin : albums, histoire, documents ----------
+  select id into v_martin_id
+  from public.circles
+  where name = 'Famille Martin' and created_by = v_bot
+  limit 1;
+
+  if v_martin_id is not null then
+    -- Deux albums supplémentaires, avec photos et vidéos.
+    for v_i in 1..2 loop
+      insert into public.albums (circle_id, title, description, created_by)
+      values (
+        v_martin_id,
+        case v_i when 1 then 'Les étés chez mamie' else 'Le mariage de Camille' end,
+        case v_i
+          when 1 then 'Le jardin, les tartes, les rires. Les photos que l''on ressort chaque été.'
+          else 'Un grand jour, toute la famille réunie autour de Camille et Paul.'
+        end,
+        public.demo_user_id(2)
+      ) returning id into v_album_id;
+      v_albums := v_albums + 1;
+
+      if v_photo_count > 0 then
+        for v_j in 1..least(4, v_photo_count) loop
+          insert into public.album_items (album_id, media_asset_id, added_by)
+          values (
+            v_album_id,
+            v_photo_ids[1 + ((v_j + v_i) % v_photo_count)],
+            public.demo_user_id(2)
+          )
+          on conflict do nothing;
+        end loop;
+      end if;
+
+      insert into public.album_comments (album_id, author_id, body)
+      values (
+        v_album_id,
+        public.demo_user_id(12),
+        case v_i
+          when 1 then 'La photo de papy Henri avec son pull bleu est dans cet album. ❤️'
+          else 'Je me souviens de la robe de Camille, et du discours de Paul.'
+        end
+      );
+    end loop;
+
+    -- Cinq souvenirs qui racontent trois générations.
+    for v_i in 1..5 loop
+      insert into public.memories (
+        circle_id, title, story, memory_date, media_asset_id, created_by
+      ) values (
+        v_martin_id,
+        case v_i
+          when 1 then 'Le premier café de papy Henri'
+          when 2 then 'Les étés au jardin'
+          when 3 then 'La tarte « pour la route »'
+          when 4 then 'Le mariage de Camille et Paul'
+          else 'Le Noël où tout le monde était là'
+        end,
+        case v_i
+          when 1 then 'Henri se levait avant tout le monde. Il préparait le café, ouvrait la fenêtre et regardait le jardin. « Le jour est à nous », disait-il.'
+          when 2 then 'Les enfants couraient entre les tomates et les framboisiers. Mamie Jeanne sortait les tartes, et personne ne pensait à l''heure.'
+          when 3 then 'Il en faisait toujours trois : une pour la route, une pour le retour, et une pour le chien. On riait avant même de la goûter.'
+          when 4 then 'Camille et Paul se sont dit oui sous le grand chêne. Henri a pleuré en cachette, puis il a dansé jusqu''au bout de la nuit.'
+          else 'La table était trop petite, alors on a ajouté une table dans le couloir. Personne ne s''est plaint. On a chanté jusqu''à minuit.'
+        end,
+        case v_i
+          when 1 then date '1978-05-14'
+          when 2 then date '1998-07-21'
+          when 3 then date '2004-10-03'
+          when 4 then date '2019-06-15'
+          else date '2024-12-24'
+        end,
+        case when v_photo_count > 0
+          then v_photo_ids[1 + (v_i % v_photo_count)] else null end,
+        public.demo_user_id(2)
+      ) returning id into v_memory_id;
+      v_memories := v_memories + 1;
+
+      insert into public.memory_favorites (memory_id, user_id)
+      values (v_memory_id, public.demo_user_id(12))
+      on conflict do nothing;
+      insert into public.memory_comments (memory_id, author_id, body)
+      values (
+        v_memory_id,
+        public.demo_user_id(12),
+        'Merci de garder ces histoires. C''est notre mémoire à tous.'
+      );
+    end loop;
+
+    -- Deux documents phares.
+    insert into public.documents (circle_id, title, content, created_by)
+    values (
+      v_martin_id,
+      'La tarte aux pommes de papy Henri',
+      jsonb_build_object('ops', jsonb_build_array(
+        jsonb_build_object('insert', 'La tarte « pour la route »'),
+        jsonb_build_object('insert', E'\n', 'attributes', jsonb_build_object('header', 1)),
+        jsonb_build_object('insert', 'Ingrédients : 4 pommes, une pâte, un peu de cannelle, et beaucoup de patience.'),
+        jsonb_build_object('insert', E'\n'),
+        jsonb_build_object('insert', 'Henri la préparait le dimanche, avant que tout le monde se lève.')
+      )),
+      public.demo_user_id(2)
+    );
+
+    insert into public.documents (circle_id, title, content, created_by)
+    values (
+      v_martin_id,
+      'Le livre de famille',
+      jsonb_build_object('ops', jsonb_build_array(
+        jsonb_build_object('insert', 'Ce que nous voulons transmettre'),
+        jsonb_build_object('insert', E'\n', 'attributes', jsonb_build_object('header', 1)),
+        jsonb_build_object('insert', 'Les recettes, les photos, les mots de Henri, et la façon dont on raconte nos étés.'),
+        jsonb_build_object('insert', E'\n'),
+        jsonb_build_object('insert', 'À compléter par chacun, au fil des saisons.')
+      )),
+      public.demo_user_id(3)
+    );
+
+    -- Message délivré : Henri a écrit à Emma avant de partir.
+    -- La clé Vault est fixe pour que l'enveloppe AES-GCM de démo soit lisible.
+    delete from vault.secrets
+    where name = 'legacy_key_' || public.demo_user_id(13)::text;
+    perform vault.create_secret(
+      'MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=',
+      'legacy_key_' || public.demo_user_id(13)::text,
+      'Clé de démonstration — Henri Martin'
+    );
+
+    insert into public.legacy_messages (
+      id, author_id, circle_id, title, content_envelope,
+      delivery_mode, delivery_date, status, sealed_at, released_at
+    ) values (
+      'e1000000-0000-4000-8000-000000000001',
+      public.demo_user_id(13),
+      v_martin_id,
+      'Pour Emma, le jour venu',
+      $env${"v":1,"alg":"AES-GCM","nonce":"JorIZpl0XPJHKPUP","cipher":"ySIuyCidcv3EY8WL3I3izgpSw2dHmPJkmDRvnzwt84qgoc6T1tuU1qzDcQk005mM/EilSsXTJQCItSL8CRYi1dmizvEhb7Rv31ZyFqUtN4czMXD116bM4D3oxjeYq+eqs50+knPGjTasOZDIsTvWaYI2/1LJIHptdbEtRAX/Wt5wIQChkE6egEzFuX1BPwygVHHo961DeaeSuYRdxWPzgsufY/eL/GFLB66lMOvBCxUtWdRozecraRg6JLhA5YdTN8DEt3cXWalI6Mz/2MJyizXaGzRf1UbttgsswHqG+d9Z2p+PtNDjUUHYE5SWySc3IAlQNYbhusXv6PDqkvrX6ZBlhY2K","mac":"ZL7V4sbqxhBq93i7AGDecQ=="}$env$::jsonb,
+      'on_death',
+      current_date - 1,
+      'released',
+      now() - interval '2 years',
+      now() - interval '1 day'
+    );
+
+    insert into public.legacy_recipients (
+      message_id, user_id, release_order, delivery_status,
+      notified_at, delivered_at
+    ) values
+      ('e1000000-0000-4000-8000-000000000001', public.demo_user_id(12), 1, 'delivered', now() - interval '1 day', now() - interval '1 day'),
+      ('e1000000-0000-4000-8000-000000000001', public.demo_user_id(2), 2, 'delivered', now() - interval '1 day', now() - interval '1 day'),
+      ('e1000000-0000-4000-8000-000000000001', public.demo_user_id(3), 3, 'delivered', now() - interval '1 day', now() - interval '1 day')
+    on conflict do nothing;
+
+    v_notifications := v_notifications + 1;
+    insert into public.notifications (user_id, type, title, body, payload, created_at)
+    values (
+      v_uid, 'legacy_released', 'Un message pour vous',
+      'Henri Martin vous a laissé un message. Il est dans « Messages reçus ».',
+      jsonb_build_object('demo', true, 'message_id', 'e1000000-0000-4000-8000-000000000001'),
+      now() - interval '1 day'
+    );
+  end if;
 
   -- ---------- 2 invitations en attente ----------
   for v_invite in

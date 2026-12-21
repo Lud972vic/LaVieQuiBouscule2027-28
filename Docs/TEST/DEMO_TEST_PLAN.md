@@ -56,7 +56,7 @@ sauvegarde/restauration, visuel et accessibilité. Détail :
 
 | Rôle | E-mail | Mot de passe | Particularité |
 |---|---|---|---|
-| Admin site | `admin@laviequibouscule.fr` | `LAvIEQuibouscUk-*e²972` | `is_admin`, MFA à enrôler |
+| Admin site | `admin@laviequibouscule.fr` | *voir gestionnaire de secrets* | `is_admin`, MFA à enrôler |
 | Premium actif | `bob@local.fr` | `Demo1234!` | abonnement actif, portail Stripe |
 | Essai Premium | `demo.camille@laviequibouscule.test` | `Demo1234!` | `trialing`, engagement 12 mois |
 | Gratuit | `demo.nina@laviequibouscule.test` | `Demo1234!` | lecture seule |
@@ -518,8 +518,8 @@ cd app && flutter run -d chrome
 
 ## Compte admin back-office
 
-- `admin@laviequibouscule.fr` / `LAvIEQuibouscUk-*e²972`
-- `ludovic@local.fr` / `Test1234!`
-- `aurore@local.fr` / `,Vgd5e~PV*tG38{6)`
+- `admin@laviequibouscule.fr` — mot de passe hors dépôt
+- `ludovic@local.fr` — mot de passe hors dépôt
+- `aurore@local.fr` — mot de passe hors dépôt
 - Enrôler la MFA/TOTP avant toute action admin.
 - Tester : recherche, suspension, réactivation, reset MFA, promotion, essai offert, geste commercial, historique, signalement, masquage, export audit, alertes.

@@ -1,5 +1,27 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 1.09 — 21 décembre 2026
+
+**Documents :** `Docs/OPS/CHECKLIST_MISE_EN_SERVICE.md`, `AGENTS.md`
+**Modification :** démonstration commerciale dans l’app et présentation guidée publique.
+**Contenu :**
+- Seed démo enrichi : **7 cercles**, famille Martin sur **trois générations**
+  (Henri, Jeanne, Camille, Paul, Emma), 11 messages scriptés avec réactions,
+  photos, vidéo, 5 souvenirs datés, 2 albums, 2 documents.
+- **Message délivré** d’Henri à Emma, chiffré AES-GCM et lisible dans
+  « Messages reçus » ; la purge supprime aussi les messages différés de démo.
+- **Deux comptes** : Camille (Premium, essai 15 jours) et Nina (gratuit),
+  affichés dans la carte admin.
+- Carte admin : « **Activer la démo** » + comptes de démonstration.
+- Vitrine : nouvelle page publique **`/demo`** (5 chapitres, captures réelles,
+  histoire, citation d’Henri, profils gratuit/Premium), lien « Démo » dans la
+  navigation et bouton « Voir la démo » dans le héros.
+- Photos d’illustration familiales ajoutées aux assets de démo.
+**Statut :** démo générée et purgée en local, page `/demo` sans débordement
+à 360 et 1440 px ; à redéployer sur le NAS et GitHub Pages.
+
+---
+
 ## Version 1.08 — 21 décembre 2026
 
 **Documents :** `Docs/OPS/AUDIT_SECURITE_2026-12-21.md`, `AGENTS.md`

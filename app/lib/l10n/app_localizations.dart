@@ -1520,19 +1520,25 @@ abstract class AppLocalizations {
   /// No description provided for @demoToolsDescription.
   ///
   /// In fr, this message translates to:
-  /// **'Génère 5 familles avec des invités, des messages, des photos, des vidéos, des documents, des réactions et des notifications. « Purger » efface tout et remet l’espace à zéro.'**
+  /// **'Active une démonstration commerciale : 7 cercles, trois générations de la famille Martin, un fil émotionnel avec photos et vidéo, des souvenirs datés et un message délivré d’Henri à Emma. « Purger » efface tout.'**
   String get demoToolsDescription;
+
+  /// No description provided for @demoAccountsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Deux comptes : Camille (Premium) demo.camille@laviequibouscule.test · Nina (gratuit) demo.nina@laviequibouscule.test — mot de passe Demo1234!'**
+  String get demoAccountsHint;
 
   /// No description provided for @demoCreate.
   ///
   /// In fr, this message translates to:
-  /// **'Créer la démo'**
+  /// **'Activer la démo'**
   String get demoCreate;
 
   /// No description provided for @demoProcessing.
   ///
   /// In fr, this message translates to:
-  /// **'Traitement…'**
+  /// **'Création en cours…'**
   String get demoProcessing;
 
   /// No description provided for @demoPurge.

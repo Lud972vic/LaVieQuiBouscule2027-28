@@ -86,6 +86,15 @@ class _DemoToolsCardState extends ConsumerState<DemoToolsCard> {
               height: 1.5,
             ),
           ),
+          const SizedBox(height: 8),
+          Text(
+            AppLocalizations.of(context)!.demoAccountsHint,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: colors.primary,
+              fontWeight: FontWeight.w600,
+              height: 1.45,
+            ),
+          ),
           const SizedBox(height: 14),
           FilledButton.icon(
             onPressed: _busy ? null : _seed,

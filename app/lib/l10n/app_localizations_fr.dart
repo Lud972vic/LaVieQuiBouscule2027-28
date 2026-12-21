@@ -794,13 +794,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get demoToolsDescription =>
-      'Génère 5 familles avec des invités, des messages, des photos, des vidéos, des documents, des réactions et des notifications. « Purger » efface tout et remet l’espace à zéro.';
+      'Active une démonstration commerciale : 7 cercles, trois générations de la famille Martin, un fil émotionnel avec photos et vidéo, des souvenirs datés et un message délivré d’Henri à Emma. « Purger » efface tout.';
 
   @override
-  String get demoCreate => 'Créer la démo';
+  String get demoAccountsHint =>
+      'Deux comptes : Camille (Premium) demo.camille@laviequibouscule.test · Nina (gratuit) demo.nina@laviequibouscule.test — mot de passe Demo1234!';
 
   @override
-  String get demoProcessing => 'Traitement…';
+  String get demoCreate => 'Activer la démo';
+
+  @override
+  String get demoProcessing => 'Création en cours…';
 
   @override
   String get demoPurge => 'Purger';

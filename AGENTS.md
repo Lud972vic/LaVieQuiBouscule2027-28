@@ -213,7 +213,8 @@ Règles à respecter :
 | Partage document → chat | migration `20261208000000_document_chat.sql` | Le message ne stocke qu'un `document_id` ; le trigger refuse un partage hors du cercle ou en privé — ne pas le contourner |
 | Une réaction par utilisateur | migrations `20261209000000_circle_moderation.sql` et `20261210000000_reaction_rpc.sql` | Clé primaire `(message_id, user_id)` ; `toggleReaction` appelle la RPC `set_message_reaction` (remplacement atomique) |
 | Modération des cercles | RPC `leave_circle`, `remove_circle_member` | Règles en base (owner/admin, pas le propriétaire, pas un admin par un admin) ; le retrait coupe aussi l'accès au salon via trigger |
-| Mode démo | `supabase/seed.sql`, `features/demo/` | **Local uniquement** : fonctions `demo_seed`/`demo_purge` avec garde-fou localhost ; ne jamais les déplacer dans `migrations/` |
+| Mode démo | `supabase/seed.sql`, `features/demo/` | **Local uniquement** : fonctions `demo_seed`/`demo_purge` avec garde-fou localhost ; ne jamais les déplacer dans `migrations/`. La démo commerciale crée 7 cercles, la famille Martin sur trois générations, un fil scripté, 5 souvenirs et un message délivré d’Henri à Emma (clé Vault fixe + enveloppe AES-GCM). Deux comptes : Camille (Premium) et Nina (gratuit) |
+| Présentation démo | `landing/src/pages/demo.astro` | Page publique guidée en 5 chapitres, images dans `landing/public/screenshots/demo-*.png`. Le lien « Démo » est dans la navigation et le héros de la vitrine ; ne pas y mettre de données réelles |
 | Médias de démo | `assets/demo/`, dossier Storage `{uid}/demo/` | « Purger » supprime les lignes ET les fichiers ; ne pas changer le préfixe sans mettre à jour la purge |
 | Temps réel | migration `20261211000000_realtime_invitations.sql` | `messages`/`message_reactions`/`notifications` doivent rester dans la publication `supabase_realtime` ; `replica identity full` pour les filtres sur update/delete |
 | Renvoi d'invitation | RPC `resend_invitation` | Owner/admin uniquement ; prolonge `expires_at` de 14 jours et renseigne `last_sent_at` |
@@ -338,8 +339,10 @@ Le projet est commenté pour un relecteur débutant. En modifiant un fichier :
 
 ## Back-office admin (D-80)
 
-- Compte local : `admin@laviequibouscule.fr` / `LAvIEQuibouscUk-*e²972` (seed local uniquement).
-- Comptes de recette : `ludovic@local.fr` / `Test1234!` et `aurore@local.fr` / `,Vgd5e~PV*tG38{6)`.
+- Compte local : `admin@laviequibouscule.fr` (mot de passe dans le
+  gestionnaire de secrets local, **jamais versionné** ; seed local uniquement).
+- Comptes de recette : `ludovic@local.fr` et `aurore@local.fr` (mots de
+  passe locaux hors dépôt).
 - MFA/TOTP obligatoire : sans AAL2, toutes les RPC admin répondent `42501`.
 - TOTP activé dans `supabase/config.jsonc` (`auth.mfa.totp.enroll_enabled` et `verify_enabled`). Après modification, `supabase stop && supabase start`.
 - Session admin : 30 minutes maximum ; rate limit 120 actions/minute.

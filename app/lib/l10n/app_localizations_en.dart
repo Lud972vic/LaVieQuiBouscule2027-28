@@ -791,13 +791,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoToolsDescription =>
-      'Creates 5 families with guests, messages, photos, videos, documents, reactions and notifications. “Purge” clears everything and resets the space.';
+      'Activates a commercial demo: 7 circles, three generations of the Martin family, an emotional thread with photos and video, dated memories and a delivered message from Henri to Emma. “Purge” clears everything.';
 
   @override
-  String get demoCreate => 'Create demo';
+  String get demoAccountsHint =>
+      'Two accounts: Camille (Premium) demo.camille@laviequibouscule.test · Nina (free) demo.nina@laviequibouscule.test — password Demo1234!';
 
   @override
-  String get demoProcessing => 'Working…';
+  String get demoCreate => 'Activate demo';
+
+  @override
+  String get demoProcessing => 'Creating…';
 
   @override
   String get demoPurge => 'Purge';

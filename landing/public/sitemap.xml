@@ -1,27 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://lud972vic.github.io/LaVieQuiBouscule/</loc>
+    <loc>https://lud972vic.github.io/LaVieQuiBouscule2027-28/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://lud972vic.github.io/LaVieQuiBouscule/mentions-legales/</loc>
+    <loc>https://lud972vic.github.io/LaVieQuiBouscule2027-28/mentions-legales/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://lud972vic.github.io/LaVieQuiBouscule/confidentialite/</loc>
+    <loc>https://lud972vic.github.io/LaVieQuiBouscule2027-28/confidentialite/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://lud972vic.github.io/LaVieQuiBouscule/accessibilite/</loc>
+    <loc>https://lud972vic.github.io/LaVieQuiBouscule2027-28/accessibilite/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://lud972vic.github.io/LaVieQuiBouscule/credits-photo/</loc>
+    <loc>https://lud972vic.github.io/LaVieQuiBouscule2027-28/demo/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lud972vic.github.io/LaVieQuiBouscule2027-28/credits-photo/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>

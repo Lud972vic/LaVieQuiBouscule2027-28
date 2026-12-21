@@ -181,6 +181,9 @@ class DemoService {
     if (parts.length == 2 && parts[0] == 'video') {
       return 'Vidéo de famille ${parts[1]}.mp4';
     }
+    if (parts.length == 2 && parts[0] == 'family') {
+      return 'Photo de famille ${parts[1]}.jpg';
+    }
     return fileName;
   }
 
