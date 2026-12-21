@@ -154,7 +154,9 @@ class AppTheme {
     required Brightness brightness,
   }) {
     final isDark = brightness == Brightness.dark;
-    final snackBackground = isDark ? AppColors.ivoryStrong : AppColors.greenDeep;
+    final snackBackground = isDark
+        ? AppColors.ivoryStrong
+        : AppColors.greenDeep;
     final snackForeground = isDark ? AppColors.charcoal : AppColors.ivoryStrong;
 
     return base.copyWith(
@@ -178,6 +180,7 @@ class AppTheme {
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         foregroundColor: scheme.onSurface,
+        toolbarHeight: 64,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
@@ -276,9 +279,7 @@ class AppTheme {
           // Même précaution que pour `filledButtonTheme` : hauteur seule,
           // jamais `Size.fromHeight` (largeur infinie).
           minimumSize: const Size(0, 52),
-          side: BorderSide(
-            color: scheme.outlineVariant.withValues(alpha: 0.9),
-          ),
+          side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.9)),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
@@ -356,10 +357,7 @@ class AppTheme {
         subtitleTextStyle: textTheme.bodySmall?.copyWith(
           color: scheme.onSurfaceVariant,
         ),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 18,
-          vertical: 4,
-        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
       ),
       dividerTheme: DividerThemeData(
         color: scheme.outlineVariant.withValues(alpha: 0.7),
@@ -377,7 +375,9 @@ class AppTheme {
           color: snackForeground,
           fontSize: 14,
         ),
-        actionTextColor: isDark ? AppColors.terracottaInk : AppColors.terracottaSoft,
+        actionTextColor: isDark
+            ? AppColors.terracottaInk
+            : AppColors.terracottaSoft,
         behavior: SnackBarBehavior.floating,
         elevation: 6,
         insetPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -430,10 +430,7 @@ class AppTheme {
         indicatorShape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
         ),
-        selectedIconTheme: IconThemeData(
-          color: scheme.primary,
-          size: 22,
-        ),
+        selectedIconTheme: IconThemeData(color: scheme.primary, size: 22),
         unselectedIconTheme: IconThemeData(
           color: scheme.onSurfaceVariant,
           size: 22,
@@ -459,9 +456,7 @@ class AppTheme {
                 : scheme.onSurfaceVariant,
           ),
           side: WidgetStatePropertyAll(
-            BorderSide(
-              color: scheme.outlineVariant.withValues(alpha: 0.7),
-            ),
+            BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.7)),
           ),
           shape: WidgetStatePropertyAll(
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -475,9 +470,7 @@ class AppTheme {
         color: scheme.surfaceContainerLowest,
         surfaceTintColor: Colors.transparent,
         elevation: 8,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         textStyle: textTheme.bodyMedium,
       ),
       scrollbarTheme: ScrollbarThemeData(
@@ -500,10 +493,8 @@ class AppTheme {
     final bodyColor = isDark ? AppColors.ivory : AppColors.charcoal;
     final headingColor = isDark ? AppColors.ivoryStrong : AppColors.green;
 
-    final inter = GoogleFonts.interTextTheme(base).apply(
-      bodyColor: bodyColor,
-      displayColor: headingColor,
-    );
+    final inter = GoogleFonts.interTextTheme(base)
+        .apply(bodyColor: bodyColor, displayColor: headingColor);
 
     return inter.copyWith(
       displaySmall: GoogleFonts.fraunces(

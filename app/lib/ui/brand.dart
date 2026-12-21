@@ -60,8 +60,7 @@ class AppBackground extends StatelessWidget {
                           right: -100,
                           child: _Glow(
                             size: 320,
-                            color:
-                                colors.secondary.withValues(alpha: 0.12),
+                            color: colors.secondary.withValues(alpha: 0.12),
                           ),
                         ),
                         Positioned(
@@ -112,9 +111,7 @@ class _Glow extends StatelessWidget {
         height: size,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          gradient: RadialGradient(
-            colors: [color, color.withValues(alpha: 0)],
-          ),
+          gradient: RadialGradient(colors: [color, color.withValues(alpha: 0)]),
         ),
       ),
     );
@@ -254,9 +251,8 @@ class BrandWordmark extends StatelessWidget {
                 AppLocalizations.of(context)!.brandTagline,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: taglineColor),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: taglineColor),
               ),
           ],
         );
@@ -367,7 +363,10 @@ class StatusPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final (background, foreground) = switch (tone) {
-      PillTone.accent => (colors.secondaryContainer, colors.onSecondaryContainer),
+      PillTone.accent => (
+        colors.secondaryContainer,
+        colors.onSecondaryContainer,
+      ),
       PillTone.success => (colors.primaryContainer, colors.onPrimaryContainer),
       PillTone.onDark => (
         Colors.white.withValues(alpha: 0.13),
@@ -493,10 +492,7 @@ class PageIntro extends StatelessWidget {
                   ),
                 ),
               ),
-              if (trailing != null) ...[
-                const SizedBox(width: 8),
-                trailing!,
-              ],
+              if (trailing != null) ...[const SizedBox(width: 8), trailing!],
             ],
           ),
           const SizedBox(height: 8),
@@ -505,10 +501,8 @@ class PageIntro extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               subtitle!,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: colors.onSurfaceVariant,
-                height: 1.5,
-              ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: colors.onSurfaceVariant, height: 1.5),
             ),
           ],
         ],
@@ -536,10 +530,8 @@ class PageIntro extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   subtitle!,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colors.onSurfaceVariant,
-                    height: 1.5,
-                  ),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: colors.onSurfaceVariant, height: 1.5),
                 ),
               ],
             ],
@@ -593,7 +585,10 @@ class InitialsAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final gradient = onDark
-        ? [Colors.white.withValues(alpha: 0.18), Colors.white.withValues(alpha: 0.06)]
+        ? [
+            Colors.white.withValues(alpha: 0.18),
+            Colors.white.withValues(alpha: 0.06),
+          ]
         : _gradients[seed % _gradients.length];
 
     return Semantics(
@@ -789,10 +784,8 @@ class EmptyState extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             message,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: colors.onSurfaceVariant,
-              height: 1.55,
-            ),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: colors.onSurfaceVariant, height: 1.55),
             textAlign: TextAlign.center,
           ),
           if (actionLabel != null && onAction != null) ...[
@@ -816,11 +809,7 @@ class EmptyState extends StatelessWidget {
 
 /// État d'erreur avec réessai.
 class ErrorState extends StatelessWidget {
-  const ErrorState({
-    super.key,
-    required this.message,
-    this.onRetry,
-  });
+  const ErrorState({super.key, required this.message, this.onRetry});
 
   final String message;
   final VoidCallback? onRetry;
@@ -843,9 +832,8 @@ class ErrorState extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             message,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: colors.onSurfaceVariant,
-            ),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: colors.onSurfaceVariant),
             textAlign: TextAlign.center,
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
@@ -949,23 +937,25 @@ class SoftBackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IconButton(
-      tooltip: 'Retour',
-      onPressed: () {
-        final navigator = Navigator.of(context);
-        if (navigator.canPop()) {
-          navigator.pop();
-        } else {
-          context.go(fallbackLocation);
-        }
-      },
-      icon: const Icon(Icons.arrow_back_rounded),
-      style: IconButton.styleFrom(
-        backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
-        side: BorderSide(
-          color: Theme.of(
-            context,
-          ).colorScheme.outlineVariant.withValues(alpha: 0.6),
+    return Padding(
+      padding: const EdgeInsets.only(left: 8, top: 6, bottom: 6),
+      child: IconButton(
+        tooltip: 'Retour',
+        onPressed: () {
+          final navigator = Navigator.of(context);
+          if (navigator.canPop()) {
+            navigator.pop();
+          } else {
+            context.go(fallbackLocation);
+          }
+        },
+        icon: const Icon(Icons.arrow_back_rounded),
+        style: IconButton.styleFrom(
+          backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
+          side: BorderSide(
+            color: Theme.of(context).colorScheme.outlineVariant
+                .withValues(alpha: 0.6),
+          ),
         ),
       ),
     );
