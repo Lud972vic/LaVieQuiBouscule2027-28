@@ -136,8 +136,8 @@ const mailto = CONTACT_MAILTO;
         </div>
         <figure class="demo-shot demo-shot--phone">
           <img
-            src={`${base}screenshots/demo-inbox.png`}
-            alt="Message reçu de Henri Martin, ouvert dans la boîte Messages reçus."
+            src={`${base}screenshots/demo-letter.png`}
+            alt="Message « Pour Emma, le jour venu », de Henri Martin, ouvert dans l’application."
             loading="lazy"
             decoding="async"
           />
@@ -360,17 +360,10 @@ const mailto = CONTACT_MAILTO;
   .demo-chapter--transmission {
     background: #1b302b;
     color: #fffdf9;
-    max-width: none;
-  }
-
-  .demo-chapter--transmission .container,
-  .demo-chapter--transmission > * {
-    max-width: 72rem;
-  }
-
-  .demo-chapter--transmission {
-    padding-left: max(1.2rem, calc((100vw - 72rem) / 2));
-    padding-right: max(1.2rem, calc((100vw - 72rem) / 2));
+    border-radius: 1.8rem;
+    padding: clamp(1.6rem, 4vw, 3.2rem);
+    margin-top: 2rem;
+    margin-bottom: 2rem;
   }
 
   .demo-chapter--transmission .eyebrow {
