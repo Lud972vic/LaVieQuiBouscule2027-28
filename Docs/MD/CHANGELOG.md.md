@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 1.10 — 23 décembre 2026
+
+**Documents :** `landing/src/pages/demo.astro`
+**Modification :** chapitre 4 de la démonstration rendu interactif.
+**Contenu :**
+- Remplacement de la capture statique par une **capsule scellée** avec
+  bouton « Ouvrir la capsule » / « Refermer la capsule ».
+- État « Scellé » → « Ouvert », ouverture animée de la lettre d’Henri,
+  sceau et waveform repris de la section « Un mot pour plus tard ».
+- Section sombre alignée sur le conteneur, vérifiée à 360 et 1440 px.
+**Statut :** déployé sur GitHub Pages.
+
+---
+
 ## Version 1.09 — 21 décembre 2026
 
 **Documents :** `Docs/OPS/CHECKLIST_MISE_EN_SERVICE.md`, `AGENTS.md`

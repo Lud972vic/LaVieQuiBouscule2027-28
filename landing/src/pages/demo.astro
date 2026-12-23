@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import Waveform from "../components/Waveform.astro";
 import { CONTACT_MAILTO } from "../config";
 
 const base = import.meta.env.BASE_URL;
@@ -123,26 +125,56 @@ const mailto = CONTACT_MAILTO;
             Henri avait préparé un message pour Emma. Il est arrivé dans « Messages reçus »
             le jour prévu, avec son titre, son auteur et son contenu déchiffré.
           </p>
-          <blockquote class="demo-quote demo-quote--light">
-            « Emma, ma chérie, si tu lis ces mots, c’est que le temps a passé sans moi.
-            Je voulais te dire que les étés au jardin, les tartes de mamie et nos fous
-            rires restent vivants tant que vous les racontez. »
-            <span>Henri Martin</span>
-          </blockquote>
           <p>
             Le message est scellé, chiffré, et ne s’ouvre qu’aux destinataires choisis.
             La démo montre aussi les contacts de confiance et le kit de continuité.
           </p>
         </div>
-        <figure class="demo-shot demo-shot--phone">
-          <img
-            src={`${base}screenshots/demo-letter.png`}
-            alt="Message « Pour Emma, le jour venu », de Henri Martin, ouvert dans l’application."
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Le message d’Henri, délivré à Emma.</figcaption>
-        </figure>
+
+        <div class="capsule-demo demo-letter-capsule">
+          <div class="capsule" data-capsule>
+            <div class="capsule-top">
+              <span class="capsule-label">Message scellé</span>
+              <span class="capsule-state" data-capsule-state>Scellé</span>
+            </div>
+
+            <div class="capsule-seal" aria-hidden="true">
+              <span class="capsule-seal__ring"></span>
+              <Icon name="lock" />
+            </div>
+
+            <p class="capsule-eyebrow">Pour Emma · à ouvrir le jour venu</p>
+            <h3>Un mot pour plus tard</h3>
+            <p class="capsule-text">
+              Henri a écrit ce message avant de partir. Il est resté scellé jusqu’au jour prévu.
+            </p>
+            <Waveform bars={18} class="capsule-wave" />
+
+            <button
+              class="button button--light capsule-button"
+              type="button"
+              data-capsule-toggle
+              aria-expanded="false"
+              aria-controls="letter-capsule-message"
+            >
+              Ouvrir la capsule
+            </button>
+
+            <div class="capsule-message" id="letter-capsule-message" hidden>
+              <p>
+                « Emma, ma chérie, si tu lis ces mots, c’est que le temps a passé sans moi.
+                Je voulais te dire que les étés au jardin, les tartes de mamie et nos fous
+                rires restent vivants tant que vous les racontez. Prends soin de Camille
+                et de Paul. Je vous aime. »
+              </p>
+              <span>Henri Martin</span>
+            </div>
+
+            <span class="capsule-spark capsule-spark--one" aria-hidden="true">✦</span>
+            <span class="capsule-spark capsule-spark--two" aria-hidden="true">✦</span>
+            <span class="capsule-spark capsule-spark--three" aria-hidden="true">✦</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -378,6 +410,31 @@ const mailto = CONTACT_MAILTO;
     color: #e6ece8;
   }
 
+  .demo-chapter--transmission .capsule-message,
+  .demo-chapter--transmission .capsule-message p {
+    color: var(--green, #263f39);
+  }
+
+  .demo-chapter--transmission .capsule-message span {
+    color: var(--muted, #55605b);
+  }
+
+  .demo-chapter--transmission .demo-split {
+    align-items: start;
+  }
+
+  .demo-letter-capsule {
+    position: static;
+    width: 100%;
+    max-width: 34rem;
+    justify-self: center;
+  }
+
+  .demo-letter-capsule .capsule {
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
   .demo-profiles {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -472,3 +529,21 @@ const mailto = CONTACT_MAILTO;
     }
   }
 </style>
+
+<script>
+  const capsule = document.querySelector("[data-capsule]");
+  const toggle = document.querySelector("[data-capsule-toggle]");
+  const message = document.getElementById("letter-capsule-message");
+  const state = document.querySelector("[data-capsule-state]");
+
+  if (capsule && toggle && message) {
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      capsule.classList.toggle("is-open", open);
+      message.hidden = !open;
+      toggle.textContent = open ? "Refermer la capsule" : "Ouvrir la capsule";
+      if (state) state.textContent = open ? "Ouvert" : "Scellé";
+    });
+  }
+</script>
