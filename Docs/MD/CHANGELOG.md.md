@@ -10,6 +10,8 @@
 - État « Scellé » → « Ouvert », ouverture animée de la lettre d’Henri,
   sceau et waveform repris de la section « Un mot pour plus tard ».
 - Section sombre alignée sur le conteneur, vérifiée à 360 et 1440 px.
+- Cartes de la démo : apparition douce au scroll, léger soulèvement et
+  zoom au survol, désactivés si « réduire les animations » est actif.
 **Statut :** déployé sur GitHub Pages.
 
 ---
