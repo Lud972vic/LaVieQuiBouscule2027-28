@@ -967,3 +967,75 @@ html:not(.js) .capsule-message[hidden] {
     transform: scale(1.5) rotate(60deg) translateY(-12px);
   }
 }
+
+/* ---- Carte de vœux Noël 2026 ------------------------------------ */
+.noel-banner {
+  padding: clamp(2.2rem, 5vw, 4rem) 0 1rem;
+}
+
+.noel-banner__inner {
+  max-width: 1160px;
+}
+
+.noel-banner__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 1.1rem;
+}
+
+.noel-banner__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  line-height: 1.12;
+  color: var(--green);
+  text-align: right;
+}
+
+.noel-banner__title em {
+  color: var(--terracotta-ink, #8b422a);
+  font-style: italic;
+}
+
+.noel-banner__frame {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 1.4rem;
+  border: 1px solid rgba(38, 63, 57, 0.14);
+  box-shadow: 0 1.4rem 3rem rgba(27, 48, 43, 0.16);
+  background: #fffdf9;
+}
+
+.noel-banner__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.noel-banner__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding-top: 1rem;
+}
+
+.noel-banner__foot p {
+  max-width: 62ch;
+  color: var(--muted, #55605b);
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .noel-banner__head,
+  .noel-banner__foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .noel-banner__title {
+    text-align: left;
+  }
+}

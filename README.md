@@ -2,6 +2,12 @@
 
 > L'espace privé des souvenirs de famille — pour les transmettre, pas pour les perdre.
 
+<p align="center">
+  <a href="https://lud972vic.github.io/LaVieQuiBouscule2027-28/">
+    <img src="landing/public/images/noel-2026.webp" alt="Carte de vœux 2026 de La vie qui bouscule : à Noël et au Nouvel An, les souvenirs se gardent et les mots se transmettent." width="900">
+  </a>
+</p>
+
 Application familiale (Flutter + Supabase) pour rassembler photos, vidéos, audios, histoires
 et **messages différés** : des mots scellés remis à la date choisie, ou après un décès
 documenté et 14 jours de grâce. Pas de réseau social, pas de publicité, pas de revente de

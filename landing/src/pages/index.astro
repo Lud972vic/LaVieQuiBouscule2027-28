@@ -9,6 +9,7 @@ import albumDeFamille from "../assets/images/album-de-famille.webp";
 import mainsGenerations from "../assets/images/mains-generations.jpg";
 import lettrageAncien from "../assets/images/lettrage-ancien.webp";
 import photoArchive from "../assets/images/photo-archive.webp";
+import noel2026 from "../assets/images/noel-2026.webp";
 import danieFranco from "../assets/images/danie-franco-CeZypKDceQc-unsplash.jpg";
 import irshadPathan from "../assets/images/irshad-pathan-Vxa1lSuGOBE-unsplash.jpg";
 import tourEiffel from "../assets/images/tour-eiffel.webp";
@@ -493,6 +494,36 @@ const faqs = [
           Faites défiler
         </a>
         <p>Un espace à part, pour ce qui compte le plus.</p>
+      </div>
+    </section>
+
+    <section class="noel-banner" aria-labelledby="noel-title">
+      <div class="container noel-banner__inner">
+        <div class="noel-banner__head">
+          <p class="eyebrow">Noël 2026</p>
+          <h2 class="noel-banner__title" id="noel-title">
+            Les souvenirs se gardent.<br /><em>Les mots se transmettent.</em>
+          </h2>
+        </div>
+
+        <figure class="noel-banner__frame">
+          <Image
+            src={noel2026}
+            alt="Carte de vœux La vie qui bouscule : sur une table de Noël, un téléphone montre des photos de famille, des photos sont posées à côté d’une lettre cachetée. Texte : « À Noël et au Nouvel An, les souvenirs se gardent et les mots se transmettent. »"
+            widths={[640, 960, 1280, 1536]}
+            sizes="(max-width: 900px) 92vw, 1100px"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <div class="noel-banner__foot">
+          <p>
+            Photos, vidéos, audios et histoires de famille. Des messages scellés,
+            remis à la date choisie ou après un décès documenté et 14 jours de grâce.
+          </p>
+          <a class="button button--primary" href={`${base}demo`}>Voir la démonstration</a>
+        </div>
       </div>
     </section>
 
