@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
 import { CONTACT_MAILTO } from "../config";
 
 const base = import.meta.env.BASE_URL;
@@ -58,6 +59,80 @@ const mailto = CONTACT_MAILTO;
           </p>
         </article>
       </div>
+    </section>
+
+    <section class="container beta-platforms">
+      <p class="eyebrow">Sur tous vos écrans</p>
+      <h2>Le même espace, sur mobile, Windows et web.</h2>
+      <div class="beta-platforms__grid">
+        <article class="beta-platform">
+          <span class="beta-platform__icon"><Icon name="phone" /></span>
+          <h3>Mobile</h3>
+          <p>
+            Interface tactile, navigation en bas, testée en 360 px. Application
+            Flutter pour Android et iOS.
+          </p>
+        </article>
+        <article class="beta-platform">
+          <span class="beta-platform__icon"><Icon name="monitor" /></span>
+          <h3>Windows</h3>
+          <p>
+            Application de bureau native, fenêtre redimensionnable, clavier et
+            souris. Idéale pour préparer les albums et les documents.
+          </p>
+        </article>
+        <article class="beta-platform">
+          <span class="beta-platform__icon"><Icon name="globe" /></span>
+          <h3>Web</h3>
+          <p>
+            Dans le navigateur, sans installation. Le même compte, les mêmes
+            souvenirs, sur n’importe quel ordinateur.
+          </p>
+        </article>
+      </div>
+
+      <div class="beta-phones">
+        <figure class="beta-phone">
+          <img
+            src={`${base}screenshots/mobile-home.png`}
+            alt="Accueil de l’application sur mobile, avec les cercles et les notifications."
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Accueil</figcaption>
+        </figure>
+        <figure class="beta-phone">
+          <img
+            src={`${base}screenshots/mobile-chat.png`}
+            alt="Discussion familiale sur mobile, avec messages et documents."
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Discussion</figcaption>
+        </figure>
+        <figure class="beta-phone">
+          <img
+            src={`${base}screenshots/mobile-documents.png`}
+            alt="Éditeur de document familial sur mobile."
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Documents</figcaption>
+        </figure>
+        <figure class="beta-phone">
+          <img
+            src={`${base}screenshots/mobile-preferences.png`}
+            alt="Préférences et visites guidées sur mobile."
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Préférences</figcaption>
+        </figure>
+      </div>
+      <p class="beta-phones__note">
+        Captures de la version mobile. L’application s’adapte aussi au bureau
+        et au navigateur.
+      </p>
     </section>
 
     <section class="container beta-how">
@@ -167,6 +242,7 @@ const mailto = CONTACT_MAILTO;
   }
 
   .beta-intro h2,
+  .beta-platforms h2,
   .beta-how h2,
   .beta-privacy h2,
   .beta-cta h2 {
@@ -210,6 +286,87 @@ const mailto = CONTACT_MAILTO;
   .beta-cta p {
     line-height: 1.65;
     color: #55605b;
+  }
+
+  .beta-platforms {
+    padding: 0 0 4rem;
+  }
+
+  .beta-platforms__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .beta-platform {
+    padding: 1.3rem;
+    border-radius: 1.2rem;
+    background: #fffdf9;
+    border: 1px solid rgba(38, 63, 57, 0.14);
+  }
+
+  .beta-platform__icon {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    margin-bottom: 0.8rem;
+    border-radius: 12px;
+    background: #dce5d9;
+    color: #263f39;
+  }
+
+  .beta-platform__icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .beta-platform h3 {
+    margin: 0 0 0.4rem;
+    font-family: "Fraunces Variable", Georgia, serif;
+    font-size: 1.25rem;
+  }
+
+  .beta-platform p {
+    margin: 0;
+    line-height: 1.6;
+    color: #55605b;
+  }
+
+  .beta-phones {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 1.6rem;
+  }
+
+  .beta-phone {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 1.3rem;
+    border: 1px solid rgba(38, 63, 57, 0.16);
+    background: #fffdf9;
+    box-shadow: 0 1rem 2.2rem rgba(27, 48, 43, 0.12);
+  }
+
+  .beta-phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .beta-phone figcaption {
+    padding: 0.5rem 0.6rem;
+    border-top: 1px solid rgba(38, 63, 57, 0.1);
+    color: #55605b;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+
+  .beta-phones__note {
+    margin-top: 0.8rem;
+    color: #6b746f;
+    font-size: 0.78rem;
   }
 
   .beta-steps {
@@ -287,8 +444,13 @@ const mailto = CONTACT_MAILTO;
   }
 
   @media (max-width: 820px) {
-    .beta-grid {
+    .beta-grid,
+    .beta-platforms__grid {
       grid-template-columns: 1fr;
+    }
+
+    .beta-phones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .beta-hero {

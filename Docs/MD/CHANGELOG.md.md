@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 1.13 — 26 décembre 2026
+
+**Documents :** `landing/src/pages/beta.astro`
+**Modification :** plateformes et captures mobiles sur la page beta.
+**Contenu :**
+- Section « Sur tous vos écrans » : mobile, Windows, web.
+- Quatre captures de la version mobile (accueil, discussion, documents,
+  préférences) dans des cadres téléphone.
+- Icônes phone/monitor ajoutées au composant `Icon`.
+- Vérifié à 360 et 1440 px, sans débordement.
+**Statut :** déployé sur GitHub Pages.
+
+---
+
 ## Version 1.12 — 26 décembre 2026
 
 **Documents :** `Docs/OPS/BETA_PHASE_1.md`, `Docs/JURIDIQUE/BETA.md`
