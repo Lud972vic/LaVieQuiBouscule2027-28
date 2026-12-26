@@ -31,7 +31,7 @@
   border: 1px solid var(--line);
   border-radius: 2.2rem;
   background: var(--cream);
-  box-shadow: 0 30px 70px -52px rgba(30, 58, 51, 0.5);
+  box-shadow: 0 30px 70px -52px rgba(47, 66, 52, 0.5);
   isolation: isolate;
   transition:
     transform 450ms var(--ease),
@@ -39,7 +39,7 @@
 }
 
 .price-card:hover {
-  box-shadow: 0 38px 84px -48px rgba(30, 58, 51, 0.45);
+  box-shadow: 0 38px 84px -48px rgba(47, 66, 52, 0.45);
   transform: translateY(-5px);
 }
 
@@ -71,7 +71,7 @@
   border-color: rgba(240, 181, 151, 0.22);
   background: linear-gradient(155deg, #23483f 0%, #10251f 62%, #17352c 100%);
   box-shadow:
-    0 40px 90px -34px rgba(16, 37, 31, 0.55),
+    0 40px 90px -34px rgba(31, 44, 34, 0.55),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
   color: var(--cream);
 }
@@ -306,7 +306,7 @@
   overflow: hidden;
   border: 0.7rem solid var(--cream);
   border-radius: 1.6rem;
-  box-shadow: 0 36px 80px -30px rgba(30, 58, 51, 0.45);
+  box-shadow: 0 36px 80px -30px rgba(47, 66, 52, 0.45);
   transform: rotate(-1.8deg);
   transition: transform 600ms var(--ease);
 }
@@ -380,7 +380,7 @@
   border: 1px solid var(--line);
   border-radius: 1.2rem;
   background: var(--cream);
-  box-shadow: 0 26px 58px -24px rgba(30, 58, 51, 0.45);
+  box-shadow: 0 26px 58px -24px rgba(47, 66, 52, 0.45);
   transform: rotate(2.4deg);
 }
 
@@ -415,7 +415,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.2rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .testimonial {
@@ -425,14 +425,14 @@
   margin: 0;
   padding: clamp(1rem, 2vw, 1.2rem) clamp(1rem, 2vw, 1.2rem) clamp(1.5rem, 3vw, 2rem);
   overflow: hidden;
-  border: 1px solid rgba(30, 58, 51, 0.1);
+  border: 1px solid rgba(47, 66, 52, 0.1);
   border-radius: 1.8rem;
   background: var(--cream);
-  box-shadow: 0 26px 60px -46px rgba(30, 58, 51, 0.5);
+  box-shadow: 0 26px 60px -46px rgba(47, 66, 52, 0.5);
 }
 
 .testimonial:nth-child(2) {
-  margin-top: 2.4rem;
+  margin-top: 0;
 }
 
 .testimonial-media {
@@ -732,6 +732,17 @@
   color: var(--peach);
   font-style: italic;
   font-weight: 470;
+  background-image: linear-gradient(
+    180deg,
+    transparent 90%,
+    rgba(249, 196, 156, 0.38) 90%,
+    rgba(234, 127, 60, 0.3) 96%,
+    transparent 96%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .final-cta-inner > p:not(.hero-kicker):not(.note) {

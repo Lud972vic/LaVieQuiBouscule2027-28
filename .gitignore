@@ -48,6 +48,7 @@ deploy/nas/web/
 deploy/nas/functions/
 deploy/nas/backups/
 deploy/nas/*.zip
+deploy/nas/lvqb-nas/
 
 # Médias familiaux locaux (non versionnés)
 Médias/

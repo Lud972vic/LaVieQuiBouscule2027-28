@@ -28,21 +28,21 @@ const pillars = [
   {
     icon: "users",
     title: "Communiquer",
-    text: "Des échanges simples, dans un cercle fermé. Pas de fil public. Pas d’algorithme. Pas d’inconnus.",
+    text: "Des échanges simples, dans un cercle fermé. Pas de page publique. Pas de contenus choisis à votre place. Pas d’inconnus.",
     tag: "Cercle fermé",
     tone: "cream",
   },
   {
     icon: "archive",
     title: "Conserver",
-    text: "Photos, vidéos, audios et documents. Vos souvenirs restent organisés, exportables et sous votre contrôle.",
+    text: "Photos, vidéos, voix, histoires, documents, messages et secrets. Vos souvenirs restent organisés, exportables et sous votre contrôle.",
     tag: "Sous votre contrôle",
     tone: "sage",
   },
   {
     icon: "pen",
     title: "Raconter",
-    text: "Albums, histoires et timeline. La mémoire familiale se construit au fil des années, à plusieurs.",
+    text: "Albums, histoires et chronologie. La mémoire familiale se construit au fil des années, à plusieurs.",
     tag: "À plusieurs",
     tone: "sand",
   },
@@ -59,22 +59,22 @@ const steps = [
   {
     icon: "users",
     title: "Créez votre cercle",
-    text: "Invitez vos proches. Choisissez les rôles et les permissions. Chaque famille garde ses règles.",
+    text: "Invitez vos proches. Choisissez qui peut voir et qui peut écrire. Chaque famille garde ses règles.",
   },
   {
     icon: "archive",
     title: "Rassemblez vos souvenirs",
-    text: "Déposez vos photos, vidéos, audios et récits. Chaque contributeur garde le contrôle de ce qu’il partage.",
+    text: "Déposez vos photos, vidéos, voix, histoires, documents, messages et secrets. Chaque contributeur garde le contrôle de ce qu’il partage.",
   },
   {
     icon: "pen",
     title: "Préparez vos mots",
-    text: "Écrivez, enregistrez, choisissez les destinataires. Vous décidez ce qui doit être transmis, et quand.",
+    text: "Écrivez, enregistrez une voix ou une vidéo, ajoutez un document. Choisissez les destinataires et le moment.",
   },
   {
     icon: "send",
     title: "Transmettez",
-    text: "À la date choisie, ou après un décès documenté et 14 jours de grâce. Vos proches sont accompagnés, jamais laissés seuls.",
+    text: "À la date choisie, ou après un décès documenté et 14 jours de grâce. Chaque destinataire reçoit une notification et un e-mail, retrouve le message dans « Messages reçus », et peut nous écrire s’il a besoin d’aide.",
   },
 ] as const;
 
@@ -82,7 +82,7 @@ const audiences = [
   {
     icon: "heart",
     title: "Les grands-parents",
-    text: "Une voix, une histoire, un message. Parler suffit. L’application fait le reste.",
+    text: "Une voix, une histoire, un message. Parler suffit : la voix peut être transformée en texte, et le texte lu à voix haute. Pour ceux qui ont du mal à écrire avec l’âge, c’est une façon simple de laisser un mot, sans se fatiguer. Pas besoin d’être à l’aise avec l’informatique : on parle, l’application écrit et lit à voix haute.",
   },
   {
     icon: "home",
@@ -97,35 +97,52 @@ const audiences = [
   {
     icon: "globe",
     title: "Les familles éloignées",
-    text: "Un espace commun, où que l’on soit. Les liens ne dépendent plus de la distance.",
+    text: "Un espace commun, où que l’on soit. La famille ne dépend plus de la distance.",
   },
 ] as const;
 
 const engagements = [
-  "Vendre vos données.",
-  "Afficher de la publicité.",
-  "Entraîner une IA sur vos contenus sans votre accord.",
-  "Laisser un administrateur parcourir vos souvenirs.",
-  "Libérer un message parce que vous ne vous êtes pas connecté.",
-  "Promettre une sécurité absolue.",
-];
+  {
+    title: "Vendre vos données.",
+    why: "Vos souvenirs ne sont pas un produit.",
+  },
+  {
+    title: "Afficher de la publicité.",
+    why: "Aucune bannière, aucun pistage.",
+  },
+  {
+    title: "Entraîner une IA sur vos contenus.",
+    why: "Notre IA sert à vous faciliter l’écrit et la lecture. Une voix, une histoire, un message. Parler suffit : la voix peut être transformée en texte, et le texte lu à voix haute. Pour ceux qui ont du mal à écrire avec l’âge, c’est une façon simple de laisser un mot, sans se fatiguer. Pas besoin d’être à l’aise avec l’informatique : on parle, l’application écrit et lit à voix haute.",
+  },
+  {
+    title: "Laisser quelqu’un de l’équipe parcourir vos souvenirs.",
+    why: "Personne dans l’équipe ne peut parcourir vos souvenirs. Seul un contenu signalé par un membre de votre cercle — une photo blessante, par exemple — est examiné.",
+  },
+  {
+    title: "Libérer un message parce que vous ne vous êtes pas connecté.",
+    why: "Une inactivité n’est pas un décès.",
+  },
+  {
+    title: "Promettre une sécurité absolue.",
+    why: "Nous préférons être honnêtes sur les limites.",
+  },
+] as const;
 
 const privacyCards = [
   {
     icon: "lock",
-    title: "Aucun accès quotidien",
-    text: "Les administrateurs ne disposent pas d’un écran pour parcourir librement vos photos, vidéos ou messages. La modération d’un contenu signalé est limitée à ce contenu et tracée. Les messages différés sont chiffrés ; leur clé est conservée de façon sécurisée pour la récupération, et l’équipe s’interdit de les consulter.",
+    title: "Vos souvenirs restent à vous",
+    text: "Personne dans l’équipe ne parcourt vos photos, vidéos, voix, histoires, documents, messages ou secrets. Si un membre de votre cercle signale une photo ou un message blessant, nous regardons uniquement ce contenu pour décider s’il doit être masqué. Nous gardons une trace écrite de chaque décision.",
   },
   {
     icon: "shield",
-    title: "Un export encadré, pas un droit de lecture",
-    text: "Si la loi ou une demande légitime l’exige, un contenu peut être exporté vers un destinataire vérifié : une famille ou une autorité. Trois approbations sur quatre, un traitement automatisé scellé, aucune lecture à l’écran, une alerte et un journal.",
+    title: "Si la loi nous oblige",
+    text: "La loi peut parfois nous obliger à transmettre un contenu à une autorité, par exemple un juge. Nous ne transmettons que ce qui est demandé, après plusieurs vérifications, et nous vous prévenons quand la loi le permet.",
   },
   {
     icon: "clock",
-    title: "Des traces vérifiables",
-    text: "Chaque accès exceptionnel est journalisé, notifié lorsque la loi le permet, et revu par le",
-    abbr: true,
+    title: "Des accès tracés",
+    text: "Nous notons chaque accès exceptionnel, avec sa date et sa raison. Vous pouvez nous demander ces informations.",
   },
 ] as const;
 
@@ -152,7 +169,7 @@ const transmissionCards = [
   {
     icon: "shield",
     title: "Et si une famille ou une autorité a besoin d’un contenu ?",
-    text: "Un export exceptionnel est possible, sans qu’un administrateur le lise. Il est encadré, tracé et notifié. Pour les messages différés, cet export n’est possible que sur obligation légale, avec une validation juridique renforcée.",
+    text: "Dans de rares cas, un contenu peut être transmis à une autorité sans que l’équipe le lise. La demande est vérifiée et enregistrée, et nous vous prévenons quand c’est possible. Pour les messages différés, cela n’arrive que si la loi l’oblige.",
     accent: true,
   },
 ] as const;
@@ -169,8 +186,8 @@ const testimonials = [
       "Quand la vidéo est arrivée, toute la famille a été surprise. Nous revoyions notre maman parler, nous regarder, comme si le temps s’était arrêté. Elle qui ne pouvait plus nous adresser un mot. Mon petit-fils Ludovic a délivré ce message, gardé au chaud pendant 15 ans.",
       "On repousse toujours à plus tard. Mais plus tard, c’est trop tard. En 15 ans, j’aurais pu partir aussi, avec un accident de la vie.",
     ],
-    name: "Ludovic",
-    role: "petit-fils de Julie E., grand-mère.",
+    name: "E. Ludovic",
+    role: "petit-fils de E. Julie, grand-mère.",
   },
   {
     photo: irshadPathan,
@@ -178,10 +195,10 @@ const testimonials = [
     credit: "Irshad Pathan / Unsplash",
     creditUrl: "https://unsplash.com/fr/@alrighthospital",
     quote: [
-      "À une tante partie trop tôt, à 67 ans — malade, fatiguée, par un cancer qui ne lui laissait aucun répit. Elle m’a délivré un message plusieurs semaines avant, oralement, au téléphone : « Garde un œil sur ma seule fille, tu la connais, elle est difficile. » Message délivré en larmes.",
-      "Hélas, à quelques jours de son anniversaire — le 20 novembre 2026 — elle nous a quittés sur son lit d’hôpital. Je pense qu’elle aurait voulu laisser un message à sa famille et à son mari.",
+      "À ma tante, partie trop tôt à 67 ans. Le cancer l’avait épuisée et ne lui laissait aucun répit. Elle avait toujours été là pour nous, discrète, solide, jamais du genre à se plaindre. Quelques semaines avant, elle m’avait confié au téléphone, la voix en larmes : « Garde un œil sur ma fille. Tu la connais, elle est difficile. » Ces mots sont restés avec moi.",
+      "Elle est décédée à l’hôpital quelques jours avant son anniversaire, le 20 novembre 2026. Je repense souvent à ce message, à sa voix, à ce qu’elle n’a pas eu le temps de dire. J’aurais aimé qu’elle puisse en laisser un à sa famille et à son mari, pour que ses mots ne s’arrêtent pas avec elle. Aujourd’hui, je comprends qu’un message ne remplace pas une personne, mais il permet de garder un peu de sa présence.",
     ],
-    name: "Ludovic",
+    name: "E. Ludovic",
     role: "neveu.",
   },
 ];
@@ -190,119 +207,120 @@ const faqs = [
   {
     q: "Qu’est-ce que La vie qui bouscule ?",
     a: [
-      "Un espace familial privé pour conserver les photos, vidéos, audios et histoires d’une famille, et pour préparer des messages différés destinés à ses proches.",
+      "Un espace privé pour votre famille. Vous y gardez vos photos, vidéos, voix, histoires, documents, messages et secrets. Vous pouvez aussi préparer des messages pour plus tard.",
     ],
   },
   {
     q: "Est-ce un réseau social ?",
     a: [
-      "Non. Il n’y a pas de fil public, pas de recommandation, pas d’inconnus. Les contenus sont partagés dans des cercles fermés, avec des permissions choisies.",
+      "Oui, mais un réseau social de famille. Pas de page publique, pas d’inconnus, pas de contenus imposés. Tout se passe dans des cercles privés, avec les personnes que vous invitez.",
     ],
   },
   {
     q: "Qui peut voir mes contenus ?",
     a: [
-      "Vous décidez, cercle par cercle, album par album. Les permissions sont indépendantes de l’abonnement. Un administrateur de cercle gère les membres, pas les contenus des autres.",
+      "Vous décidez, cercle par cercle et album par album. La personne qui a créé un cercle peut inviter ou retirer des membres, mais elle ne peut pas lire les contenus privés des autres.",
     ],
   },
   {
-    q: "Un administrateur peut-il lire mes messages ?",
+    q: "Est-ce que quelqu’un peut lire mes messages ?",
     a: [
-      "Non, pas pour parcourir librement. Les administrateurs n’ont pas d’écran pour explorer vos contenus. Un message signalé peut être affiché dans la file de modération, uniquement pour décider de le masquer ou de le supprimer ; la décision est auditée. Pour les messages différés, la clé est conservée de façon chiffrée par la plateforme afin de permettre la récupération sur un autre appareil ; aucun écran ne permet de les lire et l’équipe s’interdit de les consulter.",
-      "Pour une demande légale ou administrative, un export peut être préparé vers un destinataire vérifié, sans qu’un administrateur le lise à l’écran. L’opération passe par un coffre de conformité, avec trois approbations sur quatre, une alerte et un journal.",
-      "Pour les messages différés, cet export n’est possible que sur obligation légale, avec une validation juridique renforcée. Le détail de la procédure sera publié avant l’ouverture.",
+      "Non. Votre famille et vous êtes les seuls à voir vos contenus. Personne dans l’équipe ne parcourt vos souvenirs.",
+      "Si un membre de votre cercle signale une photo ou un message blessant, nous regardons uniquement ce contenu pour décider s’il faut le masquer. Nous gardons une trace écrite de chaque décision.",
+      "Si la loi nous oblige à transmettre un contenu, nous le faisons de façon encadrée et nous vous informons quand c’est possible.",
     ],
   },
   {
     q: "Que se passe-t-il si je décède ?",
     a: [
-      "Vos contacts de confiance peuvent ouvrir un dossier. Un acte officiel est demandé, l’identité est vérifiée, et un contact de confiance confirme le décès. Une période de grâce de 14 jours permet d’annuler ou de contester. Ensuite, les messages sont libérés aux destinataires que vous avez choisis.",
+      "Vos contacts de confiance peuvent ouvrir un dossier. Nous demandons un acte officiel, vérifions l’identité, et un contact de confiance confirme le décès. Une période de 14 jours permet d’annuler ou de contester. Ensuite, les messages sont remis aux personnes que vous avez choisies.",
     ],
   },
   {
     q: "Que se passe-t-il si je ne me connecte pas pendant longtemps ?",
     a: [
-      "À 30 jours, nous vous envoyons un rappel neutre. À 60 jours, une deuxième relance. À 90 jours, nous contactons vos contacts de confiance pour prendre de vos nouvelles.",
-      "Nous ne concluons jamais à un décès à partir d’une inactivité.",
+      "À 30 jours, nous vous envoyons un rappel. À 60 jours, un deuxième. À 90 jours, nous contactons vos contacts de confiance pour prendre de vos nouvelles.",
+      "Une longue absence ne veut jamais dire que vous êtes décédé.",
     ],
   },
   {
     q: "Puis-je choisir qui reçoit quoi ?",
     a: [
-      "Oui. Vous choisissez les destinataires, la date ou les conditions, et une personne de remplacement si le destinataire est décédé ou injoignable. Les mineurs reçoivent leur message à 18 ans.",
+      "Oui. Vous choisissez les destinataires, la date ou les conditions. Vous pouvez aussi désigner une personne de remplacement si le destinataire est décédé ou injoignable. Les mineurs reçoivent leur message à 18 ans.",
     ],
   },
   {
     q: "Que deviennent mes messages si j’arrête l’abonnement ?",
     a: [
-      "Les messages différés déjà scellés sont conservés jusqu’à leur libération, avec un plancher de 5 ans. Les autres contenus suivent la procédure de fermeture : 12 mois pour récupérer, puis conservation jusqu’à 3 ans avant purge, sous réserve des obligations légales.",
+      "Les messages déjà scellés restent conservés jusqu’à leur libération, avec un minimum de 5 ans. Pour le reste, vous avez 12 mois pour récupérer vos contenus, puis ils sont conservés jusqu’à 3 ans avant d’être supprimés, sauf obligation légale.",
     ],
   },
   {
     q: "Puis-je exporter mes données ?",
     a: [
-      "Oui. Vous pouvez toujours exporter vos propres contenus. L’export d’un cercle dépend des permissions et des contributions. Les destinataires d’un message différé n’exportent que ce qu’ils ont reçu.",
+      "Oui. Vous pouvez toujours exporter vos propres contenus. Pour un cercle, l’export dépend des permissions et de ce que chacun a partagé. Les destinataires d’un message différé n’exportent que ce qu’ils ont reçu.",
     ],
   },
   {
     q: "Où sont hébergées mes données ?",
     a: [
-      "La vitrine ne collecte aucune donnée personnelle, hors le formulaire de contact facultatif. À l’ouverture, les données de l’application seront hébergées chez un prestataire cloud situé dans l’Union européenne. Les sauvegardes seront chiffrées et conservées chez un prestataire indépendant.",
-      "Le site vitrine est hébergé par GitHub Pages ; il ne contient aucun compte. Le formulaire de contact transmet votre message par e-mail.",
+      "Sur un serveur privé en Europe, avec des sauvegardes chiffrées. La vitrine est hébergée par GitHub Pages et ne contient aucun compte.",
+      "Le formulaire de contact envoie seulement votre message par e-mail.",
     ],
   },
   {
     q: "Utilisez-vous l’IA ?",
     a: [
-      "Oui. L’IA est locale : Ollama pour le texte, Whisper pour la transcription et Kokoro pour la voix. Elle aide à chercher, résumer, transcrire et lire un document. Elle n’a pas accès aux messages différés avant leur libération, n’entraîne pas de modèle sur vos contenus et ne publie rien automatiquement.",
+      "Oui, une IA qui tourne sur nos serveurs, sans envoyer vos contenus à un service extérieur. Elle aide à chercher, résumer, transcrire et lire un document. Elle n’a pas accès aux messages différés avant leur libération et n’apprend pas de vos contenus.",
     ],
   },
   {
     q: "Mes enfants peuvent-ils utiliser la plateforme ?",
     a: [
-      "L’accès sera possible dès 15 ans. En dessous de 15 ans, un consentement parental sera obligatoire. La création de messages différés sera réservée aux 18 ans et plus. La réception d’un message différé attendra 18 ans.",
+      "L’accès sera possible dès 15 ans. En dessous de 15 ans, il faudra l’accord d’un parent. Les messages différés seront réservés aux 18 ans et plus, à la création comme à la réception.",
     ],
   },
   {
     q: "Comment serez-vous financés ?",
     a: [
-      "À l’ouverture, le financement reposera sur l’abonnement Premium à 10 € par mois. Pas de publicité, pas de revente de données. Les abonnements financent directement le stockage, la sécurité et la conservation des souvenirs.",
+      "À l’ouverture, par l’abonnement Premium à 10 € par mois. Pas de publicité, pas de revente de données. Les abonnements financent le stockage, la sécurité et la conservation des souvenirs.",
     ],
   },
   {
     q: "Que se passe-t-il si l’entreprise disparaît ?",
     a: [
-      "Un kit de continuité est prévu : les deux contacts de confiance que vous désignez détiennent chacun une part. Après 90 jours d’indisponibilité de la plateforme et sur présentation d’un document officiel, ils peuvent agir ensemble pour libérer les messages.",
+      "Un kit de continuité est prévu. Les deux contacts de confiance que vous désignez détiennent chacun une part. Après 90 jours d’indisponibilité et sur présentation d’un document officiel, ils peuvent agir ensemble pour libérer les messages.",
     ],
   },
   {
     q: "Est-ce un testament ?",
     a: [
-      "Non. La plateforme ne crée aucun droit successoral et ne remplace pas un notaire. Pour organiser votre succession, consultez un professionnel du droit.",
+      "Non. La plateforme ne crée aucun droit successoral et ne remplace pas un notaire. Pour organiser votre succession, parlez-en à un professionnel du droit.",
     ],
   },
   {
     q: "Pourquoi un engagement de 12 mois ?",
     a: [
-      "Parce que la conservation, les sauvegardes et la sécurité ont un coût permanent. L’engagement permet de financer la durée. Les modalités exactes, le droit de rétractation et la résiliation seront précisés dans les CGV.",
+      "Parce que conserver, sauvegarder et protéger a un coût tous les mois. L’engagement finance cette durée. Les modalités exactes, le droit de rétractation et la résiliation seront précisés dans les CGV.",
     ],
   },
   {
-    q: "Le site est-il accessible ?",
+    q: "Le site est-il accessible à tous ?",
     a: [
-      "L’objectif est WCAG 2.2 AA : contrastes, navigation clavier, lecteurs d’écran, réduction des animations et interfaces simplifiées. La vitrine est conçue pour respecter ces principes. Un audit d’accessibilité complet est prévu avant l’ouverture.",
+      "Nous faisons le maximum pour que le site soit simple à lire, utilisable au clavier, avec un lecteur d’écran ou un zoom. Si quelque chose vous bloque, écrivez-nous : nous corrigeons.",
     ],
   },
   {
     q: "Puis-je écouter un document ou un PDF ?",
     a: [
-      "Oui. Les documents Quill, les fichiers texte et les PDF contenant du texte peuvent être lus à voix haute. Le PDF est d’abord converti en texte, puis lu par la voix locale Kokoro. Les PDF scannés sans texte nécessiteront encore une étape d’OCR.",
+      "Oui. Les documents texte et les PDF lisibles peuvent être lus à voix haute. Les PDF scannés sans texte ne sont pas encore pris en charge.",
     ],
   },
   {
     q: "Comment signaler un contenu ?",
     a: [
-      "Dans l’application, un membre peut signaler un message via le menu du message. Un administrateur peut le masquer ou le supprimer après revue ; chaque décision est tracée dans le journal d’audit. Une procédure de recours et de retrait pour une personne identifiable est prévue avant l’ouverture.",
+      "Dans l’application, un membre peut signaler un message depuis son menu. Nous regardons uniquement ce message et pouvons le masquer. La décision est notée.",
+      "Une personne concernée par un contenu peut aussi demander son retrait. La procédure sera précisée avant l’ouverture.",
     ],
   },
 ];
@@ -310,7 +328,7 @@ const faqs = [
 
 <BaseLayout
   title="La vie qui bouscule — L’espace privé des souvenirs de famille"
-  description="Un espace familial privé pour réunir photos, voix, histoires et messages différés. Projet en cours, ouverture prévue en 2027/28. Sans publicité, sans revente de données."
+  description="Un espace familial privé pour réunir photos, vidéos, voix, histoires, documents, messages et secrets. Projet en cours, ouverture prévue en 2027/28. Sans publicité, sans revente de données."
 >
   <div class="page-progress" aria-hidden="true"><span id="page-progress-bar"></span></div>
 
@@ -394,8 +412,9 @@ const faqs = [
           </h1>
 
           <p class="hero-lede">
-            Réunissez les photos, les voix, les histoires et les messages de votre famille dans un
-            espace privé, pensé pour durer et pour être transmis.
+            Réunissez les photos, les vidéos, les voix, les histoires, les documents, les messages
+            et les secrets de votre famille dans un espace privé, pensé pour durer et pour être
+            transmis.
           </p>
 
           <div class="hero-actions button-row">
@@ -526,10 +545,6 @@ const faqs = [
         </figure>
 
         <div class="noel-banner__foot">
-          <p>
-            Photos, vidéos, audios et histoires de famille. Des messages scellés,
-            remis à la date choisie ou après un décès documenté et 14 jours de grâce.
-          </p>
           <a class="button button--primary" href={`${base}demo`}>Voir la démonstration</a>
         </div>
       </div>
@@ -559,7 +574,7 @@ const faqs = [
         </div>
         <div class="promise">
           <span class="promise-icon"><Icon name="spark" /></span>
-          <span><strong>Sans IA sur vos contenus.</strong><small>Aucun entraînement sans votre accord.</small></span>
+          <span><strong>Pas d’IA qui apprend de vous.</strong><small>Elle aide à écrire, résumer, transcrire et lire à voix haute.</small></span>
         </div>
         <div class="promise">
           <span class="promise-icon"><Icon name="leaf" /></span>
@@ -587,6 +602,18 @@ const faqs = [
               <Icon name="pen" />
               <span>Histoires<small>jamais racontées</small></span>
             </span>
+            <span class="memory-chip memory-chip--d">
+              <Icon name="usb" />
+              <span>Clé USB<small>perdue ou illisible</small></span>
+            </span>
+            <span class="memory-chip memory-chip--e">
+              <Icon name="monitor" />
+              <span>PC portable<small>tombé en panne</small></span>
+            </span>
+            <span class="memory-chip memory-chip--f">
+              <Icon name="phone" />
+              <span>Smartphone<small>volé ou cassé</small></span>
+            </span>
           </div>
         </div>
 
@@ -608,8 +635,9 @@ const faqs = [
 
           <div class="constat-copy" data-reveal>
             <p>
-              Nos souvenirs sont dispersés entre les applications, les clouds et les appareils. Un
-              jour, un compte ferme, un téléphone casse, une mémoire s’efface.
+              Nos souvenirs sont éparpillés entre les applications, les espaces de stockage en ligne et les appareils.
+              Un compte se ferme, un téléphone est volé, un ordinateur portable tombe et ne redémarre plus, un disque
+              dur lâche, une clé USB se perd. Et les photos, les vidéos, les voix, les histoires, les documents, les messages et les secrets disparaissent avec.
             </p>
             <p>
               La vie qui bouscule est née d’une idée simple : ce qui compte le plus mérite un endroit
@@ -641,7 +669,7 @@ const faqs = [
 
         <div class="feature-copy" data-reveal>
           <ChapterLabel number="02" label="La transmission" />
-          <h2 class="display" id="transmission-photo-title">Une mémoire se transmet aussi par les mains.</h2>
+          <h2 class="display" id="transmission-photo-title">Une mémoire se transmet aussi <em>par les mains.</em></h2>
           <p class="lede">
             Avant d’être des fichiers, les souvenirs sont des gestes, des voix et des histoires. Un
             endroit privé pour les garder, et les transmettre.
@@ -656,11 +684,12 @@ const faqs = [
         <div class="section-head">
           <div data-reveal>
             <ChapterLabel number="03" label="La réponse" />
-            <h2 class="display">Un espace à part, pour ce qui compte le plus.</h2>
+            <h2 class="display">Un espace à part, pour <em>ce qui compte le plus.</em></h2>
           </div>
           <p class="lede" data-reveal>
-            Ni réseau social, ni simple cloud. Un espace familial privé qui réunit vos liens, vos
-            souvenirs et vos mots.
+            Un réseau social, oui — mais réservé à votre famille. Pas de page visible par tout le
+            monde, pas d’inconnus, pas de contenus choisis à votre place. Un espace privé qui réunit
+            vos proches, vos souvenirs et vos mots.
           </p>
         </div>
 
@@ -693,10 +722,10 @@ const faqs = [
         <div class="section-head section-head--light">
           <div data-reveal>
             <ChapterLabel number="04" label="Comment ça marche" tone="light" />
-            <h2 class="display display--light">Quatre étapes, sans technique et sans engagement caché.</h2>
+            <h2 class="display display--light">Quatre étapes, <em>simples</em> et transparentes.</h2>
           </div>
           <p class="lede lede--light" data-reveal>
-            Un parcours pensé pour les familles. Pas pour les algorithmes.
+            Un parcours pensé pour les familles. Pas pour les contenus imposés.
           </p>
         </div>
 
@@ -713,7 +742,7 @@ const faqs = [
 
         <div class="steps-cta" data-reveal>
           <p>
-            Une plateforme conçue pour les familles, pas pour les algorithmes. Vous gardez la main
+            Une plateforme conçue pour les familles, pas pour les contenus imposés. Vous gardez la main
             sur ce qui est partagé, et avec qui.
           </p>
           <a class="button button--light" href="#transmission">Comprendre la transmission</a>
@@ -728,8 +757,9 @@ const faqs = [
           <p class="dev-kicker">Développement en cours</p>
           <h2 class="display">Le projet prend forme. <em>Pas à pas.</em></h2>
           <p class="lede">
-            Les fondations sont posées : cercles familiaux, messagerie, souvenirs, documents,
-            transmission et administration. Voici des captures réelles de la version locale.
+            Le projet avance bien : cercles familiaux, messagerie, souvenirs, documents,
+            transmission, Premium, IA locale, administration et beta privée. Voici des captures
+            réelles de l’application, sur ordinateur et sur mobile.
           </p>
           <div class="dev-status"><span class="dev-dot" aria-hidden="true"></span>Version de développement — ouverture prévue en 2027/28</div>
         </div>
@@ -744,14 +774,14 @@ const faqs = [
           </figure>
           <figure class="dev-card" data-reveal>
             <img src={`${base}screenshots/chat.png`} alt="Discussion familiale avec messages, réactions et pièces jointes." loading="lazy" decoding="async" />
-            <figcaption><strong>Discussions</strong><span>Messages, photos, vocaux et documents.</span></figcaption>
+            <figcaption><strong>Discussions</strong><span>Photos, vidéos, voix, histoires, documents, messages et secrets.</span></figcaption>
           </figure>
           <figure class="dev-card" data-reveal>
             <img src={`${base}screenshots/albums.png`} alt="Albums photo et vidéo d’un cercle familial." loading="lazy" decoding="async" />
             <figcaption><strong>Albums</strong><span>Les souvenirs se rangent et se racontent.</span></figcaption>
           </figure>
           <figure class="dev-card" data-reveal>
-            <img src={`${base}screenshots/story.png`} alt="Timeline Notre histoire avec souvenirs datés." loading="lazy" decoding="async" />
+            <img src={`${base}screenshots/story.png`} alt="Chronologie Notre histoire avec souvenirs datés." loading="lazy" decoding="async" />
             <figcaption><strong>Notre histoire</strong><span>Une mémoire familiale datée.</span></figcaption>
           </figure>
           <figure class="dev-card" data-reveal>
@@ -759,8 +789,8 @@ const faqs = [
             <figcaption><strong>Transmission</strong><span>Des mots scellés pour plus tard.</span></figcaption>
           </figure>
           <figure class="dev-card" data-reveal>
-            <img src={`${base}screenshots/assistant.png`} alt="Assistant local avec Ollama, Whisper et Kokoro." loading="lazy" decoding="async" />
-            <figcaption><strong>Assistant local</strong><span>Une IA privée, sans cloud.</span></figcaption>
+            <img src={`${base}screenshots/assistant.png`} alt="Assistant local pour écrire, transcrire et lire à voix haute." loading="lazy" decoding="async" />
+            <figcaption><strong>Assistant local</strong><span>Une IA privée, sans service extérieur.</span></figcaption>
           </figure>
           <figure class="dev-card" data-reveal>
             <img src={`${base}screenshots/profile.png`} alt="Profil avec identité, contacts de confiance et préférences." loading="lazy" decoding="async" />
@@ -801,7 +831,7 @@ const faqs = [
             <figure class="phone"><img src={`${base}screenshots/mobile-albums.png`} alt="Albums mobiles du cercle." loading="lazy" decoding="async" /><figcaption>Albums</figcaption></figure>
             <figure class="phone"><img src={`${base}screenshots/mobile-assistant.png`} alt="Assistant local sur mobile." loading="lazy" decoding="async" /><figcaption>Assistant</figcaption></figure>
             <figure class="phone"><img src={`${base}screenshots/mobile-documents.png`} alt="Éditeur de document familial sur mobile." loading="lazy" decoding="async" /><figcaption>Documents</figcaption></figure>
-            <figure class="phone"><img src={`${base}screenshots/mobile-story.png`} alt="Timeline Notre histoire sur mobile." loading="lazy" decoding="async" /><figcaption>Notre histoire</figcaption></figure>
+            <figure class="phone"><img src={`${base}screenshots/mobile-story.png`} alt="Chronologie Notre histoire sur mobile." loading="lazy" decoding="async" /><figcaption>Notre histoire</figcaption></figure>
             <figure class="phone"><img src={`${base}screenshots/mobile-preferences.png`} alt="Préférences sur mobile." loading="lazy" decoding="async" /><figcaption>Préférences</figcaption></figure>
             <figure class="phone"><img src={`${base}screenshots/mobile-premium.png`} alt="Abonnement Premium sur mobile." loading="lazy" decoding="async" /><figcaption>Abonnement</figcaption></figure>
           </div>
@@ -817,28 +847,29 @@ const faqs = [
       <div class="container privacy">
         <div class="privacy-intro" data-reveal>
           <ChapterLabel number="05" label="Confidentialité" />
-          <h2 class="display">Vos souvenirs restent privés.</h2>
+          <h2 class="display">Vos souvenirs restent <em>privés.</em></h2>
           <p class="lede">
-            Pas de fil public. Pas d’accès administrateur pour parcourir vos contenus. Des règles
-            claires, vérifiables, et des limites assumées.
+            Votre cercle reste privé. Personne dans l’équipe ne parcourt vos souvenirs. Des règles
+            simples, et des limites expliquées clairement.
           </p>
 
           <blockquote class="privacy-quote">
             <span aria-hidden="true">“</span>
-            Un administrateur peut faire fournir un contenu. Il ne peut pas parcourir librement vos souvenirs ; seule la modération d’un contenu signalé est possible, et elle est tracée.
+            Nous ne lisons pas vos souvenirs pour les parcourir. Si un membre de votre cercle signale une photo
+            ou un message blessant, nous regardons seulement ce contenu, pour décider s’il faut
+            le masquer.
           </blockquote>
           <p class="lede">
-            Pour les messages différés, la clé est conservée de façon chiffrée pour la
-            récupération sur un autre appareil. Aucun écran ne permet de les lire ; l’équipe
-            s’interdit de les consulter. C’est un engagement moral, pas une promesse
-            cryptographique de bout en bout.
+            Vos messages différés restent protégés et ne s’ouvrent qu’aux destinataires que vous
+            avez choisis. Si vous perdez l’accès, une clé de secours conservée par la plateforme
+            permet de les récupérer. L’équipe ne l’utilise jamais pour les lire.
           </p>
 
           <div class="privacy-stamp" aria-hidden="true">
             <span class="privacy-stamp__ring"></span>
             <span class="privacy-stamp__ring privacy-stamp__ring--inner"></span>
             <Icon name="lock" />
-            <small>Accès quotidien<br />inexistant</small>
+            <small>Personne ne lit<br />vos souvenirs</small>
           </div>
         </div>
 
@@ -849,24 +880,15 @@ const faqs = [
               <div>
                 <span class="privacy-card__index" aria-hidden="true">0{index + 1}</span>
                 <h3>{card.title}</h3>
-                <p>
-                  {card.text}
-                  {card.abbr && (
-                    <>
-                      {" "}
-                      <abbr title="Délégué à la protection des données — la personne qui veille au respect du RGPD">DPO</abbr>.
-                    </>
-                  )}
-                </p>
+                <p>{card.text}</p>
               </div>
             </article>
           ))}
 
           <div class="privacy-note" data-reveal>
-            <strong>Ce que nous ne promettons pas : une sécurité magique.</strong> La plateforme
-            détiendra une part du coffre de libération. La garantie est technique et procédurale :
-            quorum, séparation des rôles, journal, alerte et audit. Les détails et les limites
-            seront publiés avant l’ouverture.
+            <strong>Nous ne promettons pas une sécurité magique.</strong> Aucun service ne peut
+            garantir zéro risque. Ce qui compte, c’est de vous le dire franchement, de protéger
+            ce qui peut l’être et de vous prévenir si quelque chose ne va pas.
           </div>
         </div>
       </div>
@@ -910,7 +932,7 @@ const faqs = [
             <p class="capsule-eyebrow">Pour Emma · à ouvrir le jour venu</p>
             <h3>Un mot pour plus tard</h3>
             <p class="capsule-text">
-              Une lettre audio de Henri, gardée à l’abri jusqu’au moment choisi.
+              Une lettre audio de Jeanne, gardée à l’abri jusqu’au moment choisi.
             </p>
             <Waveform bars={20} class="capsule-wave" />
 
@@ -924,18 +946,70 @@ const faqs = [
               Ouvrir la capsule
             </button>
 
-            <div class="capsule-message" id="capsule-message" hidden>
+            <div class="capsule-message" id="capsule-message" data-capsule-message hidden>
               <p>
-                « Emma, si tu lis ces mots, c’est que le moment est venu. Je t’aime, et je serai
-                toujours là dans ce que je t’ai raconté. »
+                « Emma, si tu lis ces mots, c’est que le moment est venu. Je t’aime, et je n’ai
+                jamais cessé de t’aimer. Tu vas me manquer, mais je serai toujours là dans les
+                histoires que je t’ai racontées, dans les photos que nous avons regardées, et dans
+                les mots que je te laisse aujourd’hui. Prends soin de toi. Vis, ris, aime. Et quand
+                tu penseras à moi, ne sois pas triste trop longtemps : je serai là, un peu, dans
+                tout ce que je t’ai transmis. »
               </p>
-              <span>Henri — exemple fictif</span>
+              <span>Jeanne — exemple fictif</span>
             </div>
 
             <span class="capsule-spark capsule-spark--one" aria-hidden="true">✦</span>
             <span class="capsule-spark capsule-spark--two" aria-hidden="true">✦</span>
             <span class="capsule-spark capsule-spark--three" aria-hidden="true">✦</span>
           </div>
+
+          <div class="capsule capsule--secret" data-capsule>
+            <div class="capsule-top">
+              <span class="capsule-label">Démonstration</span>
+              <span class="capsule-state" data-capsule-state>Scellé</span>
+            </div>
+
+            <div class="capsule-seal" aria-hidden="true">
+              <span class="capsule-seal__ring"></span>
+              <Icon name="lock" />
+            </div>
+
+            <p class="capsule-eyebrow">Pour ses enfants · à ouvrir le jour venu</p>
+            <h3>Une épargne pour plus tard</h3>
+            <p class="capsule-text">
+              Jeanne a mis de l’argent de côté pour ses enfants, sans jamais leur dire.
+            </p>
+            <Waveform bars={20} class="capsule-wave" />
+
+            <button
+              class="button button--light capsule-button"
+              type="button"
+              data-capsule-toggle
+              aria-expanded="false"
+              aria-controls="capsule-secret-message"
+            >
+              Ouvrir le secret
+            </button>
+
+            <div class="capsule-message" id="capsule-secret-message" data-capsule-message hidden>
+              <p>
+                « Mes enfants, si vous lisez ces mots, c’est que le moment est venu. J’ai mis une
+                épargne de côté pour vous, sans jamais rien dire. Elle n’est pas là pour remplacer
+                les mots, mais pour vous donner un peu d’air : pour démarrer, pour vous relever, ou
+                pour réaliser un projet qui vous tient à cœur. Servez-vous-en avec sagesse. Et
+                surtout, prenez soin les uns des autres.
+                L’épargne est déposée à la Banque des Familles, sur le compte fictif n° 0000 1234
+                5678 9012. La lettre originale et les références du compte sont chez Maître Claire
+                Dubois, notaire à Lyon : c’est elle qui vous les remettra le jour venu. »
+              </p>
+              <span>Jeanne — exemple fictif</span>
+            </div>
+
+            <span class="capsule-spark capsule-spark--one" aria-hidden="true">✦</span>
+            <span class="capsule-spark capsule-spark--two" aria-hidden="true">✦</span>
+            <span class="capsule-spark capsule-spark--three" aria-hidden="true">✦</span>
+          </div>
+
           <p class="capsule-foot">Démonstration — famille fictive. Aucune donnée n’est enregistrée.</p>
         </div>
       </div>
@@ -955,15 +1029,38 @@ const faqs = [
       <div class="container continuity">
         <div class="continuity-intro" data-reveal>
           <ChapterLabel number="07" label="Continuité" />
-          <h2 class="display">Une promesse qui ne dépend pas d’une seule entreprise.</h2>
-          <p class="lede">Nous avons prévu la suite, même si nous ne sommes plus là.</p>
+          <h2 class="display">Une promesse qui tient <em>même si nous ne sommes plus là.</em></h2>
+          <p class="lede">Le kit de continuité, ce sont deux documents complémentaires remis à deux contacts de confiance. Aucun des deux ne suffit seul : ensemble, ils permettent de rouvrir l’archive chiffrée de vos messages si la plateforme s’arrête.</p>
 
-          <div class="key-visual" aria-hidden="true">
-            <span class="key-node">Contact 1</span>
-            <span class="key-link"></span>
-            <span class="key-lock"><Icon name="key" /></span>
-            <span class="key-link"></span>
-            <span class="key-node">Contact 2</span>
+          <div class="key-visual" data-key-visual>
+            <button
+              class="key-node"
+              type="button"
+              data-key-part
+              aria-pressed="false"
+              aria-controls="key-part-a"
+            >
+              Contact 1
+            </button>
+            <span class="key-link" aria-hidden="true"></span>
+            <span class="key-lock" aria-hidden="true"><Icon name="key" /></span>
+            <span class="key-link" aria-hidden="true"></span>
+            <button
+              class="key-node"
+              type="button"
+              data-key-part
+              aria-pressed="false"
+              aria-controls="key-part-b"
+            >
+              Contact 2
+            </button>
+
+            <div class="key-parts" aria-live="polite">
+              <span class="key-part" id="key-part-a" hidden>Part A · 7F3K‑…</span>
+              <span class="key-part" id="key-part-b" hidden>Part B · 9Q2M‑…</span>
+              <span class="key-reunited" data-key-reunited hidden>Les deux parts réunies ✨</span>
+            </div>
+
             <span class="key-caption">Deux parts. Une même promesse.</span>
           </div>
         </div>
@@ -973,23 +1070,32 @@ const faqs = [
             <h3>La conservation</h3>
             <p>
               Vos messages différés restent scellés jusqu’à leur libération, avec un plancher de
-              5 ans. Ils sont financés par les revenus de la plateforme, sans frais caché.
+              5 ans. Les frais sont réels, pour vous comme pour nous : la plateforme ne peut exister
+              que si elle est financée. C’est un projet pensé pour durer avec vous, et il durera
+              grâce à votre soutien.
             </p>
           </article>
           <article class="continuity-card" data-reveal>
             <h3>Le kit de continuité</h3>
             <p>
-              Les deux contacts de confiance que vous désignez détiennent chacun une part du kit de
-              continuité. Si la plateforme venait à fermer, après 90 jours d’indisponibilité et sur
-              présentation d’un document officiel, les deux contacts peuvent agir ensemble pour
-              libérer vos messages.
+              Le kit de continuité, c’est comme un coffre dont la clé est coupée en deux. Il
+              contient deux PDF — une part de clé chacun — et une archive chiffrée de vos messages.
+              Les deux contacts de confiance que vous désignez en détiennent un chacun. Il faut les
+              deux parts pour ouvrir l’archive : un seul contact ne peut donc pas lire vos messages.
             </p>
-            <p>Pas d’avocat, pas de frais : la continuité repose sur vos proches.</p>
+            <p>
+              Si la plateforme venait à fermer, ils peuvent agir ensemble après 90 jours
+              d’indisponibilité, sur présentation d’un document officiel, pour libérer vos messages.
+            </p>
+            <p>
+              Pas d’avocat à payer, pas de frais supplémentaires de notre côté : la continuité
+              repose sur vos proches et sur les deux documents du kit.
+            </p>
           </article>
         </div>
 
         <div class="continuity-quote" data-reveal>
-          <p>Ce n’est pas une garantie éternelle. C’est une architecture conçue pour durer.</p>
+          <p>Rien n’est éternel. Mais nous avons construit un système solide pour que vos messages traversent le temps.</p>
           <span class="phase-note">Engagements en cours de mise en œuvre</span>
         </div>
       </div>
@@ -1000,7 +1106,7 @@ const faqs = [
         <div class="section-head">
           <div data-reveal>
             <ChapterLabel number="08" label="Pour qui" />
-            <h2 class="display">Pour les familles qui veulent garder le lien.</h2>
+            <h2 class="display">Pour les familles qui veulent <em>garder le lien.</em></h2>
           </div>
           <p class="lede" data-reveal>
             De la voix des grands-parents aux souvenirs des plus jeunes.
@@ -1022,34 +1128,33 @@ const faqs = [
     </section>
 
     <section class="section never-section" id="engagements">
-      <div class="container">
-        <div class="never-head">
-          <div data-reveal>
-            <ChapterLabel number="09" label="Nos limites" />
-            <h2 class="display">Ce que nous ne ferons <em>jamais.</em></h2>
-          </div>
-          <p class="lede" data-reveal>
+      <div class="container never-layout">
+        <div class="never-head" data-reveal>
+          <ChapterLabel number="09" label="Nos limites" />
+          <h2 class="display">Ce que nous ne ferons <em>jamais.</em></h2>
+          <p class="lede">
             Six refus simples. Ils font partie du produit autant que les fonctionnalités.
           </p>
         </div>
 
-        <ul class="never-list" data-reveal>
-          {engagements.map((engagement, index) => (
-            <li style={`--i:${index}`}>
-              <span class="never-index" aria-hidden="true">0{index + 1}</span>
-              <span class="never-text">{engagement}</span>
-              <Icon name="x" />
-            </li>
-          ))}
-        </ul>
+        <div class="never-track">
+          <div class="never-progress" aria-hidden="true">
+            <span data-never-progress></span>
+          </div>
 
-        <p class="engagements-foot" data-reveal>
-          La distinction entre message différé et testament est expliquée dans la FAQ. La plateforme
-          ne crée aucun droit successoral et ne remplace pas un notaire.
-        </p>
-        <p class="engagements-quote" data-reveal>
-          La confiance ne se décrète pas. Elle se prouve, et elle se limite.
-        </p>
+          <ol class="never-list">
+            {engagements.map((engagement, index) => (
+              <li class="never-item" data-never-item style={`--i:${index}`}>
+                <span class="never-index" aria-hidden="true">0{index + 1}</span>
+                <div class="never-body">
+                  <h3 class="never-text">{engagement.title}</h3>
+                  <p class="never-why">{engagement.why}</p>
+                </div>
+                <span class="never-mark" aria-hidden="true">✕</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -1058,11 +1163,12 @@ const faqs = [
         <div class="section-head">
           <div data-reveal>
             <ChapterLabel number="10" label="Tarifs" />
-            <h2 class="display">Un abonnement simple, pour une promesse durable.</h2>
+            <h2 class="display">Un abonnement simple, pour une <em>promesse durable.</em></h2>
           </div>
           <p class="lede" data-reveal>
-            Le gratuit permet de consulter. Le Premium permet de participer et de préparer la
-            transmission.
+            Le gratuit permet de consulter. Le Premium permet de participer, de préparer la
+            transmission — et de faire vivre le site. C’est lui qui finance le stockage, les
+            sauvegardes et la sécurité. Sans ces abonnements, rien ne peut durer.
           </p>
         </div>
 
@@ -1077,9 +1183,9 @@ const faqs = [
             <p class="price">0 €</p>
             <p class="price-for">Pour consulter et recevoir.</p>
             <ul class="price-list">
-              <li><Icon name="check" />Voir les photos, vidéos et audios partagés.</li>
+              <li><Icon name="check" />Voir les photos, vidéos, voix, histoires, documents, messages et secrets partagés.</li>
               <li><Icon name="check" />Lire les messages et les histoires.</li>
-              <li><Icon name="check" />Consulter les albums et les timelines accessibles.</li>
+              <li><Icon name="check" />Consulter les albums et les chronologies accessibles.</li>
               <li><Icon name="check" />Recevoir les messages qui vous sont destinés.</li>
             </ul>
             <div class="price-cta">
@@ -1101,7 +1207,7 @@ const faqs = [
               <li><Icon name="check" />Créer des albums, des souvenirs et des histoires.</li>
               <li><Icon name="check" />Préparer des messages différés.</li>
               <li><Icon name="check" />250 Go inclus, dans le cadre d’un usage familial raisonnable.</li>
-              <li><Icon name="check" />IA locale incluse (Ollama, Whisper, Kokoro) avec un quota raisonnable : transcription, recherche, résumé et lecture audio.</li>
+              <li><Icon name="check" />IA locale incluse avec un quota raisonnable : transcription, recherche, résumé et lecture audio.</li>
               <li><Icon name="check" />Des messages différés conservés jusqu’à leur libération.</li>
             </ul>
             <div class="price-cta">
@@ -1115,10 +1221,12 @@ const faqs = [
         </div>
 
         <p class="pricing-note" data-reveal>
-          <strong>Pourquoi 10 € ?</strong> Ce n’est pas seulement un accès à une application. C’est du
-          stockage, des sauvegardes, de la sécurité, de la maintenance, des audits, l’IA
-          auto-hébergée et la conservation des messages différés. Nous ne vendons pas vos données.
-          Nous ne diffusons pas de publicité. Votre abonnement finance la durée.
+          <strong>Pourquoi 10 € ?</strong> Ce n’est pas seulement un accès à une application. C’est
+          un service accessible depuis le web, Windows, macOS, Linux, Android et iOS : les mêmes
+          souvenirs, sur tous vos écrans. C’est aussi du stockage, des sauvegardes, de la sécurité,
+          de la maintenance, des audits, l’IA auto-hébergée et la conservation des messages différés.
+          Nous ne vendons pas vos données. Nous ne diffusons pas de publicité. Votre abonnement
+          finance la durée.
         </p>
         <p class="pricing-note" data-reveal>
           Le tarif et l’engagement de 12 mois seront confirmés dans les CGV après revue juridique.
@@ -1131,15 +1239,15 @@ const faqs = [
       <div class="container story">
         <div class="story-copy" data-reveal>
           <ChapterLabel number="11" label="Un exemple" />
-          <h2 class="display">Une lettre pour plus tard.</h2>
+          <h2 class="display">Une lettre <em>pour plus tard.</em></h2>
           <p class="lede">
-            Henri a 78 ans. Il enregistre une lettre audio pour Emma, sa petite-fille. Il ne veut pas
-            qu’elle l’écoute maintenant. Il choisit une date. Ou peut-être après sa mort, quand le
-            moment sera venu.
+            Jeanne a 78 ans. Elle enregistre une lettre audio pour Emma, sa petite-fille. Elle ne
+            veut pas qu’elle l’écoute maintenant. Elle choisit une date. Ou peut-être après sa mort,
+            quand le moment sera venu.
           </p>
           <p class="lede">
             Le message reste scellé. Emma est prévenue. Les contacts de confiance veillent. Le jour
-            venu, elle reçoit un lien personnel et découvre la voix de son grand-père.
+            venu, elle reçoit un lien personnel et découvre la voix de sa grand-mère.
           </p>
           <p class="story-punch">Ce n’est pas un testament. C’est un mot pour la vie.</p>
           <p class="story-caption">Exemple de parcours. Famille fictive.</p>
@@ -1164,7 +1272,7 @@ const faqs = [
 
           <div class="story-audio" aria-hidden="true">
             <span class="story-audio__dot"></span>
-            <span class="story-audio__label">Lettre audio · Henri</span>
+            <span class="story-audio__label">Lettre audio · Jeanne</span>
             <Waveform bars={18} class="story-wave" />
             <span class="story-audio__time">01:42</span>
           </div>
@@ -1173,7 +1281,9 @@ const faqs = [
             <blockquote>
               <p>
                 « Le jour où j’ai entendu sa voix, j’ai compris que ce n’était pas un fichier.
-                C’était lui. »
+                C’était elle. C’était ma grand-mère, avec ses pauses, son rire au milieu d’une
+                phrase, sa façon de dire mon prénom. J’ai fermé les yeux, et pendant quelques
+                minutes, elle était encore là. Pas dans un souvenir vague : vraiment là. Merci à la plateforme La vie qui bouscule de m’avoir permis de l’entendre encore. »
               </p>
             </blockquote>
             <figcaption>Emma, 24 ans — exemple fictif.</figcaption>
@@ -1187,10 +1297,10 @@ const faqs = [
         <div class="section-head">
           <div data-reveal>
             <ChapterLabel number="12" label="Témoignages" />
-            <h2 class="display">Des histoires vraies.</h2>
+            <h2 class="display">Des histoires <em>vraies.</em></h2>
           </div>
           <p class="lede" data-reveal>
-            Des familles qui ont déjà vécu ce que le projet veut rendre possible.
+            Des familles qui ont connu l’absence, et qui savent ce que quelques mots peuvent changer.
           </p>
         </div>
 
@@ -1233,7 +1343,7 @@ const faqs = [
       <div class="container faq-layout">
         <div class="faq-intro" data-reveal>
           <ChapterLabel number="13" label="FAQ" />
-          <h2 class="display">Questions fréquentes.</h2>
+          <h2 class="display">Questions <em>fréquentes.</em></h2>
           <p class="lede">
             Les réponses aux questions les plus fréquentes sur le projet.
           </p>
@@ -1272,7 +1382,7 @@ const faqs = [
           <span class="live-dot live-dot--light" aria-hidden="true"></span>
           Ouverture 2027/28
         </p>
-        <h2>Les liens d’aujourd’hui.<br /><em>Les mots pour demain.</em></h2>
+        <h2 class="display">Les liens d’aujourd’hui.<br /><em>Les mots pour demain.</em></h2>
         <p>
           En attendant, vous pouvez nous écrire. Dites-nous ce que vous aimeriez transmettre, ou
           simplement ce que vous pensez de cette idée.
@@ -1618,20 +1728,55 @@ const faqs = [
       });
     }
 
-    // ---------- Capsule de démonstration ----------
-    const capsule = document.querySelector<HTMLElement>("[data-capsule]");
-    const capsuleToggle = document.querySelector<HTMLButtonElement>("[data-capsule-toggle]");
-    const capsuleMessage = document.getElementById("capsule-message");
-    const capsuleState = document.querySelector<HTMLElement>("[data-capsule-state]");
+    // ---------- Capsules de démonstration ----------
+    document.querySelectorAll<HTMLElement>("[data-capsule]").forEach((capsule) => {
+      const capsuleToggle = capsule.querySelector<HTMLButtonElement>("[data-capsule-toggle]");
+      const capsuleMessage = capsule.querySelector<HTMLElement>("[data-capsule-message]");
+      const capsuleState = capsule.querySelector<HTMLElement>("[data-capsule-state]");
+      if (!capsuleToggle || !capsuleMessage) return;
 
-    if (capsule && capsuleToggle && capsuleMessage) {
+      const openLabel = capsuleToggle.textContent?.trim() || "Ouvrir la capsule";
+
       capsuleToggle.addEventListener("click", () => {
         const willOpen = capsuleToggle.getAttribute("aria-expanded") !== "true";
         capsuleToggle.setAttribute("aria-expanded", String(willOpen));
         capsule.classList.toggle("is-open", willOpen);
         capsuleMessage.hidden = !willOpen;
-        capsuleToggle.textContent = willOpen ? "Refermer la capsule" : "Ouvrir la capsule";
+        capsuleToggle.textContent = willOpen ? "Refermer la capsule" : openLabel;
         if (capsuleState) capsuleState.textContent = willOpen ? "Ouvert" : "Scellé";
+      });
+    });
+
+    // ---------- Kit de continuité : parts de clé ----------
+    const keyVisual = document.querySelector<HTMLElement>("[data-key-visual]");
+    if (keyVisual) {
+      const keyParts = Array.from(
+        keyVisual.querySelectorAll<HTMLButtonElement>("[data-key-part]"),
+      );
+
+      const updateKeyParts = () => {
+        let activeParts = 0;
+        keyParts.forEach((button) => {
+          const isActive = button.getAttribute("aria-pressed") === "true";
+          const target = document.getElementById(
+            button.getAttribute("aria-controls") || "",
+          );
+          if (target) target.hidden = !isActive;
+          if (isActive) activeParts += 1;
+        });
+
+        const bothParts = activeParts === keyParts.length;
+        keyVisual.classList.toggle("is-reunited", bothParts);
+        const reunited = keyVisual.querySelector<HTMLElement>("[data-key-reunited]");
+        if (reunited) reunited.hidden = !bothParts;
+      };
+
+      keyParts.forEach((button) => {
+        button.addEventListener("click", () => {
+          const nextState = button.getAttribute("aria-pressed") !== "true";
+          button.setAttribute("aria-pressed", String(nextState));
+          updateKeyParts();
+        });
       });
     }
 
@@ -1795,6 +1940,42 @@ const faqs = [
           if (submitButton) submitButton.disabled = false;
         }
       });
+    }
+  </script>
+
+  <script>
+    // Progression des engagements : la carte au centre devient active.
+    const neverItems = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-never-item]"),
+    );
+    const neverProgress = document.querySelector<HTMLElement>(
+      "[data-never-progress]",
+    );
+
+    if (neverItems.length && neverProgress) {
+      const setActive = (index: number) => {
+        neverItems.forEach((item, itemIndex) => {
+          item.classList.toggle("is-active", itemIndex === index);
+        });
+        neverProgress.style.width = `${
+          ((index + 1) / neverItems.length) * 100
+        }%`;
+      };
+
+      setActive(0);
+
+      const neverObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const index = neverItems.indexOf(entry.target as HTMLElement);
+            if (index >= 0) setActive(index);
+          });
+        },
+        { rootMargin: "-35% 0px -45% 0px", threshold: 0.01 },
+      );
+
+      neverItems.forEach((item) => neverObserver.observe(item));
     }
   </script>
 </BaseLayout>

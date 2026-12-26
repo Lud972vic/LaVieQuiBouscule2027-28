@@ -5,27 +5,30 @@
    ========================================================= */
 
 :root {
-  --ivory: #f8f5ef;
-  --cream: #fffcf7;
-  --paper: #f2ede3;
-  --green: #1e3a33;
-  --green-deep: #10251f;
-  --forest: #16352d;
-  --forest-night: #0b1d18;
-  --terracotta: #c97250;
-  --terracotta-deep: #974628;
-  --peach: #f0b597;
-  --peach-soft: #f7ded0;
-  --sage: #dbe7da;
+  --ivory: #fdf0dc;
+  --cream: #fff9ee;
+  --paper: #f7e3ca;
+  --green: #2f4234;
+  --green-deep: #1f2c22;
+  --forest: #2a3b2e;
+  --forest-night: #17231b;
+  --terracotta: #df7a3f;
+  --terracotta-deep: #b34f1e;
+  --peach: #f7a26d;
+  --peach-soft: #fcd3b2;
+  --orange: #ea7f3c;
+  --orange-deep: #b84a16;
+  --orange-soft: #f9c49c;
+  --sage: #efe1c9;
   --sage-deep: #bfd1bc;
-  --sand: #e9dfcf;
-  --gold: #d8a441;
-  --ink: #18241f;
-  --muted: #56625c;
+  --sand: #f8cba3;
+  --gold: #e3a03f;
+  --ink: #2b2a21;
+  --muted: #665b4c;
   --on-dark: #f8f5ef;
   --muted-dark: rgba(248, 245, 239, 0.74);
-  --line: rgba(30, 58, 51, 0.13);
-  --line-strong: rgba(30, 58, 51, 0.26);
+  --line: rgba(47, 66, 52, 0.14);
+  --line-strong: rgba(47, 66, 52, 0.28);
   --white-line: rgba(255, 252, 247, 0.16);
 
   --serif: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
@@ -49,8 +52,8 @@
   --gutter: clamp(1.15rem, 4vw, 2.75rem);
   --section: clamp(4.5rem, 9vw, 8rem);
 
-  --shadow-soft: 0 24px 60px -24px rgba(30, 58, 51, 0.28);
-  --shadow-card: 0 22px 50px -26px rgba(30, 58, 51, 0.32);
+  --shadow-soft: 0 24px 60px -24px rgba(47, 66, 52, 0.28);
+  --shadow-card: 0 22px 50px -26px rgba(47, 66, 52, 0.32);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -150,7 +153,7 @@ ol {
 }
 
 ::selection {
-  background: var(--peach);
+  background: var(--orange-soft);
   color: var(--green-deep);
 }
 
@@ -189,7 +192,7 @@ ol {
 .section--forest {
   overflow: clip;
   background:
-    radial-gradient(80rem 42rem at 88% -12%, rgba(201, 114, 80, 0.2), transparent 62%),
+    radial-gradient(80rem 42rem at 88% -12%, rgba(228, 134, 74, 0.2), transparent 62%),
     radial-gradient(60rem 38rem at -8% 108%, rgba(219, 231, 218, 0.12), transparent 60%),
     var(--green-deep);
   color: var(--cream);
@@ -232,9 +235,26 @@ ol {
 }
 
 .display em {
+  padding-inline: 0.02em;
   color: var(--terracotta-deep);
   font-style: italic;
   font-weight: 470;
+  background-image: linear-gradient(
+    180deg,
+    transparent 90%,
+    rgba(249, 196, 156, 0.62) 90%,
+    rgba(234, 127, 60, 0.52) 96%,
+    transparent 96%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 0.9s var(--ease);
+}
+
+.reveal:not(.is-visible) .display em {
+  background-size: 0 100%;
 }
 
 .display--light {
@@ -243,6 +263,13 @@ ol {
 
 .display--light em {
   color: var(--peach);
+  background-image: linear-gradient(
+    180deg,
+    transparent 90%,
+    rgba(249, 196, 156, 0.38) 90%,
+    rgba(234, 127, 60, 0.3) 96%,
+    transparent 96%
+  );
 }
 
 .lede {
@@ -375,7 +402,7 @@ abbr[title] {
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--terracotta);
-  box-shadow: 0 0 0 3px rgba(201, 114, 80, 0.16);
+  box-shadow: 0 0 0 3px rgba(228, 134, 74, 0.16);
 }
 
 .live-dot {
@@ -385,7 +412,7 @@ abbr[title] {
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--terracotta);
-  box-shadow: 0 0 0 0 rgba(201, 114, 80, 0.45);
+  box-shadow: 0 0 0 0 rgba(228, 134, 74, 0.45);
   animation: live-pulse 2.6s ease-out infinite;
 }
 
@@ -469,14 +496,14 @@ abbr[title] {
   color: var(--cream);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 12px 28px -10px rgba(16, 37, 31, 0.55);
+    0 12px 28px -10px rgba(31, 44, 34, 0.55);
 }
 
 .button--primary:hover {
   color: var(--cream);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 18px 36px -12px rgba(16, 37, 31, 0.62);
+    0 18px 36px -12px rgba(31, 44, 34, 0.62);
 }
 
 .button--secondary {
@@ -580,7 +607,7 @@ abbr[title] {
   display: block;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, var(--terracotta), var(--gold) 55%, var(--peach));
+  background: linear-gradient(90deg, var(--orange-deep), var(--orange) 55%, var(--gold));
   transform: scaleX(0);
   transform-origin: left;
   will-change: transform;
@@ -598,7 +625,7 @@ abbr[title] {
   gap: 0.4rem 0.55rem;
   padding: 0.55rem var(--gutter);
   background:
-    radial-gradient(40rem 10rem at 15% 0%, rgba(201, 114, 80, 0.22), transparent 70%),
+    radial-gradient(40rem 10rem at 15% 0%, rgba(228, 134, 74, 0.22), transparent 70%),
     var(--green-deep);
   color: rgba(255, 252, 247, 0.88);
   font-size: 0.73rem;
@@ -639,7 +666,7 @@ abbr[title] {
 .site-header.is-scrolled {
   border-bottom-color: var(--line);
   background: var(--ivory);
-  box-shadow: 0 16px 40px -30px rgba(30, 58, 51, 0.5);
+  box-shadow: 0 16px 40px -30px rgba(47, 66, 52, 0.5);
 }
 
 .header-inner {
@@ -737,7 +764,7 @@ abbr[title] {
 }
 
 .site-nav ul a:hover {
-  background: rgba(30, 58, 51, 0.065);
+  background: rgba(47, 66, 52, 0.065);
   color: var(--green);
 }
 
@@ -802,7 +829,7 @@ abbr[title] {
   border: 1px solid var(--line);
   border-radius: 0.5rem;
   background: rgba(255, 252, 247, 0.94);
-  box-shadow: 0 8px 22px -14px rgba(30, 58, 51, 0.45);
+  box-shadow: 0 8px 22px -14px rgba(47, 66, 52, 0.45);
   color: var(--muted);
   font-size: 0.58rem;
   line-height: 1.35;
@@ -1157,7 +1184,7 @@ abbr[title] {
   border-color: var(--green);
   outline: none;
   background: var(--cream);
-  box-shadow: 0 0 0 4px rgba(30, 58, 51, 0.12);
+  box-shadow: 0 0 0 4px rgba(47, 66, 52, 0.12);
 }
 
 .contact-form-submit {
@@ -1283,13 +1310,13 @@ abbr[title] {
 
 @keyframes live-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(201, 114, 80, 0.45);
+    box-shadow: 0 0 0 0 rgba(228, 134, 74, 0.45);
   }
   70% {
-    box-shadow: 0 0 0 7px rgba(201, 114, 80, 0);
+    box-shadow: 0 0 0 7px rgba(228, 134, 74, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(201, 114, 80, 0);
+    box-shadow: 0 0 0 0 rgba(228, 134, 74, 0);
   }
 }
 

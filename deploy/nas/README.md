@@ -4,6 +4,9 @@ La procédure complète est dans
 [`Docs/OPS/NAS_SYNOLOGY.md`](../../Docs/OPS/NAS_SYNOLOGY.md). Ce dossier
 contient uniquement les fichiers à copier sur le NAS.
 
+Pour recréer le bundle `lvqb-nas` (dossier + ZIP prêt à déposer), voir
+[`Docs/OPS/CREER_BUNDLE_LVQB_NAS.md`](../../Docs/OPS/CREER_BUNDLE_LVQB_NAS.md).
+
 | Fichier | Rôle |
 |---|---|
 | `docker-compose.app.yml` | Ajoute le conteneur nginx `lvqb-web` et les secrets des Edge Functions |

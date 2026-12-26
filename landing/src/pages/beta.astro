@@ -1,6 +1,11 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
+import Waveform from "../components/Waveform.astro";
+import albumDeFamille from "../assets/images/album-de-famille.webp";
+import photoArchive from "../assets/images/photo-archive.webp";
+import tourEiffel from "../assets/images/tour-eiffel.webp";
 import { CONTACT_EMAIL, CONTACT_MAILTO } from "../config";
 
 const base = import.meta.env.BASE_URL;
@@ -25,20 +30,119 @@ const email = CONTACT_EMAIL;
   <main id="contenu" class="beta-page">
     <section class="beta-hero">
       <div class="container beta-hero__inner">
-        <p class="eyebrow">Phase 1 — Beta privée</p>
-        <h1>Aidez-nous à ouvrir<br /><em>la maison.</em></h1>
-        <p class="beta-hero__lede">
-          Nous ouvrons l’application à quelques familles seulement, avant le
-          lancement public. Pas de paiement, pas de publicité : juste un espace
-          privé à tester avec vous, et votre regard pour le rendre meilleur.
-        </p>
-        <p class="beta-hero__note">Gratuit · sans carte bancaire · 6 mois Premium offerts</p>
-        <div class="button-row">
-          <a class="button button--light button--large" href={`${mailto}?subject=Beta%20priv%C3%A9e%20La%20vie%20qui%20bouscule`}>
-            Demander une place
-          </a>
-          <a class="text-link beta-hero__link" href={base}>Retour à l’accueil</a>
+        <div class="beta-hero__grid">
+          <div class="beta-hero__copy">
+            <p class="eyebrow">Phase 1 — Beta privée</p>
+            <h1 class="hero-title beta-hero__title">
+              <span class="hero-line">
+                <span class="hero-word" style="--i:0">Aidez-nous</span>
+              </span>
+              <span class="hero-line">
+                <span class="hero-word" style="--i:1">à</span>
+                <span class="hero-word" style="--i:2">ouvrir</span>
+              </span>
+              <span class="hero-line">
+                <span class="hero-word hero-word--accent" style="--i:3"><em>la maison.</em></span>
+              </span>
+            </h1>
+            <p class="beta-hero__lede">
+              Nous ouvrons l’application à quelques familles seulement, avant le
+              lancement public. Pas de paiement, pas de publicité : juste un espace
+              privé à tester avec vous, et votre regard pour le rendre meilleur.
+            </p>
+            <p class="beta-hero__note">Gratuit · sans carte bancaire · 6 mois Premium offerts</p>
+            <div class="button-row">
+              <a class="button button--light button--large" href={`${mailto}?subject=Beta%20priv%C3%A9e%20La%20vie%20qui%20bouscule`}>
+                Demander une place
+              </a>
+              <a class="text-link beta-hero__link" href={base}>Retour à l’accueil</a>
+            </div>
+          </div>
+
+          <div
+            class="hero-stage beta-hero__stage"
+            role="group"
+            aria-label="Collage de souvenirs de famille : album photo, photographies anciennes, tour Eiffel miniature, message vocal scellé et sceau d’ouverture 2027/28."
+          >
+            <div class="stage-panel">
+              <span class="stage-grid" aria-hidden="true"></span>
+              <span class="stage-label">Mémoire familiale privée</span>
+              <span class="stage-ring stage-ring--one" aria-hidden="true"></span>
+              <span class="stage-ring stage-ring--two" aria-hidden="true"></span>
+
+              <figure class="hero-card hero-card--main">
+                <Image
+                  src={albumDeFamille}
+                  alt=""
+                  widths={[480, 720, 960, 1200]}
+                  sizes="(max-width: 980px) 70vw, 30vw"
+                  format="webp"
+                  quality={84}
+                  loading="eager"
+                  fetchpriority="high"
+                />
+                <figcaption class="photo-credit">
+                  Photo d’illustration — <a href={`${base}credits-photo/`}>Laura Fuhrman / Unsplash</a>
+                </figcaption>
+              </figure>
+
+              <figure class="hero-card hero-card--left">
+                <Image
+                  src={photoArchive}
+                  alt=""
+                  widths={[320, 480, 640]}
+                  sizes="(max-width: 980px) 34vw, 16vw"
+                  format="webp"
+                  quality={82}
+                  loading="eager"
+                  decoding="async"
+                />
+                <figcaption class="photo-credit">
+                  Photo d’illustration — <a href={`${base}credits-photo/`}>Jonathan Borba / Pexels</a>
+                </figcaption>
+              </figure>
+
+              <figure class="hero-card hero-card--right">
+                <Image
+                  src={tourEiffel}
+                  alt=""
+                  widths={[320, 480, 640]}
+                  sizes="(max-width: 980px) 32vw, 15vw"
+                  format="webp"
+                  quality={82}
+                  loading="eager"
+                  decoding="async"
+                />
+                <figcaption class="photo-credit">
+                  Photo d’illustration — <a href={`${base}credits-photo/`}>Ulrich Derboven / Unsplash</a>
+                </figcaption>
+              </figure>
+
+              <div class="voice-note">
+                <span class="voice-note__icon"><Icon name="mic" /></span>
+                <span class="voice-note__copy">
+                  <strong>Un mot pour Emma</strong>
+                  <small>Message scellé</small>
+                </span>
+                <Waveform bars={11} class="waveform--small" />
+              </div>
+
+              <div class="hero-seal">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <defs>
+                    <path id="seal-path-beta" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"></path>
+                  </defs>
+                  <text>
+                    <textPath href="#seal-path-beta">LA VIE QUI BOUSCULE · OUVERTURE 2027/28 · </textPath>
+                  </text>
+                </svg>
+                <span>2027<br />28</span>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <a class="hero-credits" href={`${base}credits-photo/`}>Photos d’illustration — voir les crédits</a>
       </div>
     </section>
 
@@ -50,16 +154,17 @@ const email = CONTACT_EMAIL;
           <span class="beta-card__number">01</span>
           <h3>6 mois Premium offerts</h3>
           <p>
-            Toutes les fonctionnalités : cercles, photos, vidéos, audios,
-            documents, souvenirs, messages différés et contacts de confiance.
+            Toutes les fonctionnalités : cercles, photos, vidéos, voix, histoires,
+            documents, messages et secrets, y compris les messages différés et les
+            contacts de confiance.
           </p>
         </article>
         <article class="beta-card">
           <span class="beta-card__number">02</span>
           <h3>Un cercle privé</h3>
           <p>
-            Vous invitez uniquement les personnes que vous choisissez. Aucun
-            fil public, aucun algorithme, aucune publicité.
+            Vous invitez uniquement les personnes que vous choisissez. Aucune
+            page publique, aucun contenu imposé, aucune publicité.
           </p>
         </article>
         <article class="beta-card">
@@ -191,7 +296,7 @@ const email = CONTACT_EMAIL;
         </li>
         <li>
           <strong>Vous testez pendant quelques semaines.</strong>
-          <span>Photos, souvenirs, messages, invitations. À votre rythme.</span>
+          <span>Photos, vidéos, voix, histoires, documents, messages, secrets et invitations. À votre rythme.</span>
         </li>
         <li>
           <strong>Vous nous racontez.</strong>
@@ -212,7 +317,7 @@ const email = CONTACT_EMAIL;
         </p>
         <p class="beta-privacy__note">
           La beta est réservée aux familles majeures. Les personnes apparaissant
-          sur les photos et vidéos doivent être d’accord pour leur dépôt.
+          sur les photos, vidéos et voix doivent être d’accord pour leur dépôt.
         </p>
       </div>
     </section>
@@ -252,15 +357,15 @@ const email = CONTACT_EMAIL;
 
 <style>
   .beta-page {
-    background: var(--ivory, #f7f4ee);
-    color: var(--green, #263f39);
+    background: var(--ivory, #fdf0dc);
+    color: var(--green, #2f4234);
   }
 
   .beta-ribbon {
     display: flex;
     justify-content: center;
     padding: 1.15rem 1rem 0.55rem;
-    background: var(--ivory, #f7f4ee);
+    background: var(--ivory, #fdf0dc);
   }
 
   .beta-ribbon__band {
@@ -271,7 +376,7 @@ const email = CONTACT_EMAIL;
     gap: 0.85rem;
     width: min(100%, 980px);
     padding: 0.72rem 3rem;
-    color: #fff8ef;
+    color: #fff9ee;
     background: linear-gradient(180deg, #c0392b 0%, #a52a22 48%, #861b17 100%);
     clip-path: polygon(
       0 0,
@@ -297,7 +402,7 @@ const email = CONTACT_EMAIL;
   .beta-ribbon__tag {
     padding: 0.2rem 0.55rem;
     border-radius: 999px;
-    background: #f7e7c8;
+    background: #fbe0cb;
     color: #7f1d1a;
     font-size: 0.64rem;
     font-weight: 800;
@@ -307,11 +412,11 @@ const email = CONTACT_EMAIL;
   }
 
   .beta-ribbon__text {
-    color: #fff8ef;
+    color: #fff9ee;
   }
 
   .beta-ribbon__link {
-    color: #fff8ef;
+    color: #fff9ee;
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -319,45 +424,74 @@ const email = CONTACT_EMAIL;
   }
 
   .beta-hero {
-    background: linear-gradient(145deg, #1b302b 0%, #263f39 60%, #35544a 100%);
-    color: #fffdf9;
+    position: relative;
+    overflow: clip;
+    background: linear-gradient(145deg, #1f2c22 0%, #2f4234 60%, #3d4f3d 100%);
+    color: #fff9ee;
     padding: 5rem 0 4rem;
   }
 
+  .beta-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .beta-hero__copy {
+    min-width: 0;
+  }
+
+  .beta-hero__stage {
+    justify-self: end;
+    width: 100%;
+    max-width: 34rem;
+  }
+
   .beta-hero .eyebrow {
-    color: #e3b7a4;
+    color: #f7a26d;
   }
 
-  .beta-hero h1 {
-    color: #fffdf9;
+  .beta-hero h1.beta-hero__title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.02em;
+    color: #fff9ee;
     font-family: "Fraunces Variable", Georgia, serif;
-    font-size: clamp(2.5rem, 7vw, 5rem);
-    line-height: 0.99;
-    margin: 0.4rem 0 1.3rem;
-    letter-spacing: -0.02em;
+    font-size: clamp(3rem, 6.4vw, 6.1rem);
+    font-weight: 530;
+    line-height: 0.93;
+    margin: 0.5rem 0 1.3rem;
+    letter-spacing: -0.048em;
   }
 
-  .beta-hero h1 em {
-    color: #e3b7a4;
-    font-style: italic;
+  .beta-hero .hero-word--accent em {
+    color: var(--peach, #f7a26d);
+    background-image: linear-gradient(
+      180deg,
+      transparent 73%,
+      rgba(249, 196, 156, 0.32) 73%,
+      rgba(234, 127, 60, 0.32) 92%,
+      transparent 92%
+    );
   }
 
   .beta-hero__lede {
     max-width: 46rem;
     font-size: clamp(1.02rem, 2vw, 1.25rem);
     line-height: 1.65;
-    color: #f3eee6;
+    color: #fdf0dc;
   }
 
   .beta-hero__note {
     margin: 0.9rem 0 0;
-    color: #e3b7a4;
+    color: #f7a26d;
     font-size: 0.82rem;
     font-weight: 600;
   }
 
   .beta-hero__link {
-    color: #f3eee6;
+    color: #fdf0dc;
   }
 
   .beta-intro,
@@ -387,13 +521,13 @@ const email = CONTACT_EMAIL;
   .beta-card {
     padding: 1.4rem;
     border-radius: 1.2rem;
-    background: #fffdf9;
+    background: #fff9ee;
     border: 1px solid rgba(38, 63, 57, 0.14);
     box-shadow: 0 1rem 2.4rem rgba(27, 48, 43, 0.08);
   }
 
   .beta-card__number {
-    color: #8b422a;
+    color: #b84a16;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -410,7 +544,7 @@ const email = CONTACT_EMAIL;
   .beta-privacy p,
   .beta-cta p {
     line-height: 1.65;
-    color: #55605b;
+    color: #665b4c;
   }
 
   .beta-platforms {
@@ -420,10 +554,10 @@ const email = CONTACT_EMAIL;
   .beta-after {
     margin: 1.2rem 0 0;
     padding: 0.9rem 1rem;
-    border-left: 3px solid #8b422a;
+    border-left: 3px solid #b84a16;
     border-radius: 0 0.8rem 0.8rem 0;
-    background: #fffdf9;
-    color: #55605b;
+    background: #fff9ee;
+    color: #665b4c;
     line-height: 1.6;
     font-size: 0.9rem;
   }
@@ -437,7 +571,7 @@ const email = CONTACT_EMAIL;
   .beta-platform {
     padding: 1.3rem;
     border-radius: 1.2rem;
-    background: #fffdf9;
+    background: #fff9ee;
     border: 1px solid rgba(38, 63, 57, 0.14);
   }
 
@@ -448,8 +582,8 @@ const email = CONTACT_EMAIL;
     place-items: center;
     margin-bottom: 0.8rem;
     border-radius: 12px;
-    background: #dce5d9;
-    color: #263f39;
+    background: #efe1c9;
+    color: #2f4234;
   }
 
   .beta-platform__icon svg {
@@ -466,12 +600,12 @@ const email = CONTACT_EMAIL;
   .beta-platform p {
     margin: 0;
     line-height: 1.6;
-    color: #55605b;
+    color: #665b4c;
   }
 
   .beta-platform__tags {
     margin: 0.1rem 0 0.55rem !important;
-    color: #8b422a !important;
+    color: #b84a16 !important;
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -490,7 +624,7 @@ const email = CONTACT_EMAIL;
     overflow: hidden;
     border-radius: 1.3rem;
     border: 1px solid rgba(38, 63, 57, 0.16);
-    background: #fffdf9;
+    background: #fff9ee;
     box-shadow: 0 1rem 2.2rem rgba(27, 48, 43, 0.12);
   }
 
@@ -503,14 +637,14 @@ const email = CONTACT_EMAIL;
   .beta-phone figcaption {
     padding: 0.5rem 0.6rem;
     border-top: 1px solid rgba(38, 63, 57, 0.1);
-    color: #55605b;
+    color: #665b4c;
     font-size: 0.7rem;
     text-align: center;
   }
 
   .beta-phones__note {
     margin-top: 0.8rem;
-    color: #6b746f;
+    color: #6b6154;
     font-size: 0.78rem;
   }
 
@@ -519,7 +653,7 @@ const email = CONTACT_EMAIL;
     overflow: hidden;
     border-radius: 1.2rem;
     border: 1px solid rgba(38, 63, 57, 0.16);
-    background: #fffdf9;
+    background: #fff9ee;
     box-shadow: 0 1.2rem 2.8rem rgba(27, 48, 43, 0.14);
   }
 
@@ -528,7 +662,7 @@ const email = CONTACT_EMAIL;
     align-items: center;
     gap: 0.35rem;
     padding: 0.55rem 0.8rem;
-    background: #e9e2d6;
+    background: #f1dfc7;
     border-bottom: 1px solid rgba(38, 63, 57, 0.12);
   }
 
@@ -536,12 +670,12 @@ const email = CONTACT_EMAIL;
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
-    background: #b9a995;
+    background: #c4ab8f;
   }
 
   .beta-desktop__bar em {
     margin-left: 0.5rem;
-    color: #6b746f;
+    color: #6b6154;
     font-size: 0.68rem;
     font-style: normal;
   }
@@ -555,7 +689,7 @@ const email = CONTACT_EMAIL;
   .beta-desktop figcaption {
     padding: 0.55rem 0.8rem;
     border-top: 1px solid rgba(38, 63, 57, 0.1);
-    color: #55605b;
+    color: #665b4c;
     font-size: 0.72rem;
   }
 
@@ -577,7 +711,7 @@ const email = CONTACT_EMAIL;
     position: relative;
     padding: 1rem 1.1rem 1rem 3.2rem;
     border-radius: 1rem;
-    background: #fffdf9;
+    background: #fff9ee;
     border: 1px solid rgba(38, 63, 57, 0.12);
   }
 
@@ -587,7 +721,7 @@ const email = CONTACT_EMAIL;
     position: absolute;
     left: 1rem;
     top: 1rem;
-    color: #8b422a;
+    color: #b84a16;
     font-weight: 700;
     font-size: 0.78rem;
     letter-spacing: 0.08em;
@@ -605,7 +739,7 @@ const email = CONTACT_EMAIL;
   .beta-privacy__card {
     padding: clamp(1.4rem, 4vw, 2.4rem);
     border-radius: 1.4rem;
-    background: #e7ded1;
+    background: #f3d4b4;
   }
 
   .beta-privacy__note {
@@ -615,22 +749,22 @@ const email = CONTACT_EMAIL;
 
   .beta-cta {
     padding: 4rem 0 4.5rem;
-    background: #263f39;
-    color: #fffdf9;
+    background: #2f4234;
+    color: #fff9ee;
   }
 
   .beta-cta .eyebrow {
-    color: #e3b7a4;
+    color: #f7a26d;
   }
 
   .beta-cta h2,
   .beta-cta p {
-    color: #fffdf9;
+    color: #fff9ee;
   }
 
   .beta-cta p {
     max-width: 44rem;
-    color: #e6ece8;
+    color: #f4e7d5;
   }
 
   .beta-cta__inner {
@@ -639,7 +773,7 @@ const email = CONTACT_EMAIL;
 
   .beta-footer {
     padding: 1.4rem 0 1.8rem;
-    background: var(--ivory, #f7f4ee);
+    background: var(--ivory, #fdf0dc);
     border-top: 1px solid rgba(38, 63, 57, 0.12);
   }
 
@@ -648,7 +782,7 @@ const email = CONTACT_EMAIL;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    color: #55605b;
+    color: #665b4c;
     font-size: 0.78rem;
   }
 
@@ -657,7 +791,7 @@ const email = CONTACT_EMAIL;
   }
 
   .beta-footer__inner a {
-    color: #55605b;
+    color: #665b4c;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -688,6 +822,18 @@ const email = CONTACT_EMAIL;
 
     .beta-phone:hover img {
       transform: scale(1.015);
+    }
+  }
+
+  @media (max-width: 980px) {
+    .beta-hero__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .beta-hero__stage {
+      justify-self: start;
+      max-width: 30rem;
+      margin-top: 1.6rem;
     }
   }
 

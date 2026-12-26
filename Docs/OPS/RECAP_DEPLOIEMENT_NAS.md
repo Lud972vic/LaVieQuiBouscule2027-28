@@ -366,6 +366,7 @@ différés chiffrés sont irrécupérables.
 |---|---|
 | `Docs/OPS/NAS_SYNOLOGY.md` | Runbook complet de déploiement |
 | `Docs/OPS/RECAP_DEPLOIEMENT_NAS.md` | Ce récapitulatif |
+| `Docs/OPS/CREER_BUNDLE_LVQB_NAS.md` | Guide agent pour recréer le bundle `lvqb-nas` |
 | `deploy/nas/docker-compose.app.yml` | Override Compose (web, secrets, stockage) |
 | `deploy/nas/nginx/default.conf` | Nginx : app, `/sb`, webhooks, sécurité |
 | `deploy/nas/env.production.example` | Variables à reporter dans `.env` |

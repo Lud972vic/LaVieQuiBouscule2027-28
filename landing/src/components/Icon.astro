@@ -18,6 +18,7 @@ interface Props {
     | "globe"
     | "phone"
     | "monitor"
+    | "usb"
     | "key"
     | "image"
     | "mic"
@@ -51,6 +52,13 @@ const { name, class: className } = Astro.props;
     <>
       <rect x="7" y="2.5" width="10" height="19" rx="2.2" />
       <path d="M10.5 18.5h3" />
+    </>
+  )}
+  {name === "usb" && (
+    <>
+      <rect x="8" y="2.5" width="8" height="6" rx="1.2" />
+      <path d="M12 8.5v11" />
+      <circle cx="12" cy="20.5" r="1.2" />
     </>
   )}
   {name === "monitor" && (
