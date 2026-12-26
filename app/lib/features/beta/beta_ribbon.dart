@@ -6,7 +6,9 @@ import 'beta_feedback_dialog.dart';
 
 /// Bandeau fin de la beta, affiché au-dessus de toutes les pages connectées.
 class BetaRibbon extends ConsumerWidget {
-  const BetaRibbon({super.key});
+  const BetaRibbon({super.key, this.showFeedback = true});
+
+  final bool showFeedback;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -56,35 +58,36 @@ class BetaRibbon extends ConsumerWidget {
                   ),
                 ),
               ),
-              TextButton(
-                onPressed: () async {
-                  final sent = await showBetaFeedbackDialog(
-                    context,
-                    page: 'app',
-                  );
-                  if (sent && context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(l10n.betaFeedbackThanks)),
+              if (showFeedback)
+                TextButton(
+                  onPressed: () async {
+                    final sent = await showBetaFeedbackDialog(
+                      context,
+                      page: 'app',
                     );
-                  }
-                },
-                style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xFFFFF8EF),
-                  minimumSize: const Size(0, 28),
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  textStyle: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    decoration: TextDecoration.underline,
+                    if (sent && context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(l10n.betaFeedbackThanks)),
+                      );
+                    }
+                  },
+                  style: TextButton.styleFrom(
+                    foregroundColor: const Color(0xFFFFF8EF),
+                    minimumSize: const Size(0, 28),
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    textStyle: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                  child: Text(
+                    compact
+                        ? l10n.betaRibbonFeedbackShort
+                        : l10n.betaRibbonFeedback,
                   ),
                 ),
-                child: Text(
-                  compact
-                      ? l10n.betaRibbonFeedbackShort
-                      : l10n.betaRibbonFeedback,
-                ),
-              ),
             ],
           ),
         ),

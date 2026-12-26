@@ -7,6 +7,7 @@ import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
 import '../../ui/lively_icon.dart';
 import '../../ui/particles.dart';
+import '../beta/beta_ribbon.dart';
 
 /// Coquille commune aux écrans de connexion et d'inscription.
 ///
@@ -38,43 +39,52 @@ class AuthShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 940;
 
-    if (wide) {
-      return Scaffold(
-        body: Row(
-          children: [
-            Expanded(flex: 5, child: _BrandPanel(illustration: illustration)),
-            Expanded(
-              flex: 6,
-              child: AppBackground(
-                child: SafeArea(
-                  child: Center(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 52,
-                        vertical: 48,
-                      ),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 440),
-                        child: _FormContent(
-                          eyebrow: eyebrow,
-                          title: title,
-                          subtitle: subtitle,
-                          illustration: illustration,
-                          showIllustration: false,
-                          footer: footer,
-                          child: child,
-                        ),
+    return Column(
+      children: [
+        const BetaRibbon(showFeedback: false),
+        Expanded(child: wide ? _buildWide(context) : _buildNarrow(context)),
+      ],
+    );
+  }
+
+  Widget _buildWide(BuildContext context) {
+    return Scaffold(
+      body: Row(
+        children: [
+          Expanded(flex: 5, child: _BrandPanel(illustration: illustration)),
+          Expanded(
+            flex: 6,
+            child: AppBackground(
+              child: SafeArea(
+                child: Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 52,
+                      vertical: 48,
+                    ),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 440),
+                      child: _FormContent(
+                        eyebrow: eyebrow,
+                        title: title,
+                        subtitle: subtitle,
+                        illustration: illustration,
+                        showIllustration: false,
+                        footer: footer,
+                        child: child,
                       ),
                     ),
                   ),
                 ),
               ),
             ),
-          ],
-        ),
-      );
-    }
+          ),
+        ],
+      ),
+    );
+  }
 
+  Widget _buildNarrow(BuildContext context) {
     return Scaffold(
       body: AppBackground(
         child: SafeArea(
