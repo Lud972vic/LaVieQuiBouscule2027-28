@@ -1,7 +1,7 @@
 // Extraction de texte d'un PDF ou fichier texte pour Kokoro.
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.1";
-import { extractText, getDocumentProxy } from "npm:unpdf";
+import { extractText, getDocumentProxy } from "npm:unpdf@3.1.0";
 
 const cors = {
   "Access-Control-Allow-Origin": Deno.env.get("APP_ORIGIN") ?? "*",

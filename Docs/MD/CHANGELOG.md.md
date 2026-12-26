@@ -1,5 +1,22 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 1.11 — 26 décembre 2026
+
+**Documents :** `Docs/JURIDIQUE/`, `Docs/OPS/AUDIT_INDEPENDANT_CAHIER_DES_CHARGES.md`
+**Modification :** préparation juridique et finitions techniques.
+**Contenu :**
+- **CGV** (offre gratuite, Premium 15 jours / 10 € / 12 mois), **politique
+  de rétractation** avec formulaire type, **DPIA** RGPD.
+- **Cahier des charges** pour l’audit de sécurité indépendant.
+- `unpdf` épinglé à **3.1.0** et testé sur un PDF accentué.
+- Extraction PDF vérifiée avec `unpdf` et `pdftotext -enc UTF-8`.
+- Mise à jour mineure des dépendances Flutter (23/23 tests OK).
+- Cible **Windows** ajoutée au dépôt.
+**Statut :** documents à valider par un avocat ; audit externe à commander ;
+exécutable Windows release à produire après réactivation du mode développeur.
+
+---
+
 ## Version 1.10 — 23 décembre 2026
 
 **Documents :** `landing/src/pages/demo.astro`

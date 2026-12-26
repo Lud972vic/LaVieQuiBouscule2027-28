@@ -209,7 +209,7 @@ Règles à respecter :
 | Sauvegarde locale | `scripts/backup-local.ps1` | Dumper schéma + données (`--data-only --schema public,auth`) et prévoir le repli `npx` ; sinon le ZIP ne contient que le schéma et l’auth. |
 | Quota IA | `ai-assistant`, `ai-transcribe` | Vérifier l’`error` retourné par `consume_ai_quota` (supabase-js ne lève pas) ; sinon le quota n’est pas appliqué. |
 | Types d’e-mails | `notify_legacy_email` | Toute redéfinition doit conserver la liste complète (décès, activité, kit, invitation) ; sinon des e-mails disparaissent silencieusement. |
-| Export PDF des documents | `quill_pdf.dart`, `pdf_text.dart`, `assets/fonts` | Polices Lato embarquées pour les accents et les puces ; le texte extrait reste mal encodé (ToUnicode). Ne pas retirer les polices sans rejouer le rendu PDF. |
+| Export PDF des documents | `quill_pdf.dart`, `pdf_text.dart`, `assets/fonts` | Polices Lato embarquées pour les accents et les puces. Extraction vérifiée avec `unpdf` et `pdftotext -enc UTF-8` (accents et œ/€ corrects). Ne pas retirer les polices sans rejouer le rendu et l’extraction. |
 | Partage document → chat | migration `20261208000000_document_chat.sql` | Le message ne stocke qu'un `document_id` ; le trigger refuse un partage hors du cercle ou en privé — ne pas le contourner |
 | Une réaction par utilisateur | migrations `20261209000000_circle_moderation.sql` et `20261210000000_reaction_rpc.sql` | Clé primaire `(message_id, user_id)` ; `toggleReaction` appelle la RPC `set_message_reaction` (remplacement atomique) |
 | Modération des cercles | RPC `leave_circle`, `remove_circle_member` | Règles en base (owner/admin, pas le propriétaire, pas un admin par un admin) ; le retrait coupe aussi l'accès au salon via trigger |
