@@ -5,9 +5,13 @@
 **Documents :** `landing/src/pages/beta.astro`
 **Modification :** plateformes et captures mobiles sur la page beta.
 **Contenu :**
-- Section « Sur tous vos écrans » : mobile, Windows, web.
+- **Banderole rouge de Noël** : « Beta privée — quelques places avant
+  l’ouverture », avec lien pour demander une place.
+- Section « Sur tous vos écrans » : **Android · iOS**, **Windows · macOS ·
+  Linux**, **Web**.
 - Quatre captures de la version mobile (accueil, discussion, documents,
-  préférences) dans des cadres téléphone.
+  préférences) dans des cadres téléphone, avec effet de survol.
+- Aperçu **bureau** dans un cadre navigateur.
 - Icônes phone/monitor ajoutées au composant `Icon`.
 - Vérifié à 360 et 1440 px, sans débordement.
 **Statut :** déployé sur GitHub Pages.
