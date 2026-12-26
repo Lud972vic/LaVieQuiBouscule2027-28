@@ -5,8 +5,8 @@
 **Documents :** `landing/src/pages/beta.astro`
 **Modification :** plateformes et captures mobiles sur la page beta.
 **Contenu :**
-- **Banderole rouge de Noël** : « Beta privée — quelques places avant
-  l’ouverture », avec lien pour demander une place.
+- **Banderole rouge décorative** : « Beta privée — quelques places avant
+  l’ouverture », avec lien pour demander une place. Aucune mention de Noël.
 - Section « Sur tous vos écrans » : **Android · iOS**, **Windows · macOS ·
   Linux**, **Web**.
 - Quatre captures de la version mobile (accueil, discussion, documents,
