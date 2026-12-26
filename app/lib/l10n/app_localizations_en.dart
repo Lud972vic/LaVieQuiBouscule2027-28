@@ -749,9 +749,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminBetaMarkDone => 'Done';
 
   @override
-  String get betaBadgeTag => 'BETA';
-
-  @override
   String get betaRibbonTag => 'PRIVATE BETA';
 
   @override

@@ -1439,12 +1439,6 @@ abstract class AppLocalizations {
   /// **'Traité'**
   String get adminBetaMarkDone;
 
-  /// No description provided for @betaBadgeTag.
-  ///
-  /// In fr, this message translates to:
-  /// **'BÊTA'**
-  String get betaBadgeTag;
-
   /// No description provided for @betaRibbonTag.
   ///
   /// In fr, this message translates to:

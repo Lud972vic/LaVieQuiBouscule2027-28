@@ -10,7 +10,7 @@
 - Version courte sur mobile : « Espace familial · 180 j offerts · Avis ».
 - Le bouton ouvre directement le formulaire de retour.
 - Suppression de la carte beta redondante sur l’accueil.
-- Bandeau complet sur les écrans de connexion et d’inscription, sans bouton feedback, pour être visible dès l’ouverture.
+- Bandeau complet sur les écrans de connexion et d’inscription, sans bouton feedback, pour être visible dès l’ouverture. Badge redondant « BÊTA » retiré à côté de « Espace familial ».
 - Versions web, Windows et Android reconstruites.
 **Statut :** testé en web desktop/mobile ; Windows et APK reconstruits.
 
