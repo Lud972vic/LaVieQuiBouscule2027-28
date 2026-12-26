@@ -6,7 +6,8 @@
 **Modification :** bandeau beta dans toute l’application.
 **Contenu :**
 - Bandeau rouge fin et persistant au-dessus de toutes les pages connectées.
-- Contenu : « Bêta · 180 jours Premium offerts · Mon avis ».
+- Même rouge et même vocabulaire que la page beta : « **BÊTA PRIVÉE · Espace familial · 180 jours Premium offerts · Mon avis** ».
+- Version courte sur mobile : « Espace familial · 180 j offerts · Avis ».
 - Le bouton ouvre directement le formulaire de retour.
 - Suppression de la carte beta redondante sur l’accueil.
 - Petit badge **BÊTA** sur les écrans de connexion et d’inscription.

@@ -187,7 +187,7 @@ class _FormContent extends StatelessWidget {
                             borderRadius: BorderRadius.circular(999),
                           ),
                           child: Text(
-                            AppLocalizations.of(context)!.betaRibbonTag,
+                            AppLocalizations.of(context)!.betaBadgeTag,
                             style: const TextStyle(
                               color: AppColors.ivoryStrong,
                               fontSize: 9,
