@@ -1,6 +1,7 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
@@ -41,10 +42,7 @@ class AuthShell extends StatelessWidget {
       return Scaffold(
         body: Row(
           children: [
-            Expanded(
-              flex: 5,
-              child: _BrandPanel(illustration: illustration),
-            ),
+            Expanded(flex: 5, child: _BrandPanel(illustration: illustration)),
             Expanded(
               flex: 6,
               child: AppBackground(
@@ -164,13 +162,41 @@ class _FormContent extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      eyebrow.toUpperCase(),
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: colors.secondary,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1.8,
-                      ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            eyebrow.toUpperCase(),
+                            style: Theme.of(context).textTheme.labelSmall
+                                ?.copyWith(
+                                  color: colors.secondary,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.8,
+                                ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 7,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.terracottaInk,
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            AppLocalizations.of(context)!.betaRibbonTag,
+                            style: const TextStyle(
+                              color: AppColors.ivoryStrong,
+                              fontSize: 9,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 10),
                     Text(title, style: titleStyle),
@@ -192,10 +218,8 @@ class _FormContent extends StatelessWidget {
           delay: const Duration(milliseconds: 100),
           child: Text(
             subtitle,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: colors.onSurfaceVariant,
-              height: 1.55,
-            ),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: colors.onSurfaceVariant, height: 1.55),
           ),
         ),
         const SizedBox(height: 28),
@@ -228,9 +252,8 @@ class _FormContent extends StatelessWidget {
             Flexible(
               child: Text(
                 'Vos échanges restent dans votre cercle familial.',
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: colors.outline),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: colors.outline),
                 textAlign: TextAlign.center,
               ),
             ),
@@ -253,11 +276,7 @@ class _BrandPanel extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            AppColors.greenDeep,
-            AppColors.green,
-            Color(0xFF31594E),
-          ],
+          colors: [AppColors.greenDeep, AppColors.green, Color(0xFF31594E)],
         ),
       ),
       child: ClipRect(
@@ -337,7 +356,8 @@ class _BrandPanel extends StatelessWidget {
                       child: _Feature(
                         icon: Icons.lock_outline_rounded,
                         title: 'Entre vous, vraiment',
-                        text: 'Chaque cercle reste privé et invite qui il veut.',
+                        text:
+                            'Chaque cercle reste privé et invite qui il veut.',
                       ),
                     ),
                     const SizedBox(height: 18),
@@ -355,7 +375,8 @@ class _BrandPanel extends StatelessWidget {
                       child: _Feature(
                         icon: Icons.favorite_border_rounded,
                         title: 'Les petits riens',
-                        text: 'Un souvenir, une nouvelle, un clin d’œil du jour.',
+                        text:
+                            'Un souvenir, une nouvelle, un clin d’œil du jour.',
                       ),
                     ),
                     const Spacer(),
@@ -394,9 +415,7 @@ class _Orb extends StatelessWidget {
         height: size,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          gradient: RadialGradient(
-            colors: [color, color.withValues(alpha: 0)],
-          ),
+          gradient: RadialGradient(colors: [color, color.withValues(alpha: 0)]),
         ),
       ),
     );
@@ -404,11 +423,7 @@ class _Orb extends StatelessWidget {
 }
 
 class _Feature extends StatelessWidget {
-  const _Feature({
-    required this.icon,
-    required this.title,
-    required this.text,
-  });
+  const _Feature({required this.icon, required this.title, required this.text});
 
   final IconData icon;
   final String title;

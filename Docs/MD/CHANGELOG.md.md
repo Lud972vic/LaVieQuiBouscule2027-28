@@ -9,6 +9,7 @@
 - Contenu : « Bêta · 180 jours Premium offerts · Mon avis ».
 - Le bouton ouvre directement le formulaire de retour.
 - Suppression de la carte beta redondante sur l’accueil.
+- Petit badge **BÊTA** sur les écrans de connexion et d’inscription.
 - Versions web, Windows et Android reconstruites.
 **Statut :** testé en web desktop/mobile ; Windows et APK reconstruits.
 
