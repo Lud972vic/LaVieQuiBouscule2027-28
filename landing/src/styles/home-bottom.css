@@ -763,8 +763,11 @@
 .final-contact-mail a {
   color: var(--peach);
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
+  text-decoration: none;
+}
+
+.final-contact-mail a:hover {
+  text-decoration: none;
 }
 
 .final-cta .button-row {
