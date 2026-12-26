@@ -1,5 +1,18 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 1.14 — 26 décembre 2026
+
+**Documents :** `landing/src/pages/index.astro`, `home-top.css`
+**Modification :** lien beta depuis la page d’accueil.
+**Contenu :**
+- Banderole rouge décorative sous l’en-tête de l’accueil.
+- Texte « Beta privée · Quelques places avant l’ouverture · Découvrir la beta ».
+- Lien vers `/beta/`, style identique à la page beta.
+- Vérifié à 360 et 1440 px, sans débordement.
+**Statut :** déployé sur GitHub Pages.
+
+---
+
 ## Version 1.13 — 26 décembre 2026
 
 **Documents :** `landing/src/pages/beta.astro`
