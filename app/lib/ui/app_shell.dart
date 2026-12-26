@@ -22,6 +22,7 @@ import '../features/family/invitations_screen.dart';
 import '../features/messaging/messaging_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../features/notifications/notifications_screen.dart';
+import '../features/beta/beta_ribbon.dart';
 import '../features/tours/guided_tour.dart';
 import '../features/transmission/legacy_admin_repository.dart';
 import '../features/transmission/legacy_messages_repository.dart';
@@ -163,102 +164,111 @@ class AppShell extends ConsumerWidget {
     ref.watch(legacyActivityTouchProvider);
     final wide = MediaQuery.sizeOf(context).width >= 1000;
     final index = shell.currentIndex;
-    final unreadMessages =
-        ref.watch(navUnreadMessagesProvider).value ?? 0;
+    final unreadMessages = ref.watch(navUnreadMessagesProvider).value ?? 0;
     final unreadNotifications =
         ref.watch(unreadNotificationsCountProvider).value ?? 0;
     final pendingInvitations =
         ref.watch(pendingInvitationsProvider).value?.length ?? 0;
     final isAdmin = ref.watch(isAdminProvider).value ?? false;
     final firstName = _firstName(ref.watch(displayNameProvider).value);
-    final destinations = [
-      ..._destinations,
-      if (isAdmin) _adminDestination,
-    ];
+    final destinations = [..._destinations, if (isAdmin) _adminDestination];
 
     if (wide) {
       return GuidedTourHost(
         path: path,
         child: Scaffold(
-        body: Row(
-          children: [
-            _DesktopRail(
-              selectedIndex: index,
-              unreadMessages: unreadMessages,
-              unreadNotifications: unreadNotifications,
-              pendingInvitations: pendingInvitations,
-              isAdmin: isAdmin,
-              firstName: firstName,
-              onSelect: (i) => _goTo(context, i),
-            ),
-            Expanded(child: shell),
-          ],
+          body: Column(
+            children: [
+              const BetaRibbon(),
+              Expanded(
+                child: Row(
+                  children: [
+                    _DesktopRail(
+                      selectedIndex: index,
+                      unreadMessages: unreadMessages,
+                      unreadNotifications: unreadNotifications,
+                      pendingInvitations: pendingInvitations,
+                      isAdmin: isAdmin,
+                      firstName: firstName,
+                      onSelect: (i) => _goTo(context, i),
+                    ),
+                    Expanded(child: shell),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
       );
     }
 
     return GuidedTourHost(
       path: path,
       child: Scaffold(
-      body: shell,
-      bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surfaceContainerLowest,
-          border: Border(
-            top: BorderSide(
-              color: Theme.of(
-                context,
-              ).colorScheme.outlineVariant.withValues(alpha: 0.55),
-            ),
-          ),
-        ),
-        child: NavigationBar(
-          selectedIndex: index,
-          onDestinationSelected: (value) {
-            if (value == _destinations.length) {
-              context.push('/admin');
-              return;
-            }
-            _goTo(context, value);
-          },
-          height: 70,
-          backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
-          surfaceTintColor: Colors.transparent,
-          indicatorColor: Theme.of(context).colorScheme.primaryContainer,
-          labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
-          destinations: [
-            for (var i = 0; i < destinations.length; i++)
-              NavigationDestination(
-                icon: _NavIcon(
-                  icon: destinations[i].icon,
-                  selected: i == index,
-                  count: switch (i) {
-                    2 => pendingInvitations,
-                    4 => unreadMessages,
-                    5 => unreadNotifications,
-                    _ => 0,
-                  },
-                ),
-                selectedIcon: _NavIcon(
-                  icon: destinations[i].selectedIcon,
-                  selected: i == index,
-                  count: switch (i) {
-                    2 => pendingInvitations,
-                    4 => unreadMessages,
-                    5 => unreadNotifications,
-                    _ => 0,
-                  },
-                ),
-                label: _navLabel(
-                  context,
-                  destinations[i],
-                  firstName: firstName,
-                ),
-              ),
+        body: Column(
+          children: [
+            const BetaRibbon(),
+            Expanded(child: shell),
           ],
         ),
-      ),
+        bottomNavigationBar: DecoratedBox(
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surfaceContainerLowest,
+            border: Border(
+              top: BorderSide(
+                color: Theme.of(context).colorScheme.outlineVariant
+                    .withValues(alpha: 0.55),
+              ),
+            ),
+          ),
+          child: NavigationBar(
+            selectedIndex: index,
+            onDestinationSelected: (value) {
+              if (value == _destinations.length) {
+                context.push('/admin');
+                return;
+              }
+              _goTo(context, value);
+            },
+            height: 70,
+            backgroundColor: Theme.of(context)
+                .colorScheme
+                .surfaceContainerLowest,
+            surfaceTintColor: Colors.transparent,
+            indicatorColor: Theme.of(context).colorScheme.primaryContainer,
+            labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
+            destinations: [
+              for (var i = 0; i < destinations.length; i++)
+                NavigationDestination(
+                  icon: _NavIcon(
+                    icon: destinations[i].icon,
+                    selected: i == index,
+                    count: switch (i) {
+                      2 => pendingInvitations,
+                      4 => unreadMessages,
+                      5 => unreadNotifications,
+                      _ => 0,
+                    },
+                  ),
+                  selectedIcon: _NavIcon(
+                    icon: destinations[i].selectedIcon,
+                    selected: i == index,
+                    count: switch (i) {
+                      2 => pendingInvitations,
+                      4 => unreadMessages,
+                      5 => unreadNotifications,
+                      _ => 0,
+                    },
+                  ),
+                  label: _navLabel(
+                    context,
+                    destinations[i],
+                    firstName: firstName,
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -297,10 +307,7 @@ class _NavIcon extends StatelessWidget {
               child: TweenAnimationBuilder<double>(
                 key: ValueKey(count),
                 tween: Tween(begin: 0.65, end: 1),
-                duration: appMotion(
-                  context,
-                  const Duration(milliseconds: 260),
-                ),
+                duration: appMotion(context, const Duration(milliseconds: 260)),
                 curve: Curves.easeOutBack,
                 builder: (context, scale, child) =>
                     Transform.scale(scale: scale, child: child),
@@ -314,9 +321,9 @@ class _NavIcon extends StatelessWidget {
                     color: AppColors.terracottaInk,
                     borderRadius: BorderRadius.circular(999),
                     border: Border.all(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.surfaceContainerLowest,
+                      color: Theme.of(context)
+                          .colorScheme
+                          .surfaceContainerLowest,
                       width: 1.5,
                     ),
                   ),
@@ -532,9 +539,8 @@ class _RailSubLink extends StatelessWidget {
                         subtitle!,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: colors.outline,
-                        ),
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: colors.outline),
                       ),
                   ],
                 ),

@@ -1439,6 +1439,24 @@ abstract class AppLocalizations {
   /// **'Traité'**
   String get adminBetaMarkDone;
 
+  /// No description provided for @betaRibbonTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'BÊTA'**
+  String get betaRibbonTag;
+
+  /// No description provided for @betaRibbonOffer.
+  ///
+  /// In fr, this message translates to:
+  /// **'180 jours Premium offerts'**
+  String get betaRibbonOffer;
+
+  /// No description provided for @betaRibbonFeedback.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon avis'**
+  String get betaRibbonFeedback;
+
   /// No description provided for @betaBannerTitle.
   ///
   /// In fr, this message translates to:

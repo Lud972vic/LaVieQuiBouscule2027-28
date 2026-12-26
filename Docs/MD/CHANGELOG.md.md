@@ -1,5 +1,19 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 1.16 — 26 décembre 2026
+
+**Documents :** `app/lib/features/beta/beta_ribbon.dart`, `app_shell.dart`
+**Modification :** bandeau beta dans toute l’application.
+**Contenu :**
+- Bandeau rouge fin et persistant au-dessus de toutes les pages connectées.
+- Contenu : « Bêta · 180 jours Premium offerts · Mon avis ».
+- Le bouton ouvre directement le formulaire de retour.
+- Suppression de la carte beta redondante sur l’accueil.
+- Versions web, Windows et Android reconstruites.
+**Statut :** testé en web desktop/mobile ; Windows et APK reconstruits.
+
+---
+
 ## Version 1.15 — 26 décembre 2026
 
 **Documents :** `landing/src/pages/beta.astro`, `beta-conditions.astro`,
