@@ -1133,19 +1133,6 @@ abbr[title] {
   line-height: 1.6;
 }
 
-.contact-modal-direct {
-  margin-top: 0.65rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-.contact-modal-direct a {
-  color: var(--orange-deep);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
-}
 
 .contact-modal-close {
   position: absolute;
