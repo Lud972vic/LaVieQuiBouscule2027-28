@@ -13,6 +13,9 @@
 - Écran admin `/admin/beta` : métriques et file de retours.
 - Page vitrine `/beta/` + lien discret dans le pied de page.
 - Conditions de la beta et runbook d’exploitation.
+- **Guide complet** `Docs/OPS/GUIDE_BETA.md` et script
+  `scripts/beta-code.ps1` pour générer code + hash.
+- **Exécutable Windows release** produit et lancé.
 **Statut :** testé en local (inscription, feedback, RPC, session) ; à
 déployer sur le NAS et à valider juridiquement.
 

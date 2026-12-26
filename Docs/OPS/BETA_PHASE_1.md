@@ -1,5 +1,8 @@
 # Phase 1 — beta privée : runbook
 
+> Guide complet : `Docs/OPS/GUIDE_BETA.md` (génération du code, invitations,
+> support, métriques, fin de beta).
+
 Objectif : faire tester l’application par **10 à 30 familles**, gratuitement,
 pendant environ **90 jours**, et décider ensuite si la phase payante peut
 être lancée.
