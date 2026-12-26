@@ -21,7 +21,7 @@ class BetaRibbon extends ConsumerWidget {
           end: Alignment.bottomCenter,
           colors: [Color(0xFFC0392B), Color(0xFFA52A22), Color(0xFF861B17)],
         ),
-        border: Border(bottom: BorderSide(color: Color(0x33FFF8EF))),
+        border: Border(bottom: BorderSide(color: Color(0x33FFF9EE))),
       ),
       child: SafeArea(
         bottom: false,
@@ -32,7 +32,7 @@ class BetaRibbon extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF7E7C8),
+                  color: const Color(0xFFFBE0CB),
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
@@ -52,7 +52,7 @@ class BetaRibbon extends ConsumerWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: Color(0xFFFFF8EF),
+                    color: Color(0xFFFFF9EE),
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
                   ),
@@ -72,7 +72,7 @@ class BetaRibbon extends ConsumerWidget {
                     }
                   },
                   style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFFFFF8EF),
+                    foregroundColor: const Color(0xFFFFF9EE),
                     minimumSize: const Size(0, 28),
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,

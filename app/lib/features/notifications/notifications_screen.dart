@@ -405,7 +405,7 @@ class _NotificationCard extends StatelessWidget {
     final (icon, gradient) = switch (notification.type) {
       'message' => (
         Icons.chat_bubble_outline_rounded,
-        const [AppColors.green, Color(0xFF3E6B5F)],
+        const [AppColors.green, Color(0xFF4A5A47)],
       ),
       'invitation' => (
         Icons.mail_outline_rounded,
@@ -413,7 +413,7 @@ class _NotificationCard extends StatelessWidget {
       ),
       _ => (
         Icons.notifications_none_rounded,
-        const [Color(0xFFB9926B), Color(0xFF8B5E3C)],
+        const [Color(0xFFEA7F3C), Color(0xFFB84A16)],
       ),
     };
 

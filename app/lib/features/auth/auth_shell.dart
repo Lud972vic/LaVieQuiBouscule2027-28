@@ -257,7 +257,7 @@ class _BrandPanel extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AppColors.greenDeep, AppColors.green, Color(0xFF31594E)],
+          colors: [AppColors.greenDeep, AppColors.green, Color(0xFF3D4F3D)],
         ),
       ),
       child: ClipRect(

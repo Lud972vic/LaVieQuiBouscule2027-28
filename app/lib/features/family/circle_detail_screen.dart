@@ -671,7 +671,7 @@ class _ConversationCard extends StatelessWidget {
           colors: [
             AppColors.green,
             AppColors.greenDeep,
-            Color(0xFF31594E),
+            Color(0xFF3D4F3D),
           ],
         ),
         borderRadius: BorderRadius.circular(26),

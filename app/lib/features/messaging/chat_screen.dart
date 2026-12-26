@@ -818,7 +818,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               else
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(icon, size: 32, color: const Color(0xFF263F39)),
+                  leading: Icon(icon, size: 32, color: const Color(0xFF2F4234)),
                   title: Text(
                     fileName,
                     maxLines: 1,

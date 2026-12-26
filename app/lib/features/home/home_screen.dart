@@ -133,7 +133,7 @@ class HomeScreen extends ConsumerWidget {
                       _DashboardTile(
                         icon: Icons.forum_outlined,
                         gradient: const [
-                          Color(0xFF3E6B5F),
+                          Color(0xFF4A5A47),
                           AppColors.greenDeep,
                         ],
                         title: l10n.homeDiscussions,
@@ -144,7 +144,7 @@ class HomeScreen extends ConsumerWidget {
                         icon: Icons.mail_outline_rounded,
                         gradient: const [
                           AppColors.sage,
-                          Color(0xFFA9C0AB),
+                          Color(0xFFD8C7B2),
                         ],
                         title: l10n.homeInvitations,
                         subtitle: pendingCount > 0
@@ -169,7 +169,7 @@ class HomeScreen extends ConsumerWidget {
                       _DashboardTile(
                         icon: Icons.person_outline_rounded,
                         gradient: const [
-                          Color(0xFF7C8F85),
+                          Color(0xFF9A8A74),
                           AppColors.green,
                         ],
                         title: l10n.homeMyProfile,
@@ -381,7 +381,7 @@ class _HeroHeader extends StatelessWidget {
           colors: [
             AppColors.greenDeep,
             AppColors.green,
-            Color(0xFF31594E),
+            Color(0xFF3D4F3D),
           ],
         ),
         borderRadius: BorderRadius.circular(30),

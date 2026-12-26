@@ -687,7 +687,7 @@ class _ProfileHero extends StatelessWidget {
           colors: [
             AppColors.greenDeep,
             AppColors.green,
-            Color(0xFF31594E),
+            Color(0xFF3D4F3D),
           ],
         ),
         borderRadius: BorderRadius.circular(28),

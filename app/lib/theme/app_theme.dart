@@ -30,17 +30,19 @@ import '../ui/app_page_transitions.dart';
 class AppColors {
   AppColors._();
 
-  static const ivory = Color(0xFFF7F4EE);
-  static const ivoryStrong = Color(0xFFFFFDF9);
-  static const green = Color(0xFF263F39);
-  static const greenDeep = Color(0xFF1B302B);
-  static const terracotta = Color(0xFFC47D62);
-  static const terracottaSoft = Color(0xFFE3B7A4);
-  static const terracottaInk = Color(0xFF8B422A);
-  static const sage = Color(0xFFDCE5D9);
-  static const sand = Color(0xFFE7DED1);
-  static const charcoal = Color(0xFF252B29);
-  static const muted = Color(0xFF55605B);
+  static const ivory = Color(0xFFFDF0DC);
+  static const ivoryStrong = Color(0xFFFFF9EE);
+  static const green = Color(0xFF2F4234);
+  static const greenDeep = Color(0xFF1F2C22);
+  static const terracotta = Color(0xFFDF7A3F);
+  static const terracottaSoft = Color(0xFFF9C49C);
+  static const terracottaInk = Color(0xFFB84A16);
+  static const orange = Color(0xFFEA7F3C);
+  static const peach = Color(0xFFF7A26D);
+  static const sage = Color(0xFFEFE1C9);
+  static const sand = Color(0xFFF8CBA3);
+  static const charcoal = Color(0xFF2B2A21);
+  static const muted = Color(0xFF665B4C);
 }
 
 class AppTheme {
@@ -77,19 +79,19 @@ class AppTheme {
       onPrimary: AppColors.ivoryStrong,
       primaryContainer: AppColors.sage,
       onPrimaryContainer: AppColors.greenDeep,
-      secondary: AppColors.terracotta,
+      secondary: AppColors.terracottaInk,
       onSecondary: AppColors.ivoryStrong,
       secondaryContainer: AppColors.terracottaSoft,
-      onSecondaryContainer: AppColors.terracottaInk,
+      onSecondaryContainer: AppColors.greenDeep,
       surface: AppColors.ivory,
       onSurface: AppColors.charcoal,
       onSurfaceVariant: AppColors.muted,
       surfaceContainerLowest: AppColors.ivoryStrong,
-      surfaceContainerLow: const Color(0xFFF3F0E9),
-      surfaceContainer: const Color(0xFFEFEAE1),
+      surfaceContainerLow: const Color(0xFFF7E3CA),
+      surfaceContainer: const Color(0xFFF2DCC2),
       surfaceContainerHigh: AppColors.sand,
-      surfaceContainerHighest: const Color(0xFFDFD5C5),
-      outline: const Color(0xFF7F8A85),
+      surfaceContainerHighest: const Color(0xFFEFC49A),
+      outline: const Color(0xFF8A7A66),
       outlineVariant: AppColors.sand,
       surfaceTint: Colors.transparent,
       error: const Color(0xFFB3261E),
@@ -118,22 +120,22 @@ class AppTheme {
     final scheme = base.colorScheme.copyWith(
       primary: AppColors.sage,
       onPrimary: AppColors.greenDeep,
-      primaryContainer: const Color(0xFF33554B),
+      primaryContainer: const Color(0xFF3D4F3D),
       onPrimaryContainer: AppColors.ivoryStrong,
-      secondary: AppColors.terracottaSoft,
-      onSecondary: AppColors.terracottaInk,
-      secondaryContainer: const Color(0xFF5E3B2C),
-      onSecondaryContainer: const Color(0xFFF6D9CC),
+      secondary: AppColors.peach,
+      onSecondary: AppColors.greenDeep,
+      secondaryContainer: const Color(0xFF5A3A28),
+      onSecondaryContainer: const Color(0xFFFCD3B2),
       surface: AppColors.greenDeep,
       onSurface: AppColors.ivory,
-      onSurfaceVariant: const Color(0xFFB9C6C0),
-      surfaceContainerLowest: const Color(0xFF14241F),
+      onSurfaceVariant: const Color(0xFFD8C7B2),
+      surfaceContainerLowest: const Color(0xFF17231B),
       surfaceContainerLow: AppColors.greenDeep,
-      surfaceContainer: const Color(0xFF213832),
-      surfaceContainerHigh: const Color(0xFF29443D),
-      surfaceContainerHighest: const Color(0xFF33534A),
-      outline: const Color(0xFF7E938B),
-      outlineVariant: const Color(0xFF3B554D),
+      surfaceContainer: const Color(0xFF2A3B2E),
+      surfaceContainerHigh: const Color(0xFF354636),
+      surfaceContainerHighest: const Color(0xFF40523F),
+      outline: const Color(0xFF9A8A74),
+      outlineVariant: const Color(0xFF4A5A47),
       surfaceTint: Colors.transparent,
     );
 

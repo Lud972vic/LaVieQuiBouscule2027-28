@@ -561,10 +561,10 @@ class InitialsAvatar extends StatelessWidget {
   final bool circular;
 
   static const _gradients = <List<Color>>[
-    [AppColors.green, Color(0xFF3E6B5F)],
+    [AppColors.green, Color(0xFF4A5A47)],
     [AppColors.terracotta, AppColors.terracottaInk],
-    [Color(0xFF5B7C6E), AppColors.greenDeep],
-    [Color(0xFFB9926B), Color(0xFF8B5E3C)],
+    [Color(0xFF6A7A5E), AppColors.greenDeep],
+    [AppColors.orange, AppColors.terracottaInk],
   ];
 
   String get _initials {
