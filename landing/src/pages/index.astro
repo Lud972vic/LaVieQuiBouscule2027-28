@@ -1391,6 +1391,9 @@ const faqs = [
           <a class="button button--light button--large" href={mailto}>Nous écrire</a>
           <a class="button button--outline-light" href="#projet">Découvrir le projet</a>
         </div>
+        <p class="final-contact-mail">
+          Ou écrivez-nous directement : <a href={mailto}>{email}</a>
+        </p>
         <p class="note">
           Aucun compte, aucun cookie de mesure. Le formulaire de contact est facultatif et sert
           uniquement à vous écrire.
@@ -1488,6 +1491,9 @@ const faqs = [
       <h2 id="contact-modal-title">En attendant, vous pouvez nous écrire.</h2>
       <p class="contact-modal-desc" id="contact-modal-desc">
         Dites-nous ce que vous aimeriez transmettre, ou simplement ce que vous pensez de cette idée.
+      </p>
+      <p class="contact-modal-direct">
+        Vous pouvez aussi écrire directement à <a href={mailto}>{email}</a>.
       </p>
       <form
         class="contact-form"

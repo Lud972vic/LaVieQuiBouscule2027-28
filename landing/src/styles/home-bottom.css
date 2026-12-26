@@ -754,6 +754,19 @@
   text-wrap: pretty;
 }
 
+.final-contact-mail {
+  margin-top: 0.9rem;
+  color: rgba(255, 252, 247, 0.72);
+  font-size: 0.9rem;
+}
+
+.final-contact-mail a {
+  color: var(--peach);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
 .final-cta .button-row {
   justify-content: center;
   margin-top: 2.1rem;
