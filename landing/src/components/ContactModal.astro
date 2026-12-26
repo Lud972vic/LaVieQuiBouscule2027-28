@@ -1,0 +1,233 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  email: string;
+  mailto: string;
+  formEndpoint: string;
+  mailtoFallback: string;
+}
+
+const { email, mailto, formEndpoint, mailtoFallback } = Astro.props;
+---
+
+<div class="contact-modal" id="contact-modal-demo" hidden>
+  <div class="contact-modal-backdrop" data-contact-close></div>
+  <div
+    class="contact-modal-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contact-modal-demo-title"
+    aria-describedby="contact-modal-demo-desc"
+  >
+    <button class="contact-modal-close" type="button" data-contact-close aria-label="Fermer la fenêtre">
+      <Icon name="x" />
+    </button>
+    <p class="eyebrow">Contact</p>
+    <h2 id="contact-modal-demo-title">En attendant, vous pouvez nous écrire.</h2>
+    <p class="contact-modal-desc" id="contact-modal-demo-desc">
+      Dites-nous ce que vous aimeriez transmettre, ou simplement ce que vous pensez de cette idée.
+    </p>
+    <p class="contact-modal-direct">
+      Vous pouvez aussi écrire directement à <a href={mailto}>{email}</a>.
+    </p>
+    <form
+      class="contact-form"
+      id="contact-form-demo"
+      data-endpoint={formEndpoint}
+      data-mailto-fallback={mailtoFallback}
+      novalidate
+    >
+      <div class="contact-form-field">
+        <label for="contact-email-demo">Votre e-mail</label>
+        <input
+          type="email"
+          id="contact-email-demo"
+          name="email"
+          placeholder="vous@exemple.fr"
+          autocomplete="email"
+          required
+        />
+      </div>
+      <div class="contact-form-field">
+        <label for="contact-message-demo">Votre message</label>
+        <textarea
+          id="contact-message-demo"
+          name="message"
+          rows="6"
+          required
+          placeholder="Votre message… (500 caractères minimum)"
+        ></textarea>
+        <p class="contact-form-hint">500 caractères minimum.</p>
+      </div>
+      <input type="hidden" name="_subject" value="Message depuis la vitrine La vie qui bouscule" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="box" />
+      <button class="button button--primary contact-form-submit" type="submit">
+        Envoyer le message
+      </button>
+      <p class="contact-form-status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="contact-form-done" role="status" tabindex="-1" hidden>
+      Merci, votre message est bien envoyé. Nous vous répondrons dès que possible.
+    </p>
+  </div>
+</div>
+
+<script>
+  const contactModal = document.getElementById("contact-modal-demo");
+  const contactForm = document.getElementById("contact-form-demo") as HTMLFormElement | null;
+
+  if (contactModal) {
+    const lastFocused = { element: null as HTMLElement | null };
+    const pageRegions = [
+      document.querySelector<HTMLElement>(".site-header"),
+      document.querySelector<HTMLElement>("main"),
+      document.querySelector<HTMLElement>(".site-footer"),
+    ];
+
+    const setPageInert = (value: boolean) => {
+      pageRegions.forEach((element) => {
+        if (!element) return;
+        if (value) element.setAttribute("inert", "");
+        else element.removeAttribute("inert");
+      });
+    };
+
+    const getModalFocusables = () =>
+      Array.from(
+        contactModal.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([type="hidden"]), textarea, [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => element.offsetParent !== null);
+
+    const resetContactForm = () => {
+      if (!contactForm) return;
+      contactForm.reset();
+      contactForm.hidden = false;
+      const doneMessage = contactModal.querySelector<HTMLElement>(".contact-form-done");
+      if (doneMessage) doneMessage.hidden = true;
+      const status = contactForm.querySelector<HTMLElement>(".contact-form-status");
+      if (status) status.textContent = "";
+      const submitButton = contactForm.querySelector<HTMLButtonElement>(".contact-form-submit");
+      if (submitButton) submitButton.disabled = false;
+    };
+
+    const openContactModal = () => {
+      lastFocused.element = document.activeElement as HTMLElement | null;
+      contactModal.hidden = false;
+      document.body.classList.add("contact-open");
+      setPageInert(true);
+      resetContactForm();
+      contactModal.querySelector<HTMLElement>("#contact-email-demo")?.focus();
+    };
+
+    const closeContactModal = () => {
+      contactModal.hidden = true;
+      document.body.classList.remove("contact-open");
+      setPageInert(false);
+      const previous = lastFocused.element;
+      if (previous && previous.isConnected && previous.offsetParent !== null) {
+        previous.focus();
+        return;
+      }
+      document.querySelector<HTMLElement>("[data-contact-open]")?.focus();
+    };
+
+    document.querySelectorAll<HTMLElement>("[data-contact-open]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        openContactModal();
+      });
+    });
+
+    contactModal.querySelectorAll<HTMLElement>("[data-contact-close]").forEach((element) => {
+      element.addEventListener("click", closeContactModal);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (contactModal.hidden) return;
+
+      if (event.key === "Escape") {
+        closeContactModal();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusables = getModalFocusables();
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+
+      if (event.shiftKey && (active === first || !focusables.includes(active as HTMLElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !focusables.includes(active as HTMLElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    contactForm?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const submitButton = contactForm.querySelector<HTMLButtonElement>(".contact-form-submit");
+      const status = contactForm.querySelector<HTMLElement>(".contact-form-status");
+      const message = (contactForm.elements.namedItem("message") as HTMLTextAreaElement)?.value.trim();
+      const senderEmail = (contactForm.elements.namedItem("email") as HTMLInputElement)?.value.trim();
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!senderEmail || !emailPattern.test(senderEmail)) {
+        status && (status.textContent = "Merci d’indiquer une adresse e-mail valide.");
+        return;
+      }
+
+      if (message.length < 500) {
+        status && (status.textContent = `Votre message doit contenir au moins 500 caractères (${message.length}/500).`);
+        return;
+      }
+
+      if (submitButton) submitButton.disabled = true;
+      if (status) status.textContent = "Envoi en cours…";
+
+      try {
+        const response = await fetch(contactForm.dataset.endpoint || "", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            email: senderEmail,
+            message,
+            _subject: "Message depuis la vitrine La vie qui bouscule",
+            _captcha: "false",
+            _template: "box",
+          }),
+        });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+
+        contactForm.hidden = true;
+        const doneMessage = contactModal.querySelector<HTMLElement>(".contact-form-done");
+        if (doneMessage) {
+          doneMessage.hidden = false;
+          doneMessage.focus();
+        }
+      } catch {
+        if (status) {
+          status.textContent = "L’envoi automatique a échoué. ";
+          const fallbackLink = document.createElement("a");
+          const fallbackUrl = new URL(contactForm.dataset.mailtoFallback || "");
+          fallbackUrl.searchParams.set(
+            "body",
+            `Message envoyé depuis la vitrine.\n\nAdresse de l'expéditeur : ${senderEmail}\n\n${message}`
+          );
+          fallbackLink.href = fallbackUrl.toString();
+          fallbackLink.textContent = "Écrire directement par e-mail";
+          status.appendChild(fallbackLink);
+          status.append(".");
+        }
+        if (submitButton) submitButton.disabled = false;
+      }
+    });
+  }
+</script>
