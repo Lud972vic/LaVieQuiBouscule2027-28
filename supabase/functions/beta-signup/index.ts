@@ -1,9 +1,9 @@
 // Inscription à la beta privée (phase 1).
 //
 // Le code beta est vérifié côté serveur (SHA-256), puis le compte est créé
-// avec l'API admin et reçoit 90 jours de Premium offerts. Aucun paiement.
+// avec l'API admin et reçoit 180 jours de Premium offerts. Aucun paiement.
 //
-// Secret attendu : BETA_TRIAL_DAYS (optionnel, défaut 90).
+// Secret attendu : BETA_TRIAL_DAYS (optionnel, défaut 180).
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.1";
 
@@ -91,7 +91,7 @@ serve(async (req) => {
       return json({ error: "Création du compte impossible." }, 400);
     }
 
-    const trialDays = Number(Deno.env.get("BETA_TRIAL_DAYS") ?? "90");
+    const trialDays = Number(Deno.env.get("BETA_TRIAL_DAYS") ?? "180");
     const now = new Date();
     const end = new Date(now.getTime() + trialDays * 86_400_000);
 

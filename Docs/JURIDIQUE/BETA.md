@@ -12,7 +12,7 @@ améliorer le service, pas à générer du chiffre d’affaires.
 ## 2. Gratuité
 
 La beta est **gratuite**. Aucun moyen de paiement n’est demandé. Les
-testeurs reçoivent **90 jours de Premium offerts**, sans engagement et
+testeurs reçoivent **180 jours de Premium offerts**, sans engagement et
 sans reconduction automatique.
 
 À l’issue de la beta, le compte peut :
@@ -38,7 +38,7 @@ d’accéder aux données d’un autre cercle ou d’un autre compte.
 
 ## 5. Ce que le testeur obtient
 
-- Un accès complet aux fonctionnalités Premium pendant 90 jours.
+- Un accès complet aux fonctionnalités Premium pendant 180 jours.
 - Un canal de retour dans l’application (« Donner mon avis »).
 - Une réponse aux signalements bloquants dans un délai raisonnable.
 - La possibilité d’exporter ses contenus et de supprimer son compte.

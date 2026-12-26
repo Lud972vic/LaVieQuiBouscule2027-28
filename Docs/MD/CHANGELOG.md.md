@@ -1,5 +1,26 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 1.15 — 26 décembre 2026
+
+**Documents :** `landing/src/pages/beta.astro`, `beta-conditions.astro`,
+`mentions-legales.astro`, `confidentialite.astro`, `sitemap.xml`
+**Modification :** beta à 180 jours, cohérence des pages et plateformes.
+**Contenu :**
+- Beta portée de 90 à **180 jours** (Edge Function, docs, page, admin).
+- Fin de beta : **aucun prélèvement automatique**, choix entre suppression
+  du compte et passage volontaire à Premium.
+- Page `/beta/` : « gratuit · sans carte bancaire · 6 mois offerts ».
+- Plateformes : **Android disponible** (APK release construit), **iOS à
+  venir** ; **Windows disponible**, **macOS/Linux à venir** via le web.
+- Page publique **`/beta-conditions/`** + pied de page légal sur `/beta/`.
+- Mentions légales et confidentialité mises à jour pour la beta.
+- Accueil : « inscriptions publiques fermées, beta privée sur invitation ».
+- Sitemap : ajout de `/beta/` et `/beta-conditions/`.
+**Statut :** déployé sur GitHub Pages ; APK Android dans
+`app/build/app/outputs/flutter-apk/app-release.apk`.
+
+---
+
 ## Version 1.14 — 26 décembre 2026
 
 **Documents :** `landing/src/pages/index.astro`, `home-top.css`
@@ -38,7 +59,7 @@
 **Contenu :**
 - Migration `beta_feedback`, métriques et RPC admin beta.
 - Edge Function **`beta-signup`** : code SHA-256, création du compte et
-  **90 jours Premium offerts**.
+  **180 jours Premium offerts**.
 - Inscription : champ code beta + consentement aux conditions.
 - Bandeau « Beta privée » et formulaire de retour dans l’app.
 - Écran admin `/admin/beta` : métriques et file de retours.

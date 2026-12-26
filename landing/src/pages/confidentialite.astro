@@ -14,13 +14,45 @@ const email = CONTACT_EMAIL;
     <div class="container legal-content">
       <p class="eyebrow">Vie privée</p>
       <h1>Politique de confidentialité</h1>
-      <p><strong>Dernière mise à jour :</strong> 1er décembre 2026.</p>
+      <p><strong>Dernière mise à jour :</strong> 26 décembre 2026.</p>
 
       <h2>Principe</h2>
       <p>
-        Cette vitrine est volontairement minimale. Elle ne contient ni compte, ni liste
-        d’attente, ni cookie de mesure et pas d’outil d’analyse d’audience. Le seul formulaire est
-        le formulaire de contact facultatif décrit ci-dessous.
+        Cette vitrine est volontairement minimale : pas de cookie de mesure, pas d’outil
+        d’analyse d’audience, pas de publicité. Le seul formulaire de la vitrine est le
+        formulaire de contact facultatif décrit ci-dessous.
+      </p>
+      <p>
+        La <strong>beta privée</strong> se déroule dans l’application, sur invitation. Elle
+        crée un compte et traite les contenus que vous déposez (photos, vidéos, audios,
+        documents, messages et retours). Ces traitements sont décrits à la section
+        « Beta privée » ci-dessous et dans les
+        <a href={`${base}beta-conditions/`}>conditions de la beta</a>.
+      </p>
+
+      <h2 id="beta">Beta privée</h2>
+      <p>
+        Pendant la beta, nous traitons : votre nom, votre adresse e-mail, votre mot de passe
+        (haché), vos cercles et invitations, vos contenus, vos messages différés, vos
+        contacts de confiance et vos retours via le bouton « Donner mon avis ».
+      </p>
+      <p>
+        <strong>Finalités :</strong> fournir le service, sécuriser les comptes, corriger les
+        anomalies et améliorer l’application. <strong>Bases légales :</strong> exécution du
+        contrat de beta, consentement pour les contenus et les retours, intérêt légitime pour
+        la sécurité.
+      </p>
+      <p>
+        <strong>Durée :</strong> pendant la beta, puis selon la procédure de conservation et
+        d’export décrite dans les conditions de la beta. Les retours sont conservés le temps
+        nécessaire à leur traitement, puis archivés ou supprimés.
+      </p>
+      <p>
+        <strong>Sous-traitants :</strong> hébergement de l’application et de la base
+        (Supabase auto-hébergé sur le NAS), envoi d’e-mails (Resend en production), paiement
+        (Stripe, uniquement pour l’offre payante future), vitrine (GitHub Pages) et
+        formulaire de contact (FormSubmit). Les données ne sont ni vendues ni utilisées pour
+        de la publicité.
       </p>
 
       <h2 id="cookies">Cookies</h2>
@@ -70,11 +102,11 @@ const email = CONTACT_EMAIL;
         auprès de la CNIL.
       </p>
 
-      <h2>À l’ouverture</h2>
+      <h2>À l’ouverture payante</h2>
       <p>
-        Une politique de confidentialité complète sera publiée avant l’ouverture des comptes et
-        avant toute collecte de données. Elle précisera le responsable de traitement, les finalités,
-        les durées de conservation, les sous-traitants et les transferts éventuels.
+        Avant l’ouverture de l’offre Premium payante, cette politique sera complétée avec les
+        données de facturation, les durées de conservation comptables et les transferts liés au
+        paiement. Les conditions générales de vente seront publiées avant tout paiement.
       </p>
 
       <p class="legal-back"><a class="text-link" href={base}>Retour à l’accueil</a></p>

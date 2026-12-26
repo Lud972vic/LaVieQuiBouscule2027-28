@@ -4,7 +4,7 @@
 > support, métriques, fin de beta).
 
 Objectif : faire tester l’application par **10 à 30 familles**, gratuitement,
-pendant environ **90 jours**, et décider ensuite si la phase payante peut
+pendant environ **180 jours**, et décider ensuite si la phase payante peut
 être lancée.
 
 ## 1. Prérequis
@@ -51,7 +51,7 @@ L’Edge Function renvoie alors `503 La beta privée est fermée.`
 2. Le testeur ouvre l’application → **Créer un compte**.
 3. Il renseigne prénom, e-mail, mot de passe, code beta et accepte les
    conditions.
-4. Le compte est créé avec **90 jours Premium offerts** (`grant_reason =
+4. Le compte est créé avec **180 jours Premium offerts** (`grant_reason =
    'beta'`).
 5. Vérifier dans l’admin : `/admin/beta`.
 
@@ -69,7 +69,7 @@ order by u.created_at desc;
 
 - [ ] Le compte existe et l’e-mail est confirmé.
 - [ ] L’abonnement est `active`, `grant_reason = 'beta'`.
-- [ ] L’échéance est à ~90 jours.
+- [ ] L’échéance est à ~180 jours.
 - [ ] Le testeur peut créer un cercle, inviter, publier une photo.
 - [ ] Le bandeau « Beta privée » et le bouton « Donner mon avis » sont visibles.
 

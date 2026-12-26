@@ -9,7 +9,7 @@
 ## 1. Objectif
 
 Faire tester l’application par **10 à 30 familles**, gratuitement, pendant
-environ **90 jours**, avant toute ouverture payante.
+environ **180 jours**, avant toute ouverture payante.
 
 La beta sert à vérifier :
 
@@ -21,7 +21,7 @@ La beta sert à vérifier :
 
 ## 2. Ce que reçoit un testeur
 
-- **90 jours de Premium offerts** : toutes les fonctionnalités.
+- **180 jours de Premium offerts** : toutes les fonctionnalités.
 - Aucun moyen de paiement, aucun engagement, aucune reconduction.
 - Un cercle privé, avec les personnes de son choix.
 - Un bouton **« Donner mon avis »** dans l’application.
@@ -39,7 +39,7 @@ Testeur
 Edge Function beta-signup
   │  1. vérifie le SHA-256 du code
   │  2. crée le compte (email confirmé)
-  │  3. insère un abonnement Premium de 90 jours
+  │  3. insère un abonnement Premium de 180 jours
   ▼
 Application (session ouverte)
 ```
@@ -54,7 +54,7 @@ dans `app_settings.beta_access_code_hash`.
 - Edge Function `beta-signup` déployée avec `verify_jwt = false`.
 - `SUPABASE_SERVICE_ROLE_KEY` disponible dans les fonctions.
 - `APP_ORIGIN` configuré.
-- `BETA_TRIAL_DAYS=90` (optionnel, 90 par défaut).
+- `BETA_TRIAL_DAYS=180` (optionnel, 180 par défaut).
 - Page vitrine `/beta/` en ligne.
 - `Docs/JURIDIQUE/BETA.md` relu.
 
@@ -120,7 +120,7 @@ npx supabase functions serve --env-file supabase/functions/.env
 
 1. Copier `supabase/functions/beta-signup` dans le volume des fonctions.
 2. Vérifier `verify_jwt = false` dans la configuration.
-3. Ajouter `APP_ORIGIN` et `BETA_TRIAL_DAYS=90` dans l’environnement.
+3. Ajouter `APP_ORIGIN` et `BETA_TRIAL_DAYS=180` dans l’environnement.
 4. Redémarrer les fonctions.
 5. Tester avec un code de recette, puis supprimer le compte.
 
@@ -136,7 +136,7 @@ npx supabase functions serve --env-file supabase/functions/.env
 >
 > J’aimerais vous inviter à le tester pendant quelques semaines. C’est
 > gratuit, sans engagement, et vous aurez toutes les fonctionnalités
-> pendant 90 jours.
+> pendant 180 jours.
 >
 > Si vous êtes partant(e), je vous envoie un code personnel. Vous pourrez
 > créer votre cercle, inviter votre famille, et me dire ce qui vous plaît
@@ -180,7 +180,7 @@ Attendu :
 
 - `status = active`
 - `grant_reason = beta`
-- `current_period_end` à environ 90 jours
+- `current_period_end` à environ 180 jours
 
 ## 11. Admin beta
 

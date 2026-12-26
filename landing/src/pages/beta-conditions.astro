@@ -1,0 +1,102 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CONTACT_EMAIL } from "../config";
+
+const base = import.meta.env.BASE_URL;
+const email = CONTACT_EMAIL;
+---
+
+<BaseLayout
+  title="Conditions de la beta — La vie qui bouscule"
+  description="Conditions de la beta privée gratuite de La vie qui bouscule : 180 jours Premium offerts, sans paiement, sans engagement."
+>
+  <main id="contenu" class="legal-page">
+    <div class="container legal-content">
+      <p class="eyebrow">Beta privée</p>
+      <h1>Conditions de la beta</h1>
+      <p><strong>Version provisoire — 26 décembre 2026.</strong></p>
+
+      <h2>1. Objet</h2>
+      <p>
+        La beta privée permet à un nombre limité de familles de tester gratuitement
+        l’application « La vie qui bouscule » avant son ouverture commerciale. Elle vise à
+        améliorer le service, pas à générer du chiffre d’affaires.
+      </p>
+
+      <h2>2. Gratuité et durée</h2>
+      <p>
+        La beta est <strong>gratuite</strong>. Aucun moyen de paiement n’est demandé. Les
+        testeurs reçoivent <strong>180 jours de Premium offerts</strong>, sans engagement et
+        sans reconduction automatique.
+      </p>
+      <p>
+        À la fin des 180 jours, <strong>aucun prélèvement automatique</strong> n’est effectué.
+        Le testeur peut soit supprimer son compte, soit choisir de continuer vers l’offre
+        Premium payante, après information et accord explicite.
+      </p>
+
+      <h2>3. Accès</h2>
+      <p>
+        L’accès se fait sur invitation, avec un code personnel. Le code ne doit pas être
+        partagé publiquement. Le testeur s’engage à ne pas tenter d’accéder aux données d’un
+        autre cercle ou d’un autre compte.
+      </p>
+
+      <h2>4. Engagements du testeur</h2>
+      <ul>
+        <li>Tester le service de bonne foi et signaler les anomalies.</li>
+        <li>Ne déposer que des contenus dont il détient les droits et pour lesquels les personnes concernées sont d’accord.</li>
+        <li>Ne pas déposer de contenus illicites, haineux ou portant atteinte à la dignité.</li>
+        <li>Ne pas utiliser la beta pour un usage commercial sans accord.</li>
+        <li>Garder ses identifiants confidentiels.</li>
+      </ul>
+
+      <h2>5. Ce que la beta n’est pas</h2>
+      <p>
+        La beta n’est pas un service garanti : des interruptions, pertes de fonctionnalités ou
+        changements peuvent survenir. Elle ne constitue pas une offre commerciale définitive :
+        les tarifs et fonctionnalités de la version publique peuvent évoluer.
+      </p>
+
+      <h2>6. Données personnelles</h2>
+      <p>
+        Les données sont traitées selon la
+        <a href={`${base}confidentialite/`}>politique de confidentialité</a>. Les contenus
+        restent privés, ne sont pas vendus et ne servent pas à la publicité. Le testeur peut
+        demander l’accès, la rectification, l’export ou la suppression à
+        <a href={`mailto:${email}`}>{email}</a>.
+      </p>
+      <p>
+        Les retours envoyés via « Donner mon avis » sont conservés pour améliorer le service,
+        puis archivés ou supprimés.
+      </p>
+
+      <h2>7. Confidentialité</h2>
+      <p>
+        Les échanges avec l’équipe et les retours des autres testeurs sont confidentiels. Le
+        testeur ne doit pas publier de captures contenant des données personnelles d’autres
+        personnes sans accord.
+      </p>
+
+      <h2>8. Fin de la beta</h2>
+      <p>
+        La beta peut être interrompue à tout moment, notamment en cas d’abus, de problème de
+        sécurité ou de décision d’arrêt du projet. Le testeur en est informé et peut récupérer
+        ses contenus pendant la période d’export prévue.
+      </p>
+
+      <h2>9. Contact</h2>
+      <p>
+        Pour toute question : <a href={`mailto:${email}`}>{email}</a>.
+      </p>
+
+      <p class="legal-back">
+        <a class="text-link" href={`${base}beta/`}>Retour à la beta</a>
+        <span aria-hidden="true"> · </span>
+        <a class="text-link" href={`${base}confidentialite/`}>Confidentialité</a>
+        <span aria-hidden="true"> · </span>
+        <a class="text-link" href={`${base}mentions-legales/`}>Mentions légales</a>
+      </p>
+    </div>
+  </main>
+</BaseLayout>
