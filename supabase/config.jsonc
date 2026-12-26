@@ -472,6 +472,9 @@
 
   // Le webhook Stripe n'a pas de JWT Supabase : la signature Stripe le protège.
   "functions": {
+    "beta-signup": {
+      "verify_jwt": false
+    },
     "stripe-webhook": {
       "verify_jwt": false
     },

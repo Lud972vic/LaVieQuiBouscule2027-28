@@ -1,5 +1,23 @@
 # CHANGELOG — LA VIE QUI BOUSCULE
 
+## Version 1.12 — 26 décembre 2026
+
+**Documents :** `Docs/OPS/BETA_PHASE_1.md`, `Docs/JURIDIQUE/BETA.md`
+**Modification :** mise en place de la phase 1 — beta privée.
+**Contenu :**
+- Migration `beta_feedback`, métriques et RPC admin beta.
+- Edge Function **`beta-signup`** : code SHA-256, création du compte et
+  **90 jours Premium offerts**.
+- Inscription : champ code beta + consentement aux conditions.
+- Bandeau « Beta privée » et formulaire de retour dans l’app.
+- Écran admin `/admin/beta` : métriques et file de retours.
+- Page vitrine `/beta/` + lien discret dans le pied de page.
+- Conditions de la beta et runbook d’exploitation.
+**Statut :** testé en local (inscription, feedback, RPC, session) ; à
+déployer sur le NAS et à valider juridiquement.
+
+---
+
 ## Version 1.11 — 26 décembre 2026
 
 **Documents :** `Docs/JURIDIQUE/`, `Docs/OPS/AUDIT_INDEPENDANT_CAHIER_DES_CHARGES.md`

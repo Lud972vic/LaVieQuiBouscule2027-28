@@ -1361,6 +1361,174 @@ abstract class AppLocalizations {
   /// **'Sauvegarder, vérifier et restaurer'**
   String get adminBackupSubtitle;
 
+  /// No description provided for @adminBeta.
+  ///
+  /// In fr, this message translates to:
+  /// **'Beta privée'**
+  String get adminBeta;
+
+  /// No description provided for @adminBetaSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retours, métriques et testeurs'**
+  String get adminBetaSubtitle;
+
+  /// No description provided for @adminBetaAccounts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes'**
+  String get adminBetaAccounts;
+
+  /// No description provided for @adminBetaBetaAccounts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes beta'**
+  String get adminBetaBetaAccounts;
+
+  /// No description provided for @adminBetaCircles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cercles'**
+  String get adminBetaCircles;
+
+  /// No description provided for @adminBetaMessages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages'**
+  String get adminBetaMessages;
+
+  /// No description provided for @adminBetaMemories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Souvenirs'**
+  String get adminBetaMemories;
+
+  /// No description provided for @adminBetaMedia.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médias'**
+  String get adminBetaMedia;
+
+  /// No description provided for @adminBetaActive7d.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actifs 7 j'**
+  String get adminBetaActive7d;
+
+  /// No description provided for @adminBetaFeedbackNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retours à lire'**
+  String get adminBetaFeedbackNew;
+
+  /// No description provided for @adminBetaNoFeedback.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun retour pour le moment.'**
+  String get adminBetaNoFeedback;
+
+  /// No description provided for @adminBetaMarkRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer lu'**
+  String get adminBetaMarkRead;
+
+  /// No description provided for @adminBetaMarkDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traité'**
+  String get adminBetaMarkDone;
+
+  /// No description provided for @betaBannerTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Beta privée'**
+  String get betaBannerTitle;
+
+  /// No description provided for @betaBannerText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous testez une version en cours. Votre avis nous aide à l’améliorer.'**
+  String get betaBannerText;
+
+  /// No description provided for @betaFeedbackButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donner mon avis'**
+  String get betaFeedbackButton;
+
+  /// No description provided for @betaFeedbackTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre avis'**
+  String get betaFeedbackTitle;
+
+  /// No description provided for @betaFeedbackHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un bug, une idée, une impression…'**
+  String get betaFeedbackHint;
+
+  /// No description provided for @betaFeedbackCategoryBug.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bug'**
+  String get betaFeedbackCategoryBug;
+
+  /// No description provided for @betaFeedbackCategoryIdea.
+  ///
+  /// In fr, this message translates to:
+  /// **'Idée'**
+  String get betaFeedbackCategoryIdea;
+
+  /// No description provided for @betaFeedbackCategoryOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get betaFeedbackCategoryOther;
+
+  /// No description provided for @betaFeedbackSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get betaFeedbackSend;
+
+  /// No description provided for @betaFeedbackThanks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci, votre retour est enregistré.'**
+  String get betaFeedbackThanks;
+
+  /// No description provided for @betaFeedbackError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d’envoyer le retour.'**
+  String get betaFeedbackError;
+
+  /// No description provided for @signupBetaCodeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code d’invitation beta'**
+  String get signupBetaCodeLabel;
+
+  /// No description provided for @signupBetaCodeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demandez-le à contact@laviequibouscule.fr'**
+  String get signupBetaCodeHint;
+
+  /// No description provided for @signupBetaConsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'J’accepte les conditions de la beta et la politique de confidentialité.'**
+  String get signupBetaConsent;
+
+  /// No description provided for @signupBetaConsentRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Veuillez accepter les conditions de la beta.'**
+  String get signupBetaConsentRequired;
+
   /// No description provided for @faqTitle.
   ///
   /// In fr, this message translates to:

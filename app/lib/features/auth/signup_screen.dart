@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../ui/app_motion.dart';
+import '../beta/beta_service.dart';
 import '../../ui/hover_shine.dart';
 import '../../ui/lively_icon.dart';
 import 'auth_controller.dart';
@@ -31,10 +32,13 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _codeController = TextEditingController();
   final _emailFocus = FocusNode();
   final _passwordFocus = FocusNode();
+  final _codeFocus = FocusNode();
   bool _obscure = true;
   bool _loading = false;
+  bool _acceptedBeta = false;
   String? _error;
   bool _accountCreated = false;
 
@@ -43,8 +47,10 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     _nameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
+    _codeController.dispose();
     _emailFocus.dispose();
     _passwordFocus.dispose();
+    _codeFocus.dispose();
     super.dispose();
   }
 
@@ -57,19 +63,41 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       );
       return;
     }
+    if (!_acceptedBeta) {
+      setState(
+        () => _error = AppLocalizations.of(context)!.signupBetaConsentRequired,
+      );
+      return;
+    }
+    final email = _emailController.text.trim();
+    final displayName = _nameController.text.trim();
+    final code = _codeController.text.trim();
     setState(() {
       _loading = true;
       _error = null;
     });
     try {
-      await ref
-          .read(authControllerProvider.notifier)
-          .signUp(
-            email: _emailController.text.trim(),
+      if (code.isNotEmpty) {
+        await ref.read(betaServiceProvider).signup(
+              email: email,
+              password: password,
+              displayName: displayName,
+              code: code,
+            );
+        await ref.read(authControllerProvider.notifier).signIn(
+              email: email,
+              password: password,
+            );
+        return;
+      }
+      await ref.read(authControllerProvider.notifier).signUp(
+            email: email,
             password: password,
-            displayName: _nameController.text.trim(),
+            displayName: displayName,
           );
       if (mounted) setState(() => _accountCreated = true);
+    } on BetaException catch (e) {
+      if (mounted) setState(() => _error = e.message);
     } on AuthException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (_) {
@@ -187,6 +215,40 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                           onPressed: () =>
                               setState(() => _obscure = !_obscure),
                         ),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    TextField(
+                      controller: _codeController,
+                      focusNode: _codeFocus,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => _submit(),
+                      decoration: InputDecoration(
+                        labelText: l10n.signupBetaCodeLabel,
+                        hintText: l10n.signupBetaCodeHint,
+                        prefixIcon: const LivelyIcon(
+                          icon: Icons.key_outlined,
+                          size: 20,
+                        ),
+                      ),
+                    ),
+                    CheckboxListTile(
+                      value: _acceptedBeta,
+                      onChanged: _loading
+                          ? null
+                          : (value) => setState(
+                                () => _acceptedBeta = value ?? false,
+                              ),
+                      controlAffinity: ListTileControlAffinity.leading,
+                      contentPadding: EdgeInsets.zero,
+                      dense: true,
+                      title: Text(
+                        l10n.signupBetaConsent,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color:
+                                  Theme.of(context).colorScheme.onSurfaceVariant,
+                              height: 1.4,
+                            ),
                       ),
                     ),
                     AnimatedSize(

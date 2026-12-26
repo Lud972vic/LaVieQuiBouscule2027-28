@@ -710,6 +710,92 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminBackupSubtitle => 'Back up, verify and restore';
 
   @override
+  String get adminBeta => 'Private beta';
+
+  @override
+  String get adminBetaSubtitle => 'Feedback, metrics and testers';
+
+  @override
+  String get adminBetaAccounts => 'Accounts';
+
+  @override
+  String get adminBetaBetaAccounts => 'Beta accounts';
+
+  @override
+  String get adminBetaCircles => 'Circles';
+
+  @override
+  String get adminBetaMessages => 'Messages';
+
+  @override
+  String get adminBetaMemories => 'Memories';
+
+  @override
+  String get adminBetaMedia => 'Media';
+
+  @override
+  String get adminBetaActive7d => 'Active 7 d';
+
+  @override
+  String get adminBetaFeedbackNew => 'Unread feedback';
+
+  @override
+  String get adminBetaNoFeedback => 'No feedback yet.';
+
+  @override
+  String get adminBetaMarkRead => 'Mark read';
+
+  @override
+  String get adminBetaMarkDone => 'Done';
+
+  @override
+  String get betaBannerTitle => 'Private beta';
+
+  @override
+  String get betaBannerText =>
+      'You are testing a work in progress. Your feedback helps us improve it.';
+
+  @override
+  String get betaFeedbackButton => 'Give feedback';
+
+  @override
+  String get betaFeedbackTitle => 'Your feedback';
+
+  @override
+  String get betaFeedbackHint => 'A bug, an idea, an impression…';
+
+  @override
+  String get betaFeedbackCategoryBug => 'Bug';
+
+  @override
+  String get betaFeedbackCategoryIdea => 'Idea';
+
+  @override
+  String get betaFeedbackCategoryOther => 'Other';
+
+  @override
+  String get betaFeedbackSend => 'Send';
+
+  @override
+  String get betaFeedbackThanks => 'Thank you, your feedback is saved.';
+
+  @override
+  String get betaFeedbackError => 'Unable to send feedback.';
+
+  @override
+  String get signupBetaCodeLabel => 'Beta invitation code';
+
+  @override
+  String get signupBetaCodeHint => 'Ask contact@laviequibouscule.fr';
+
+  @override
+  String get signupBetaConsent =>
+      'I accept the beta terms and the privacy policy.';
+
+  @override
+  String get signupBetaConsentRequired => 'Please accept the beta terms.';
+
+  @override
   String get faqTitle => 'FAQ';
 
   @override

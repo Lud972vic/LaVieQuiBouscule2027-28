@@ -11,6 +11,7 @@
 | `CGV.md` | Conditions générales de vente, offre gratuite et Premium | Brouillon |
 | `RETRACTATION.md` | Politique de rétractation et formulaire type | Brouillon |
 | `DPIA.md` | Analyse d’impact RGPD | Brouillon |
+| `BETA.md` | Conditions de la beta privée gratuite | Brouillon |
 | `../OPS/AUDIT_INDEPENDANT_CAHIER_DES_CHARGES.md` | Cadre du test d’intrusion externe | Prêt à consulter |
 
 ## Offre Premium retenue

@@ -122,6 +122,12 @@ class AdminHubScreen extends ConsumerWidget {
                   subtitle: l10n.adminBackupSubtitle,
                   route: '/admin/backup',
                 ),
+                _AdminTile(
+                  icon: Icons.science_outlined,
+                  title: l10n.adminBeta,
+                  subtitle: l10n.adminBetaSubtitle,
+                  route: '/admin/beta',
+                ),
               ],
             ],
           ),

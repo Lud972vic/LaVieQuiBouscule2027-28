@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../core/providers.dart';
 import '../features/admin/admin_alerts_screen.dart';
 import '../features/admin/admin_backup_screen.dart';
+import '../features/admin/admin_beta_screen.dart';
 import '../features/admin/admin_hub_screen.dart';
 import '../features/admin/admin_moderation_screen.dart';
 import '../features/admin/admin_security_screen.dart';
@@ -253,6 +254,10 @@ final routerProvider = Provider<GoRouter>(
         GoRoute(
           path: '/admin/emails',
           builder: (context, state) => const LegacyEmailMonitorScreen(),
+        ),
+        GoRoute(
+          path: '/admin/beta',
+          builder: (context, state) => const AdminBetaScreen(),
         ),
         GoRoute(
           path: '/faq',

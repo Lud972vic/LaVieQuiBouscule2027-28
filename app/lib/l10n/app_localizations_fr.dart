@@ -712,6 +712,93 @@ class AppLocalizationsFr extends AppLocalizations {
   String get adminBackupSubtitle => 'Sauvegarder, vérifier et restaurer';
 
   @override
+  String get adminBeta => 'Beta privée';
+
+  @override
+  String get adminBetaSubtitle => 'Retours, métriques et testeurs';
+
+  @override
+  String get adminBetaAccounts => 'Comptes';
+
+  @override
+  String get adminBetaBetaAccounts => 'Comptes beta';
+
+  @override
+  String get adminBetaCircles => 'Cercles';
+
+  @override
+  String get adminBetaMessages => 'Messages';
+
+  @override
+  String get adminBetaMemories => 'Souvenirs';
+
+  @override
+  String get adminBetaMedia => 'Médias';
+
+  @override
+  String get adminBetaActive7d => 'Actifs 7 j';
+
+  @override
+  String get adminBetaFeedbackNew => 'Retours à lire';
+
+  @override
+  String get adminBetaNoFeedback => 'Aucun retour pour le moment.';
+
+  @override
+  String get adminBetaMarkRead => 'Marquer lu';
+
+  @override
+  String get adminBetaMarkDone => 'Traité';
+
+  @override
+  String get betaBannerTitle => 'Beta privée';
+
+  @override
+  String get betaBannerText =>
+      'Vous testez une version en cours. Votre avis nous aide à l’améliorer.';
+
+  @override
+  String get betaFeedbackButton => 'Donner mon avis';
+
+  @override
+  String get betaFeedbackTitle => 'Votre avis';
+
+  @override
+  String get betaFeedbackHint => 'Un bug, une idée, une impression…';
+
+  @override
+  String get betaFeedbackCategoryBug => 'Bug';
+
+  @override
+  String get betaFeedbackCategoryIdea => 'Idée';
+
+  @override
+  String get betaFeedbackCategoryOther => 'Autre';
+
+  @override
+  String get betaFeedbackSend => 'Envoyer';
+
+  @override
+  String get betaFeedbackThanks => 'Merci, votre retour est enregistré.';
+
+  @override
+  String get betaFeedbackError => 'Impossible d’envoyer le retour.';
+
+  @override
+  String get signupBetaCodeLabel => 'Code d’invitation beta';
+
+  @override
+  String get signupBetaCodeHint => 'Demandez-le à contact@laviequibouscule.fr';
+
+  @override
+  String get signupBetaConsent =>
+      'J’accepte les conditions de la beta et la politique de confidentialité.';
+
+  @override
+  String get signupBetaConsentRequired =>
+      'Veuillez accepter les conditions de la beta.';
+
+  @override
   String get faqTitle => 'FAQ';
 
   @override

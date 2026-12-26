@@ -10,6 +10,7 @@ import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../../ui/app_motion.dart';
 import '../../ui/brand.dart';
+import '../beta/beta_banner.dart';
 import '../demo/demo_tools_card.dart';
 import '../family/family_repository.dart';
 import '../family/invitations_screen.dart';
@@ -93,6 +94,8 @@ class HomeScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 14),
                 const PremiumReadOnlyBanner(),
+                const SizedBox(height: 12),
+                const BetaBanner(),
                 if (circlesAsync.hasValue && circleCount == 0) ...[
                   const SizedBox(height: 18),
                   FadeSlideIn(
